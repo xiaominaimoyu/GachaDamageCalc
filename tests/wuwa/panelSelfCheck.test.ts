@@ -166,4 +166,9 @@ describe('心 panel (readings: ATK 2346, shown ATK 1172, crit 70.9%, electro 52%
   it('electro 52% = echo main 30% + 衔梦照世之心 2-piece 10% + weapon 12%', () => {
     expect(sum(mods(m), 'zone.bonus', ['element:electro'])).toBeCloseTo(0.52, 10);
   });
+
+  it('HP white value is 10300 = panel total 16754 − shown 6454', () => {
+    expect(white('char.hsin', 'hp')).toBe(16754 - 6454);
+    expect(white('char.hsin', 'hp')).toBe(10300);
+  });
 });

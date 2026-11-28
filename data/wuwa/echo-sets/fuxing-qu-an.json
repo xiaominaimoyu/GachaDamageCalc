@@ -35,7 +35,7 @@
     "5": [
       {
         "id": "echoset.fuxing-qu-an.5pc",
-        "label": "5 件：使用变奏技能后衍射伤害 +30%（持续时间待核）",
+        "label": "5 件：使用变奏技能后 15 秒内衍射伤害 +30%（窗口秒数可调，默认 15）",
         "target": "zone.bonus",
         "op": "add",
         "value": 0.3,
@@ -48,16 +48,16 @@
         "provenance": {
           "sources": [
             {
-              "kind": "ingame",
+              "kind": "forum-crosscheck",
               "accessedAt": "2026-11-28",
-              "locator": "使用者本人游戏内截图与读数（3.8）",
-              "note": "使用者游戏内显示 5 件已激活"
+              "locator": "使用者口述 t115u / t117（非截图；t105/t106 卡片未显示套装件数）",
+              "note": "「5 件已激活」与第 4 步变奏入场均为使用者口头陈述，不是游戏内截图。已批准草案仍写 2–4 件、无变奏后 +30%，以口述为准"
             },
             {
               "kind": "wiki-crosscheck",
               "accessedAt": "2026-11-28",
-              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
-              "note": "数值来自公开来源；持续时间的原文来源待补，以开关表示是否仍在"
+              "locator": "公开攻略站交叉核对 E19（数值照录，说明为自写，未复制原文）",
+              "note": "效果为变奏后衍射 +30%，持续 15 秒；窗口秒数作为参数，默认 15"
             }
           ],
           "gameVersion": "3.8",
@@ -72,16 +72,16 @@
   "provenance": {
     "sources": [
       {
-        "kind": "ingame",
+        "kind": "forum-crosscheck",
         "accessedAt": "2026-11-28",
-        "locator": "使用者本人游戏内截图与读数（3.8）",
-        "note": "套装名与「5 件已激活」为使用者游戏内显示。冲突：公开声骸名单把赫卡忒列在另一套装，按游戏内显示录入"
+        "locator": "使用者口述 t115u（非截图；t105/t106 卡片未显示套装件数）",
+        "note": "套装名与「5 件已激活」为使用者口头陈述，不是截图。冲突：公开声骸名单把赫卡忒列在另一套装，已批准草案写 2–4 件；以口述为准并标 secondary"
       }
     ],
     "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "primary"
+    "confidence": "secondary"
   }
 }

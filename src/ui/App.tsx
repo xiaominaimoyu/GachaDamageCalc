@@ -7,6 +7,7 @@ import type { GameData } from '../schema/types';
 // The UI knows no game names, elements or skill types: everything comes from the plugin and data.
 
 export const PLACEHOLDER_NOTICE = '示例数据，非游戏数值';
+export const ESTIMATE_NOTICE = '估算，未经实测对照';
 
 function hasPlaceholder(data: GameData): boolean {
   const all = [...Object.values(data.characters), ...Object.values(data.weapons), ...Object.values(data.echoSets)];
@@ -112,6 +113,7 @@ export function App() {
           <h2>角色</h2>
           <CharacterTable plugin={plugin} data={data} />
           <h2>示例计算</h2>
+          <p className="notice" role="status">{ESTIMATE_NOTICE}</p>
           {result && <ResultView result={result} />}
         </>
       )}

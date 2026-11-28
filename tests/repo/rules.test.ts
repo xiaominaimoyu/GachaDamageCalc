@@ -152,7 +152,7 @@ describe('neutral repository text', () => {
   it('no tracked text file names the development tooling or contains a private email', () => {
     // patterns are built from pieces so that this file does not match itself;
     // word boundaries keep ordinary words such as "forget" or "forgery" from matching
-    const names = new RegExp('\\b(' + ['atl' + 'as', 'for' + 'ge', 'senti' + 'nel', 'rad' + 'ar', 'blue' + 'print', 'agemorph' + '3d'].join('|') + ')\\b', 'i');
+    const names = new RegExp('\\b(' + ['atl' + 'as', 'for' + 'ge', 'senti' + 'nel', 'rad' + 'ar', 'blue' + 'print', 'met' + 'ric', 'agemorph' + '3d'].join('|') + ')\\b', 'i');
     const privateMail = new RegExp(['qq' + '\\.com', '2441' + '377859'].join('|'), 'i');
     const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
       .split('\0')

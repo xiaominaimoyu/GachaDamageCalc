@@ -1,11 +1,11 @@
 {
   "gameId": "wuwa",
-  "dataVersion": "3.8-m2-draft.1",
+  "dataVersion": "3.8-m2-draft.2",
   "schemaVersion": 1,
   "files": [
     {
       "path": "characters/hsin.json",
-      "sha256": "b76d6b94c0a4b8ef379375dffbcc69d003ef3d7f0fab17342441db11df989699"
+      "sha256": "57d3056846ca84a9e877b7506c4629be18459dae3677b48c019167e66bb12dee"
     },
     {
       "path": "characters/jinhsi.json",
@@ -29,15 +29,15 @@
     },
     {
       "path": "echo-sets/fuxing-qu-an.json",
-      "sha256": "4ba0db1571d77b8acf2215557a0be4d1595bf8fee6fbe44ea84c25b4c03bbb86"
+      "sha256": "7e050d309cb4e0702406595664e5559e820b99b07220447c2368864926aa5b2c"
     },
     {
       "path": "echo-sets/xianmeng-zhaoshi.json",
-      "sha256": "bd2068e5caf8df9e89cf9c995336a3f66b64a09cf0897ce614a4d85b01c2ee23"
+      "sha256": "fc1d915fcc352826e7be1b20c35801a0eaa71b78b91d7b09ed9ee52c4bc08f35"
     },
     {
       "path": "echo-sets/yinshi-huiguang.json",
-      "sha256": "b9189e285755f7c388db49c2f81d69dcb46f09174ed0304f636e2e5fa2d49e2a"
+      "sha256": "cec9ecc34631c17833e9b2f28ba9259d785267ab8d99bf36ef139063324ded7f"
     }
   ]
 }

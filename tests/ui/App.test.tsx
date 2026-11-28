@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { App, PLACEHOLDER_NOTICE } from '../../src/ui/App';
+import { App, ESTIMATE_NOTICE, PLACEHOLDER_NOTICE } from '../../src/ui/App';
 
 afterEach(cleanup);
 
@@ -32,5 +32,7 @@ describe('App', () => {
       expect(within(zones).getByText(label)).toBeInTheDocument();
     }
     expect(screen.getByText(/整轮总计/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(ESTIMATE_NOTICE);
+    expect(ESTIMATE_NOTICE).toBe('估算，未经实测对照');
   });
 });

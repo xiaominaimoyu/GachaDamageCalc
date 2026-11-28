@@ -93,16 +93,16 @@
   "provenance": {
     "sources": [
       {
-        "kind": "ingame",
+        "kind": "forum-crosscheck",
         "accessedAt": "2026-11-28",
-        "locator": "使用者本人游戏内截图与读数（3.8）",
-        "note": "套装名与「5 件全激活」为使用者游戏内显示；效果数值为公开来源"
+        "locator": "使用者口述 t115u（非截图；t105/t106 卡片未显示套装件数）",
+        "note": "套装名与「5 件全激活」为使用者口头陈述，不是截图；效果数值为公开来源"
       }
     ],
     "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "primary"
+    "confidence": "secondary"
   }
 }
