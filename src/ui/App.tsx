@@ -111,7 +111,7 @@ export function App() {
           <p>数据版本：{data.manifest.dataVersion}</p>
           <h2>角色</h2>
           <CharacterTable plugin={plugin} data={data} />
-          <h2>示例计算（使用示例数据）</h2>
+          <h2>示例计算</h2>
           {result && <ResultView result={result} />}
         </>
       )}
