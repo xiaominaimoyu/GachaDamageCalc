@@ -62,6 +62,12 @@
 | `SkillRecord.flatDamage` | 必填，默认 0 | F05：数据里保留，不进乘区 |
 | `evaluate(..., options)` | 第 4 个可选参数 `matchNameType` | F19 开关，默认关闭 |
 
+## 开发工具链（用户选择卡亲选，2026-11-28）
+
+- 选择：「升级到 Vite 8 + plugin-react」。工具链为 Vite 8、`@vitejs/plugin-react` 6、Vitest 5、ESLint 10、`eslint-plugin-react-hooks` 7。
+- 随 Vite 8 升级引入两个非 MIT 许可证的依赖，只在构建与开发时使用：`lightningcss`（MPL-2.0，Vite 8 的依赖，用作 CSS 处理）和 `caniuse-lite`（CC-BY-4.0 数据，`eslint-plugin-react-hooks` → `@babel/core` → `browserslist` 的依赖）。两者都不进入构建产物，也没有被修改。用户选择的是升级本身，没有对这两个许可证单独表态。
+- 运行时依赖（进入构建产物）仍只有 `react`、`react-dom`、`scheduler`、`zod`，全部 MIT。许可证检查结果见 `docs/CODE_ORIGINS.md`。
+
 ## 实现说明
 
 - **F04 结构 B**：只实现为一个特例，即方案里"增加的提升"一项取 0：`基础×(1+提升) + 增加`。数据里没有"增加的提升"字段，所以方案公式 `基础×(1+提升) + 增加×(1+增加的提升)` 的一般形式没有实现。结构 B 只是策略开关（`policies.mvStructure = 'B'`），默认仍是结构 A；A / B 的取舍待用户的游戏内用例 CC-10 定案。
