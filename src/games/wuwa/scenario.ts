@@ -3,7 +3,7 @@
 // input, not data-layer records. Every unknown condition is a parameter with a default
 // taken from the M2 estimate draft; none of these defaults is an in-game measurement.
 
-import type { CalcInput, EchoInstance, PartyMember, RotationStep } from '../../schema/types';
+import type { CalcInput, EchoInstance, Modifier, PartyMember, Provenance, RotationStep } from '../../schema/types';
 
 type Stat = { stat: string; value: number };
 const s = (stat: string, value: number): Stat => ({ stat, value });
@@ -76,6 +76,9 @@ export const TOGGLES = {
   suiyun: 'toggle.ages-of-harvest.suiyun',
   fuze: 'toggle.ages-of-harvest.fuze',
   fuxing2pc: 'toggle.set.fuxing-qu-an.2pc-combat',
+  muguangOffPanel: 'toggle.jinhsi.muguang-offpanel',
+  ningshenMul: 'toggle.jinhsi.ningshen-mul',
+  ningshenAdd: 'toggle.jinhsi.ningshen-add',
   stellarTeamAtk: 'toggle.stellar-symphony.team-atk',
   shorekeeperS2: 'toggle.shorekeeper.s2',
   realmInner: 'toggle.shorekeeper.realm-inner',
@@ -89,6 +92,62 @@ export const TOGGLES = {
   jadehavenSkill: 'toggle.blooming-jadehaven.skill',
   xianmeng5pc: 'toggle.set.xianmeng-zhaoshi.5pc',
 } as const;
+
+/**
+ * Effects of the echo in the first slot. They belong to the owner's echo build, not to a
+ * data record, so they are passed as custom modifiers. Values are 5-star max-level
+ * numbers from public cross-checks (the owner's echo levels are unknown); all off by default.
+ */
+export const ECHO_TOGGLES = {
+  jueSkill: 'toggle.echo.jue.skill',
+  tianyanFirst: 'toggle.echo.tianyan.first-slot',
+  tianyanConditional: 'toggle.echo.tianyan.conditional',
+} as const;
+
+const ECHO_PROVENANCE: Provenance = {
+  sources: [{ kind: 'wiki-crosscheck', accessedAt: '2026-11-28', locator: '公开攻略站交叉核对（数值照录，说明为自写）', note: '按 5 星满级声骸；使用者声骸等级未核实' }],
+  gameVersion: '3.8',
+  schemaVersion: 1,
+  enteredAt: '2026-11-28',
+  status: 'draft',
+  confidence: 'secondary',
+};
+
+export const JINHSI_ECHO_MODIFIERS: Modifier[] = [
+  {
+    id: 'echo.jue.skill',
+    label: '首位声骸「角」：施放声骸技能后 15 秒内，自身共鸣技能伤害加成 +16%',
+    target: 'zone.bonus',
+    op: 'add',
+    value: 0.16,
+    appliesTo: { all: ['char:jinhsi', 'skill'] },
+    toggle: ECHO_TOGGLES.jueSkill,
+    provenance: ECHO_PROVENANCE,
+  },
+];
+
+export const HSIN_ECHO_MODIFIERS: Modifier[] = [
+  {
+    id: 'echo.tianyan.first-slot',
+    label: '首位声骸「共鸣回响·天演溯心」：导电伤害 +10%（与面板导电 52% 的对账冲突，待复核）',
+    target: 'zone.bonus',
+    op: 'add',
+    value: 0.1,
+    appliesTo: { all: ['char:hsin', 'element:electro'] },
+    toggle: ECHO_TOGGLES.tianyanFirst,
+    provenance: ECHO_PROVENANCE,
+  },
+  {
+    id: 'echo.tianyan.conditional',
+    label: '首位声骸「共鸣回响·天演溯心」：附加电磁效应或获得/响应同奏后导电伤害再 +10%（30 秒）',
+    target: 'zone.bonus',
+    op: 'add',
+    value: 0.1,
+    appliesTo: { all: ['char:hsin', 'element:electro'] },
+    toggle: ECHO_TOGGLES.tianyanConditional,
+    provenance: ECHO_PROVENANCE,
+  },
+];
 
 /** Stackable modifier ids whose counts the presets set through `stacks:<id>` policies. */
 export const STACK_IDS = {
@@ -130,8 +189,15 @@ export interface JinhsiOptions extends TeamConditions {
   fuze: boolean;
   /** S5 "倍率提升 120%": multiplicative (default) or additive (F04 undecided). */
   s5: 'mul' | 'add';
-  /** 浮星祛暗 2-piece spectro +10%, active in combat, not shown on the panel. */
-  fuxing2pc: boolean;
+  /**
+   * Combat spectro bonus. Panel reading 34.0% = weapon 24% + 10% non-weapon part.
+   * P44 (default, owner's statement): 沐光 is inside the 34%, 浮星祛暗 2-piece +10% is added
+   * in combat. P54 (source sum): the 10% is the 2-piece, 沐光 +20% is added in combat.
+   * To be decided by case C01.
+   */
+  spectroPreset: 'P44' | 'P54';
+  /** First-slot echo 角: skill bonus +16% within 15 s after the echo skill. */
+  jueSkill: boolean;
 }
 
 function teamToggles(c: TeamConditions): string[] {
@@ -173,7 +239,8 @@ export function jinhsiStep4Defaults(): JinhsiOptions {
     suiyun: true,
     fuze: true,
     s5: 'mul',
-    fuxing2pc: true,
+    spectroPreset: 'P44',
+    jueSkill: false,
   };
 }
 
@@ -201,7 +268,8 @@ export function jinhsiInput(dataVersion: string, o: JinhsiOptions): CalcInput {
   const toggles = teamToggles(o);
   if (o.suiyun) toggles.push(TOGGLES.suiyun);
   if (o.fuze) toggles.push(TOGGLES.fuze);
-  if (o.fuxing2pc) toggles.push(TOGGLES.fuxing2pc);
+  toggles.push(o.spectroPreset === 'P54' ? TOGGLES.muguangOffPanel : TOGGLES.fuxing2pc);
+  if (o.jueSkill) toggles.push(ECHO_TOGGLES.jueSkill);
   toggles.push(o.s5 === 'add' ? TOGGLES.jinhsiS5Add : TOGGLES.jinhsiS5Mul);
   const hit = JINHSI_HITS[o.hit];
   const step: RotationStep = {
@@ -216,7 +284,7 @@ export function jinhsiInput(dataVersion: string, o: JinhsiOptions): CalcInput {
     teammates: [hsinMember(), shorekeeperMember()],
     enemy: { level: o.enemyLevel, res: { spectro: o.enemyRes } },
     rotation: { name: `今汐 ${o.hit}`, steps: [step] },
-    customModifiers: [],
+    customModifiers: JINHSI_ECHO_MODIFIERS,
     policies: {
       mvStructure: o.mvStructure,
       ...stackPolicies(o),
@@ -233,10 +301,13 @@ export interface HsinOptions extends TeamConditions {
   hit: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   jadehavenSkill: boolean;
   xianmeng5pc: boolean;
+  /** 循流引兴替 self ATK +50% inside its 8 s window; whether 万阙垂天 lands inside it is unmeasured. */
   xunliu: boolean;
+  tianyanFirst: boolean;
+  tianyanConditional: boolean;
 }
 
-/** Step-5 defaults for 心's 万阙垂天 (estimate draft; 守岸人 outro unknown, default off). */
+/** Step-5 defaults for 心's 万阙垂天 (estimate draft; 守岸人 outro and the 8 s 循流引兴替 window unmeasured, default off). */
 export function hsinStep5Defaults(): HsinOptions {
   return {
     hit: 'h6',
@@ -255,6 +326,8 @@ export function hsinStep5Defaults(): HsinOptions {
     jadehavenSkill: true,
     xianmeng5pc: true,
     xunliu: false,
+    tianyanFirst: false,
+    tianyanConditional: false,
   };
 }
 
@@ -264,6 +337,8 @@ export function hsinInput(dataVersion: string, o: HsinOptions): CalcInput {
   if (o.jadehavenSkill) toggles.push(TOGGLES.jadehavenSkill);
   if (o.xianmeng5pc) toggles.push(TOGGLES.xianmeng5pc);
   if (o.xunliu) toggles.push(TOGGLES.hsinXunliu);
+  if (o.tianyanFirst) toggles.push(ECHO_TOGGLES.tianyanFirst);
+  if (o.tianyanConditional) toggles.push(ECHO_TOGGLES.tianyanConditional);
   return {
     gameId: 'wuwa',
     dataVersion,
@@ -274,7 +349,7 @@ export function hsinInput(dataVersion: string, o: HsinOptions): CalcInput {
       name: `心 ${o.hit}`,
       steps: [{ action: { id: `hsin.${o.hit}`, skillId: 'char.hsin.wanque', hitLabel: o.hit, skillLevel: 10 }, count: 1, toggles }],
     },
-    customModifiers: [],
+    customModifiers: HSIN_ECHO_MODIFIERS,
     policies: { mvStructure: o.mvStructure, ...stackPolicies(o) },
   };
 }

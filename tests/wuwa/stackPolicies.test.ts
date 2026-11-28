@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyStackPolicies, collectWuwaModifiers, isKnownStat, statModifier, validateWuwaInput } from '../../src/games/wuwa/stats';
 import {
+  ECHO_TOGGLES,
   TOGGLES,
   hsinInput,
   hsinStep5Defaults,
@@ -84,7 +85,8 @@ describe('scenario presets', () => {
     expect(o.shorekeeperOutro).toBe(true);
     expect(o.hsinOutro).toBe(true);
     expect(o.shaoguang).toBe(50);
-    expect(o.fuxing2pc).toBe(true);
+    expect(o.spectroPreset).toBe('P44');
+    expect(o.jueSkill).toBe(false);
     const i = jinhsiInput('v', o);
     const t = i.rotation.steps[0]!.toggles;
     expect(t).toContain(TOGGLES.shorekeeperOutro);
@@ -92,6 +94,9 @@ describe('scenario presets', () => {
     expect(t).not.toContain(TOGGLES.hsinUnisonAmplify);
     expect(t).toContain(TOGGLES.jinhsiS5Mul);
     expect(t).toContain(TOGGLES.fuxing2pc);
+    expect(t).not.toContain(TOGGLES.muguangOffPanel);
+    expect(t).not.toContain(ECHO_TOGGLES.jueSkill);
+    expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.jue.skill']);
     expect(i.policies?.['stacks:char.hsin.unison']).toBe(3);
     expect(i.policies?.['stacks:char.jinhsi.shaoguang']).toBe(50);
     expect(i.policies?.['stacks:char.jinhsi.s6.shaoguang']).toBe(50);
@@ -117,6 +122,14 @@ describe('scenario presets', () => {
     expect(t).toContain(TOGGLES.shorekeeperS2);
   });
 
+  it('combat spectro presets: P44 adds the 2-piece toggle, P54 adds the off-panel 沐光 toggle instead', () => {
+    const p54 = jinhsiInput('v', { ...jinhsiStep4Defaults(), spectroPreset: 'P54' }).rotation.steps[0]!.toggles;
+    expect(p54).toContain(TOGGLES.muguangOffPanel);
+    expect(p54).not.toContain(TOGGLES.fuxing2pc);
+    const jue = jinhsiInput('v', { ...jinhsiStep4Defaults(), jueSkill: true }).rotation.steps[0]!.toggles;
+    expect(jue).toContain(ECHO_TOGGLES.jueSkill);
+  });
+
   it('S5 additive alternative swaps the toggle', () => {
     const t = jinhsiInput('v', { ...jinhsiStep4Defaults(), hit: 'liberation2', s5: 'add' }).rotation.steps[0]!.toggles;
     expect(t).toContain(TOGGLES.jinhsiS5Add);
@@ -128,6 +141,10 @@ describe('scenario presets', () => {
     expect(i.main.characterId).toBe('char.hsin');
     expect(i.enemy.res).toEqual({ electro: 0.1 });
     expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.shorekeeperOutro);
+    expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.hsinXunliu);
+    expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.tianyan.first-slot', 'echo.tianyan.conditional']);
+    const on = hsinInput('v', { ...hsinStep5Defaults(), xunliu: true, tianyanFirst: true, tianyanConditional: true }).rotation.steps[0]!.toggles;
+    expect(on).toEqual(expect.arrayContaining([TOGGLES.hsinXunliu, ECHO_TOGGLES.tianyanFirst, ECHO_TOGGLES.tianyanConditional]));
   });
 
   it('the step-4 rotation is 6 × 熠日 then 炳星', () => {
