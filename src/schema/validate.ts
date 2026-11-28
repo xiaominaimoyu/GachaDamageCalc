@@ -1,6 +1,7 @@
 // Runtime validation (zod) for data records and user-imported builds.
 // All objects are strict: unknown fields are rejected, not stripped.
 
+import './jitless'; // must stay first: see jitless.ts
 import { z } from 'zod';
 import type {
   CalcInput,

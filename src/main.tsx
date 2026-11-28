@@ -1,3 +1,4 @@
+import './schema/jitless'; // must stay the first import: zod reads this setting when schemas are built
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
