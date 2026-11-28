@@ -1,6 +1,6 @@
 {
   "gameId": "wuwa",
-  "dataVersion": "3.8-m2-draft.3",
+  "dataVersion": "3.8-m2-draft.4",
   "schemaVersion": 1,
   "files": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "path": "echo-sets/fuxing-qu-an.json",
-      "sha256": "41167839600fddb87a198947b018a6a93383c58baeb2fcc5355fdcc10d6ef633"
+      "sha256": "9567bbce3b179191d79d6123af136bdf98824ac951c3a5c965a7a44068c556c4"
     },
     {
       "path": "echo-sets/xianmeng-zhaoshi.json",

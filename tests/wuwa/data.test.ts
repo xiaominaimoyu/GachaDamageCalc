@@ -158,6 +158,7 @@ describe('M2 data (game version 3.8)', () => {
           if (texts.some((x) => claim.test(x))) {
             expect(sources.some((s) => s.kind === 'forum-crosscheck'), path).toBe(false);
             const isFuxingSet = setId === 'echoset.fuxing-qu-an' && path === 'echoset.fuxing-qu-an.provenance';
+            const isFuxing = setId === 'echoset.fuxing-qu-an';
             if (isFuxingSet) {
               expect(rec.confidence, path).toBe('primary');
               const shot = sources.find((s) => mentionsScreenshot(`${s.locator ?? ''} ${s.note ?? ''}`));
@@ -167,8 +168,14 @@ describe('M2 data (game version 3.8)', () => {
               expect(rec.confidence, path).toBe('secondary');
               for (const s of sources) {
                 const text = `${s.locator ?? ''} ${s.note ?? ''}`;
-                if (!claim.test(text)) continue;
-                expect(mentionsScreenshot(text), path).toBe(false);
+                if (!claim.test(text) && !mentionsScreenshot(text)) continue;
+                if (mentionsScreenshot(text)) {
+                  // only the 今汐 浮星祛暗 2-piece / 5-piece active state may cite t119
+                  expect(isFuxing, path).toBe(true);
+                  expect(s.locator, path).toMatch(/t119/);
+                } else if (claim.test(text)) {
+                  expect(mentionsScreenshot(text), path).toBe(false);
+                }
               }
             }
           }
@@ -177,6 +184,17 @@ describe('M2 data (game version 3.8)', () => {
       }
     };
     for (const set of Object.values(data.echoSets)) walk(set, set.id, set.id);
+  });
+
+  it('浮星祛暗 2-piece: +10% / not-on-panel is verbal t110u/t111u; (2/2) active may cite t119; confidence stays secondary', () => {
+    const mod = data.echoSets['echoset.fuxing-qu-an']!.pieces[2]![0]!;
+    expect(mod.provenance.confidence).toBe('secondary');
+    const locators = mod.provenance.sources.map((s) => s.locator ?? '');
+    expect(locators.some((x) => /t110u|t111u/.test(x) && /非截图/.test(x))).toBe(true);
+    expect(locators.some((x) => /t119/.test(x))).toBe(true);
+    const verbal = mod.provenance.sources.find((s) => /t110u|t111u/.test(s.locator ?? ''));
+    expect(verbal?.note).toMatch(/10%/);
+    expect(`${verbal?.locator ?? ''} ${verbal?.note ?? ''}`).toMatch(/非截图/);
   });
 
   it('no data file uses forum-crosscheck', () => {
@@ -197,7 +215,7 @@ describe('M2 data (game version 3.8)', () => {
       }
     }
     expect([...listed.keys()].sort()).toEqual(onDisk.sort());
-    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.3');
+    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.4');
   });
 
   it('the sample input (step 4, default conditions) evaluates without errors', () => {
