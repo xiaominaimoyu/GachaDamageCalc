@@ -16,8 +16,8 @@ const YINSHI = 'echoset.yinshi-huiguang';
 const XIANMENG = 'echoset.xianmeng-zhaoshi';
 
 /**
- * 今汐 echoes (COST 11/12). 用户口述 t115u（非截图）：浮星祛暗显示激活了 5 件，故五枚
- * 声骸都录入该套。公开名单把赫卡忒列在另一套，冲突记在套装记录里。t105/t106 卡片未显示件数。
+ * 今汐 echoes (COST 11/12). t119 截图：合鸣效果「浮星祛暗 (2/2)」「浮星祛暗 (5/5)」均已激活，
+ * 五枚声骸（含赫卡忒）合鸣图标均为浮星祛暗，故都录入该套。公开名单把赫卡忒列在另一套，冲突记在套装记录里。
  */
 export const JINHSI_ECHOES: EchoInstance[] = [
   echo(FUXING, 4, '角', [s('critDmg', 0.44), s('atkFlat', 150)],
@@ -199,15 +199,13 @@ export interface JinhsiOptions extends TeamConditions {
    * To be decided by case C01. The two toggles must not be on together (see validation).
    */
   spectroPreset: 'P44' | 'P54';
-  /** First-slot echo 角: skill bonus +16% within 15 s after the echo skill. */
+  /** First-slot echo 角: skill bonus +16% within 15 s after the echo skill (public source; toggle only). */
   jueSkill: boolean;
-  /** 浮星祛暗 5-piece: spectro +30% after an intro skill, inside a window of `fuxing5pcWindow` seconds. */
+  /** 浮星祛暗 5-piece: spectro +30% after an intro skill (public source E19; 15 s window is not simulated). */
   fuxing5pc: boolean;
-  /** Window of the 5-piece bonus, in seconds (public source E19; default 15). Not simulated. */
-  fuxing5pcWindow: number;
 }
 
-/** Default window of 浮星祛暗 5-piece (public source E19). The engine does not simulate time. */
+/** Documented 浮星祛暗 5-piece window in seconds (public source E19). The engine does not simulate time. */
 export const FUXING_5PC_WINDOW_S = 15;
 
 function teamToggles(c: TeamConditions): string[] {
@@ -225,11 +223,11 @@ function teamToggles(c: TeamConditions): string[] {
 
 /**
  * Step-4 defaults (今汐 back on field after 心's unison).
- * 用户口述 t115u/t117（非截图）：浮星祛暗 5 件已激活；第 4 步切回今汐是变奏入场；
- * 第 4 步前可放第二次「角」声骸技能；一次循环约 25 秒（故守岸人 30 秒延奏仍在）。
- * 因此本步默认 fuxing5pc 与 jueSkill 为开。t105/t106 卡片未显示套装件数，不是截图来源。
- * 隐世回光 5 件攻击 +15% 默认关：t115u 只确认了件数，治疗后触发在本步是否仍在未确认；
- * 浮星 5 件则因触发条件（变奏入场）已由 t117 确认而默认开。
+ * 使用者口述 t115u / t117 / t119（非截图）：第 4 步切回今汐是变奏入场（t117）；
+ * 第 4 步前可放第二次「角」（t115u）；一次循环约 25 秒，故守岸人 30 秒延奏仍在（t115u）；
+ * 隐世回光 5 件治疗后全队攻击 +15% 在第 4 步满喷时一般还在，默认开（t119）。
+ * 因此本步默认 fuxing5pc、jueSkill、yinshi5pc 为开。
+ * 今汐浮星祛暗件数见 t119 截图（5/5 已激活）；+30%、15 秒与角 +16% 为公开来源 E19 等，引擎不模拟 15 秒窗口。
  */
 export function jinhsiStep4Defaults(): JinhsiOptions {
   return {
@@ -239,7 +237,7 @@ export function jinhsiStep4Defaults(): JinhsiOptions {
     realm: 'final',
     shorekeeperS2: true,
     stellarTeamAtk: true,
-    yinshi5pc: false,
+    yinshi5pc: true,
     shorekeeperOutro: true,
     hsinOutro: true,
     unisonStacks: 3,
@@ -255,13 +253,13 @@ export function jinhsiStep4Defaults(): JinhsiOptions {
     spectroPreset: 'P44',
     jueSkill: true,
     fuxing5pc: true,
-    fuxing5pcWindow: FUXING_5PC_WINDOW_S,
   };
 }
 
 /**
  * Step-2 defaults: no unison or 心 outro yet, outer realm, one S3 stack.
- * 浮星祛暗 5 件与「角」默认关（推断，待用户确认）：第 2 步没有任何用户陈述。开关仍可勾选。
+ * 使用者口述 t119（非截图）：第 2 步今汐第一次变奏入场时，浮星祛暗 5 件与「角」+16% 要默认算生效。
+ * 隐世回光 5 件 +15% 默认关：t119 只确认第 4 步仍在，未确认第 2 步。
  */
 export function jinhsiStep2Defaults(): JinhsiOptions {
   return {
@@ -270,8 +268,7 @@ export function jinhsiStep2Defaults(): JinhsiOptions {
     hsinOutro: false,
     unisonStacks: 0,
     s3Stacks: 1,
-    fuxing5pc: false,
-    jueSkill: false,
+    yinshi5pc: false,
   };
 }
 
@@ -319,7 +316,6 @@ export function jinhsiInput(dataVersion: string, o: JinhsiOptions): CalcInput {
       [`stacks:${STACK_IDS.jinhsiS3}`]: o.s3Stacks,
       [`stacks:${STACK_IDS.shaoguang}`]: o.shaoguang,
       [`stacks:${STACK_IDS.s6Shaoguang}`]: o.shaoguang,
-      'window:echoset.fuxing-qu-an.5pc': o.fuxing5pcWindow,
     },
   };
 }
@@ -336,8 +332,10 @@ export interface HsinOptions extends TeamConditions {
 }
 
 /**
- * Step-5 defaults for 心's 万阙垂天. 守岸人 outro is on (loop about 25 s, outro 30 s, owner's
- * statement); the 8 s 循流引兴替 window is unmeasured and off.
+ * Step-5 defaults for 心's 万阙垂天.
+ * 守岸人延奏开：使用者口述 t115u（非截图），一次循环约 25 秒、延奏 30 秒。
+ * 隐世回光 5 件 +15% 默认关：t119 只确认第 4 步仍在，未确认第 5 步。
+ * 循流引兴替 8 秒窗口未实测，默认关。
  */
 export function hsinStep5Defaults(): HsinOptions {
   return {

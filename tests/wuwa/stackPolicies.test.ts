@@ -90,7 +90,7 @@ describe('scenario presets', () => {
     expect(o.spectroPreset).toBe('P44');
     expect(o.jueSkill).toBe(true);
     expect(o.fuxing5pc).toBe(true);
-    expect(o.fuxing5pcWindow).toBe(FUXING_5PC_WINDOW_S);
+    expect(o.yinshi5pc).toBe(true);
     expect(FUXING_5PC_WINDOW_S).toBe(15);
     const i = jinhsiInput('v', o);
     const t = i.rotation.steps[0]!.toggles;
@@ -102,11 +102,12 @@ describe('scenario presets', () => {
     expect(t).not.toContain(TOGGLES.muguangOffPanel);
     expect(t).toContain(ECHO_TOGGLES.jueSkill);
     expect(t).toContain(TOGGLES.fuxing5pc);
+    expect(t).toContain(TOGGLES.yinshi5pc);
     expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.jue.skill']);
     expect(i.policies?.['stacks:char.hsin.unison']).toBe(3);
     expect(i.policies?.['stacks:char.jinhsi.shaoguang']).toBe(50);
     expect(i.policies?.['stacks:char.jinhsi.s6.shaoguang']).toBe(50);
-    expect(i.policies?.['window:echoset.fuxing-qu-an.5pc']).toBe(15);
+    expect(i.policies?.['window:echoset.fuxing-qu-an.5pc']).toBeUndefined();
   });
 
   it('unison stacks come from the input, are not fixed at 2, and can move to the amplify zone', () => {
@@ -120,21 +121,20 @@ describe('scenario presets', () => {
     expect(amp).not.toContain(TOGGLES.hsinUnison);
   });
 
-  it('step 2 defaults: no unison, no 心 outro, outer realm; 5-piece and 角 off (unconfirmed)', () => {
+  it('step 2 defaults: no unison, no 心 outro, outer realm; 5-piece and 角 on (verbal t119), 隐世回光 off', () => {
     const o = jinhsiStep2Defaults();
-    expect(o.fuxing5pc).toBe(false);
-    expect(o.jueSkill).toBe(false);
+    expect(o.fuxing5pc).toBe(true);
+    expect(o.jueSkill).toBe(true);
+    expect(o.yinshi5pc).toBe(false);
     const t = jinhsiInput('v', o).rotation.steps[0]!.toggles;
     expect(t).not.toContain(TOGGLES.hsinUnison);
     expect(t).not.toContain(TOGGLES.hsinOutro);
     expect(t).not.toContain(TOGGLES.realmFinal);
-    expect(t).not.toContain(TOGGLES.fuxing5pc);
-    expect(t).not.toContain(ECHO_TOGGLES.jueSkill);
+    expect(t).not.toContain(TOGGLES.yinshi5pc);
+    expect(t).toContain(TOGGLES.fuxing5pc);
+    expect(t).toContain(ECHO_TOGGLES.jueSkill);
     expect(t).toContain(TOGGLES.shorekeeperOutro);
     expect(t).toContain(TOGGLES.shorekeeperS2);
-    // the switches can still be turned on
-    const on = jinhsiInput('v', { ...o, fuxing5pc: true, jueSkill: true }).rotation.steps[0]!.toggles;
-    expect(on).toEqual(expect.arrayContaining([TOGGLES.fuxing5pc, ECHO_TOGGLES.jueSkill]));
   });
 
   it('combat spectro presets: P44 adds the 2-piece toggle, P54 adds the off-panel 沐光 toggle instead', () => {
@@ -152,7 +152,7 @@ describe('scenario presets', () => {
     expect(t).not.toContain(TOGGLES.jinhsiS5Mul);
   });
 
-  it('every 今汐 echo is entered in 浮星祛暗 (owner verbal statement t115u, not a screenshot)', () => {
+  it('every 今汐 echo is entered in 浮星祛暗 (t119 screenshot: 5/5 active, including 赫卡忒)', () => {
     const sets = jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.setId);
     expect(new Set(sets)).toEqual(new Set(['echoset.fuxing-qu-an']));
     expect(new Set(jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.echoName)).size).toBe(5);
@@ -163,6 +163,7 @@ describe('scenario presets', () => {
     expect(i.main.characterId).toBe('char.hsin');
     expect(i.enemy.res).toEqual({ electro: 0.1 });
     expect(i.rotation.steps[0]!.toggles).toContain(TOGGLES.shorekeeperOutro);
+    expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.yinshi5pc);
     expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.hsinXunliu);
     expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.tianyan.first-slot', 'echo.tianyan.conditional']);
     const on = hsinInput('v', { ...hsinStep5Defaults(), xunliu: true, tianyanFirst: true, tianyanConditional: true }).rotation.steps[0]!.toggles;

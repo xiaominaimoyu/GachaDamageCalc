@@ -2,8 +2,9 @@
 // acceptance values: they only check that the data and presets reproduce the draft's
 // arithmetic. The draft writes combat ATK as 2231 + 999.5 × P; the engine rebuilds the
 // panel as 999.5 × (1 + 93.4%) + 300 = 2233.0, so results are about 0.07% higher.
-// The draft grid predates the owner's later confirmations, so the 浮星祛暗 5-piece and
-// 角 switches are turned off here to match it; the current defaults are checked separately.
+// The draft grid predates later confirmations (t115u / t117 / t119), so the 浮星祛暗 5-piece,
+// 角, and 隐世回光 5-piece switches are turned off here to match it; current defaults are
+// checked separately. These are estimates, not C01–C10 acceptance values.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
@@ -15,7 +16,7 @@ beforeAll(async () => {
   data = await wuwaPlugin.loadData();
 });
 
-const draft4 = (): JinhsiOptions => ({ ...jinhsiStep4Defaults(), fuxing5pc: false, jueSkill: false });
+const draft4 = (): JinhsiOptions => ({ ...jinhsiStep4Defaults(), fuxing5pc: false, jueSkill: false, yinshi5pc: false });
 function crit(i: ReturnType<typeof jinhsiInput>): number {
   const r = evaluate(wuwaPlugin, data, i);
   expect(r.issues.filter((x) => x.level === 'error')).toEqual([]);
@@ -62,13 +63,18 @@ describe('step 4 炳星, final realm, level 90 non-spectro enemy (draft §4.2, s
     expect(zones(jinhsiInput('v', { ...draft4(), spectroPreset: 'P54' })).bonus).toBeCloseTo(3.796, 10);
   });
 
-  it('current defaults add 浮星祛暗 5-piece 30% and 角 16%: bonus 4.156', () => {
-    expect(zones(jinhsiInput('v', jinhsiStep4Defaults())).bonus).toBeCloseTo(4.156, 10);
+  it('current defaults (5-piece, 角, 隐世回光) : bonus 4.156, 炳星 crit 1,300,025 vs draft 1,096,828', () => {
+    const cur = jinhsiInput('v', jinhsiStep4Defaults());
+    const z = zones(cur);
+    expect(z.bonus).toBeCloseTo(4.156, 10);
+    expect(z.base).toBeCloseTo(2922.688, 3);
+    expect(Math.round(crit(cur))).toBe(1300025);
+    expect(Math.round(crit(jinhsiInput('v', draft4())))).toBe(1096828);
   });
 });
 
 describe('step 2 (draft §4.3, §5)', () => {
-  const d2 = (): JinhsiOptions => ({ ...jinhsiStep2Defaults(), fuxing5pc: false, jueSkill: false });
+  const d2 = (): JinhsiOptions => ({ ...jinhsiStep2Defaults(), fuxing5pc: false, jueSkill: false, yinshi5pc: false });
   it('炳星 with both 48% passives, outer realm, amplify 1.15 ≈ 85.9 万', () => {
     near(crit(jinhsiInput('v', d2())), 859000, 0.003);
   });
