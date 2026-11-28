@@ -42,4 +42,4 @@ Cloudflare Workers 静态资源，配置见 `wrangler.jsonc`（无 Worker 脚本
 
 ## 许可
 
-代码使用 MIT 许可，见 `LICENSE`。数据文件的许可暂不确定。数据由个人整理自游戏内观察，来源见各记录的 `sources`，仅供参考。
+代码使用 MIT 许可，见 `LICENSE`。数据文件的许可暂不确定。数据由个人整理，部分用 wiki 核对，来源见各记录的 `sources`，仅供参考。
