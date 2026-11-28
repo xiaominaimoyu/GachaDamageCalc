@@ -1,0 +1,198 @@
+import type { CalcInput, GameData, Modifier, RotationStep } from '../schema/types';
+import { matchTags, matchTarget } from './tags';
+import { combineZone } from './zones';
+import type {
+  CalcMode,
+  CalcResult,
+  DamageTriple,
+  EvaluateOptions,
+  GamePlugin,
+  Issue,
+  ResolvedAction,
+  StepResult,
+  ZoneCtx,
+  ZoneDef,
+  ZoneResult,
+} from './types';
+
+const MODES: CalcMode[] = ['noCrit', 'crit', 'expected'];
+
+function emptyResult(issues: Issue[]): CalcResult {
+  return {
+    ok: false,
+    steps: [],
+    totalNoCrit: 0,
+    totalCrit: 0,
+    totalExpected: 0,
+    warnings: issues.filter((i) => i.level === 'warn').map((i) => `${i.code}: ${i.message}`),
+    issues,
+  };
+}
+
+function hasError(issues: Issue[]): boolean {
+  return issues.some((i) => i.level === 'error');
+}
+
+function resolveAction(
+  data: GameData,
+  input: CalcInput,
+  step: RotationStep,
+  options: EvaluateOptions,
+): ResolvedAction | undefined {
+  const character = data.characters[input.main.characterId];
+  const skill = character?.skills.find((s) => s.id === step.action.skillId);
+  if (!character || !skill) return undefined;
+
+  const tags = new Set<string>(skill.tags);
+  tags.add(skill.dmgType);
+  tags.add(`element:${character.element}`);
+  tags.add(`skill:${skill.id}`);
+  if (step.action.hitLabel !== undefined) tags.add(`hit:${step.action.hitLabel}`);
+  for (const t of step.action.extraTags ?? []) tags.add(t);
+  // UNVERIFIED:F19 -- by default only dmgType + element are matched; matching the UI name
+  // type as well is an opt-in switch, to be decided by in-game case CC-11.
+  if (options.matchNameType === true) tags.add(skill.nameType);
+
+  return {
+    skillId: skill.id,
+    hitLabel: step.action.hitLabel,
+    element: character.element,
+    dmgType: skill.dmgType,
+    nameType: skill.nameType,
+    skillLevel: step.action.skillLevel,
+    tags: [...tags],
+  };
+}
+
+function isActive(m: Modifier, step: RotationStep, tags: ReadonlySet<string>): boolean {
+  if (m.toggle !== undefined && !step.toggles.includes(m.toggle)) return false;
+  return matchTags(m.appliesTo, tags);
+}
+
+function zoneMods(zone: ZoneDef, mods: readonly Modifier[]): Modifier[] {
+  return mods.filter((m) => zone.collect.some((p) => matchTarget(p, m.target)));
+}
+
+/**
+ * Evaluate a rotation. Pipeline per step: collect modifiers -> filter by toggle
+ * and tags -> resolve base value and motion value (plugin) -> combine every zone
+ * in `order` -> multiply. Rotation damage = sum(single use x count).
+ */
+export function evaluate(
+  plugin: GamePlugin,
+  data: GameData,
+  input: CalcInput,
+  options: EvaluateOptions = {},
+): CalcResult {
+  const issues: Issue[] = [...plugin.validate(input, data)];
+  if (hasError(issues)) return emptyResult(issues);
+
+  const zones = [...plugin.zones].sort((a, b) => a.order - b.order);
+  const policies = input.policies ?? {};
+  const candidates: Modifier[] = [
+    ...plugin.collectModifiers(input, data),
+    ...input.customModifiers,
+    ...(input.enemy.extra ?? []),
+  ];
+
+  const steps: StepResult[] = [];
+  let totalNoCrit = 0;
+  let totalCrit = 0;
+  let totalExpected = 0;
+
+  for (const [stepIndex, step] of input.rotation.steps.entries()) {
+    const action = resolveAction(data, input, step, options);
+    if (!action) {
+      issues.push({
+        level: 'error',
+        code: 'engine.skill-not-found',
+        message: `step ${stepIndex}: skill "${step.action.skillId}" not found for the main character`,
+      });
+      return emptyResult(issues);
+    }
+
+    const tagSet = new Set(action.tags);
+    const active = [...candidates, ...(step.tempModifiers ?? [])].filter((m) =>
+      isActive(m, step, tagSet),
+    );
+    const stats: Record<string, number> = {
+      base: plugin.resolveBaseStat(input, data, active, step),
+      mv: plugin.resolveMotionValue(input, data, active, step),
+    };
+
+    const warnings = new Set<string>();
+    const warn = (code: string, message: string) => warnings.add(`${code}: ${message}`);
+    const noWarn = () => {};
+
+    const makeCtx = (zone: ZoneDef, mode: CalcMode, w: ZoneCtx['warn']): ZoneCtx => ({
+      mods: zoneMods(zone, active),
+      stats,
+      enemy: input.enemy,
+      attackerLevel: input.main.level,
+      mode,
+      action,
+      policies,
+      warn: w,
+    });
+
+    const damage: Record<CalcMode, number> = { noCrit: 1, crit: 1, expected: 1 };
+    let zoneResults: ZoneResult[] = [];
+
+    for (const mode of MODES) {
+      const results: ZoneResult[] = [];
+      for (const zone of zones) {
+        const ctx = makeCtx(zone, mode, warn);
+        const value = combineZone(zone.combine, ctx);
+        if (!Number.isFinite(value)) {
+          issues.push({
+            level: 'error',
+            code: 'engine.non-finite',
+            message: `step ${stepIndex}: zone "${zone.key}" is not a finite number`,
+          });
+          return emptyResult(issues);
+        }
+        damage[mode] *= value;
+        if (mode === 'expected') {
+          const contributions = ctx.mods.map((m) => {
+            const without = makeCtx(zone, mode, noWarn);
+            without.mods = ctx.mods.filter((x) => x !== m);
+            return { modifierId: m.id, delta: value - combineZone(zone.combine, without) };
+          });
+          results.push({ key: zone.key, label: zone.label, value, contributions });
+        }
+      }
+      if (mode === 'expected') zoneResults = results;
+    }
+
+    const single: DamageTriple = { ...damage };
+    const count = step.count;
+    steps.push({
+      stepIndex,
+      count,
+      single,
+      noCrit: single.noCrit * count,
+      crit: single.crit * count,
+      expected: single.expected * count,
+      zones: zoneResults,
+      warnings: [...warnings],
+    });
+    totalNoCrit += single.noCrit * count;
+    totalCrit += single.crit * count;
+    totalExpected += single.expected * count;
+  }
+
+  const allWarnings = new Set<string>(
+    issues.filter((i) => i.level === 'warn').map((i) => `${i.code}: ${i.message}`),
+  );
+  for (const s of steps) for (const w of s.warnings) allWarnings.add(w);
+
+  return {
+    ok: true,
+    steps,
+    totalNoCrit,
+    totalCrit,
+    totalExpected,
+    warnings: [...allWarnings],
+    issues,
+  };
+}
