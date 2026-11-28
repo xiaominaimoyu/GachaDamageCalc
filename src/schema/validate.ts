@@ -18,9 +18,21 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}(T[\d:.+Z-]+)?$/, 'ISO date 
 const num = z.number().finite();
 const level = z.number().int().min(1).max(200);
 
+/** Source links must be absolute http(s) URLs; javascript:, data:, vbscript: and the like are rejected. */
+export function isHttpUrl(value: string): boolean {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+const sourceUrl = z.string().max(500).refine(isHttpUrl, 'only http: and https: URLs are allowed');
+
 const sourceRef = z.strictObject({
   kind: z.enum(['ingame', 'wiki-crosscheck', 'measured', 'forum-crosscheck', 'placeholder']),
-  url: z.string().max(500).optional(),
+  url: sourceUrl.optional(),
   accessedAt: isoDate,
   locator: text.optional(),
   note: text.optional(),
