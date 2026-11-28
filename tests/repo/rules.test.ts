@@ -1,5 +1,6 @@
 // Repository rules from plan v1.2: architecture (2.1), M1 clauses (4) and (5),
 // import safety (2.6), deployment (3.2, Q3), licence (Q5), forbidden content (4.3).
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -144,6 +145,31 @@ describe('deployment config (plan 3.2, Q3)', () => {
     expect(headers).toMatch(/Content-Security-Policy:/);
     expect(headers).not.toMatch(/unsafe-inline|unsafe-eval|https?:\/\//);
     expect(headers).toMatch(/default-src 'self'/);
+  });
+});
+
+describe('neutral repository text', () => {
+  it('no tracked text file names the development tooling or contains a private email', () => {
+    // patterns are built from pieces so that this file does not match itself;
+    // word boundaries keep ordinary words such as "forget" or "forgery" from matching
+    const names = new RegExp('\\b(' + ['atl' + 'as', 'for' + 'ge', 'senti' + 'nel', 'agemorph' + '3d'].join('|') + ')\\b', 'i');
+    const privateMail = new RegExp(['qq' + '\\.com', '2441' + '377859'].join('|'), 'i');
+    const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+      .split('\0')
+      .filter(Boolean);
+    expect(tracked.length).toBeGreaterThan(30);
+    for (const f of tracked) {
+      if (!/\.(ts|tsx|json|jsonc|md|mjs|js|html|css)$|_headers$|LICENSE$|\.gitignore$/.test(f)) continue;
+      const text = read(join(root, f));
+      expect(text, f).not.toMatch(names);
+      expect(text, f).not.toMatch(privateMail);
+    }
+  });
+  it('the name pattern ignores ordinary words and still catches the names', () => {
+    const names = new RegExp('\\b(' + ['for' + 'ge', 'atl' + 'as'].join('|') + ')\\b', 'i');
+    expect('forget forged forgery').not.toMatch(names);
+    expect('built by For' + 'ge.').toMatch(names);
+    expect('At' + 'las said').toMatch(names);
   });
 });
 
