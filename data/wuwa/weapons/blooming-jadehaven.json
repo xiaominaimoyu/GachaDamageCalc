@@ -1,0 +1,125 @@
+{
+  "id": "weapon.blooming-jadehaven",
+  "name": "玉阙玄华",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 587.5
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.243
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.blooming-jadehaven.r1.attr",
+          "label": "百巧琢锋：全属性伤害加成 +12%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        },
+        {
+          "id": "weapon.blooming-jadehaven.r1.skill-amp",
+          "label": "百巧琢锋：共鸣技能伤害加深 36%",
+          "target": "zone.amplify",
+          "op": "add",
+          "value": 0.36,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "toggle": "toggle.blooming-jadehaven.skill",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "附加电磁效应后或响应同奏时；只算装备者"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        },
+        {
+          "id": "weapon.blooming-jadehaven.r1.res-ignore",
+          "label": "百巧琢锋：共鸣技能无视 10% 导电抗性",
+          "target": "enemy.res.ignore",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": {
+            "all": [
+              "skill",
+              "element:electro"
+            ]
+          },
+          "toggle": "toggle.blooming-jadehaven.skill",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "同上触发；只算装备者"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "面板基础攻击显示 587；按 587.5 计（显示取整）"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}

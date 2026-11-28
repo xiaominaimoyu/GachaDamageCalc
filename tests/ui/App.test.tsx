@@ -6,19 +6,21 @@ import { App, PLACEHOLDER_NOTICE } from '../../src/ui/App';
 afterEach(cleanup);
 
 describe('App', () => {
-  it('shows the game selector fed by the registry, and the placeholder notice', async () => {
+  it('shows the game selector fed by the registry; real data shows no placeholder notice', async () => {
     render(<App />);
-    expect(await screen.findByRole('note')).toHaveTextContent('示例数据，非游戏数值');
+    await screen.findByRole('table', { name: '角色列表' });
+    expect(screen.queryByRole('note')).toBeNull();
     expect(PLACEHOLDER_NOTICE).toBe('示例数据，非游戏数值');
     const select = screen.getByRole('combobox');
     expect(within(select).getAllByRole('option')).toHaveLength(1);
   });
 
-  it('lists the first-batch characters with an example-data badge each', async () => {
+  it('lists the first-batch characters with their data status and no example badge', async () => {
     render(<App />);
     const table = await screen.findByRole('table', { name: '角色列表' });
     for (const name of ['今汐', '心', '守岸人']) expect(within(table).getByText(name)).toBeInTheDocument();
-    expect(within(table).getAllByText('示例数据，非游戏数值')).toHaveLength(3);
+    expect(within(table).queryByText('示例数据，非游戏数值')).toBeNull();
+    expect(within(table).getAllByText('draft')).toHaveLength(3);
     expect(within(table).getByText('长刃')).toBeInTheDocument();
     expect(within(table).queryByText('迅刀')).toBeNull();
   });

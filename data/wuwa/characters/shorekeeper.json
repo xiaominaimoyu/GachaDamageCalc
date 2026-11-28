@@ -8,7 +8,7 @@
       "points": [
         {
           "level": 90,
-          "value": 10000
+          "value": 16704
         }
       ]
     },
@@ -16,7 +16,7 @@
       "points": [
         {
           "level": 90,
-          "value": 800
+          "value": 287
         }
       ]
     },
@@ -24,91 +24,12 @@
       "points": [
         {
           "level": 90,
-          "value": 1000
+          "value": 1099
         }
       ]
     }
   },
-  "skills": [
-    {
-      "id": "char.shorekeeper.intro",
-      "name": "（示例）变奏",
-      "nameType": "intro",
-      "dmgType": "intro",
-      "tags": [
-        "intro"
-      ],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 0.3
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "id": "char.shorekeeper.skill",
-      "name": "（示例）共鸣技能",
-      "nameType": "skill",
-      "dmgType": "skill",
-      "tags": [],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 0.8
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    }
-  ],
+  "skills": [],
   "chain": [
     {
       "index": 1,
@@ -117,192 +38,231 @@
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "wiki-crosscheck",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "S1「不语者假想」：星域范围与持续时间，不直接参与伤害公式"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
       "index": 2,
-      "effects": [],
+      "effects": [
+        {
+          "id": "char.shorekeeper.s2",
+          "label": "S2「夜幕的赠予与拒绝」：外层星域起全队攻击 +40%（内层、终层保留）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": "always",
+          "toggle": "toggle.shorekeeper.s2",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "accessedAt": "2026-11-28",
+                "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+                "note": "与其他攻击百分比同区加算，未核实"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
       "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "wiki-crosscheck",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 3,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 4,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 5,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 6,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     }
   ],
   "passives": [
     {
-      "id": "char.shorekeeper.team.crit",
-      "label": "（示例）队友增益：暴击率",
-      "target": "stat.critRate",
+      "id": "char.shorekeeper.node.hp",
+      "label": "属性节点：生命 +12%",
+      "target": "stat.hpPct",
       "op": "add",
-      "value": 0.1,
+      "value": 0.12,
       "appliesTo": "always",
-      "toggle": "toggle.shorekeeper.intro",
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "总生命 51024 在武器生命 +12% 之外差约 12%；公开来源的节点合计为 12.0%"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
-      "id": "char.shorekeeper.team.critdmg",
-      "label": "（示例）队友增益：暴击伤害",
-      "target": "stat.critDmg",
+      "id": "char.shorekeeper.node.healing",
+      "label": "属性节点：治疗效果加成 +12%",
+      "target": "stat.healingBonus",
       "op": "add",
-      "value": 0.2,
+      "value": 0.12,
       "appliesTo": "always",
-      "toggle": "toggle.shorekeeper.intro",
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "治疗效果总值 22.0% = 节点 12.0% + 隐世回光 2 件 10.0%（属性展示）"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.shorekeeper.realm-inner",
+      "label": "内层星域：全队暴击 +12.5%（效率已过上限）",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.125,
+      "appliesTo": "always",
+      "toggle": "toggle.shorekeeper.realm-inner",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "随守岸人效率变化，261.4% 已过约 250% 上限；终层按保留内层效果处理，未核实"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.shorekeeper.realm-final",
+      "label": "终层星域：全队暴击伤害 +25%（效率已过上限）",
+      "target": "stat.critDmg",
+      "op": "add",
+      "value": 0.25,
+      "appliesTo": "always",
+      "toggle": "toggle.shorekeeper.realm-final",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "多个公开来源一致，仍不是游戏内读数"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.shorekeeper.outro",
+      "label": "延奏「双联合相」：全队全伤害加深 15%",
+      "target": "zone.amplify",
+      "op": "add",
+      "value": 0.15,
+      "appliesTo": {
+        "not": {
+          "any": [
+            "char:shorekeeper"
+          ]
+        }
+      },
+      "toggle": "toggle.shorekeeper.outro",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "使用者确认第 4 步仍在且给全队；数值 15% 为公开来源"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.shorekeeper.self-gravity",
+      "label": "自我引力：登场角色在星域内时守岸人共鸣效率 +10%",
+      "target": "stat.energyRegen",
+      "op": "add",
+      "value": 0.1,
+      "appliesTo": {
+        "any": [
+          "char:shorekeeper"
+        ]
+      },
+      "toggle": "toggle.shorekeeper.self-gravity",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "不影响伤害；不改终层暴伤上限"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
       }
     }
   ],
   "provenance": {
     "sources": [
       {
-        "kind": "placeholder",
+        "kind": "ingame",
         "accessedAt": "2026-11-28",
-        "locator": "示例数据，非游戏数值",
-        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "白值由面板总值、属性展示与声骸合计推算，未直接读到"
       }
     ],
-    "gameVersion": "示例（未录入）",
+    "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "secondary",
-    "placeholder": true
+    "confidence": "secondary"
   }
 }

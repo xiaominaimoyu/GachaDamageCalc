@@ -8,7 +8,7 @@
       "points": [
         {
           "level": 90,
-          "value": 10000
+          "value": 10298
         }
       ]
     },
@@ -16,7 +16,7 @@
       "points": [
         {
           "level": 90,
-          "value": 900
+          "value": 461
         }
       ]
     },
@@ -24,67 +24,84 @@
       "points": [
         {
           "level": 90,
-          "value": 1000
+          "value": 1112
         }
       ]
     }
   },
   "skills": [
     {
-      "id": "char.hsin.outro",
-      "name": "（示例）延奏",
-      "nameType": "outro",
-      "dmgType": "outro",
-      "tags": [
-        "outro"
-      ],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 0.5
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "id": "char.hsin.skill",
-      "name": "（示例）共鸣技能",
-      "nameType": "skill",
+      "id": "char.hsin.wanque",
+      "name": "万阙垂天",
+      "nameType": "liberation",
       "dmgType": "skill",
-      "tags": [],
+      "tags": [
+        "char:hsin"
+      ],
       "scalesWith": "atk",
       "hits": [
         {
-          "label": "hit1",
+          "label": "h1",
           "mv": {
             "points": [
               {
                 "level": 10,
-                "value": 1.2
+                "value": 0.8051
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.9057
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.6038
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.0064
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.7045
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 16.1012
               }
             ]
           }
@@ -94,224 +111,236 @@
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "共鸣解放 10 级读数；按共鸣技能伤害结算是公开来源的说法，未核实（F19）"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    }
-  ],
-  "chain": [
-    {
-      "index": 1,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
-      "index": 2,
-      "effects": [
+      "id": "char.hsin.feique",
+      "name": "飞阙",
+      "nameType": "liberation",
+      "dmgType": "skill",
+      "tags": [
+        "char:hsin"
+      ],
+      "scalesWith": "atk",
+      "hits": [
         {
-          "id": "char.hsin.chain2.team",
-          "label": "（示例）共鸣链2：队友伤害加成",
-          "target": "zone.bonus",
-          "op": "add",
-          "value": 0.1,
-          "appliesTo": {
-            "any": [
-              "element:spectro"
-            ]
-          },
-          "toggle": "toggle.hsin.chain2",
-          "provenance": {
-            "sources": [
+          "label": "h1",
+          "mv": {
+            "points": [
               {
-                "kind": "placeholder",
-                "accessedAt": "2026-11-28",
-                "locator": "示例数据，非游戏数值",
-                "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+                "level": 10,
+                "value": 0.1137
               }
-            ],
-            "gameVersion": "示例（未录入）",
-            "schemaVersion": 1,
-            "enteredAt": "2026-11-28",
-            "status": "draft",
-            "confidence": "secondary",
-            "placeholder": true
+            ]
           }
         }
       ],
-      "mvChanges": [],
+      "flatDamage": 0,
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "10 级读数；结算类型未核实"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 3,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 4,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 5,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "index": 6,
-      "effects": [],
-      "mvChanges": [],
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     }
   ],
+  "chain": [],
   "passives": [
     {
-      "id": "char.hsin.team.amplify",
-      "label": "（示例）队友增益：伤害加深",
+      "id": "char.hsin.node.crit",
+      "label": "属性节点：暴击 +8%（对账推断）",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "总暴击 70.9% = 5 + 24.3 + 33.6 + 8；使用者只确认了今汐的节点"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.hsin.node.atk",
+      "label": "属性节点：攻击 +12%（对账推断）",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "总攻击 2346 与属性展示 1172 之差约为白值 × 1.12；公开来源的节点合计同为 12%"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.hsin.xunliu",
+      "label": "循流引兴替：同奏版变奏技能后自身攻击 +50%（8 秒窗口）",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.5,
+      "appliesTo": {
+        "any": [
+          "char:hsin"
+        ]
+      },
+      "toggle": "toggle.hsin.xunliu",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "换人或切换模态提前结束；第 5 步回场可能重新触发，是否在窗口内待实测"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.hsin.unison",
+      "label": "同奏增益：最终伤害 +3%/层（独立乘区）",
+      "target": "zone.other.unison",
+      "op": "add",
+      "value": 0.03,
+      "appliesTo": "always",
+      "toggle": "toggle.hsin.unison",
+      "stacks": {
+        "max": 3,
+        "default": 3
+      },
+      "group": "unison",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "层数按图标输入（第 4 步使用者读到 3 层）；0 链上限 3 = 基础 2 + 信步拾清欢 1；30 秒；独立乘区为推断"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.hsin.unison-amplify",
+      "label": "同奏增益：放入加深区 +3%/层（对照口径）",
+      "target": "zone.amplify",
+      "op": "add",
+      "value": 0.03,
+      "appliesTo": "always",
+      "toggle": "toggle.hsin.unison-amplify",
+      "stacks": {
+        "max": 3,
+        "default": 3
+      },
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "与独立乘区二选一"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.hsin.outro",
+      "label": "延奏：持有灯同辉的队友全伤害加深 20%",
       "target": "zone.amplify",
       "op": "add",
       "value": 0.2,
       "appliesTo": {
-        "any": [
-          "liberation"
-        ]
+        "not": {
+          "any": [
+            "char:hsin"
+          ]
+        }
       },
       "toggle": "toggle.hsin.outro",
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "wiki-crosscheck",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "同奏模态；使用者确认延奏要算"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     }
   ],
   "provenance": {
     "sources": [
       {
-        "kind": "placeholder",
+        "kind": "ingame",
         "accessedAt": "2026-11-28",
-        "locator": "示例数据，非游戏数值",
-        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "白值由面板总值与属性展示推算，未直接读到；普攻 6 级，其余技能 10 级"
       }
     ],
-    "gameVersion": "示例（未录入）",
+    "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "secondary",
-    "placeholder": true
+    "confidence": "secondary"
   }
 }

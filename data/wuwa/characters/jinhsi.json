@@ -8,7 +8,7 @@
       "points": [
         {
           "level": 90,
-          "value": 10000
+          "value": 10825
         }
       ]
     },
@@ -16,7 +16,7 @@
       "points": [
         {
           "level": 90,
-          "value": 1000
+          "value": 412
         }
       ]
     },
@@ -24,152 +24,40 @@
       "points": [
         {
           "level": 90,
-          "value": 1000
+          "value": 1258
         }
       ]
     }
   },
   "skills": [
     {
-      "id": "char.jinhsi.basic",
-      "name": "（示例）普攻",
-      "nameType": "basic",
-      "dmgType": "basic",
-      "tags": [],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 0.5
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "id": "char.jinhsi.heavy",
-      "name": "（示例）重击",
-      "nameType": "heavy",
-      "dmgType": "heavy",
-      "tags": [],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 1.0
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "id": "char.jinhsi.skill",
-      "name": "（示例）共鸣技能",
+      "id": "char.jinhsi.jinglong",
+      "name": "惊龙破空",
       "nameType": "skill",
       "dmgType": "skill",
-      "tags": [],
-      "scalesWith": "atk",
-      "hits": [
-        {
-          "label": "hit1",
-          "mv": {
-            "points": [
-              {
-                "level": 10,
-                "value": 1.5
-              }
-            ]
-          }
-        }
+      "tags": [
+        "char:jinhsi"
       ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "placeholder",
-            "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
-          }
-        ],
-        "gameVersion": "示例（未录入）",
-        "schemaVersion": 1,
-        "enteredAt": "2026-11-28",
-        "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
-      }
-    },
-    {
-      "id": "char.jinhsi.liberation",
-      "name": "（示例）共鸣解放",
-      "nameType": "liberation",
-      "dmgType": "liberation",
-      "tags": [],
       "scalesWith": "atk",
       "hits": [
         {
-          "label": "hit1",
+          "label": "yiri",
           "mv": {
             "points": [
               {
                 "level": 10,
-                "value": 1.0
+                "value": 0.1989
               }
             ]
           }
         },
         {
-          "label": "hit2",
+          "label": "bingxing",
           "mv": {
             "points": [
               {
                 "level": 10,
-                "value": 2.0
+                "value": 3.4792
               }
             ]
           }
@@ -179,35 +67,47 @@
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "共鸣回路 10 级：熠日 19.89% × 6（一段一条，按 6 次计）、炳星 347.92%。每点韶光的炳星倍率见 char.jinhsi.shaoguang"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "primary"
       }
     },
     {
-      "id": "char.jinhsi.reclassified",
-      "name": "（示例）按另一类型结算的重击",
-      "nameType": "heavy",
+      "id": "char.jinhsi.liberation",
+      "name": "移岁诛邪",
+      "nameType": "liberation",
       "dmgType": "liberation",
-      "tags": [],
+      "tags": [
+        "char:jinhsi"
+      ],
       "scalesWith": "atk",
       "hits": [
         {
-          "label": "hit1",
+          "label": "h1",
           "mv": {
             "points": [
               {
                 "level": 10,
-                "value": 2.0
+                "value": 4.9981
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 11.6622
               }
             ]
           }
@@ -217,18 +117,411 @@
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "共鸣解放 10 级：499.81% + 1166.22%"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "primary"
+      }
+    },
+    {
+      "id": "char.jinhsi.crescent",
+      "name": "逐天取月",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.0076
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.7557
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.7557
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 2.519
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "共鸣回路 10 级：100.76% + 75.57% × 2 + 251.90%"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "primary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.basic1",
+      "name": "凌霄·普攻第一段",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.8862
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.basic2",
+      "name": "凌霄·普攻第二段",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.7797
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.2599
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.2599
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.basic3",
+      "name": "凌霄·普攻第三段",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.9944
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.663
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.basic4",
+      "name": "凌霄·普攻第四段",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.1867
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.7467
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）；h1 为 18.67% × 6 的单段"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.heavy",
+      "name": "凌霄·重击",
+      "nameType": "heavy",
+      "dmgType": "heavy",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.4772
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.1134
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.incarnation.dodge",
+      "name": "凌霄·闪避反击",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jinhsi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.4389
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.3292
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.3292
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.0971
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "倍率为 10 级游戏内读数；结算类型按名称类型填写，未核实（F19）"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
       }
     }
   ],
@@ -237,27 +530,34 @@
       "index": 1,
       "effects": [
         {
-          "id": "char.jinhsi.chain1.bonus",
-          "label": "（示例）共鸣链1：伤害加成",
+          "id": "char.jinhsi.s1",
+          "label": "S1「沉海洄天溯」惊蛰：惊龙破空造成的伤害 +20%/层",
           "target": "zone.bonus",
           "op": "add",
-          "value": 0.1,
-          "appliesTo": "always",
+          "value": 0.2,
+          "appliesTo": {
+            "all": [
+              "skill:char.jinhsi.jinglong"
+            ]
+          },
+          "stacks": {
+            "max": 4,
+            "default": 4
+          },
           "provenance": {
             "sources": [
               {
-                "kind": "placeholder",
+                "kind": "ingame",
                 "accessedAt": "2026-11-28",
-                "locator": "示例数据，非游戏数值",
-                "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "数值与原文由使用者提供；放入加成区是推断，未核实"
               }
             ],
-            "gameVersion": "示例（未录入）",
+            "gameVersion": "3.8",
             "schemaVersion": 1,
             "enteredAt": "2026-11-28",
             "status": "draft",
-            "confidence": "secondary",
-            "placeholder": true
+            "confidence": "secondary"
           }
         }
       ],
@@ -265,179 +565,497 @@
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "链名按公开来源写作「沉海洄天溯」（早期低清截图读作「沉海洞天渊」），游戏内原图待使用者确认"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
       "index": 2,
       "effects": [],
-      "mvChanges": [
-        {
-          "skillId": "char.jinhsi.liberation",
-          "kind": "multiplicative",
-          "value": 0.2
-        }
-      ],
+      "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "S2：脱战回复韶光至满 = 50 点；不是直接修饰器，用韶光层数表示"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "primary"
       }
     },
     {
       "index": 3,
-      "effects": [],
-      "mvChanges": [
+      "effects": [
         {
-          "skillId": "char.jinhsi.liberation",
-          "hitLabel": "hit2",
-          "kind": "additive",
-          "value": 0.5
+          "id": "char.jinhsi.s3",
+          "label": "S3 谪仙：攻击 +25%/层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": {
+            "any": [
+              "char:jinhsi"
+            ]
+          },
+          "stacks": {
+            "max": 2,
+            "default": 0
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "accessedAt": "2026-11-28",
+                "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+                "note": "变奏后获得，战斗中才有；默认 0 层，层数须每条记录填写"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
         }
       ],
+      "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "wiki-crosscheck",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
       "index": 4,
-      "effects": [],
+      "effects": [
+        {
+          "id": "char.jinhsi.s4",
+          "label": "S4：全队全属性伤害加成 +20%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "toggle": "toggle.jinhsi.s4",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "accessedAt": "2026-11-28",
+                "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
       "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "wiki-crosscheck",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
       "index": 5,
-      "effects": [],
+      "effects": [
+        {
+          "id": "char.jinhsi.s5.mul",
+          "label": "S5：移岁诛邪倍率提升 120%（乘算口径）",
+          "target": "mv.mul",
+          "op": "add",
+          "value": 1.2,
+          "appliesTo": {
+            "all": [
+              "skill:char.jinhsi.liberation"
+            ]
+          },
+          "toggle": "toggle.jinhsi.s5-mul",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "原文「伤害倍率提升 120%」由使用者提供；乘算还是加算未定（F04）"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "char.jinhsi.s5.add",
+          "label": "S5：移岁诛邪倍率提升 120%（加算口径，每段 +1.2）",
+          "target": "mv.add",
+          "op": "add",
+          "value": 1.2,
+          "appliesTo": {
+            "all": [
+              "skill:char.jinhsi.liberation"
+            ]
+          },
+          "toggle": "toggle.jinhsi.s5-add",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "与乘算口径二选一，对照用"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
       "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "S5 加算或乘算未定"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     },
     {
       "index": 6,
-      "effects": [],
+      "effects": [
+        {
+          "id": "char.jinhsi.s6.mv",
+          "label": "S6：惊龙破空倍率 +45%",
+          "target": "mv.mul",
+          "op": "add",
+          "value": 0.45,
+          "appliesTo": {
+            "all": [
+              "skill:char.jinhsi.jinglong"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "数值由使用者确认；按倍率提升（mv.mul）处理"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "char.jinhsi.s6.shaoguang",
+          "label": "S6：消耗韶光的额外倍率再 +45%（每点 44.54% × 0.45）",
+          "target": "mv.add",
+          "op": "add",
+          "value": 0.20043,
+          "appliesTo": {
+            "all": [
+              "skill:char.jinhsi.jinglong",
+              "hit:bingxing"
+            ]
+          },
+          "stacks": {
+            "max": 50,
+            "default": 50
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "建模选择未确认：韶光部分先 ×1.45，再与整段一起 ×1.45；层数须与韶光层数一致"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
       "mvChanges": [],
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "S6 的双重 ×1.45 是建模选择，未确认"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "secondary"
       }
     }
   ],
   "passives": [
     {
-      "id": "char.jinhsi.passive.crit",
-      "label": "（示例）被动：暴击率",
-      "target": "stat.critRate",
+      "id": "char.jinhsi.node.atk",
+      "label": "属性节点：攻击 +12%",
+      "target": "stat.atkPct",
       "op": "add",
-      "value": 0.1,
+      "value": 0.12,
       "appliesTo": "always",
       "provenance": {
         "sources": [
           {
-            "kind": "placeholder",
+            "kind": "ingame",
             "accessedAt": "2026-11-28",
-            "locator": "示例数据，非游戏数值",
-            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "不进属性展示，已进总攻击 2231；公开来源的节点合计同为 12%"
           }
         ],
-        "gameVersion": "示例（未录入）",
+        "gameVersion": "3.8",
         "schemaVersion": 1,
         "enteredAt": "2026-11-28",
         "status": "draft",
-        "confidence": "secondary",
-        "placeholder": true
+        "confidence": "primary"
+      }
+    },
+    {
+      "id": "char.jinhsi.node.crit",
+      "label": "属性节点：暴击 +8%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "已进总暴击 97.4%；公开来源的节点合计同为 8%"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "primary"
+      }
+    },
+    {
+      "id": "char.jinhsi.panel-spectro",
+      "label": "面板衍射非武器部分 10%（34.0% 减武器 24%；与属性展示 10.0% 相同）",
+      "target": "zone.bonus",
+      "op": "add",
+      "value": 0.1,
+      "appliesTo": {
+        "any": [
+          "element:spectro"
+        ]
+      },
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "口径冲突待 C01：使用者说 34% 已含沐光（P44）；按来源相加则这 10% 是浮星祛暗 2 件、沐光不在面板（P54）。两种口径都只计一次"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.inherent.muguang",
+      "label": "沐光：衍射伤害加成 +20%（P54 口径：不在面板内，战斗中另加）",
+      "target": "zone.bonus",
+      "op": "add",
+      "value": 0.2,
+      "appliesTo": {
+        "any": [
+          "element:spectro"
+        ]
+      },
+      "toggle": "toggle.jinhsi.muguang-offpanel",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "P44 口径下沐光已在面板 34% 内，此项不开；P54 口径下开启，同时不开浮星祛暗 2 件战斗加成"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.shaoguang",
+      "label": "韶光：每点炳星倍率 +44.54%（10 级）",
+      "target": "mv.add",
+      "op": "add",
+      "value": 0.4454,
+      "appliesTo": {
+        "all": [
+          "skill:char.jinhsi.jinglong",
+          "hit:bingxing"
+        ]
+      },
+      "stacks": {
+        "max": 50,
+        "default": 50
+      },
+      "provenance": {
+        "sources": [
+          {
+            "kind": "ingame",
+            "accessedAt": "2026-11-28",
+            "locator": "使用者本人游戏内截图与读数（3.8）",
+            "note": "10 级读数；上限 50（S2 回满）；只加在炳星"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "primary"
+      }
+    },
+    {
+      "id": "char.jinhsi.inherent.ningshen.mul",
+      "label": "凝神：变奏技能蟠龙清辉倍率提升 50%（乘算口径）",
+      "target": "mv.mul",
+      "op": "add",
+      "value": 0.5,
+      "appliesTo": {
+        "all": [
+          "char:jinhsi",
+          "intro"
+        ]
+      },
+      "toggle": "toggle.jinhsi.ningshen-mul",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "加算还是乘算未核实，二选一；变奏技能倍率尚未录入，目前不会命中任何动作"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jinhsi.inherent.ningshen.add",
+      "label": "凝神：变奏技能蟠龙清辉倍率提升 50%（加算口径）",
+      "target": "mv.add",
+      "op": "add",
+      "value": 0.5,
+      "appliesTo": {
+        "all": [
+          "char:jinhsi",
+          "intro"
+        ]
+      },
+      "toggle": "toggle.jinhsi.ningshen-add",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "accessedAt": "2026-11-28",
+            "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+            "note": "同上，二选一"
+          }
+        ],
+        "gameVersion": "3.8",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary"
       }
     }
   ],
   "provenance": {
     "sources": [
       {
-        "kind": "placeholder",
+        "kind": "ingame",
         "accessedAt": "2026-11-28",
-        "locator": "示例数据，非游戏数值",
-        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "攻击白值 412 为使用者读数；生命与防御白值由面板总值减属性展示推算"
       }
     ],
-    "gameVersion": "示例（未录入）",
+    "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "secondary",
-    "placeholder": true
+    "confidence": "secondary"
   }
 }

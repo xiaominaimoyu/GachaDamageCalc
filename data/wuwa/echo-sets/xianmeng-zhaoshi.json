@@ -1,0 +1,108 @@
+{
+  "id": "echoset.xianmeng-zhaoshi",
+  "name": "衔梦照世之心",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.xianmeng-zhaoshi.2pc",
+        "label": "2 件：导电伤害 +10%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:electro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "已在心属性展示"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.xianmeng-zhaoshi.5pc.crit",
+        "label": "5 件：暴击 +15%（附加电磁效应或获得/响应同奏后）",
+        "target": "stat.critRate",
+        "op": "add",
+        "value": 0.15,
+        "appliesTo": {
+          "any": [
+            "element:electro"
+          ]
+        },
+        "toggle": "toggle.set.xianmeng-zhaoshi.5pc",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "只算装备者"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      },
+      {
+        "id": "echoset.xianmeng-zhaoshi.5pc.electro",
+        "label": "5 件：导电伤害 +22.5%（附加电磁效应或获得/响应同奏后）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.225,
+        "appliesTo": {
+          "any": [
+            "element:electro"
+          ]
+        },
+        "toggle": "toggle.set.xianmeng-zhaoshi.5pc",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "只算装备者"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "套装名与「5 件全激活」为使用者游戏内显示；效果数值为公开来源"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}

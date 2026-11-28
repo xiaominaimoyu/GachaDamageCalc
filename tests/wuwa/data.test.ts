@@ -4,9 +4,20 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
-import type { GameData } from '../../src/schema/types';
+import { STACK_IDS, TOGGLES } from '../../src/games/wuwa/scenario';
+import type { GameData, Modifier } from '../../src/schema/types';
 
 const dataDir = join(__dirname, '..', '..', 'data', 'wuwa');
+const DIRS = ['characters', 'weapons', 'echo-sets'];
+
+function dataFiles(): { rel: string; text: string }[] {
+  const out: { rel: string; text: string }[] = [];
+  for (const dir of DIRS) {
+    for (const name of readdirSync(join(dataDir, dir))) out.push({ rel: `${dir}/${name}`, text: readFileSync(join(dataDir, dir, name), 'utf8') });
+  }
+  out.push({ rel: 'manifest.json', text: readFileSync(join(dataDir, 'manifest.json'), 'utf8') });
+  return out;
+}
 
 /** Collect every `provenance` object found anywhere in a record. */
 function provenances(value: unknown, out: Record<string, unknown>[] = []): Record<string, unknown>[] {
@@ -20,48 +31,123 @@ function provenances(value: unknown, out: Record<string, unknown>[] = []): Recor
   return out;
 }
 
-describe('first batch placeholder data', () => {
+function numbers(value: unknown, out: number[] = []): number[] {
+  if (typeof value === 'number') out.push(value);
+  else if (Array.isArray(value)) value.forEach((v) => numbers(v, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => numbers(v, out));
+  return out;
+}
+
+function allModifiers(data: GameData): Modifier[] {
+  const out: Modifier[] = [];
+  for (const c of Object.values(data.characters)) {
+    out.push(...c.passives);
+    for (const n of c.chain) out.push(...n.effects);
+  }
+  for (const w of Object.values(data.weapons)) for (const p of w.passive) out.push(...p.effects);
+  for (const s of Object.values(data.echoSets)) for (const list of Object.values(s.pieces)) out.push(...list);
+  return out;
+}
+
+describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
     expect(Object.keys(data.characters).sort()).toEqual(['char.hsin', 'char.jinhsi', 'char.shorekeeper']);
-    expect(Object.keys(data.weapons)).toHaveLength(3);
-    expect(Object.keys(data.echoSets)).toHaveLength(3);
+    expect(Object.keys(data.weapons).sort()).toEqual(['weapon.ages-of-harvest', 'weapon.blooming-jadehaven', 'weapon.stellar-symphony']);
+    expect(Object.keys(data.echoSets).sort()).toEqual([
+      'echoset.fuxing-qu-an',
+      'echoset.xianmeng-zhaoshi',
+      'echoset.yinshi-huiguang',
+    ]);
   });
 
   it('contains the first-batch characters of plan Q1', () => {
     expect(data.characters['char.jinhsi']?.name).toBe('今汐');
     expect(data.characters['char.hsin']?.name).toBe('心');
     expect(data.characters['char.shorekeeper']?.name).toBe('守岸人');
-    expect(data.characters['char.hsin']?.element).toBe('electro'); // 3.7 five-star Electro resonator (plan Q1)
+    expect(data.characters['char.hsin']?.element).toBe('electro');
   });
 
-  it('every provenance is marked placeholder, draft and placeholder-sourced (no number is claimed as in-game)', () => {
-    let count = 0;
-    for (const dir of ['characters', 'weapons', 'echo-sets']) {
-      for (const name of readdirSync(join(dataDir, dir))) {
-        const raw = JSON.parse(readFileSync(join(dataDir, dir, name), 'utf8')) as unknown;
-        for (const p of provenances(raw)) {
-          count += 1;
-          expect(p.placeholder, `${dir}/${name}`).toBe(true);
-          expect(p.status).toBe('draft');
-          expect((p.sources as { kind: string }[]).every((s) => s.kind === 'placeholder')).toBe(true);
-        }
+  it('no data file carries a placeholder or example marker', () => {
+    for (const { rel, text } of dataFiles()) {
+      expect(text, rel).not.toMatch(/placeholder|示例|占位|example/i);
+      for (const p of provenances(JSON.parse(text) as unknown)) {
+        expect(p.placeholder, rel).toBeUndefined();
+        expect((p.sources as { kind: string }[]).some((s) => s.kind === 'placeholder'), rel).toBe(false);
+        expect(p.gameVersion, rel).toBe('3.8');
+        expect(p.status, rel).toBe('draft');
       }
     }
-    expect(count).toBeGreaterThan(30);
   });
 
-  it('weapons, echo sets and skills carry the example marker in their names', () => {
-    for (const w of Object.values(data.weapons)) expect(w.name).toContain('示例');
-    for (const e of Object.values(data.echoSets)) expect(e.name).toContain('示例');
-    for (const c of Object.values(data.characters)) for (const s of c.skills) expect(s.name).toContain('示例');
+  it('white ATK W = 412 + 587.5 = 999.5; 1119 and 1119 − 587 are not used anywhere', () => {
+    const jinhsi = data.characters['char.jinhsi']!;
+    const weapon = data.weapons['weapon.ages-of-harvest']!;
+    const own = jinhsi.baseStats.atk.points.find((p) => p.level === 90)?.value;
+    const wpn = weapon.baseAtk.points.find((p) => p.level === 90)?.value;
+    expect(own).toBe(412);
+    expect(wpn).toBe(587.5);
+    expect(own! + wpn!).toBe(999.5);
+    for (const { rel, text } of dataFiles()) {
+      const nums = numbers(JSON.parse(text) as unknown);
+      for (const bad of [1119, 1119 - 587, 1119 - 587.5]) expect(nums, rel).not.toContain(bad);
+      expect(text, rel).not.toMatch(/\b1119\b/);
+    }
+  });
+
+  it('modelling choices and inferences are never marked primary', () => {
+    const byId = new Map(allModifiers(data).map((m) => [m.id, m]));
+    const inferred = [
+      'char.jinhsi.s1', // zone of S1 is inferred
+      'char.jinhsi.s5.mul',
+      'char.jinhsi.s5.add', // F04 add vs mul undecided
+      'char.jinhsi.s6.mv',
+      'char.jinhsi.s6.shaoguang', // double ×1.45 is a modelling choice
+      'char.jinhsi.panel-spectro', // split of the panel 34% is in conflict (P44 / P54)
+      'char.jinhsi.inherent.muguang',
+      'char.jinhsi.inherent.ningshen.mul',
+      'char.jinhsi.inherent.ningshen.add', // 凝神 add vs mul unverified
+      'char.shorekeeper.node.healing',
+      'char.hsin.unison',
+      'char.hsin.unison-amplify', // unison zone is inferred
+      'char.hsin.node.crit',
+      'char.hsin.node.atk',
+      'char.shorekeeper.node.hp',
+      'char.shorekeeper.realm-final',
+      'echoset.yinshi-huiguang.5pc',
+      'echoset.fuxing-qu-an.5pc', // duration source pending
+    ];
+    for (const id of inferred) expect(byId.get(id)?.provenance.confidence, id).toBe('secondary');
+    for (const id of ['char.jinhsi.node.atk', 'char.jinhsi.node.crit', 'char.jinhsi.shaoguang']) {
+      expect(byId.get(id)?.provenance.confidence, id).toBe('primary');
+    }
+  });
+
+  it('every toggle and stack id used by the presets exists in the data', () => {
+    const mods = allModifiers(data);
+    const toggles = new Set(mods.map((m) => m.toggle).filter(Boolean));
+    for (const t of Object.values(TOGGLES)) expect(toggles.has(t), t).toBe(true);
+    const byId = new Map(mods.map((m) => [m.id, m]));
+    for (const id of Object.values(STACK_IDS)) expect(byId.get(id)?.stacks, id).toBeDefined();
+  });
+
+  it('modifier ids are unique', () => {
+    const ids = allModifiers(data).map((m) => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('unison: 3 %/stack, max 3, own group in the independent "other" zone; amplify variant is separate', () => {
+    const byId = new Map(allModifiers(data).map((m) => [m.id, m]));
+    const u = byId.get('char.hsin.unison')!;
+    expect([u.target, u.value, u.group, u.stacks]).toEqual(['zone.other.unison', 0.03, 'unison', { max: 3, default: 3 }]);
+    expect(byId.get('char.hsin.unison-amplify')?.target).toBe('zone.amplify');
   });
 
   it('manifest lists exactly the data files with matching SHA-256', () => {
     const listed = new Map(data.manifest.files.map((f) => [f.path, f.sha256]));
     const onDisk: string[] = [];
-    for (const dir of ['characters', 'weapons', 'echo-sets']) {
+    for (const dir of DIRS) {
       for (const name of readdirSync(join(dataDir, dir))) {
         const rel = `${dir}/${name}`;
         onDisk.push(rel);
@@ -70,21 +156,25 @@ describe('first batch placeholder data', () => {
       }
     }
     expect([...listed.keys()].sort()).toEqual(onDisk.sort());
+    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.1');
   });
 
-  it('the sample input evaluates without errors', () => {
+  it('the sample input (step 4, default conditions) evaluates without errors', () => {
     const result = evaluate(wuwaPlugin, data, wuwaPlugin.sampleInput!(data));
     expect(result.ok).toBe(true);
-    expect(result.totalExpected).toBeGreaterThan(0);
+    expect(result.issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(result.totalCrit).toBeGreaterThan(0);
     expect(result.steps).toHaveLength(2);
   });
 
-  it('every skill hit has a sparse table with distinct levels', () => {
+  it('every skill hit has a sparse table with distinct levels (level 10 only, no interpolation)', () => {
     for (const c of Object.values(data.characters)) {
       for (const s of c.skills) {
+        expect(s.tags, s.id).toContain(`char:${c.id.slice('char.'.length)}`);
         for (const h of s.hits) {
           const levels = h.mv.points.map((p) => p.level);
           expect(new Set(levels).size).toBe(levels.length);
+          expect(levels).toEqual([10]);
         }
       }
     }

@@ -1,0 +1,72 @@
+{
+  "id": "echoset.yinshi-huiguang",
+  "name": "隐世回光",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.yinshi-huiguang.2pc",
+        "label": "2 件：治疗效果加成 +10%",
+        "target": "stat.healingBonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "已在守岸人属性展示"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.yinshi-huiguang.5pc",
+        "label": "5 件：为队友治疗后全队攻击 +15%",
+        "target": "stat.atkPct",
+        "op": "add",
+        "value": 0.15,
+        "appliesTo": "always",
+        "toggle": "toggle.set.yinshi-huiguang.5pc",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "触发后 30 秒；是否仍在须每条记录勾选"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "套装名（使用者原写「隐士回光」）与「5 件全激活」为使用者游戏内显示；效果数值为公开来源"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}

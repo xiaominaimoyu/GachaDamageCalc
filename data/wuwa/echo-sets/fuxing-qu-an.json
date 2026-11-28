@@ -1,0 +1,87 @@
+{
+  "id": "echoset.fuxing-qu-an",
+  "name": "浮星祛暗",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.fuxing-qu-an.2pc",
+        "label": "2 件：衍射伤害 +10%（战斗中生效，不进面板）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:spectro"
+          ]
+        },
+        "toggle": "toggle.set.fuxing-qu-an.2pc-combat",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "ingame",
+              "accessedAt": "2026-11-28",
+              "locator": "使用者本人游戏内截图与读数（3.8）",
+              "note": "P44 口径（默认）：使用者说该 10% 不显示在面板上、战斗中另加。P54 口径认为属性展示的 10.0% 就是它，此项不开"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.fuxing-qu-an.5pc",
+        "label": "5 件：使用变奏技能后衍射伤害 +30%（持续时间待核）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.3,
+        "appliesTo": {
+          "any": [
+            "element:spectro"
+          ]
+        },
+        "toggle": "toggle.set.fuxing-qu-an.5pc",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "ingame",
+              "accessedAt": "2026-11-28",
+              "locator": "使用者本人游戏内截图与读数（3.8）",
+              "note": "使用者游戏内显示 5 件已激活"
+            },
+            {
+              "kind": "wiki-crosscheck",
+              "accessedAt": "2026-11-28",
+              "locator": "公开攻略站交叉核对（数值照录，说明为自写，未复制原文）",
+              "note": "数值来自公开来源；持续时间的原文来源待补，以开关表示是否仍在"
+            }
+          ],
+          "gameVersion": "3.8",
+          "schemaVersion": 1,
+          "enteredAt": "2026-11-28",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "套装名与「5 件已激活」为使用者游戏内显示。冲突：公开声骸名单把赫卡忒列在另一套装，按游戏内显示录入"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "weapon.stellar-symphony",
+  "name": "星序协响",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 412
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "energyRegen",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.77
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.stellar-symphony.r1.hp",
+          "label": "群星迭律：生命 +12%",
+          "target": "stat.hpPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        },
+        {
+          "id": "weapon.stellar-symphony.r1.team-atk",
+          "label": "群星迭律：共鸣技能治疗时全队攻击 +14%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.14,
+          "appliesTo": "always",
+          "toggle": "toggle.stellar-symphony.team-atk",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "30 秒，同名不叠加"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}

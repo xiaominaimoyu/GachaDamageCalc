@@ -1,0 +1,124 @@
+{
+  "id": "weapon.ages-of-harvest",
+  "name": "时和岁稔",
+  "type": "broadblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 587.5
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.243
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.ages-of-harvest.r5.attr",
+          "label": "承天之祐：全属性伤害加成 +24%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        },
+        {
+          "id": "weapon.ages-of-harvest.r5.suiyun",
+          "label": "岁蕴（变奏后）：共鸣技能伤害加成 +48%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.48,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "toggle": "toggle.ages-of-harvest.suiyun",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "与福泽不同名，可同时存在；不进脱战面板"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        },
+        {
+          "id": "weapon.ages-of-harvest.r5.fuze",
+          "label": "福泽（共鸣技能后）：共鸣技能伤害加成 +48%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.48,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "toggle": "toggle.ages-of-harvest.fuze",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "ingame",
+                "accessedAt": "2026-11-28",
+                "locator": "使用者本人游戏内截图与读数（3.8）",
+                "note": "与岁蕴不同名，可同时存在；不进脱战面板"
+              }
+            ],
+            "gameVersion": "3.8",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "primary"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "ingame",
+        "accessedAt": "2026-11-28",
+        "locator": "使用者本人游戏内截图与读数（3.8）",
+        "note": "面板基础攻击显示 587；按 587.5 计（显示取整），白值 W = 412 + 587.5 = 999.5"
+      }
+    ],
+    "gameVersion": "3.8",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "primary"
+  }
+}
