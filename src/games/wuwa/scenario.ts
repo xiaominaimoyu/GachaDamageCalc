@@ -12,15 +12,18 @@ function echo(setId: string, cost: 1 | 3 | 4, echoName: string, mainStats: Stat[
 }
 
 const FUXING = 'echoset.fuxing-qu-an';
-const GAOTIAN = 'echoset.gaotian-gongzou';
 const YINSHI = 'echoset.yinshi-huiguang';
 const XIANMENG = 'echoset.xianmeng-zhaoshi';
 
-/** 今汐 echoes (COST 11/12). 赫卡忒 belongs to another set, so 浮星祛暗 has 2–4 pieces. */
+/**
+ * 今汐 echoes (COST 11/12). The owner's echo page shows 浮星祛暗 with 5 pieces active, so
+ * all five are entered in that set. Public echo lists put 赫卡忒 in another set; the
+ * in-game display wins and the conflict is noted in the set record.
+ */
 export const JINHSI_ECHOES: EchoInstance[] = [
   echo(FUXING, 4, '角', [s('critDmg', 0.44), s('atkFlat', 150)],
     [s('bonus:skill', 0.094), s('hpFlat', 390), s('critRate', 0.075), s('critDmg', 0.174), s('atkPct', 0.086)]),
-  echo(GAOTIAN, 4, '赫卡忒', [s('critRate', 0.22), s('atkFlat', 150)],
+  echo(FUXING, 4, '赫卡忒', [s('critRate', 0.22), s('atkFlat', 150)],
     [s('hpFlat', 540), s('atkPct', 0.109), s('critDmg', 0.21), s('bonus:liberation', 0.079), s('critRate', 0.075)]),
   echo(FUXING, 1, '寒霜陆龟', [s('atkPct', 0.18), s('hpFlat', 2280)],
     [s('atkPct', 0.079), s('critDmg', 0.186), s('bonus:heavy', 0.064), s('critRate', 0.081), s('defFlat', 40)]),
@@ -76,6 +79,7 @@ export const TOGGLES = {
   suiyun: 'toggle.ages-of-harvest.suiyun',
   fuze: 'toggle.ages-of-harvest.fuze',
   fuxing2pc: 'toggle.set.fuxing-qu-an.2pc-combat',
+  fuxing5pc: 'toggle.set.fuxing-qu-an.5pc',
   muguangOffPanel: 'toggle.jinhsi.muguang-offpanel',
   ningshenMul: 'toggle.jinhsi.ningshen-mul',
   ningshenAdd: 'toggle.jinhsi.ningshen-add',
@@ -198,6 +202,8 @@ export interface JinhsiOptions extends TeamConditions {
   spectroPreset: 'P44' | 'P54';
   /** First-slot echo 角: skill bonus +16% within 15 s after the echo skill. */
   jueSkill: boolean;
+  /** 浮星祛暗 5-piece: spectro +30% after an intro skill (duration still being sourced). */
+  fuxing5pc: boolean;
 }
 
 function teamToggles(c: TeamConditions): string[] {
@@ -215,8 +221,9 @@ function teamToggles(c: TeamConditions): string[] {
 
 /**
  * Step-4 defaults (今汐 back on field after 心's unison). Confirmed by the owner:
- * unison icon 3 stacks, 守岸人 outro still active, 50 韶光, crit. Everything else is the
- * estimate draft's parameter default and must be ticked per recorded case.
+ * unison icon 3 stacks, 守岸人 outro still active (one loop is about 25 s, the outro lasts
+ * 30 s), 50 韶光, crit, 浮星祛暗 5 pieces active, a second 角 echo skill before step 4.
+ * Everything else is the estimate draft's parameter default and must be ticked per case.
  */
 export function jinhsiStep4Defaults(): JinhsiOptions {
   return {
@@ -240,11 +247,16 @@ export function jinhsiStep4Defaults(): JinhsiOptions {
     fuze: true,
     s5: 'mul',
     spectroPreset: 'P44',
-    jueSkill: false,
+    jueSkill: true,
+    fuxing5pc: true,
   };
 }
 
-/** Step-2 defaults: no unison or 心 outro yet, outer realm, one S3 stack. */
+/**
+ * Step-2 defaults: no unison or 心 outro yet, outer realm, one S3 stack. The intro at the
+ * start of step 2 and the echo skill right before the last 惊龙破空 keep the 5-piece and
+ * 角 switches on (inherited); both still need a tick per recorded case.
+ */
 export function jinhsiStep2Defaults(): JinhsiOptions {
   return { ...jinhsiStep4Defaults(), realm: 'outer', hsinOutro: false, unisonStacks: 0, s3Stacks: 1 };
 }
@@ -270,6 +282,7 @@ export function jinhsiInput(dataVersion: string, o: JinhsiOptions): CalcInput {
   if (o.fuze) toggles.push(TOGGLES.fuze);
   toggles.push(o.spectroPreset === 'P54' ? TOGGLES.muguangOffPanel : TOGGLES.fuxing2pc);
   if (o.jueSkill) toggles.push(ECHO_TOGGLES.jueSkill);
+  if (o.fuxing5pc) toggles.push(TOGGLES.fuxing5pc);
   toggles.push(o.s5 === 'add' ? TOGGLES.jinhsiS5Add : TOGGLES.jinhsiS5Mul);
   const hit = JINHSI_HITS[o.hit];
   const step: RotationStep = {
@@ -307,7 +320,10 @@ export interface HsinOptions extends TeamConditions {
   tianyanConditional: boolean;
 }
 
-/** Step-5 defaults for 心's 万阙垂天 (estimate draft; 守岸人 outro and the 8 s 循流引兴替 window unmeasured, default off). */
+/**
+ * Step-5 defaults for 心's 万阙垂天. 守岸人 outro is on (loop about 25 s, outro 30 s, owner's
+ * statement); the 8 s 循流引兴替 window is unmeasured and off.
+ */
 export function hsinStep5Defaults(): HsinOptions {
   return {
     hit: 'h6',
@@ -317,7 +333,7 @@ export function hsinStep5Defaults(): HsinOptions {
     shorekeeperS2: true,
     stellarTeamAtk: true,
     yinshi5pc: false,
-    shorekeeperOutro: false,
+    shorekeeperOutro: true,
     hsinOutro: false,
     unisonStacks: 3,
     unisonZone: 'final',

@@ -86,7 +86,8 @@ describe('scenario presets', () => {
     expect(o.hsinOutro).toBe(true);
     expect(o.shaoguang).toBe(50);
     expect(o.spectroPreset).toBe('P44');
-    expect(o.jueSkill).toBe(false);
+    expect(o.jueSkill).toBe(true);
+    expect(o.fuxing5pc).toBe(true);
     const i = jinhsiInput('v', o);
     const t = i.rotation.steps[0]!.toggles;
     expect(t).toContain(TOGGLES.shorekeeperOutro);
@@ -95,7 +96,8 @@ describe('scenario presets', () => {
     expect(t).toContain(TOGGLES.jinhsiS5Mul);
     expect(t).toContain(TOGGLES.fuxing2pc);
     expect(t).not.toContain(TOGGLES.muguangOffPanel);
-    expect(t).not.toContain(ECHO_TOGGLES.jueSkill);
+    expect(t).toContain(ECHO_TOGGLES.jueSkill);
+    expect(t).toContain(TOGGLES.fuxing5pc);
     expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.jue.skill']);
     expect(i.policies?.['stacks:char.hsin.unison']).toBe(3);
     expect(i.policies?.['stacks:char.jinhsi.shaoguang']).toBe(50);
@@ -126,8 +128,9 @@ describe('scenario presets', () => {
     const p54 = jinhsiInput('v', { ...jinhsiStep4Defaults(), spectroPreset: 'P54' }).rotation.steps[0]!.toggles;
     expect(p54).toContain(TOGGLES.muguangOffPanel);
     expect(p54).not.toContain(TOGGLES.fuxing2pc);
-    const jue = jinhsiInput('v', { ...jinhsiStep4Defaults(), jueSkill: true }).rotation.steps[0]!.toggles;
-    expect(jue).toContain(ECHO_TOGGLES.jueSkill);
+    const off = jinhsiInput('v', { ...jinhsiStep4Defaults(), jueSkill: false, fuxing5pc: false }).rotation.steps[0]!.toggles;
+    expect(off).not.toContain(ECHO_TOGGLES.jueSkill);
+    expect(off).not.toContain(TOGGLES.fuxing5pc);
   });
 
   it('S5 additive alternative swaps the toggle', () => {
@@ -136,11 +139,17 @@ describe('scenario presets', () => {
     expect(t).not.toContain(TOGGLES.jinhsiS5Mul);
   });
 
+  it('every 今汐 echo is entered in 浮星祛暗 (5 pieces shown in game)', () => {
+    const sets = jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.setId);
+    expect(new Set(sets)).toEqual(new Set(['echoset.fuxing-qu-an']));
+    expect(new Set(jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.echoName)).size).toBe(5);
+  });
+
   it('心 preset puts 心 as main and uses the electro resistance key', () => {
     const i = hsinInput('v', hsinStep5Defaults());
     expect(i.main.characterId).toBe('char.hsin');
     expect(i.enemy.res).toEqual({ electro: 0.1 });
-    expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.shorekeeperOutro);
+    expect(i.rotation.steps[0]!.toggles).toContain(TOGGLES.shorekeeperOutro);
     expect(i.rotation.steps[0]!.toggles).not.toContain(TOGGLES.hsinXunliu);
     expect(i.customModifiers.map((m) => m.id)).toEqual(['echo.tianyan.first-slot', 'echo.tianyan.conditional']);
     const on = hsinInput('v', { ...hsinStep5Defaults(), xunliu: true, tianyanFirst: true, tianyanConditional: true }).rotation.steps[0]!.toggles;
