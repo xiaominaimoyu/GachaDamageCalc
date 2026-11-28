@@ -1,7 +1,14 @@
 import type { CalcInput, GameData, PartyMember } from '../../schema/types';
+import { jinhsiStep4Rotation } from './scenario';
 
-/** Ready-made example input for the UI. It uses placeholder example data only. */
+/** Ready-made example input for the UI: step 4 of the first-batch rotation with default conditions. */
 export function wuwaSampleInput(data: GameData): CalcInput {
+  // Transitional: the example data set has no real weapon records yet.
+  if (!('weapon.ages-of-harvest' in data.weapons)) return legacyExampleInput(data);
+  return jinhsiStep4Rotation(data.manifest.dataVersion);
+}
+
+function legacyExampleInput(data: GameData): CalcInput {
   const member = (characterId: string, weaponId: string): PartyMember => ({
     characterId,
     level: 90,

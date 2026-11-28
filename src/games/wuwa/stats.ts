@@ -27,7 +27,26 @@ const FIXED_STAT_TARGETS: Record<string, string> = {
   defFlat: 'stat.defFlat',
   critRate: 'stat.critRate',
   critDmg: 'stat.critDmg',
+  // Recorded so that real panels can be entered without warnings; no zone reads them.
+  energyRegen: 'stat.energyRegen',
+  healingBonus: 'stat.healingBonus',
 };
+
+/** Policy key prefix for per-calculation stack counts: `stacks:<modifier id>` = integer. */
+export const STACKS_POLICY_PREFIX = 'stacks:';
+
+/**
+ * Apply `stacks:<id>` policies: a modifier with `stacks` gets the given count as its
+ * default (the engine still clamps it to `stacks.max`). Data records are not changed.
+ */
+export function applyStackPolicies(mods: Modifier[], policies: CalcInput['policies']): Modifier[] {
+  if (!policies) return mods;
+  return mods.map((m) => {
+    const v = policies[`${STACKS_POLICY_PREFIX}${m.id}`];
+    if (!m.stacks || typeof v !== 'number') return m;
+    return { ...m, stacks: { max: m.stacks.max, default: v } };
+  });
+}
 
 const DERIVED_PROVENANCE: Provenance = {
   sources: [{ kind: 'ingame', accessedAt: '2026-11-28', locator: 'user input' }],
@@ -130,7 +149,7 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   for (const [i, t] of input.teammates.entries()) {
     out.push(...collectMember(t, `mate${i}`, data).filter((m) => m.toggle !== undefined));
   }
-  return out;
+  return applyStackPolicies(out, input.policies);
 }
 
 function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: CharacterRecord; s: SkillRecord } | undefined {
@@ -199,6 +218,22 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     }
   }
   if (!Number.isInteger(input.enemy.level) || input.enemy.level < 1) err('enemy.level', '敌人等级应为正整数');
+
+  const stackPolicies = Object.entries(input.policies ?? {}).filter(([k]) => k.startsWith(STACKS_POLICY_PREFIX));
+  if (stackPolicies.length > 0) {
+    const collected = new Map(collectWuwaModifiers({ ...input, policies: {} }, data).map((m) => [m.id, m]));
+    for (const [key, value] of stackPolicies) {
+      const id = key.slice(STACKS_POLICY_PREFIX.length);
+      const target = collected.get(id);
+      if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+        err('policy.stacks', `层数设定 ${id} 应为非负整数`);
+      } else if (!target?.stacks) {
+        warn('policy.stacks-unknown', `层数设定 ${id} 没有对应的可叠层修饰器，已忽略`);
+      } else if (value > target.stacks.max) {
+        warn('policy.stacks-max', `层数设定 ${id} 超过上限 ${target.stacks.max}，按上限计算`);
+      }
+    }
+  }
 
   const character = data.characters[input.main.characterId];
   const elementRes = character ? input.enemy.res[character.element] : undefined;
