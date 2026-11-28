@@ -1,0 +1,110 @@
+// Zone declaration of the plugin (plan 5.3). The engine multiplies the zones in `order`.
+
+import { addValue } from '../../engine/modifiers';
+import type { ZoneCtx, ZoneDef } from '../../engine/types';
+import type { Modifier } from '../../schema/types';
+import {
+  LOW_LEVEL_DEF_BELOW,
+  HIGH_RES_FROM,
+  critStats,
+  critZone,
+  defenseCoefficient,
+  defenseZone,
+  motionValue,
+  resistanceZone,
+  type DefStrategy,
+  type MvStructure,
+} from './formulas';
+
+function sumTarget(mods: readonly Modifier[], target: string): number {
+  let s = 0;
+  for (const m of mods) if (m.op === 'add' && m.target === target) s += addValue(m);
+  return s;
+}
+
+function mvZone(ctx: ZoneCtx): number {
+  const add = sumTarget(ctx.mods, 'mv.add');
+  const mul = sumTarget(ctx.mods, 'mv.mul');
+  const structure: MvStructure = ctx.policies.mvStructure === 'B' ? 'B' : 'A';
+  if (add !== 0 && mul !== 0) {
+    ctx.warn('F04', `倍率加算与乘算同时存在，当前按结构 ${structure} 计算，来源有冲突`);
+  }
+  return motionValue(ctx.stats.mv ?? Number.NaN, add, mul, structure);
+}
+
+function critZoneFn(ctx: ZoneCtx): number {
+  const { rate, dmg, rateClamped } = critStats(
+    sumTarget(ctx.mods, 'stat.critRate'),
+    sumTarget(ctx.mods, 'stat.critDmg'),
+  );
+  if (rateClamped) ctx.warn('F08', '暴击率超出 0–100%，已截断');
+  return critZone(ctx.mode, rate, dmg);
+}
+
+function defenseZoneFn(ctx: ZoneCtx): number {
+  const ignore = sumTarget(ctx.mods, 'enemy.def.ignore');
+  const reduce = sumTarget(ctx.mods, 'enemy.def.reduce');
+  const strategy: DefStrategy = ctx.policies.defStrategy === 'additive' ? 'additive' : 'multiplicative';
+  const { k, clamped, conflict } = defenseCoefficient(ignore, reduce, strategy);
+  if (clamped) ctx.warn('F12', '防御系数 k 小于 0，已限制为 0');
+  if (conflict) ctx.warn('F11', '无视防御与减防同时存在，此处来源有冲突');
+  if (ctx.enemy.level < LOW_LEVEL_DEF_BELOW) {
+    ctx.warn('F13', '敌人等级较低，高等级防御公式可能不适用');
+  }
+  return defenseZone(ctx.attackerLevel, ctx.enemy.level, k);
+}
+
+function resistanceZoneFn(ctx: ZoneCtx): number {
+  const base = ctx.enemy.res[ctx.action.element] ?? 0;
+  const res = base - sumTarget(ctx.mods, 'enemy.res.reduce') - sumTarget(ctx.mods, 'enemy.res.ignore');
+  if (res >= HIGH_RES_FROM) ctx.warn('F16', '抗性 ≥ 80% 段的公式未核实');
+  return resistanceZone(res);
+}
+
+export const wuwaZones: ZoneDef[] = [
+  {
+    key: 'base',
+    label: '基础数值',
+    order: 10,
+    collect: ['stat.*'],
+    // F02 / F03: the plugin pre-computes the panel value (resolveBaseStat).
+    combine: { kind: 'custom', fn: (ctx) => ctx.stats.base ?? Number.NaN },
+    sourceRefs: ['F02', 'F03'],
+  },
+  { key: 'mv', label: '倍率', order: 20, collect: ['mv.add', 'mv.mul'], combine: { kind: 'custom', fn: mvZone }, sourceRefs: ['F04'] },
+  { key: 'amplify', label: '加深区', order: 30, collect: ['zone.amplify'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F07', 'F25'] },
+  { key: 'bonus', label: '加成区', order: 40, collect: ['zone.bonus'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F06'] },
+  {
+    key: 'crit',
+    label: '暴击区',
+    order: 50,
+    collect: ['stat.critRate', 'stat.critDmg'],
+    combine: { kind: 'custom', fn: critZoneFn },
+    sourceRefs: ['F08'],
+  },
+  {
+    key: 'other',
+    label: '其他乘区',
+    order: 60,
+    collect: ['zone.other.*'],
+    // UNVERIFIED:F09 -- user-filled zone; same-group entries add, different groups multiply.
+    combine: { kind: 'product' },
+    sourceRefs: ['F09'],
+  },
+  {
+    key: 'def',
+    label: '防御区',
+    order: 70,
+    collect: ['enemy.def.*'],
+    combine: { kind: 'custom', fn: defenseZoneFn },
+    sourceRefs: ['F10', 'F11', 'F13', 'F17'],
+  },
+  {
+    key: 'res',
+    label: '抗性区',
+    order: 80,
+    collect: ['enemy.res.*'],
+    combine: { kind: 'custom', fn: resistanceZoneFn },
+    sourceRefs: ['F14', 'F15', 'F16'],
+  },
+];

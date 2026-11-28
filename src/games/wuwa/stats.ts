@@ -1,0 +1,227 @@
+// Modifier collection and base-value resolution for the Wuthering Waves plugin.
+
+import { sumAdd } from '../../engine/modifiers';
+import type { Issue } from '../../engine/types';
+import { lookupSparse } from '../../schema/sparse';
+import type {
+  CalcInput,
+  CharacterRecord,
+  EchoInstance,
+  GameData,
+  Modifier,
+  PartyMember,
+  Provenance,
+  RotationStep,
+  SkillRecord,
+  TagExpr,
+} from '../../schema/types';
+import { panelStat } from './formulas';
+
+/** Stat keys users may type for echo and weapon stats. */
+const FIXED_STAT_TARGETS: Record<string, string> = {
+  atkPct: 'stat.atkPct',
+  atkFlat: 'stat.atkFlat',
+  hpPct: 'stat.hpPct',
+  hpFlat: 'stat.hpFlat',
+  defPct: 'stat.defPct',
+  defFlat: 'stat.defFlat',
+  critRate: 'stat.critRate',
+  critDmg: 'stat.critDmg',
+};
+
+const DERIVED_PROVENANCE: Provenance = {
+  sources: [{ kind: 'ingame', accessedAt: '2026-11-28', locator: 'user input' }],
+  gameVersion: 'user input',
+  schemaVersion: 1,
+  enteredAt: '2026-11-28',
+  status: 'draft',
+  confidence: 'primary',
+};
+
+/**
+ * Turn a typed stat into a modifier. `bonus:<tag>` is a damage bonus that applies to
+ * actions carrying <tag>; `bonus:all` applies to every action.
+ */
+export function statModifier(id: string, label: string, stat: string, value: number): Modifier | undefined {
+  const fixed = FIXED_STAT_TARGETS[stat];
+  const base = { id, label, op: 'add' as const, value, provenance: DERIVED_PROVENANCE };
+  if (fixed) return { ...base, target: fixed, appliesTo: 'always' };
+  if (stat.startsWith('bonus:')) {
+    const tag = stat.slice('bonus:'.length);
+    const appliesTo: TagExpr = tag === 'all' ? 'always' : { any: [tag] };
+    return { ...base, target: 'zone.bonus', appliesTo };
+  }
+  return undefined;
+}
+
+export function isKnownStat(stat: string): boolean {
+  return stat in FIXED_STAT_TARGETS || stat.startsWith('bonus:');
+}
+
+function echoModifiers(memberKey: string, echo: EchoInstance, index: number): Modifier[] {
+  const out: Modifier[] = [];
+  for (const [i, s] of echo.mainStats.entries()) {
+    const m = statModifier(`${memberKey}.echo${index}.main${i}`, `声骸主词条 ${s.stat}`, s.stat, s.value);
+    if (m) out.push(m);
+  }
+  for (const [i, s] of echo.subStats.entries()) {
+    const m = statModifier(`${memberKey}.echo${index}.sub${i}`, `声骸副词条 ${s.stat}`, s.stat, s.value);
+    if (m) out.push(m);
+  }
+  return out;
+}
+
+function collectMember(member: PartyMember, memberKey: string, data: GameData): Modifier[] {
+  const out: Modifier[] = [];
+  const character = data.characters[member.characterId];
+  if (character) {
+    out.push(...character.passives);
+    for (const node of character.chain) {
+      if (node.index > member.chain) continue;
+      out.push(...node.effects);
+      for (const [j, c] of node.mvChanges.entries()) {
+        const appliesTo: TagExpr = {
+          all: [`skill:${c.skillId}`, ...(c.hitLabel !== undefined ? [`hit:${c.hitLabel}`] : [])],
+        };
+        out.push({
+          id: `${character.id}.chain${node.index}.mv${j}`,
+          label: `共鸣链 ${node.index} 倍率${c.kind === 'additive' ? '增加' : '提升'}`,
+          target: c.kind === 'additive' ? 'mv.add' : 'mv.mul',
+          op: 'add',
+          value: c.value,
+          appliesTo,
+          provenance: node.provenance,
+        });
+      }
+    }
+  }
+
+  const weapon = data.weapons[member.weaponId];
+  if (weapon) {
+    for (const p of weapon.passive) if (p.rank === member.refine) out.push(...p.effects);
+    const sub = lookupSparse(weapon.subStat.value, member.weaponLevel);
+    if (sub !== undefined) {
+      const m = statModifier(`${memberKey}.weapon.sub`, `武器副词条 ${weapon.subStat.stat}`, weapon.subStat.stat, sub);
+      if (m) out.push(m);
+    }
+  }
+
+  // Set bonuses: same-named echoes count once (F22). Every threshold <= count applies.
+  const namesBySet = new Map<string, Set<string>>();
+  for (const e of member.echoes) {
+    const names = namesBySet.get(e.setId) ?? new Set<string>();
+    names.add(e.echoName);
+    namesBySet.set(e.setId, names);
+  }
+  for (const [setId, names] of namesBySet) {
+    const set = data.echoSets[setId];
+    if (!set) continue;
+    for (const [threshold, effects] of Object.entries(set.pieces)) {
+      if (Number(threshold) <= names.size) out.push(...effects);
+    }
+  }
+  for (const [i, echo] of member.echoes.entries()) out.push(...echoModifiers(memberKey, echo, i));
+  return out;
+}
+
+export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier[] {
+  const out = collectMember(input.main, 'main', data);
+  // Teammates only contribute modifiers that have a UI toggle (explicit team buffs).
+  for (const [i, t] of input.teammates.entries()) {
+    out.push(...collectMember(t, `mate${i}`, data).filter((m) => m.toggle !== undefined));
+  }
+  return out;
+}
+
+function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: CharacterRecord; s: SkillRecord } | undefined {
+  const c = data.characters[input.main.characterId];
+  const s = c?.skills.find((x) => x.id === step.action.skillId);
+  return c && s ? { c, s } : undefined;
+}
+
+/** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
+export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
+  const found = findSkill(input, data, step);
+  if (!found) return Number.NaN;
+  const { c, s } = found;
+  const white = lookupSparse(c.baseStats[s.scalesWith], input.main.level);
+  if (white === undefined) return Number.NaN;
+  let weaponBase = 0;
+  if (s.scalesWith === 'atk') {
+    const w = data.weapons[input.main.weaponId];
+    const v = w ? lookupSparse(w.baseAtk, input.main.weaponLevel) : undefined;
+    if (v === undefined) return Number.NaN;
+    weaponBase = v;
+  }
+  // UNVERIFIED:F03 -- HP / DEF scaling is assumed to have the same form as ATK.
+  const pct = sumAdd(mods.filter((m) => m.target === `stat.${s.scalesWith}Pct`));
+  const flat = sumAdd(mods.filter((m) => m.target === `stat.${s.scalesWith}Flat`));
+  return panelStat(white + weaponBase, pct, flat);
+}
+
+/** Raw motion value: the chosen hit, or the sum of all hits when no hit label is given. */
+export function resolveWuwaMotionValue(input: CalcInput, data: GameData, _mods: Modifier[], step: RotationStep): number {
+  const found = findSkill(input, data, step);
+  if (!found) return Number.NaN;
+  const hits = step.action.hitLabel === undefined
+    ? found.s.hits
+    : found.s.hits.filter((h) => h.label === step.action.hitLabel);
+  if (hits.length === 0) return Number.NaN;
+  let total = 0;
+  for (const h of hits) {
+    const v = lookupSparse(h.mv, step.action.skillLevel);
+    if (v === undefined) return Number.NaN;
+    total += v;
+  }
+  return total;
+}
+
+export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
+  const issues: Issue[] = [];
+  const err = (code: string, message: string) => issues.push({ level: 'error', code, message });
+  const warn = (code: string, message: string) => issues.push({ level: 'warn', code, message });
+
+  const members = [input.main, ...input.teammates];
+  if (input.teammates.length > 2) err('party.size', '最多 2 名队友');
+  for (const m of members) {
+    if (!data.characters[m.characterId]) err('character.unknown', `未知角色 ${m.characterId}`);
+    if (!data.weapons[m.weaponId]) err('weapon.unknown', `未知武器 ${m.weaponId}`);
+    if (!Number.isInteger(m.chain) || m.chain < 0 || m.chain > 6) err('chain.range', '共鸣链应为 0–6');
+    if (!Number.isInteger(m.refine) || m.refine < 1 || m.refine > 5) err('refine.range', '精炼应为 1–5');
+    // F23: input check only; never enters a formula.
+    const cost = m.echoes.reduce((a, e) => a + e.cost, 0);
+    if (cost > 12) warn('F23', `声骸总 COST ${cost} 超过 12`);
+    for (const e of m.echoes) {
+      if (!data.echoSets[e.setId]) warn('echo.set-unknown', `未知声骸套装 ${e.setId}`);
+      for (const s of [...e.mainStats, ...e.subStats]) {
+        if (!isKnownStat(s.stat)) warn('echo.stat-unknown', `未识别的词条 ${s.stat}，已忽略`);
+      }
+    }
+  }
+  if (!Number.isInteger(input.enemy.level) || input.enemy.level < 1) err('enemy.level', '敌人等级应为正整数');
+
+  const character = data.characters[input.main.characterId];
+  const elementRes = character ? input.enemy.res[character.element] : undefined;
+  if (character && elementRes === undefined) {
+    warn('enemy.res-missing', `未填写敌人 ${character.element} 抗性，按 0 计算`);
+  }
+
+  for (const [i, step] of input.rotation.steps.entries()) {
+    if (!Number.isInteger(step.count) || step.count < 0) err('step.count', `第 ${i + 1} 步次数应为非负整数`);
+    const skill = character?.skills.find((s) => s.id === step.action.skillId);
+    if (!skill) {
+      err('skill.unknown', `第 ${i + 1} 步：未知技能 ${step.action.skillId}`);
+      continue;
+    }
+    if (Number.isNaN(resolveWuwaMotionValue(input, data, [], step))) {
+      err('mv.level-missing', `第 ${i + 1} 步：该技能等级的倍率未录入（不插值）`);
+    }
+    if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
+      err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级的基础数值未录入（不插值）`);
+    }
+    if (skill.nameType !== skill.dmgType) {
+      warn('F19', `技能「${skill.name}」按另一类型结算；默认只匹配结算类型 + 属性的增益`);
+    }
+  }
+  return issues;
+}
