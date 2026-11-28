@@ -1,9 +1,11 @@
 // Plugin behaviour added in M2: `stacks:<id>` policies, extra recorded stat keys,
 // and the shape of the ready-made scenario inputs. Fixtures are fictional.
 import { describe, expect, it } from 'vitest';
+import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { applyStackPolicies, collectWuwaModifiers, isKnownStat, statModifier, validateWuwaInput } from '../../src/games/wuwa/stats';
 import {
   ECHO_TOGGLES,
+  FUXING_5PC_WINDOW_S,
   TOGGLES,
   hsinInput,
   hsinStep5Defaults,
@@ -88,6 +90,8 @@ describe('scenario presets', () => {
     expect(o.spectroPreset).toBe('P44');
     expect(o.jueSkill).toBe(true);
     expect(o.fuxing5pc).toBe(true);
+    expect(o.fuxing5pcWindow).toBe(FUXING_5PC_WINDOW_S);
+    expect(FUXING_5PC_WINDOW_S).toBe(15);
     const i = jinhsiInput('v', o);
     const t = i.rotation.steps[0]!.toggles;
     expect(t).toContain(TOGGLES.shorekeeperOutro);
@@ -102,6 +106,7 @@ describe('scenario presets', () => {
     expect(i.policies?.['stacks:char.hsin.unison']).toBe(3);
     expect(i.policies?.['stacks:char.jinhsi.shaoguang']).toBe(50);
     expect(i.policies?.['stacks:char.jinhsi.s6.shaoguang']).toBe(50);
+    expect(i.policies?.['window:echoset.fuxing-qu-an.5pc']).toBe(15);
   });
 
   it('unison stacks come from the input, are not fixed at 2, and can move to the amplify zone', () => {
@@ -115,13 +120,21 @@ describe('scenario presets', () => {
     expect(amp).not.toContain(TOGGLES.hsinUnison);
   });
 
-  it('step 2 defaults: no unison, no 心 outro, outer realm', () => {
-    const t = jinhsiInput('v', jinhsiStep2Defaults()).rotation.steps[0]!.toggles;
+  it('step 2 defaults: no unison, no 心 outro, outer realm; 5-piece and 角 off (unconfirmed)', () => {
+    const o = jinhsiStep2Defaults();
+    expect(o.fuxing5pc).toBe(false);
+    expect(o.jueSkill).toBe(false);
+    const t = jinhsiInput('v', o).rotation.steps[0]!.toggles;
     expect(t).not.toContain(TOGGLES.hsinUnison);
     expect(t).not.toContain(TOGGLES.hsinOutro);
     expect(t).not.toContain(TOGGLES.realmFinal);
+    expect(t).not.toContain(TOGGLES.fuxing5pc);
+    expect(t).not.toContain(ECHO_TOGGLES.jueSkill);
     expect(t).toContain(TOGGLES.shorekeeperOutro);
     expect(t).toContain(TOGGLES.shorekeeperS2);
+    // the switches can still be turned on
+    const on = jinhsiInput('v', { ...o, fuxing5pc: true, jueSkill: true }).rotation.steps[0]!.toggles;
+    expect(on).toEqual(expect.arrayContaining([TOGGLES.fuxing5pc, ECHO_TOGGLES.jueSkill]));
   });
 
   it('combat spectro presets: P44 adds the 2-piece toggle, P54 adds the off-panel 沐光 toggle instead', () => {
@@ -139,7 +152,7 @@ describe('scenario presets', () => {
     expect(t).not.toContain(TOGGLES.jinhsiS5Mul);
   });
 
-  it('every 今汐 echo is entered in 浮星祛暗 (5 pieces shown in game)', () => {
+  it('every 今汐 echo is entered in 浮星祛暗 (owner verbal statement t115u, not a screenshot)', () => {
     const sets = jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.setId);
     expect(new Set(sets)).toEqual(new Set(['echoset.fuxing-qu-an']));
     expect(new Set(jinhsiInput('v', jinhsiStep4Defaults()).main.echoes.map((e) => e.echoName)).size).toBe(5);
@@ -159,5 +172,17 @@ describe('scenario presets', () => {
   it('the step-4 rotation is 6 × 熠日 then 炳星', () => {
     const r = jinhsiStep4Rotation('v').rotation.steps;
     expect(r.map((x) => [x.action.hitLabel, x.count])).toEqual([['yiri', 6], ['bingxing', 1]]);
+  });
+
+  it('validateWuwaInput warns when both P44 and P54 spectro toggles are on in one step', async () => {
+    const data = await wuwaPlugin.loadData();
+    const codes = (i: ReturnType<typeof jinhsiInput>) =>
+      validateWuwaInput(i, data).filter((x) => x.code === 'spectro.preset-overlap').map((x) => x.level);
+    expect(codes(jinhsiInput('v', jinhsiStep4Defaults()))).toEqual([]);
+    expect(codes(jinhsiInput('v', { ...jinhsiStep4Defaults(), spectroPreset: 'P54' }))).toEqual([]);
+    const both = jinhsiInput('v', jinhsiStep4Defaults());
+    const step = both.rotation.steps[0]!;
+    both.rotation = { ...both.rotation, steps: [{ ...step, toggles: [...step.toggles, TOGGLES.muguangOffPanel] }] };
+    expect(codes(both)).toEqual(['warn']);
   });
 });

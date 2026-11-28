@@ -16,9 +16,8 @@ const YINSHI = 'echoset.yinshi-huiguang';
 const XIANMENG = 'echoset.xianmeng-zhaoshi';
 
 /**
- * 今汐 echoes (COST 11/12). The owner's echo page shows 浮星祛暗 with 5 pieces active, so
- * all five are entered in that set. Public echo lists put 赫卡忒 in another set; the
- * in-game display wins and the conflict is noted in the set record.
+ * 今汐 echoes (COST 11/12). 用户口述 t115u（非截图）：浮星祛暗显示激活了 5 件，故五枚
+ * 声骸都录入该套。公开名单把赫卡忒列在另一套，冲突记在套装记录里。t105/t106 卡片未显示件数。
  */
 export const JINHSI_ECHOES: EchoInstance[] = [
   echo(FUXING, 4, '角', [s('critDmg', 0.44), s('atkFlat', 150)],
@@ -197,14 +196,19 @@ export interface JinhsiOptions extends TeamConditions {
    * Combat spectro bonus. Panel reading 34.0% = weapon 24% + 10% non-weapon part.
    * P44 (default, owner's statement): 沐光 is inside the 34%, 浮星祛暗 2-piece +10% is added
    * in combat. P54 (source sum): the 10% is the 2-piece, 沐光 +20% is added in combat.
-   * To be decided by case C01.
+   * To be decided by case C01. The two toggles must not be on together (see validation).
    */
   spectroPreset: 'P44' | 'P54';
   /** First-slot echo 角: skill bonus +16% within 15 s after the echo skill. */
   jueSkill: boolean;
-  /** 浮星祛暗 5-piece: spectro +30% after an intro skill (duration still being sourced). */
+  /** 浮星祛暗 5-piece: spectro +30% after an intro skill, inside a window of `fuxing5pcWindow` seconds. */
   fuxing5pc: boolean;
+  /** Window of the 5-piece bonus, in seconds (public source E19; default 15). Not simulated. */
+  fuxing5pcWindow: number;
 }
+
+/** Default window of 浮星祛暗 5-piece (public source E19). The engine does not simulate time. */
+export const FUXING_5PC_WINDOW_S = 15;
 
 function teamToggles(c: TeamConditions): string[] {
   const t: string[] = [];
@@ -220,10 +224,12 @@ function teamToggles(c: TeamConditions): string[] {
 }
 
 /**
- * Step-4 defaults (今汐 back on field after 心's unison). Confirmed by the owner:
- * unison icon 3 stacks, 守岸人 outro still active (one loop is about 25 s, the outro lasts
- * 30 s), 50 韶光, crit, 浮星祛暗 5 pieces active, a second 角 echo skill before step 4.
- * Everything else is the estimate draft's parameter default and must be ticked per case.
+ * Step-4 defaults (今汐 back on field after 心's unison).
+ * 用户口述 t115u/t117（非截图）：浮星祛暗 5 件已激活；第 4 步切回今汐是变奏入场；
+ * 第 4 步前可放第二次「角」声骸技能；一次循环约 25 秒（故守岸人 30 秒延奏仍在）。
+ * 因此本步默认 fuxing5pc 与 jueSkill 为开。t105/t106 卡片未显示套装件数，不是截图来源。
+ * 隐世回光 5 件攻击 +15% 默认关：t115u 只确认了件数，治疗后触发在本步是否仍在未确认；
+ * 浮星 5 件则因触发条件（变奏入场）已由 t117 确认而默认开。
  */
 export function jinhsiStep4Defaults(): JinhsiOptions {
   return {
@@ -249,16 +255,24 @@ export function jinhsiStep4Defaults(): JinhsiOptions {
     spectroPreset: 'P44',
     jueSkill: true,
     fuxing5pc: true,
+    fuxing5pcWindow: FUXING_5PC_WINDOW_S,
   };
 }
 
 /**
- * Step-2 defaults: no unison or 心 outro yet, outer realm, one S3 stack. The intro at the
- * start of step 2 and the echo skill right before the last 惊龙破空 keep the 5-piece and
- * 角 switches on (inherited); both still need a tick per recorded case.
+ * Step-2 defaults: no unison or 心 outro yet, outer realm, one S3 stack.
+ * 浮星祛暗 5 件与「角」默认关（推断，待用户确认）：第 2 步没有任何用户陈述。开关仍可勾选。
  */
 export function jinhsiStep2Defaults(): JinhsiOptions {
-  return { ...jinhsiStep4Defaults(), realm: 'outer', hsinOutro: false, unisonStacks: 0, s3Stacks: 1 };
+  return {
+    ...jinhsiStep4Defaults(),
+    realm: 'outer',
+    hsinOutro: false,
+    unisonStacks: 0,
+    s3Stacks: 1,
+    fuxing5pc: false,
+    jueSkill: false,
+  };
 }
 
 const JINHSI_HITS: Record<JinhsiOptions['hit'], { skillId: string; hitLabel: string }> = {
@@ -305,6 +319,7 @@ export function jinhsiInput(dataVersion: string, o: JinhsiOptions): CalcInput {
       [`stacks:${STACK_IDS.jinhsiS3}`]: o.s3Stacks,
       [`stacks:${STACK_IDS.shaoguang}`]: o.shaoguang,
       [`stacks:${STACK_IDS.s6Shaoguang}`]: o.shaoguang,
+      'window:echoset.fuxing-qu-an.5pc': o.fuxing5pcWindow,
     },
   };
 }

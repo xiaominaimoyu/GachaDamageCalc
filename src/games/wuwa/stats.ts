@@ -241,7 +241,19 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     warn('enemy.res-missing', `未填写敌人 ${character.element} 抗性，按 0 计算`);
   }
 
+  // P44 (2-piece combat +10%) and P54 (沐光 off-panel +20%) are mutually exclusive
+  // spectro readings; a custom input that turns both on would stack to 64%.
+  const SPECTRO_P44_TOGGLE = 'toggle.set.fuxing-qu-an.2pc-combat';
+  const SPECTRO_P54_TOGGLE = 'toggle.jinhsi.muguang-offpanel';
+
   for (const [i, step] of input.rotation.steps.entries()) {
+    const stepToggles = new Set(step.toggles);
+    if (stepToggles.has(SPECTRO_P44_TOGGLE) && stepToggles.has(SPECTRO_P54_TOGGLE)) {
+      warn(
+        'spectro.preset-overlap',
+        `第 ${i + 1} 步同时开启了 P44 的浮星祛暗 2 件战斗开关与 P54 的沐光离面板开关，衍射加成会叠成 64%；两套预设应二选一`,
+      );
+    }
     if (!Number.isInteger(step.count) || step.count < 0) err('step.count', `第 ${i + 1} 步次数应为非负整数`);
     const skill = character?.skills.find((s) => s.id === step.action.skillId);
     if (!skill) {
