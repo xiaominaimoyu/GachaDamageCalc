@@ -19,6 +19,8 @@ describe('App', () => {
     const table = await screen.findByRole('table', { name: '角色列表' });
     for (const name of ['今汐', '心', '守岸人']) expect(within(table).getByText(name)).toBeInTheDocument();
     expect(within(table).getAllByText('示例数据，非游戏数值')).toHaveLength(3);
+    expect(within(table).getByText('长刃')).toBeInTheDocument();
+    expect(within(table).queryByText('迅刀')).toBeNull();
   });
 
   it('renders the zone breakdown of the example calculation and its totals', async () => {

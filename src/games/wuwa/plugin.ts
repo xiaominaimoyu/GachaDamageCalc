@@ -14,7 +14,7 @@ export const wuwaPlugin: GamePlugin = {
     'element:electro': '导电',
     spectro: '衍射',
     electro: '导电',
-    broadblade: '迅刀',
+    broadblade: '长刃',
     rectifier: '音感仪',
     basic: '普攻',
     heavy: '重击',
