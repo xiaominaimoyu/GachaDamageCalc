@@ -116,7 +116,7 @@ describe('M2 data (game version 3.8)', () => {
       'char.shorekeeper.node.hp',
       'char.shorekeeper.realm-final',
       'echoset.yinshi-huiguang.5pc',
-      'echoset.fuxing-qu-an.5pc', // piece count is a verbal statement, not a screenshot
+      'echoset.fuxing-qu-an.5pc', // +30% / 15 s are public (E19); piece count lives on the set record
     ];
     for (const id of inferred) expect(byId.get(id)?.provenance.confidence, id).toBe('secondary');
     for (const id of ['char.jinhsi.node.atk', 'char.jinhsi.node.crit', 'char.jinhsi.shaoguang']) {
@@ -144,31 +144,45 @@ describe('M2 data (game version 3.8)', () => {
     expect(byId.get('char.hsin.unison-amplify')?.target).toBe('zone.amplify');
   });
 
-  it('set-count claims are not tagged primary or as screenshots', () => {
-    const claim = /已激活|全激活|套装件数|激活了\s*5\s*件/;
-    // "非截图" / "不是截图" are allowed denials; a positive screenshot tag is not.
+  it('set-count claims: 今汐 浮星祛暗 may be t119 screenshot + primary; the other two stay verbal + secondary', () => {
+    const claim = /已激活|全激活|套装件数|\(5\/5\)|激活了\s*5\s*件/;
     const mentionsScreenshot = (text: string) =>
       /截图|screenshot/i.test(text.replace(/非截图|不是(?:游戏内)?截图|未见截图|并非截图/g, ''));
-    const walk = (value: unknown, path: string) => {
-      if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${path}[${i}]`));
+    const walk = (value: unknown, path: string, setId: string) => {
+      if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${path}[${i}]`, setId));
       else if (value && typeof value === 'object') {
         const rec = value as Record<string, unknown>;
         if ('sources' in rec && 'confidence' in rec) {
           const sources = rec.sources as { kind?: string; locator?: string; note?: string }[];
           const texts = sources.map((s) => `${s.locator ?? ''} ${s.note ?? ''}`);
           if (texts.some((x) => claim.test(x))) {
-            expect(rec.confidence, path).toBe('secondary');
-            for (const s of sources) {
-              const text = `${s.locator ?? ''} ${s.note ?? ''}`;
-              if (!claim.test(text)) continue;
-              expect(mentionsScreenshot(text), path).toBe(false);
+            expect(sources.some((s) => s.kind === 'forum-crosscheck'), path).toBe(false);
+            const isFuxingSet = setId === 'echoset.fuxing-qu-an' && path === 'echoset.fuxing-qu-an.provenance';
+            if (isFuxingSet) {
+              expect(rec.confidence, path).toBe('primary');
+              const shot = sources.find((s) => mentionsScreenshot(`${s.locator ?? ''} ${s.note ?? ''}`));
+              expect(shot?.kind, path).toBe('ingame');
+              expect(shot?.locator, path).toMatch(/t119/);
+            } else {
+              expect(rec.confidence, path).toBe('secondary');
+              for (const s of sources) {
+                const text = `${s.locator ?? ''} ${s.note ?? ''}`;
+                if (!claim.test(text)) continue;
+                expect(mentionsScreenshot(text), path).toBe(false);
+              }
             }
           }
         }
-        for (const [k, v] of Object.entries(rec)) walk(v, `${path}.${k}`);
+        for (const [k, v] of Object.entries(rec)) walk(v, `${path}.${k}`, setId);
       }
     };
-    for (const set of Object.values(data.echoSets)) walk(set, set.id);
+    for (const set of Object.values(data.echoSets)) walk(set, set.id, set.id);
+  });
+
+  it('no data file uses forum-crosscheck', () => {
+    for (const { rel, text } of dataFiles()) {
+      expect(text, rel).not.toMatch(/forum-crosscheck/);
+    }
   });
 
   it('manifest lists exactly the data files with matching SHA-256', () => {
@@ -183,7 +197,7 @@ describe('M2 data (game version 3.8)', () => {
       }
     }
     expect([...listed.keys()].sort()).toEqual(onDisk.sort());
-    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.2');
+    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.3');
   });
 
   it('the sample input (step 4, default conditions) evaluates without errors', () => {

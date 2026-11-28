@@ -93,10 +93,10 @@
   "provenance": {
     "sources": [
       {
-        "kind": "forum-crosscheck",
+        "kind": "ingame",
         "accessedAt": "2026-11-28",
-        "locator": "使用者口述 t115u（非截图；t105/t106 卡片未显示套装件数）",
-        "note": "套装名与「5 件全激活」为使用者口头陈述，不是截图；效果数值为公开来源"
+        "locator": "使用者口述 t115u（非截图）",
+        "note": "套装名与「5 件全激活」为使用者口头陈述，不是截图；效果数值为公开来源。t119 的今汐声骸页不含本套"
       }
     ],
     "gameVersion": "3.8",

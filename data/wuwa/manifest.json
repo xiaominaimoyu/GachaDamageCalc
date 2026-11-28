@@ -1,6 +1,6 @@
 {
   "gameId": "wuwa",
-  "dataVersion": "3.8-m2-draft.2",
+  "dataVersion": "3.8-m2-draft.3",
   "schemaVersion": 1,
   "files": [
     {
@@ -29,15 +29,15 @@
     },
     {
       "path": "echo-sets/fuxing-qu-an.json",
-      "sha256": "7e050d309cb4e0702406595664e5559e820b99b07220447c2368864926aa5b2c"
+      "sha256": "41167839600fddb87a198947b018a6a93383c58baeb2fcc5355fdcc10d6ef633"
     },
     {
       "path": "echo-sets/xianmeng-zhaoshi.json",
-      "sha256": "fc1d915fcc352826e7be1b20c35801a0eaa71b78b91d7b09ed9ee52c4bc08f35"
+      "sha256": "4ea9f84cddc68c5267fca0b3f12594966cc3eebd8c976dc65ceb5a2bdd0a35c4"
     },
     {
       "path": "echo-sets/yinshi-huiguang.json",
-      "sha256": "cec9ecc34631c17833e9b2f28ba9259d785267ab8d99bf36ef139063324ded7f"
+      "sha256": "b570372e27576082102fcb49202f365401f54c0082921a15bf58ab4a813a4570"
     }
   ]
 }

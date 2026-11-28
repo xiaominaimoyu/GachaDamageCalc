@@ -35,7 +35,7 @@
     "5": [
       {
         "id": "echoset.fuxing-qu-an.5pc",
-        "label": "5 件：使用变奏技能后 15 秒内衍射伤害 +30%（窗口秒数可调，默认 15）",
+        "label": "5 件：使用变奏技能后 15 秒内衍射伤害 +30%（窗口仅记录，引擎不模拟）",
         "target": "zone.bonus",
         "op": "add",
         "value": 0.3,
@@ -48,16 +48,10 @@
         "provenance": {
           "sources": [
             {
-              "kind": "forum-crosscheck",
-              "accessedAt": "2026-11-28",
-              "locator": "使用者口述 t115u / t117（非截图；t105/t106 卡片未显示套装件数）",
-              "note": "「5 件已激活」与第 4 步变奏入场均为使用者口头陈述，不是游戏内截图。已批准草案仍写 2–4 件、无变奏后 +30%，以口述为准"
-            },
-            {
               "kind": "wiki-crosscheck",
               "accessedAt": "2026-11-28",
-              "locator": "公开攻略站交叉核对 E19（数值照录，说明为自写，未复制原文）",
-              "note": "效果为变奏后衍射 +30%，持续 15 秒；窗口秒数作为参数，默认 15"
+              "locator": "公开来源 E19（数值照录，说明为自写，未复制原文）",
+              "note": "效果为变奏后衍射 +30%，持续 15 秒。件数与是否已激活见套装记录；窗口秒数不参与计算"
             }
           ],
           "gameVersion": "3.8",
@@ -72,16 +66,16 @@
   "provenance": {
     "sources": [
       {
-        "kind": "forum-crosscheck",
+        "kind": "ingame",
         "accessedAt": "2026-11-28",
-        "locator": "使用者口述 t115u（非截图；t105/t106 卡片未显示套装件数）",
-        "note": "套装名与「5 件已激活」为使用者口头陈述，不是截图。冲突：公开声骸名单把赫卡忒列在另一套装，已批准草案写 2–4 件；以口述为准并标 secondary"
+        "locator": "t119 截图",
+        "note": "合鸣效果「浮星祛暗 (2/2)」「浮星祛暗 (5/5)」均已激活；五枚声骸（含赫卡忒）合鸣图标均为浮星祛暗。与公开名单冲突，以 t119 截图为准。截图未显示 +30% 或 15 秒"
       }
     ],
     "gameVersion": "3.8",
     "schemaVersion": 1,
     "enteredAt": "2026-11-28",
     "status": "draft",
-    "confidence": "secondary"
+    "confidence": "primary"
   }
 }
