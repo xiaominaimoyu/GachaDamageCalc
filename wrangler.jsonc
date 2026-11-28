@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets (no Worker script). Plan v1.2 sections 3.2-3.3, Q3.
+// The "name" below is a PLACEHOLDER; the site owner chooses the real, neutral site name later
+// (it must not contain a game name or trademark). Deploy by hand: `npm run build && npx wrangler deploy`.
+// No account id, token or secret belongs in this file.
+{
+  "name": "gacha-dmg-calc",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
