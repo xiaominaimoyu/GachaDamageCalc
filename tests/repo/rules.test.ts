@@ -1,0 +1,159 @@
+// Repository rules from plan v1.2: architecture (2.1), M1 clauses (4) and (5),
+// import safety (2.6), deployment (3.2, Q3), licence (Q5), forbidden content (4.3).
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = join(__dirname, '..', '..');
+const SKIP = new Set(['node_modules', 'dist', 'coverage', '.git', '.wrangler']);
+
+function walk(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (SKIP.has(name)) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+const rel = (p: string) => relative(root, p).split('\\').join('/');
+const read = (p: string) => readFileSync(p, 'utf8');
+const files = (sub: string) => walk(join(root, sub)).filter((f) => /\.(ts|tsx|css|json|mjs|jsonc)$/.test(f));
+const lines = (text: string) => text.split('\n');
+
+describe('architecture rules (plan 2.1)', () => {
+  it('M1(4): no line under src/engine mentions "games/" or "data/"', () => {
+    const hits: string[] = [];
+    for (const f of walk(join(root, 'src', 'engine'))) {
+      lines(read(f)).forEach((l, i) => {
+        if (/games\//.test(l) || /data\//.test(l)) hits.push(`${rel(f)}:${i + 1}`);
+      });
+    }
+    expect(hits).toEqual([]);
+  });
+
+  it('the engine contains no concrete game or character names', () => {
+    for (const f of walk(join(root, 'src', 'engine'))) {
+      expect(read(f), rel(f)).not.toMatch(/鸣潮|wuwa|wuthering|今汐|jinhsi/i);
+    }
+  });
+
+  it('the UI contains no game-specific strings and never injects HTML', () => {
+    for (const f of walk(join(root, 'src', 'ui'))) {
+      const text = read(f);
+      expect(text, rel(f)).not.toMatch(/鸣潮|wuwa|wuthering|今汐|守岸人|jinhsi/i);
+    }
+    for (const f of files('src')) expect(read(f), rel(f)).not.toMatch(/dangerouslySetInnerHTML|innerHTML|insertAdjacentHTML/);
+  });
+
+  it('no deep-merge helper exists in the source', () => {
+    for (const f of files('src')) expect(read(f), rel(f)).not.toMatch(/deepmerge|mergeDeep|deepMerge|lodash|\.merge\(/i);
+  });
+});
+
+describe('M1(5): UNVERIFIED markers', () => {
+  it('the set of "// UNVERIFIED:Fnn" comments is exactly F03, F04, F09, F11, F13, F16, F19', () => {
+    const found = new Set<string>();
+    for (const f of files('src')) {
+      for (const l of lines(read(f))) {
+        const m = /\/\/\s*UNVERIFIED:(F\d\d)\b/.exec(l);
+        if (m) found.add(m[1]!);
+      }
+    }
+    expect([...found].sort()).toEqual(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19']);
+  });
+
+  it('no other UNVERIFIED spelling exists outside the fixed list', () => {
+    for (const f of files('src')) {
+      for (const m of read(f).matchAll(/UNVERIFIED:?\s*(F\d\d)/g)) {
+        expect(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19']).toContain(m[1]);
+      }
+    }
+  });
+});
+
+describe('M1(1): formula coverage and the F12 constant rule', () => {
+  const testText = read(join(root, 'tests', 'wuwa', 'formulas.test.ts'));
+  const ids = [
+    ...['F01', 'F02', 'F03', 'F04', 'F06', 'F07', 'F08', 'F09', 'F10', 'F11', 'F13', 'F14', 'F15', 'F16', 'F17'],
+    'F05',
+    'F12',
+  ];
+  it.each(ids)('%s has at least one test', (id) => {
+    const re = new RegExp(`\\b(it|describe)\\(\\s*'${id}\\b`);
+    expect(re.test(testText)).toBe(true);
+  });
+
+  it('F12: no 200% constant for the defence zone in the plugin source', () => {
+    for (const f of files('src/games')) {
+      expect(read(f), rel(f)).not.toMatch(/\b200\b|\b2\.0+\b|\b2e2\b|200\s*%/);
+    }
+  });
+});
+
+describe('forbidden content (plan 4.3)', () => {
+  it('no images, audio or video files are tracked in the repository tree', () => {
+    const bad = walk(root).filter((f) => /\.(png|jpe?g|gif|webp|avif|bmp|ico|svg|mp3|wav|ogg|flac|mp4|webm|woff2?|ttf|otf)$/i.test(f));
+    expect(bad.map(rel)).toEqual([]);
+  });
+
+  it('source, data, tools and public contain no names of banned data sources', () => {
+    const banned = /Dimbreath|Arikatsu|StarRailRes|TurnBasedGameData|datamine|unpack/i;
+    for (const sub of ['src', 'data', 'tools', 'public']) {
+      if (!existsSync(join(root, sub))) continue;
+      for (const f of walk(join(root, sub))) expect(read(f), rel(f)).not.toMatch(banned);
+    }
+  });
+
+  it('no secrets or tokens in tracked text files', () => {
+    const pattern = /(CLOUDFLARE_API_TOKEN|api[_-]?token|secret[_-]?key|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,})/i;
+    for (const f of walk(root).filter((p) => !p.endsWith('package-lock.json') && /\.(ts|tsx|json|jsonc|md|mjs|js|html|css|toml)$|_headers$/.test(p))) {
+      if (rel(f) === 'tests/repo/rules.test.ts') continue;
+      expect(read(f), rel(f)).not.toMatch(pattern);
+    }
+    expect(existsSync(join(root, '.env'))).toBe(false);
+  });
+});
+
+describe('deployment config (plan 3.2, Q3)', () => {
+  const wrangler = JSON.parse(read(join(root, 'wrangler.jsonc')).replace(/^\s*\/\/.*$/gm, '')) as Record<string, unknown>;
+
+  it('static assets only: no Worker script, SPA fallback, dist directory', () => {
+    expect(wrangler.main).toBeUndefined();
+    expect(wrangler.assets).toEqual({ directory: './dist', not_found_handling: 'single-page-application' });
+    expect(typeof wrangler.compatibility_date).toBe('string');
+  });
+
+  it('the site name is neutral: valid Worker name, no game name or trademark', () => {
+    expect(wrangler.name).toMatch(/^[a-z0-9-]{1,63}$/);
+    expect(String(wrangler.name)).not.toMatch(/wuwa|wuthering|waves/i);
+    const raw = read(join(root, 'wrangler.jsonc'));
+    expect(raw).not.toMatch(/鸣潮|wuthering/i);
+    expect(raw).toMatch(/placeholder|占位/i);
+    expect(wrangler.account_id).toBeUndefined();
+  });
+
+  it('page title and meta stay neutral and the page is not indexable', () => {
+    const html = read(join(root, 'index.html'));
+    expect(html).not.toMatch(/鸣潮|wuthering|wuwa/i);
+    expect(html).toContain('<meta name="robots" content="noindex,nofollow" />');
+  });
+
+  it('_headers sets a CSP without unsafe-inline/eval and without external origins', () => {
+    const headers = read(join(root, 'public', '_headers'));
+    expect(headers).toMatch(/Content-Security-Policy:/);
+    expect(headers).not.toMatch(/unsafe-inline|unsafe-eval|https?:\/\//);
+    expect(headers).toMatch(/default-src 'self'/);
+  });
+});
+
+describe('licence (plan Q5)', () => {
+  it('LICENSE is MIT with the copyright holder MingYao Song', () => {
+    const text = read(join(root, 'LICENSE'));
+    expect(text).toMatch(/^MIT License/);
+    expect(text).toMatch(/Copyright \(c\) 2026 MingYao Song/);
+    const pkg = JSON.parse(read(join(root, 'package.json'))) as { license: string; author: string };
+    expect(pkg.license).toBe('MIT');
+    expect(pkg.author).toBe('MingYao Song');
+  });
+});
