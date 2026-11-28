@@ -1,0 +1,189 @@
+// Data-layer types shared by the engine, game plugins and data files.
+// Shapes follow plan v1.2 section 2.3. Deviations from the plan sketch are
+// marked "DEVIATION" and listed in docs/decisions.md.
+
+export type Id = string;
+
+export interface SourceRef {
+  // DEVIATION: 'placeholder' added so example numbers are never labelled as
+  // in-game readings.
+  kind: 'ingame' | 'wiki-crosscheck' | 'measured' | 'forum-crosscheck' | 'placeholder';
+  url?: string;
+  accessedAt: string; // ISO date, UTC+8
+  locator?: string;
+  note?: string;
+}
+
+export interface Provenance {
+  sources: SourceRef[]; // at least 1
+  gameVersion: string;
+  schemaVersion: number;
+  enteredAt: string;
+  reviewedAt?: string;
+  status: 'draft' | 'reviewed' | 'disputed';
+  confidence: 'primary' | 'secondary';
+  // DEVIATION: explicit flag. true = invented example number, not a game value.
+  placeholder?: boolean;
+}
+
+export type TagExpr =
+  | { any: string[] }
+  | { all: string[] }
+  | { not: TagExpr }
+  | 'always';
+
+export interface Modifier {
+  id: Id;
+  label: string;
+  target: string; // stat key or zone key, e.g. "stat.atkPct", "zone.bonus"
+  op: 'add' | 'mul' | 'set';
+  value: number; // decimal, 0.2 = 20%
+  appliesTo: TagExpr;
+  toggle?: Id;
+  stacks?: { max: number; default: number };
+  group?: string;
+  provenance: Provenance;
+}
+
+export interface SparseTable {
+  points: { level: number; value: number }[];
+}
+
+export interface MvChange {
+  skillId: Id;
+  hitLabel?: string;
+  kind: 'additive' | 'multiplicative';
+  value: number;
+}
+
+export interface ChainNode {
+  index: 1 | 2 | 3 | 4 | 5 | 6;
+  effects: Modifier[];
+  mvChanges: MvChange[];
+  provenance: Provenance;
+}
+
+export interface SkillRecord {
+  id: Id;
+  name: string;
+  nameType: string; // UI name type; not matched by default (F19)
+  dmgType: string; // settlement type; matched by default (F19)
+  tags: string[];
+  scalesWith: 'atk' | 'hp' | 'def';
+  hits: { label: string; mv: SparseTable }[];
+  // F05: kept in data, default 0, never enters a zone in this version.
+  flatDamage: number;
+  provenance: Provenance;
+}
+
+export interface CharacterRecord {
+  id: Id;
+  name: string;
+  element: string;
+  weaponType: string;
+  baseStats: Record<'hp' | 'atk' | 'def', SparseTable>;
+  skills: SkillRecord[];
+  chain: ChainNode[];
+  passives: Modifier[];
+  provenance: Provenance;
+}
+
+export interface WeaponRecord {
+  id: Id;
+  name: string;
+  type: string;
+  baseAtk: SparseTable;
+  subStat: { stat: string; value: SparseTable };
+  passive: { rank: 1 | 2 | 3 | 4 | 5; effects: Modifier[] }[];
+  provenance: Provenance;
+}
+
+export interface EchoSetRecord {
+  id: Id;
+  name: string;
+  pieces: Record<number, Modifier[]>; // key = piece count, not hard-coded
+  provenance: Provenance;
+}
+
+// A user's own echo; never stored in the data layer.
+export interface EchoInstance {
+  setId: Id;
+  cost: 1 | 3 | 4;
+  echoName: string;
+  mainStats: { stat: string; value: number }[];
+  subStats: { stat: string; value: number }[];
+}
+
+export interface EnemyInput {
+  level: number;
+  res: Record<string, number>;
+  extra?: Modifier[];
+}
+
+export interface Action {
+  id: Id;
+  skillId: Id;
+  hitLabel?: string;
+  skillLevel: number;
+  extraTags?: string[];
+}
+
+export interface RotationStep {
+  action: Action;
+  count: number;
+  toggles: Id[];
+  tempModifiers?: Modifier[];
+}
+
+export interface Rotation {
+  name: string;
+  steps: RotationStep[];
+}
+
+export interface PartyMember {
+  characterId: Id;
+  level: number;
+  chain: number;
+  weaponId: Id;
+  // DEVIATION: weapon level is needed to look up the sparse base-ATK table.
+  weaponLevel: number;
+  refine: number;
+  echoes: EchoInstance[];
+}
+
+export type PolicyValue = string | number | boolean;
+
+export interface CalcInput {
+  gameId: Id;
+  dataVersion: string;
+  main: PartyMember;
+  teammates: PartyMember[];
+  enemy: EnemyInput;
+  rotation: Rotation;
+  customModifiers: Modifier[];
+  // DEVIATION: per-calculation policy switches for conflicting formulas
+  // (plan 2.2 "conflict policy configurable"); interpreted by the plugin.
+  policies?: Record<string, PolicyValue>;
+}
+
+export interface GameData {
+  characters: Record<Id, CharacterRecord>;
+  weapons: Record<Id, WeaponRecord>;
+  echoSets: Record<Id, EchoSetRecord>;
+  manifest: {
+    gameId: Id;
+    dataVersion: string;
+    schemaVersion: number;
+    files: { path: string; sha256: string }[];
+  };
+}
+
+export interface CalibrationCase {
+  id: Id;
+  recordedAt: string;
+  gameVersion: string;
+  input: CalcInput;
+  isCrit: boolean;
+  observedDamage: number;
+  evidence: 'local-screenshot'; // screenshots stay on the user's machine
+}
