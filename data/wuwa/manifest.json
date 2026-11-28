@@ -1,0 +1,43 @@
+{
+  "gameId": "wuwa",
+  "dataVersion": "placeholder-0",
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "characters/hsin.json",
+      "sha256": "ffe5e7934e08a7615119cc955fda730db2eb363a907877391439c25a204a6c5a"
+    },
+    {
+      "path": "characters/jinhsi.json",
+      "sha256": "4dfb53bf89a01dbc4b29544f3e4df254fcf14a5fb5151b8c3f7f5dfd3bd25df1"
+    },
+    {
+      "path": "characters/shorekeeper.json",
+      "sha256": "2af954552cff8ada60df45fb9baab3411896438188dd2b3b2ed20fcf240cee09"
+    },
+    {
+      "path": "weapons/a.json",
+      "sha256": "f66997662a8fe4216d3e58693105596eed9ceb1d5b466fdd78a570f0ccec0248"
+    },
+    {
+      "path": "weapons/b.json",
+      "sha256": "d3c410c6595d6575b1589777010485988e19c7d2ad20c381521489bc361e6f1a"
+    },
+    {
+      "path": "weapons/c.json",
+      "sha256": "8ff50cb85130797cb9ae4b2094290f2369e729d509dc1ffafae1912a47e3f2bc"
+    },
+    {
+      "path": "echo-sets/a.json",
+      "sha256": "e10bd7c40ba420eaf0eedb2f4064a65da7cc8ff79e8887c609515e05632ff68d"
+    },
+    {
+      "path": "echo-sets/b.json",
+      "sha256": "b33574e3c51fd03932812c84b25eee32494bc01dc8350e47bb16694c6d433b5e"
+    },
+    {
+      "path": "echo-sets/c.json",
+      "sha256": "ab29ca08295f4e35a3a5f838296d8162d25a466a002e791a8381eee580d4df0e"
+    }
+  ]
+}

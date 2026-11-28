@@ -1,0 +1,443 @@
+{
+  "id": "char.jinhsi",
+  "name": "今汐",
+  "element": "spectro",
+  "weaponType": "broadblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 90,
+          "value": 10000
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 90,
+          "value": 1000
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 90,
+          "value": 1000
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.jinhsi.basic",
+      "name": "（示例）普攻",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.jinhsi.heavy",
+      "name": "（示例）重击",
+      "nameType": "heavy",
+      "dmgType": "heavy",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.0
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.jinhsi.skill",
+      "name": "（示例）共鸣技能",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.5
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.jinhsi.liberation",
+      "name": "（示例）共鸣解放",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.0
+              }
+            ]
+          }
+        },
+        {
+          "label": "hit2",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 2.0
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.jinhsi.reclassified",
+      "name": "（示例）按另一类型结算的重击",
+      "nameType": "heavy",
+      "dmgType": "liberation",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 2.0
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [
+        {
+          "id": "char.jinhsi.chain1.bonus",
+          "label": "（示例）共鸣链1：伤害加成",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "placeholder",
+                "accessedAt": "2026-11-28",
+                "locator": "示例数据，非游戏数值",
+                "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+              }
+            ],
+            "gameVersion": "示例（未录入）",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary",
+            "placeholder": true
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [
+        {
+          "skillId": "char.jinhsi.liberation",
+          "kind": "multiplicative",
+          "value": 0.2
+        }
+      ],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [
+        {
+          "skillId": "char.jinhsi.liberation",
+          "hitLabel": "hit2",
+          "kind": "additive",
+          "value": 0.5
+        }
+      ],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.jinhsi.passive.crit",
+      "label": "（示例）被动：暴击率",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.1,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "placeholder",
+        "accessedAt": "2026-11-28",
+        "locator": "示例数据，非游戏数值",
+        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+      }
+    ],
+    "gameVersion": "示例（未录入）",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "secondary",
+    "placeholder": true
+  }
+}

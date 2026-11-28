@@ -1,0 +1,317 @@
+{
+  "id": "char.hsin",
+  "name": "心",
+  "element": "electro",
+  "weaponType": "rectifier",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 90,
+          "value": 10000
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 90,
+          "value": 900
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 90,
+          "value": 1000
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.hsin.outro",
+      "name": "（示例）延奏",
+      "nameType": "outro",
+      "dmgType": "outro",
+      "tags": [
+        "outro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.hsin.skill",
+      "name": "（示例）共鸣技能",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 1.2
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.hsin.chain2.team",
+          "label": "（示例）共鸣链2：队友伤害加成",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "toggle": "toggle.hsin.chain2",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "placeholder",
+                "accessedAt": "2026-11-28",
+                "locator": "示例数据，非游戏数值",
+                "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+              }
+            ],
+            "gameVersion": "示例（未录入）",
+            "schemaVersion": 1,
+            "enteredAt": "2026-11-28",
+            "status": "draft",
+            "confidence": "secondary",
+            "placeholder": true
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.hsin.team.amplify",
+      "label": "（示例）队友增益：伤害加深",
+      "target": "zone.amplify",
+      "op": "add",
+      "value": 0.2,
+      "appliesTo": {
+        "any": [
+          "liberation"
+        ]
+      },
+      "toggle": "toggle.hsin.outro",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "placeholder",
+        "accessedAt": "2026-11-28",
+        "locator": "示例数据，非游戏数值",
+        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+      }
+    ],
+    "gameVersion": "示例（未录入）",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "secondary",
+    "placeholder": true
+  }
+}

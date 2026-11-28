@@ -1,0 +1,308 @@
+{
+  "id": "char.shorekeeper",
+  "name": "守岸人",
+  "element": "spectro",
+  "weaponType": "rectifier",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 90,
+          "value": 10000
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 90,
+          "value": 800
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 90,
+          "value": 1000
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.shorekeeper.intro",
+      "name": "（示例）变奏",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "intro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.3
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.shorekeeper.skill",
+      "name": "（示例）共鸣技能",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "hit1",
+          "mv": {
+            "points": [
+              {
+                "level": 10,
+                "value": 0.8
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.shorekeeper.team.crit",
+      "label": "（示例）队友增益：暴击率",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.1,
+      "appliesTo": "always",
+      "toggle": "toggle.shorekeeper.intro",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    },
+    {
+      "id": "char.shorekeeper.team.critdmg",
+      "label": "（示例）队友增益：暴击伤害",
+      "target": "stat.critDmg",
+      "op": "add",
+      "value": 0.2,
+      "appliesTo": "always",
+      "toggle": "toggle.shorekeeper.intro",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "placeholder",
+            "accessedAt": "2026-11-28",
+            "locator": "示例数据，非游戏数值",
+            "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+          }
+        ],
+        "gameVersion": "示例（未录入）",
+        "schemaVersion": 1,
+        "enteredAt": "2026-11-28",
+        "status": "draft",
+        "confidence": "secondary",
+        "placeholder": true
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "placeholder",
+        "accessedAt": "2026-11-28",
+        "locator": "示例数据，非游戏数值",
+        "note": "Invented example number; real values come from in-game observation (plan milestone M2)."
+      }
+    ],
+    "gameVersion": "示例（未录入）",
+    "schemaVersion": 1,
+    "enteredAt": "2026-11-28",
+    "status": "draft",
+    "confidence": "secondary",
+    "placeholder": true
+  }
+}
