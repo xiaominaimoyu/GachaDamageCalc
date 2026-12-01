@@ -118,6 +118,7 @@ export function evaluate(
     const stats: Record<string, number> = {
       base: plugin.resolveBaseStat(input, data, active, step),
       mv: plugin.resolveMotionValue(input, data, active, step),
+      ...(plugin.resolveStatParts?.(input, data, active, step) ?? {}),
     };
 
     const warnings = new Set<string>();
@@ -136,10 +137,10 @@ export function evaluate(
     });
 
     const damage: Record<CalcMode, number> = { noCrit: 1, crit: 1, expected: 1 };
-    let zoneResults: ZoneResult[] = [];
+    const zonesByMode: Record<CalcMode, ZoneResult[]> = { noCrit: [], crit: [], expected: [] };
+    const contributionMode: CalcMode = options.contributionMode ?? 'expected';
 
     for (const mode of MODES) {
-      const results: ZoneResult[] = [];
       for (const zone of zones) {
         const ctx = makeCtx(zone, mode, warn);
         const value = combineZone(zone.combine, ctx);
@@ -152,16 +153,21 @@ export function evaluate(
           return emptyResult(issues);
         }
         damage[mode] *= value;
-        if (mode === 'expected') {
-          const contributions = ctx.mods.map((m) => {
-            const without = makeCtx(zone, mode, noWarn);
-            without.mods = ctx.mods.filter((x) => x !== m);
-            return { modifierId: m.id, delta: value - combineZone(zone.combine, without) };
-          });
-          results.push({ key: zone.key, label: zone.label, value, contributions });
-        }
+        const contributions =
+          mode === contributionMode
+            ? ctx.mods.map((m) => {
+                const without = makeCtx(zone, mode, noWarn);
+                without.mods = ctx.mods.filter((x) => x !== m);
+                return { modifierId: m.id, delta: value - combineZone(zone.combine, without) };
+              })
+            : [];
+        const parts = zone.parts?.(ctx);
+        zonesByMode[mode].push(
+          parts === undefined
+            ? { key: zone.key, label: zone.label, value, contributions }
+            : { key: zone.key, label: zone.label, value, contributions, parts },
+        );
       }
-      if (mode === 'expected') zoneResults = results;
     }
 
     const single: DamageTriple = { ...damage };
@@ -173,7 +179,8 @@ export function evaluate(
       noCrit: single.noCrit * count,
       crit: single.crit * count,
       expected: single.expected * count,
-      zones: zoneResults,
+      zones: zonesByMode[contributionMode],
+      zonesByMode,
       warnings: [...warnings],
     });
     totalNoCrit += single.noCrit * count;

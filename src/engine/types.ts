@@ -50,6 +50,12 @@ export type ZoneCombine =
   | { kind: 'product' } // modifiers grouped by `group`; inside a group 1 + sum, groups multiply
   | { kind: 'custom'; fn: (ctx: ZoneCtx) => number };
 
+/** A labelled piece of a zone value, so the UI can show what the number is made of. */
+export interface ZonePart {
+  label: string;
+  value: number;
+}
+
 export interface ZoneDef {
   key: string;
   label: string;
@@ -59,6 +65,17 @@ export interface ZoneDef {
   combine: ZoneCombine;
   /** Formula ids (F01...) in the plan section 5 this zone implements. */
   sourceRefs: string[];
+  /** Optional decomposition of the zone value; read from `ctx.stats` and `ctx.mods`. */
+  parts?: (ctx: ZoneCtx) => ZonePart[];
+  /** How the UI should print the value: an absolute number or a multiplier. Default multiplier. */
+  format?: 'number' | 'multiplier';
+}
+
+/** An enum-valued policy the UI can render as a select. The plugin interprets the key. */
+export interface PolicyChoice {
+  key: string;
+  label: string;
+  options: { value: string; label: string }[];
 }
 
 export interface GamePlugin {
@@ -69,6 +86,8 @@ export interface GamePlugin {
   readonly tags: string[];
   /** Display text for tags; UI falls back to the raw tag. */
   readonly tagLabels: Record<string, string>;
+  /** Display text for skill hit labels; UI falls back to the raw label. */
+  readonly hitLabels?: Record<string, string>;
   readonly zones: ZoneDef[];
   loadData(): Promise<GameData>;
   /** All candidate modifiers coming from characters, weapons, echo sets, chain and teammates. */
@@ -80,6 +99,14 @@ export interface GamePlugin {
   validate(input: CalcInput, data: GameData): Issue[];
   /** Optional ready-made example input for the UI. */
   sampleInput?(data: GameData): CalcInput;
+  /** Optional named starting points the UI can offer as saved views. */
+  presets?(data: GameData): { id: string; label: string; input: CalcInput }[];
+  /** Optional extra scalars for `ZoneCtx.stats`, e.g. the components of the base value. */
+  resolveStatParts?(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number>;
+  /** Optional enum policies exposed to the UI. */
+  readonly policyChoices?: PolicyChoice[];
+  /** Optional stat keys a user may type on an echo, with display text. */
+  readonly statOptions?: { value: string; label: string }[];
 }
 
 export interface ZoneResult {
@@ -87,6 +114,7 @@ export interface ZoneResult {
   label: string;
   value: number;
   contributions: { modifierId: Id; delta: number }[];
+  parts?: ZonePart[];
 }
 
 export interface DamageTriple {
@@ -100,8 +128,10 @@ export interface StepResult extends DamageTriple {
   count: number;
   /** Damage of a single use (before multiplying by `count`). */
   single: DamageTriple;
-  /** Zone values of the expected mode. */
+  /** Zone values of the mode selected by `EvaluateOptions.contributionMode` (default expected). */
   zones: ZoneResult[];
+  /** Zone values for every mode; contributions are only filled for the selected mode. */
+  zonesByMode: Record<CalcMode, ZoneResult[]>;
   warnings: string[];
 }
 
@@ -121,4 +151,6 @@ export interface EvaluateOptions {
    * Default false; decided by in-game case CC-11.
    */
   matchNameType?: boolean;
+  /** Which mode gets per-modifier contributions and `StepResult.zones`. Default 'expected'. */
+  contributionMode?: CalcMode;
 }

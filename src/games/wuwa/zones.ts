@@ -1,7 +1,7 @@
 // Zone declaration of the plugin (plan 5.3). The engine multiplies the zones in `order`.
 
 import { addValue } from '../../engine/modifiers';
-import type { ZoneCtx, ZoneDef } from '../../engine/types';
+import type { ZoneCtx, ZoneDef, ZonePart } from '../../engine/types';
 import type { Modifier } from '../../schema/types';
 import {
   LOW_LEVEL_DEF_BELOW,
@@ -61,6 +61,35 @@ function resistanceZoneFn(ctx: ZoneCtx): number {
   return resistanceZone(res);
 }
 
+function baseParts(ctx: ZoneCtx): ZonePart[] {
+  const white = ctx.stats.white ?? 0;
+  const weaponBase = ctx.stats.weaponBase ?? 0;
+  const pct = ctx.stats.pctSum ?? 0;
+  const flat = ctx.stats.flatSum ?? 0;
+  return [
+    { label: '角色白值', value: white },
+    { label: '武器白值', value: weaponBase },
+    { label: '百分比增量', value: (white + weaponBase) * pct },
+    { label: '固定值增量', value: flat },
+  ];
+}
+
+function mvParts(ctx: ZoneCtx): ZonePart[] {
+  const raw = ctx.stats.mv ?? 0;
+  const add = sumTarget(ctx.mods, 'mv.add');
+  const mul = sumTarget(ctx.mods, 'mv.mul');
+  const structure: MvStructure = ctx.policies.mvStructure === 'B' ? 'B' : 'A';
+  return structure === 'B'
+    ? [
+        { label: '原始倍率（含乘算）', value: raw * (1 + mul) },
+        { label: '加算部分', value: add },
+      ]
+    : [
+        { label: '原始倍率（含乘算）', value: raw * (1 + mul) },
+        { label: '加算部分（含乘算）', value: add * (1 + mul) },
+      ];
+}
+
 export const wuwaZones: ZoneDef[] = [
   {
     key: 'base',
@@ -69,9 +98,11 @@ export const wuwaZones: ZoneDef[] = [
     collect: ['stat.*'],
     // F02 / F03: the plugin pre-computes the panel value (resolveBaseStat).
     combine: { kind: 'custom', fn: (ctx) => ctx.stats.base ?? Number.NaN },
+    parts: baseParts,
+    format: 'number',
     sourceRefs: ['F02', 'F03'],
   },
-  { key: 'mv', label: '倍率', order: 20, collect: ['mv.add', 'mv.mul'], combine: { kind: 'custom', fn: mvZone }, sourceRefs: ['F04'] },
+  { key: 'mv', label: '倍率', order: 20, collect: ['mv.add', 'mv.mul'], combine: { kind: 'custom', fn: mvZone }, parts: mvParts, sourceRefs: ['F04'] },
   { key: 'amplify', label: '加深区', order: 30, collect: ['zone.amplify'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F07', 'F25'] },
   { key: 'bonus', label: '加成区', order: 40, collect: ['zone.bonus'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F06'] },
   {

@@ -1,7 +1,9 @@
 import type { GamePlugin } from '../../engine/types';
+import type { GameData } from '../../schema/types';
 import { loadWuwaData } from './loadData';
 import { wuwaSampleInput } from './sample';
-import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, validateWuwaInput } from './stats';
+import { hsinInput, hsinStep5Defaults, jinhsiInput, jinhsiStep2Defaults, jinhsiStep4Rotation } from './scenario';
+import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, resolveWuwaStatParts, validateWuwaInput } from './stats';
 import { wuwaZones } from './zones';
 
 export const wuwaPlugin: GamePlugin = {
@@ -24,11 +26,72 @@ export const wuwaPlugin: GamePlugin = {
     outro: '延奏',
     echo: '声骸技能',
   },
+  hitLabels: {
+    bingxing: '炳星',
+    yiri: '熠日',
+    h1: '第 1 段',
+    h2: '第 2 段',
+    h3: '第 3 段',
+    h4: '第 4 段',
+    h5: '第 5 段',
+    h6: '第 6 段',
+  },
   zones: wuwaZones,
   loadData: loadWuwaData,
   collectModifiers: collectWuwaModifiers,
   resolveBaseStat: resolveWuwaBaseStat,
   resolveMotionValue: resolveWuwaMotionValue,
+  resolveStatParts: resolveWuwaStatParts,
+  policyChoices: [
+    {
+      key: 'mvStructure',
+      label: '倍率结构',
+      options: [
+        { value: 'A', label: '结构 A · (原始 + 加算) × (1 + 乘算)' },
+        { value: 'B', label: '结构 B · 原始 × (1 + 乘算) + 加算' },
+      ],
+    },
+    {
+      key: 'defStrategy',
+      label: '防御叠加',
+      options: [
+        { value: 'multiplicative', label: '乘算 · (1 − 无视) × (1 − 减防)' },
+        { value: 'additive', label: '加算 · 1 − 无视 − 减防' },
+      ],
+    },
+  ],
+  statOptions: [
+    { value: 'atkPct', label: '攻击 %' },
+    { value: 'atkFlat', label: '攻击 固定值' },
+    { value: 'hpPct', label: '生命 %' },
+    { value: 'hpFlat', label: '生命 固定值' },
+    { value: 'defPct', label: '防御 %' },
+    { value: 'defFlat', label: '防御 固定值' },
+    { value: 'critRate', label: '暴击 %' },
+    { value: 'critDmg', label: '暴击伤害 %' },
+    { value: 'energyRegen', label: '共鸣效率 %' },
+    { value: 'healingBonus', label: '治疗效果加成 %' },
+    { value: 'bonus:all', label: '全伤害加成 %' },
+    { value: 'bonus:basic', label: '普攻伤害加成 %' },
+    { value: 'bonus:heavy', label: '重击伤害加成 %' },
+    { value: 'bonus:skill', label: '共鸣技能伤害加成 %' },
+    { value: 'bonus:liberation', label: '共鸣解放伤害加成 %' },
+    { value: 'bonus:element:spectro', label: '衍射伤害加成 %' },
+    { value: 'bonus:element:electro', label: '导电伤害加成 %' },
+  ],
   validate: validateWuwaInput,
   sampleInput: wuwaSampleInput,
+  presets: (data: GameData) => [
+    { id: 'step4', label: '第 4 步 · 满增益龙喷', input: jinhsiStep4Rotation(data.manifest.dataVersion) },
+    {
+      id: 'step2',
+      label: '第 2 步 · 首次变奏后',
+      input: jinhsiInput(data.manifest.dataVersion, jinhsiStep2Defaults()),
+    },
+    {
+      id: 'step5',
+      label: '第 5 步 · 队友末段',
+      input: hsinInput(data.manifest.dataVersion, hsinStep5Defaults()),
+    },
+  ],
 };

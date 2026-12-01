@@ -158,24 +158,41 @@ function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: C
   return c && s ? { c, s } : undefined;
 }
 
-/** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
-export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
+/** F02 (and F03 for HP / DEF scaling): the pieces the panel value is built from. */
+export function wuwaBaseComponents(
+  input: CalcInput,
+  data: GameData,
+  mods: Modifier[],
+  step: RotationStep,
+): { white: number; weaponBase: number; pct: number; flat: number; total: number } | undefined {
   const found = findSkill(input, data, step);
-  if (!found) return Number.NaN;
+  if (!found) return undefined;
   const { c, s } = found;
   const white = lookupSparse(c.baseStats[s.scalesWith], input.main.level);
-  if (white === undefined) return Number.NaN;
+  if (white === undefined) return undefined;
   let weaponBase = 0;
   if (s.scalesWith === 'atk') {
     const w = data.weapons[input.main.weaponId];
     const v = w ? lookupSparse(w.baseAtk, input.main.weaponLevel) : undefined;
-    if (v === undefined) return Number.NaN;
+    if (v === undefined) return undefined;
     weaponBase = v;
   }
   // UNVERIFIED:F03 -- HP / DEF scaling is assumed to have the same form as ATK.
   const pct = sumAdd(mods.filter((m) => m.target === `stat.${s.scalesWith}Pct`));
   const flat = sumAdd(mods.filter((m) => m.target === `stat.${s.scalesWith}Flat`));
-  return panelStat(white + weaponBase, pct, flat);
+  return { white, weaponBase, pct, flat, total: panelStat(white + weaponBase, pct, flat) };
+}
+
+/** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
+export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
+  return wuwaBaseComponents(input, data, mods, step)?.total ?? Number.NaN;
+}
+
+/** Extra scalars for the base zone's decomposition in the UI. */
+export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number> {
+  const c = wuwaBaseComponents(input, data, mods, step);
+  if (!c) return {};
+  return { white: c.white, weaponBase: c.weaponBase, pctSum: c.pct, flatSum: c.flat };
 }
 
 /** Raw motion value: the chosen hit, or the sum of all hits when no hit label is given. */
