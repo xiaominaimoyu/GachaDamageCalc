@@ -12,27 +12,27 @@
         },
         {
           "level": 20,
-          "value": 2590
+          "value": 3254
         },
         {
           "level": 40,
-          "value": 4933
+          "value": 5597
         },
         {
           "level": 50,
-          "value": 6436
+          "value": 7100
         },
         {
           "level": 60,
-          "value": 7940
+          "value": 8603
         },
         {
           "level": 70,
-          "value": 9443
+          "value": 10107
         },
         {
           "level": 80,
-          "value": 10946
+          "value": 11610
         },
         {
           "level": 90,
@@ -48,27 +48,27 @@
         },
         {
           "level": 20,
-          "value": 96
+          "value": 123
         },
         {
           "level": 40,
-          "value": 186
+          "value": 214
         },
         {
           "level": 50,
-          "value": 245
+          "value": 273
         },
         {
           "level": 60,
-          "value": 304
+          "value": 331
         },
         {
           "level": 70,
-          "value": 363
+          "value": 381
         },
         {
           "level": 80,
-          "value": 412
+          "value": 431
         },
         {
           "level": 90,
@@ -84,27 +84,27 @@
         },
         {
           "level": 20,
-          "value": 251
+          "value": 314
         },
         {
           "level": 40,
-          "value": 476
+          "value": 539
         },
         {
           "level": 50,
-          "value": 620
+          "value": 684
         },
         {
           "level": 60,
-          "value": 764
+          "value": 828
         },
         {
           "level": 70,
-          "value": 909
+          "value": 972
         },
         {
           "level": 80,
-          "value": 1053
+          "value": 1117
         },
         {
           "level": 90,
@@ -122,7 +122,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "atk",
+      "scalesWith": "def",
       "hits": [
         {
           "label": "h1",
@@ -603,7 +603,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -621,7 +621,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "atk",
+      "scalesWith": "def",
       "hits": [
         {
           "label": "h1",
@@ -726,7 +726,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -744,7 +744,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "atk",
+      "scalesWith": "def",
       "hits": [
         {
           "label": "h1",
@@ -896,7 +896,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -914,7 +914,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "atk",
+      "scalesWith": "def",
       "hits": [
         {
           "label": "h1",
@@ -972,7 +972,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",

@@ -1,0 +1,1014 @@
+{
+  "id": "char.tao-qi",
+  "name": "桃祈",
+  "element": "havoc",
+  "weaponType": "broadblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 716
+        },
+        {
+          "level": 20,
+          "value": 2339
+        },
+        {
+          "level": 40,
+          "value": 4023
+        },
+        {
+          "level": 50,
+          "value": 5104
+        },
+        {
+          "level": 60,
+          "value": 6185
+        },
+        {
+          "level": 70,
+          "value": 7265
+        },
+        {
+          "level": 80,
+          "value": 8346
+        },
+        {
+          "level": 90,
+          "value": 8950
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 18
+        },
+        {
+          "level": 20,
+          "value": 60
+        },
+        {
+          "level": 40,
+          "value": 104
+        },
+        {
+          "level": 50,
+          "value": 132
+        },
+        {
+          "level": 60,
+          "value": 161
+        },
+        {
+          "level": 70,
+          "value": 185
+        },
+        {
+          "level": 80,
+          "value": 209
+        },
+        {
+          "level": 90,
+          "value": 225
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 128
+        },
+        {
+          "level": 20,
+          "value": 411
+        },
+        {
+          "level": 50,
+          "value": 893
+        },
+        {
+          "level": 60,
+          "value": 1082
+        },
+        {
+          "level": 70,
+          "value": 1270
+        },
+        {
+          "level": 80,
+          "value": 1458
+        },
+        {
+          "level": 90,
+          "value": 1564
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.tao-qi.basic",
+      "name": "重器藏锋",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:tao-qi"
+      ],
+      "scalesWith": "def",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4534
+              },
+              {
+                "level": 2,
+                "value": 0.4906
+              },
+              {
+                "level": 3,
+                "value": 0.5278
+              },
+              {
+                "level": 4,
+                "value": 0.5799
+              },
+              {
+                "level": 5,
+                "value": 0.617
+              },
+              {
+                "level": 6,
+                "value": 0.6598
+              },
+              {
+                "level": 7,
+                "value": 0.7193
+              },
+              {
+                "level": 8,
+                "value": 0.7788
+              },
+              {
+                "level": 9,
+                "value": 0.8383
+              },
+              {
+                "level": 10,
+                "value": 0.9015
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4267
+              },
+              {
+                "level": 2,
+                "value": 0.4617
+              },
+              {
+                "level": 3,
+                "value": 0.4967
+              },
+              {
+                "level": 4,
+                "value": 0.5457
+              },
+              {
+                "level": 5,
+                "value": 0.5807
+              },
+              {
+                "level": 6,
+                "value": 0.6209
+              },
+              {
+                "level": 7,
+                "value": 0.6769
+              },
+              {
+                "level": 8,
+                "value": 0.7329
+              },
+              {
+                "level": 9,
+                "value": 0.7889
+              },
+              {
+                "level": 10,
+                "value": 0.8484
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.56
+              },
+              {
+                "level": 2,
+                "value": 0.606
+              },
+              {
+                "level": 3,
+                "value": 0.6519
+              },
+              {
+                "level": 4,
+                "value": 0.7162
+              },
+              {
+                "level": 5,
+                "value": 0.7621
+              },
+              {
+                "level": 6,
+                "value": 0.8149
+              },
+              {
+                "level": 7,
+                "value": 0.8884
+              },
+              {
+                "level": 8,
+                "value": 0.9618
+              },
+              {
+                "level": 9,
+                "value": 1.0353
+              },
+              {
+                "level": 10,
+                "value": 1.1134
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.36
+              },
+              {
+                "level": 2,
+                "value": 1.4716
+              },
+              {
+                "level": 3,
+                "value": 1.5831
+              },
+              {
+                "level": 4,
+                "value": 1.7392
+              },
+              {
+                "level": 5,
+                "value": 1.8507
+              },
+              {
+                "level": 6,
+                "value": 1.979
+              },
+              {
+                "level": 7,
+                "value": 2.1574
+              },
+              {
+                "level": 8,
+                "value": 2.3358
+              },
+              {
+                "level": 9,
+                "value": 2.5143
+              },
+              {
+                "level": 10,
+                "value": 2.7039
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.1084
+              },
+              {
+                "level": 2,
+                "value": 1.1993
+              },
+              {
+                "level": 3,
+                "value": 1.2902
+              },
+              {
+                "level": 4,
+                "value": 1.4175
+              },
+              {
+                "level": 5,
+                "value": 1.5084
+              },
+              {
+                "level": 6,
+                "value": 1.6129
+              },
+              {
+                "level": 7,
+                "value": 1.7583
+              },
+              {
+                "level": 8,
+                "value": 1.9037
+              },
+              {
+                "level": 9,
+                "value": 2.0491
+              },
+              {
+                "level": 10,
+                "value": 2.2037
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.35
+              },
+              {
+                "level": 2,
+                "value": 0.35
+              },
+              {
+                "level": 3,
+                "value": 0.35
+              },
+              {
+                "level": 4,
+                "value": 0.35
+              },
+              {
+                "level": 5,
+                "value": 0.35
+              },
+              {
+                "level": 6,
+                "value": 0.35
+              },
+              {
+                "level": 7,
+                "value": 0.35
+              },
+              {
+                "level": 8,
+                "value": 0.35
+              },
+              {
+                "level": 9,
+                "value": 0.35
+              },
+              {
+                "level": 10,
+                "value": 0.35
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3959
+              },
+              {
+                "level": 2,
+                "value": 0.4284
+              },
+              {
+                "level": 3,
+                "value": 0.4608
+              },
+              {
+                "level": 4,
+                "value": 0.5063
+              },
+              {
+                "level": 5,
+                "value": 0.5387
+              },
+              {
+                "level": 6,
+                "value": 0.5761
+              },
+              {
+                "level": 7,
+                "value": 0.628
+              },
+              {
+                "level": 8,
+                "value": 0.6799
+              },
+              {
+                "level": 9,
+                "value": 0.7319
+              },
+              {
+                "level": 10,
+                "value": 0.787
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.62
+              },
+              {
+                "level": 2,
+                "value": 0.6709
+              },
+              {
+                "level": 3,
+                "value": 0.7217
+              },
+              {
+                "level": 4,
+                "value": 0.7929
+              },
+              {
+                "level": 5,
+                "value": 0.8437
+              },
+              {
+                "level": 6,
+                "value": 0.9022
+              },
+              {
+                "level": 7,
+                "value": 0.9836
+              },
+              {
+                "level": 8,
+                "value": 1.0649
+              },
+              {
+                "level": 9,
+                "value": 1.1462
+              },
+              {
+                "level": 10,
+                "value": 1.2327
+              }
+            ]
+          }
+        },
+        {
+          "label": "h9",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.25
+              },
+              {
+                "level": 2,
+                "value": 1.3525
+              },
+              {
+                "level": 3,
+                "value": 1.455
+              },
+              {
+                "level": 4,
+                "value": 1.5985
+              },
+              {
+                "level": 5,
+                "value": 1.701
+              },
+              {
+                "level": 6,
+                "value": 1.8189
+              },
+              {
+                "level": 7,
+                "value": 1.9829
+              },
+              {
+                "level": 8,
+                "value": 2.1469
+              },
+              {
+                "level": 9,
+                "value": 2.3109
+              },
+              {
+                "level": 10,
+                "value": 2.4852
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.tao-qi.skill",
+      "name": "固若金汤",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:tao-qi"
+      ],
+      "scalesWith": "def",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6786
+              },
+              {
+                "level": 2,
+                "value": 0.7343
+              },
+              {
+                "level": 3,
+                "value": 0.7899
+              },
+              {
+                "level": 4,
+                "value": 0.8678
+              },
+              {
+                "level": 5,
+                "value": 0.9235
+              },
+              {
+                "level": 6,
+                "value": 0.9875
+              },
+              {
+                "level": 7,
+                "value": 1.0765
+              },
+              {
+                "level": 8,
+                "value": 1.1655
+              },
+              {
+                "level": 9,
+                "value": 1.2546
+              },
+              {
+                "level": 10,
+                "value": 1.3492
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.tao-qi.liberation",
+      "name": "不动如山",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:tao-qi"
+      ],
+      "scalesWith": "def",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.262
+              },
+              {
+                "level": 2,
+                "value": 2.4475
+              },
+              {
+                "level": 3,
+                "value": 2.633
+              },
+              {
+                "level": 4,
+                "value": 2.8927
+              },
+              {
+                "level": 5,
+                "value": 3.0782
+              },
+              {
+                "level": 6,
+                "value": 3.2915
+              },
+              {
+                "level": 7,
+                "value": 3.5883
+              },
+              {
+                "level": 8,
+                "value": 3.885
+              },
+              {
+                "level": 9,
+                "value": 4.1818
+              },
+              {
+                "level": 10,
+                "value": 4.4971
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.tao-qi.intro",
+      "name": "携攻守阵",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:tao-qi"
+      ],
+      "scalesWith": "def",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.05
+              },
+              {
+                "level": 2,
+                "value": 1.1361
+              },
+              {
+                "level": 3,
+                "value": 1.2222
+              },
+              {
+                "level": 4,
+                "value": 1.3428
+              },
+              {
+                "level": 5,
+                "value": 1.4289
+              },
+              {
+                "level": 6,
+                "value": 1.5279
+              },
+              {
+                "level": 7,
+                "value": 1.6657
+              },
+              {
+                "level": 8,
+                "value": 1.8034
+              },
+              {
+                "level": 9,
+                "value": 1.9412
+              },
+              {
+                "level": 10,
+                "value": 2.0876
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.tao-qi.chain2.0-0",
+          "label": "共鸣链 2：自身暴击 +20%",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放不动如山的暴击提升20%，暴击伤害提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "char.tao-qi.chain2.0-1",
+          "label": "共鸣链 2：自身暴击伤害 +20%",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放不动如山的暴击提升20%，暴击伤害提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.tao-qi.chain4.0-0",
+          "label": "共鸣链 4：自身防御 +50%（成功触发重击后发制人时）",
+          "target": "stat.defPct",
+          "op": "add",
+          "value": 0.5,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：成功触发重击后发制人时，回复桃祈25%生命值，同时防御提升50%，持续5秒，每15秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.tao-qi.chain4.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1240051046261592064",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "id": "char.qiu-shui",
+  "name": "秋水",
+  "element": "aero",
+  "weaponType": "pistols",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 788
+        },
+        {
+          "level": 20,
+          "value": 2574
+        },
+        {
+          "level": 40,
+          "value": 4428
+        },
+        {
+          "level": 50,
+          "value": 5617
+        },
+        {
+          "level": 60,
+          "value": 6807
+        },
+        {
+          "level": 70,
+          "value": 7996
+        },
+        {
+          "level": 80,
+          "value": 9185
+        },
+        {
+          "level": 90,
+          "value": 9850
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 21
+        },
+        {
+          "level": 20,
+          "value": 70
+        },
+        {
+          "level": 40,
+          "value": 121
+        },
+        {
+          "level": 50,
+          "value": 154
+        },
+        {
+          "level": 60,
+          "value": 188
+        },
+        {
+          "level": 70,
+          "value": 216
+        },
+        {
+          "level": 80,
+          "value": 244
+        },
+        {
+          "level": 90,
+          "value": 262
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 88
+        },
+        {
+          "level": 20,
+          "value": 282
+        },
+        {
+          "level": 40,
+          "value": 484
+        },
+        {
+          "level": 50,
+          "value": 614
+        },
+        {
+          "level": 60,
+          "value": 743
+        },
+        {
+          "level": 70,
+          "value": 873
+        },
+        {
+          "level": 80,
+          "value": 1003
+        },
+        {
+          "level": 90,
+          "value": 1075
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.qiu-shui.basic",
+      "name": "真假参半",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:qiu-shui"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.16
+              },
+              {
+                "level": 2,
+                "value": 0.1732
+              },
+              {
+                "level": 3,
+                "value": 0.1863
+              },
+              {
+                "level": 4,
+                "value": 0.2047
+              },
+              {
+                "level": 5,
+                "value": 0.2178
+              },
+              {
+                "level": 6,
+                "value": 0.2329
+              },
+              {
+                "level": 7,
+                "value": 0.2539
+              },
+              {
+                "level": 8,
+                "value": 0.2748
+              },
+              {
+                "level": 9,
+                "value": 0.2958
+              },
+              {
+                "level": 10,
+                "value": 0.3181
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.2667
+              },
+              {
+                "level": 2,
+                "value": 0.2886
+              },
+              {
+                "level": 3,
+                "value": 0.3104
+              },
+              {
+                "level": 4,
+                "value": 0.3411
+              },
+              {
+                "level": 5,
+                "value": 0.3629
+              },
+              {
+                "level": 6,
+                "value": 0.3881
+              },
+              {
+                "level": 7,
+                "value": 0.4231
+              },
+              {
+                "level": 8,
+                "value": 0.458
+              },
+              {
+                "level": 9,
+                "value": 0.493
+              },
+              {
+                "level": 10,
+                "value": 0.5302
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.48
+              },
+              {
+                "level": 2,
+                "value": 0.5194
+              },
+              {
+                "level": 3,
+                "value": 0.5588
+              },
+              {
+                "level": 4,
+                "value": 0.614
+              },
+              {
+                "level": 5,
+                "value": 0.6532
+              },
+              {
+                "level": 6,
+                "value": 0.6986
+              },
+              {
+                "level": 7,
+                "value": 0.7616
+              },
+              {
+                "level": 8,
+                "value": 0.8244
+              },
+              {
+                "level": 9,
+                "value": 0.8874
+              },
+              {
+                "level": 10,
+                "value": 0.9544
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5068
+              },
+              {
+                "level": 2,
+                "value": 0.5484
+              },
+              {
+                "level": 3,
+                "value": 0.5898
+              },
+              {
+                "level": 4,
+                "value": 0.648
+              },
+              {
+                "level": 5,
+                "value": 0.6896
+              },
+              {
+                "level": 6,
+                "value": 0.7374
+              },
+              {
+                "level": 7,
+                "value": 0.8038
+              },
+              {
+                "level": 8,
+                "value": 0.8702
+              },
+              {
+                "level": 9,
+                "value": 0.9368
+              },
+              {
+                "level": 10,
+                "value": 1.0074
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.904
+              },
+              {
+                "level": 2,
+                "value": 0.9782
+              },
+              {
+                "level": 3,
+                "value": 1.0523
+              },
+              {
+                "level": 4,
+                "value": 1.1561
+              },
+              {
+                "level": 5,
+                "value": 1.2302
+              },
+              {
+                "level": 6,
+                "value": 1.3155
+              },
+              {
+                "level": 7,
+                "value": 1.4341
+              },
+              {
+                "level": 8,
+                "value": 1.5527
+              },
+              {
+                "level": 9,
+                "value": 1.6713
+              },
+              {
+                "level": 10,
+                "value": 1.7973
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.18
+              },
+              {
+                "level": 2,
+                "value": 0.1948
+              },
+              {
+                "level": 3,
+                "value": 0.2096
+              },
+              {
+                "level": 4,
+                "value": 0.2302
+              },
+              {
+                "level": 5,
+                "value": 0.245
+              },
+              {
+                "level": 6,
+                "value": 0.262
+              },
+              {
+                "level": 7,
+                "value": 0.2856
+              },
+              {
+                "level": 8,
+                "value": 0.3092
+              },
+              {
+                "level": 9,
+                "value": 0.3328
+              },
+              {
+                "level": 10,
+                "value": 0.3579
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.405
+              },
+              {
+                "level": 2,
+                "value": 0.4383
+              },
+              {
+                "level": 3,
+                "value": 0.4715
+              },
+              {
+                "level": 4,
+                "value": 0.518
+              },
+              {
+                "level": 5,
+                "value": 0.5512
+              },
+              {
+                "level": 6,
+                "value": 0.5894
+              },
+              {
+                "level": 7,
+                "value": 0.6425
+              },
+              {
+                "level": 8,
+                "value": 0.6956
+              },
+              {
+                "level": 9,
+                "value": 0.7488
+              },
+              {
+                "level": 10,
+                "value": 0.8052
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.077
+              },
+              {
+                "level": 2,
+                "value": 1.1654
+              },
+              {
+                "level": 3,
+                "value": 1.2537
+              },
+              {
+                "level": 4,
+                "value": 1.3773
+              },
+              {
+                "level": 5,
+                "value": 1.4656
+              },
+              {
+                "level": 6,
+                "value": 1.5672
+              },
+              {
+                "level": 7,
+                "value": 1.7085
+              },
+              {
+                "level": 8,
+                "value": 1.8498
+              },
+              {
+                "level": 9,
+                "value": 1.9911
+              },
+              {
+                "level": 10,
+                "value": 2.1412
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.qiu-shui.skill",
+      "name": "移位戏法",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:qiu-shui"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3
+              },
+              {
+                "level": 2,
+                "value": 0.3246
+              },
+              {
+                "level": 3,
+                "value": 0.3492
+              },
+              {
+                "level": 4,
+                "value": 0.3837
+              },
+              {
+                "level": 5,
+                "value": 0.4083
+              },
+              {
+                "level": 6,
+                "value": 0.4366
+              },
+              {
+                "level": 7,
+                "value": 0.4759
+              },
+              {
+                "level": 8,
+                "value": 0.5153
+              },
+              {
+                "level": 9,
+                "value": 0.5547
+              },
+              {
+                "level": 10,
+                "value": 0.5965
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.qiu-shui.liberation",
+      "name": "雾里观花",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:qiu-shui"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2
+              },
+              {
+                "level": 2,
+                "value": 2.164
+              },
+              {
+                "level": 3,
+                "value": 2.328
+              },
+              {
+                "level": 4,
+                "value": 2.5576
+              },
+              {
+                "level": 5,
+                "value": 2.7216
+              },
+              {
+                "level": 6,
+                "value": 2.9102
+              },
+              {
+                "level": 7,
+                "value": 3.1726
+              },
+              {
+                "level": 8,
+                "value": 3.435
+              },
+              {
+                "level": 9,
+                "value": 3.6974
+              },
+              {
+                "level": 10,
+                "value": 3.9762
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.qiu-shui.intro",
+      "name": "虚晃一枪",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:qiu-shui"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.5201
+              },
+              {
+                "level": 2,
+                "value": 1.6449
+              },
+              {
+                "level": 3,
+                "value": 1.7694
+              },
+              {
+                "level": 4,
+                "value": 1.944
+              },
+              {
+                "level": 5,
+                "value": 2.0685
+              },
+              {
+                "level": 6,
+                "value": 2.2119
+              },
+              {
+                "level": 7,
+                "value": 2.4114
+              },
+              {
+                "level": 8,
+                "value": 2.6106
+              },
+              {
+                "level": 9,
+                "value": 2.8101
+              },
+              {
+                "level": 10,
+                "value": 3.0222
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.qiu-shui.chain2.0-0",
+          "label": "共鸣链 2：自身攻击 +15%（秋水攻击被分身嘲讽的目标时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【雾化分身】继承的生命值提升100%，秋水攻击被分身嘲讽的目标时，攻击提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.qiu-shui.chain2.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [
+        {
+          "id": "char.qiu-shui.chain5.0-0",
+          "label": "共鸣链 5：自身气动伤害 +25%（处于共鸣回路·迷雾潜行时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：处于共鸣回路·迷雾潜行时，秋水的气动伤害加成提升25%，效果持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.qiu-shui.chain5.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.qiu-shui.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1233210783276019712",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

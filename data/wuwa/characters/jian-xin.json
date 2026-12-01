@@ -1,0 +1,1070 @@
+{
+  "id": "char.jian-xin",
+  "name": "鉴心",
+  "element": "aero",
+  "weaponType": "gauntlets",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 1129
+        },
+        {
+          "level": 20,
+          "value": 3689
+        },
+        {
+          "level": 40,
+          "value": 6344
+        },
+        {
+          "level": 50,
+          "value": 8048
+        },
+        {
+          "level": 60,
+          "value": 9752
+        },
+        {
+          "level": 70,
+          "value": 11456
+        },
+        {
+          "level": 80,
+          "value": 13161
+        },
+        {
+          "level": 90,
+          "value": 14112
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 27
+        },
+        {
+          "level": 20,
+          "value": 90
+        },
+        {
+          "level": 40,
+          "value": 156
+        },
+        {
+          "level": 50,
+          "value": 199
+        },
+        {
+          "level": 60,
+          "value": 242
+        },
+        {
+          "level": 70,
+          "value": 278
+        },
+        {
+          "level": 80,
+          "value": 314
+        },
+        {
+          "level": 90,
+          "value": 337
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 92
+        },
+        {
+          "level": 20,
+          "value": 295
+        },
+        {
+          "level": 40,
+          "value": 512
+        },
+        {
+          "level": 50,
+          "value": 642
+        },
+        {
+          "level": 60,
+          "value": 777
+        },
+        {
+          "level": 70,
+          "value": 913
+        },
+        {
+          "level": 80,
+          "value": 1048
+        },
+        {
+          "level": 90,
+          "value": 1124
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.jian-xin.basic",
+      "name": "风仪拳术",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:jian-xin"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3494
+              },
+              {
+                "level": 2,
+                "value": 0.378
+              },
+              {
+                "level": 3,
+                "value": 0.4067
+              },
+              {
+                "level": 4,
+                "value": 0.4468
+              },
+              {
+                "level": 5,
+                "value": 0.4754
+              },
+              {
+                "level": 6,
+                "value": 0.5084
+              },
+              {
+                "level": 7,
+                "value": 0.5542
+              },
+              {
+                "level": 8,
+                "value": 0.6001
+              },
+              {
+                "level": 9,
+                "value": 0.6459
+              },
+              {
+                "level": 10,
+                "value": 0.6946
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6699
+              },
+              {
+                "level": 2,
+                "value": 0.7249
+              },
+              {
+                "level": 3,
+                "value": 0.7798
+              },
+              {
+                "level": 4,
+                "value": 0.8568
+              },
+              {
+                "level": 5,
+                "value": 0.9115
+              },
+              {
+                "level": 6,
+                "value": 0.9748
+              },
+              {
+                "level": 7,
+                "value": 1.0628
+              },
+              {
+                "level": 8,
+                "value": 1.1505
+              },
+              {
+                "level": 9,
+                "value": 1.2384
+              },
+              {
+                "level": 10,
+                "value": 1.3318
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.84
+              },
+              {
+                "level": 2,
+                "value": 0.9088
+              },
+              {
+                "level": 3,
+                "value": 0.9776
+              },
+              {
+                "level": 4,
+                "value": 1.074
+              },
+              {
+                "level": 5,
+                "value": 1.1428
+              },
+              {
+                "level": 6,
+                "value": 1.222
+              },
+              {
+                "level": 7,
+                "value": 1.3324
+              },
+              {
+                "level": 8,
+                "value": 1.4424
+              },
+              {
+                "level": 9,
+                "value": 1.5528
+              },
+              {
+                "level": 10,
+                "value": 1.67
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5704
+              },
+              {
+                "level": 2,
+                "value": 0.6172
+              },
+              {
+                "level": 3,
+                "value": 0.6639
+              },
+              {
+                "level": 4,
+                "value": 0.7294
+              },
+              {
+                "level": 5,
+                "value": 0.7762
+              },
+              {
+                "level": 6,
+                "value": 0.83
+              },
+              {
+                "level": 7,
+                "value": 0.9048
+              },
+              {
+                "level": 8,
+                "value": 0.9796
+              },
+              {
+                "level": 9,
+                "value": 1.0545
+              },
+              {
+                "level": 10,
+                "value": 1.134
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6341
+              },
+              {
+                "level": 2,
+                "value": 0.6861
+              },
+              {
+                "level": 3,
+                "value": 0.7381
+              },
+              {
+                "level": 4,
+                "value": 0.8109
+              },
+              {
+                "level": 5,
+                "value": 0.8629
+              },
+              {
+                "level": 6,
+                "value": 0.9227
+              },
+              {
+                "level": 7,
+                "value": 1.0059
+              },
+              {
+                "level": 8,
+                "value": 1.0891
+              },
+              {
+                "level": 9,
+                "value": 1.1723
+              },
+              {
+                "level": 10,
+                "value": 1.2607
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.62
+              },
+              {
+                "level": 2,
+                "value": 0.6709
+              },
+              {
+                "level": 3,
+                "value": 0.7217
+              },
+              {
+                "level": 4,
+                "value": 0.7929
+              },
+              {
+                "level": 5,
+                "value": 0.8437
+              },
+              {
+                "level": 6,
+                "value": 0.9022
+              },
+              {
+                "level": 7,
+                "value": 0.9836
+              },
+              {
+                "level": 8,
+                "value": 1.0649
+              },
+              {
+                "level": 9,
+                "value": 1.1462
+              },
+              {
+                "level": 10,
+                "value": 1.2327
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.2322
+              },
+              {
+                "level": 2,
+                "value": 1.3331
+              },
+              {
+                "level": 3,
+                "value": 1.4343
+              },
+              {
+                "level": 4,
+                "value": 1.5756
+              },
+              {
+                "level": 5,
+                "value": 1.6767
+              },
+              {
+                "level": 6,
+                "value": 1.7928
+              },
+              {
+                "level": 7,
+                "value": 1.9545
+              },
+              {
+                "level": 8,
+                "value": 2.1161
+              },
+              {
+                "level": 9,
+                "value": 2.2776
+              },
+              {
+                "level": 10,
+                "value": 2.4495
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.skill",
+      "name": "静气循行",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:jian-xin"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.683
+              },
+              {
+                "level": 2,
+                "value": 1.8211
+              },
+              {
+                "level": 3,
+                "value": 1.9591
+              },
+              {
+                "level": 4,
+                "value": 2.1523
+              },
+              {
+                "level": 5,
+                "value": 2.2903
+              },
+              {
+                "level": 6,
+                "value": 2.449
+              },
+              {
+                "level": 7,
+                "value": 2.6698
+              },
+              {
+                "level": 8,
+                "value": 2.8906
+              },
+              {
+                "level": 9,
+                "value": 3.1114
+              },
+              {
+                "level": 10,
+                "value": 3.346
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.3014
+              },
+              {
+                "level": 2,
+                "value": 1.4081
+              },
+              {
+                "level": 3,
+                "value": 1.5148
+              },
+              {
+                "level": 4,
+                "value": 1.6642
+              },
+              {
+                "level": 5,
+                "value": 1.7709
+              },
+              {
+                "level": 6,
+                "value": 1.8936
+              },
+              {
+                "level": 7,
+                "value": 2.0644
+              },
+              {
+                "level": 8,
+                "value": 2.2351
+              },
+              {
+                "level": 9,
+                "value": 2.4059
+              },
+              {
+                "level": 10,
+                "value": 2.5873
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.liberation",
+      "name": "涤净力场",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:jian-xin"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.15
+              },
+              {
+                "level": 2,
+                "value": 0.1623
+              },
+              {
+                "level": 3,
+                "value": 0.1746
+              },
+              {
+                "level": 4,
+                "value": 0.1919
+              },
+              {
+                "level": 5,
+                "value": 0.2042
+              },
+              {
+                "level": 6,
+                "value": 0.2183
+              },
+              {
+                "level": 7,
+                "value": 0.238
+              },
+              {
+                "level": 8,
+                "value": 0.2577
+              },
+              {
+                "level": 9,
+                "value": 0.2774
+              },
+              {
+                "level": 10,
+                "value": 0.2983
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3.2
+              },
+              {
+                "level": 2,
+                "value": 3.4624
+              },
+              {
+                "level": 3,
+                "value": 3.7248
+              },
+              {
+                "level": 4,
+                "value": 4.0922
+              },
+              {
+                "level": 5,
+                "value": 4.3546
+              },
+              {
+                "level": 6,
+                "value": 4.6564
+              },
+              {
+                "level": 7,
+                "value": 5.0762
+              },
+              {
+                "level": 8,
+                "value": 5.496
+              },
+              {
+                "level": 9,
+                "value": 5.9159
+              },
+              {
+                "level": 10,
+                "value": 6.362
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.intro",
+      "name": "掌息之要",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:jian-xin"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.85
+              },
+              {
+                "level": 2,
+                "value": 0.9199
+              },
+              {
+                "level": 3,
+                "value": 0.9895
+              },
+              {
+                "level": 4,
+                "value": 1.087
+              },
+              {
+                "level": 5,
+                "value": 1.1569
+              },
+              {
+                "level": 6,
+                "value": 1.237
+              },
+              {
+                "level": 7,
+                "value": 1.3485
+              },
+              {
+                "level": 8,
+                "value": 1.46
+              },
+              {
+                "level": 9,
+                "value": 1.5715
+              },
+              {
+                "level": 10,
+                "value": 1.69
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.jian-xin.chain4.0-0",
+          "label": "共鸣链 4：自身共鸣解放伤害 +80%（施放重击·混元气旋时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.8,
+          "appliesTo": {
+            "any": [
+              "liberation"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放重击·混元气旋时，鉴心共鸣解放伤害提升80%，持续14秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.jian-xin.chain4.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.jian-xin.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.passive1",
+      "label": "突破加成：暴击 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.jian-xin.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1242295527595823104",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

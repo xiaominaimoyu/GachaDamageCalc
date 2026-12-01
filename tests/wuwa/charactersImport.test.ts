@@ -12,10 +12,10 @@ async function load() {
   return data;
 }
 
-describe('wiki character layer (batches 1-2)', () => {
-  it('keeps the three in-game baseline characters and adds sixteen wiki characters', async () => {
+describe('wiki character layer (batches 1-3)', () => {
+  it('keeps the three in-game baseline characters and adds twenty-eight wiki characters', async () => {
     const d = await load();
-    expect(Object.keys(d.characters)).toHaveLength(19);
+    expect(Object.keys(d.characters)).toHaveLength(31);
     for (const id of BASELINE) {
       expect(d.characters[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }
@@ -33,13 +33,35 @@ describe('wiki character layer (batches 1-2)', () => {
     }
   });
 
-  it('records the eight published breakpoints for every base stat, no invented levels', async () => {
+  it('records only published breakpoints (some wiki cells are empty); span covers 1-90', async () => {
     const d = await load();
     for (const c of Object.values(d.characters)) {
       if (BASELINE.includes(c.id)) continue;
       for (const key of ['hp', 'atk', 'def'] as const) {
-        expect(c.baseStats[key].points.map((p) => p.level), `${c.id}.${key}`).toEqual(BREAKPOINTS);
+        const levels = c.baseStats[key].points.map((p) => p.level);
+        expect(levels.length, `${c.id}.${key}`).toBeGreaterThanOrEqual(2);
+        expect(levels[0], `${c.id}.${key}`).toBe(1);
+        expect(levels.at(-1), `${c.id}.${key}`).toBe(90);
+        for (const l of levels) expect(BREAKPOINTS, `${c.id}.${key}@${l}`).toContain(l);
+        expect([...levels].sort((a, b) => a - b), `${c.id}.${key}`).toEqual(levels);
       }
+    }
+  });
+
+  it('scaling basis follows the motion-cell suffix, not HP-cost wording', async () => {
+    const d = await load();
+    const expectBasis: Record<string, string> = {
+      'char.yuan-wu': 'def',
+      'char.tao-qi': 'def',
+      'char.ka-ti-xi-ya': 'hp',
+      'char.bai-zhi': 'hp',
+      'char.dan-jin': 'atk',
+      'char.chang-li': 'atk',
+    };
+    for (const [id, basis] of Object.entries(expectBasis)) {
+      const c = d.characters[id];
+      expect(c, id).toBeDefined();
+      for (const s of c!.skills) expect(s.scalesWith, `${id}.${s.id}`).toBe(basis);
     }
   });
 

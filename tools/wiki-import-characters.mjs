@@ -31,6 +31,18 @@ const BATCH = {
   折枝: 'zhe-zhi',
   弗洛洛: 'fu-luo-luo',
   露帕: 'lu-pa',
+  丹瑾: 'dan-jin',
+  卡提希娅: 'ka-ti-xi-ya',
+  渊武: 'yuan-wu',
+  桃祈: 'tao-qi',
+  白芷: 'bai-zhi',
+  秋水: 'qiu-shui',
+  秧秧: 'yang-yang',
+  散华: 'san-hua',
+  莫特斐: 'mo-te-fei',
+  鉴心: 'jian-xin',
+  维里奈: 'wei-li-nai',
+  凌阳: 'ling-yang',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
@@ -84,12 +96,15 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
   for (const tab of statsComp.tabs ?? []) {
     const level = Number(tab.title);
     if (!Number.isInteger(level)) continue;
+    const rows = rowsOf(tab.content);
+    // Ascended tabs carry 突破前 / 突破后 columns; the post-ascension value is the base.
+    const post = (rows[0] ?? []).indexOf('突破后');
+    const valueIdx = post >= 0 ? post : 1;
     const want = { 基础生命: 'hp', 基础攻击: 'atk', 基础防御: 'def' };
-    for (const cells of rowsOf(tab.content)) {
+    for (const cells of rows) {
       const key = want[cells[0]];
-      if (key && cells[1] !== undefined && /^[\d.]+$/.test(cells[1])) {
-        baseStats[key].points.push({ level, value: Number(cells[1]) });
-      }
+      const raw = (cells[valueIdx] ?? '').replace(/,/g, '');
+      if (key && /^[\d.]+$/.test(raw)) baseStats[key].points.push({ level, value: Number(raw) });
     }
   }
   for (const k of ['hp', 'atk', 'def']) baseStats[k].points.sort((a, b) => a.level - b.level);
@@ -98,12 +113,13 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
     continue;
   }
 
-  // Ascension bonuses shown as "0%（12%）" / "5%（13%）" in the level-90 tab.
+  // Ascension bonuses shown as "0%（12%）" / "5%（13%）"; locate by label, not column stride.
   const passives = [];
   const top = (statsComp.tabs ?? []).find((t) => t.title === '90') ?? (statsComp.tabs ?? []).at(-1);
   if (top) {
     for (const cells of rowsOf(top.content)) {
-      for (let i = 0; i + 1 < cells.length; i += 2) {
+      for (let i = 0; i + 1 < cells.length; i++) {
+        if (cells[i] !== '攻击提升' && cells[i] !== '暴击率') continue;
         const m = /^([\d.]+)%（([\d.]+)%）$/.exec(cells[i + 1]);
         if (!m) continue;
         const gain = (Number(m[2]) - Number(m[1])) / 100;
@@ -115,9 +131,11 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
   }
 
   // Skills: one record per damage tab, hits = table rows, MV summed per level.
-  // Scaling basis: HP / DEF scalers state it in the damage text; otherwise ATK.
-  const dmgText = (skillsComp.tabs ?? []).filter((t) => SKILL_TABS[t.title]).map((t) => strip(t.content)).join(' ');
-  const scalesWith = /生命上限|生命值上限/.test(dmgText) ? 'hp' : /防御上限|防御力上限/.test(dmgText) ? 'def' : 'atk';
+  // Scaling basis comes only from the motion-cell suffix (防御 / 生命); description
+  // wording is unreliable because HP costs also mention 生命上限.
+  const dmgTabs = (skillsComp.tabs ?? []).filter((t) => SKILL_TABS[t.title]);
+  const rawSkill = dmgTabs.map((t) => t.content).join(' ');
+  const scalesWith = /%\s*防御/.test(rawSkill) ? 'def' : /%\s*生命/.test(rawSkill) ? 'hp' : 'atk';
   const skills = [];
   const skillNames = {};
   for (const tab of skillsComp.tabs ?? []) {
