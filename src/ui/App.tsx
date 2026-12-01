@@ -1,74 +1,632 @@
-import { useEffect, useMemo, useState } from 'react';
+// Application shell: data loading, the document (one CalcInput with undo history),
+// view state, persistence, import/export and the toast layer.
+
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { evaluate } from '../engine';
-import type { CalcResult, GamePlugin } from '../engine';
+import type { CalcMode, GamePlugin } from '../engine';
 import { findPlugin, gamePlugins } from '../games/registry';
-import type { GameData } from '../schema/types';
+import { exportBuild, importBuild, isWithinSizeLimit } from '../schema/safeImport';
+import type { CalcInput, GameData, Modifier, PartyMember, RotationStep } from '../schema/types';
+import { BuildPanel } from './BuildPanel';
+import { CalibrationPanel, SEED_RECORDS } from './CalibrationPanel';
+import type { CalibRecord } from './CalibrationPanel';
+import { ControlDeck } from './ControlDeck';
+import type { SavedView } from './ControlDeck';
+import { DataLedger, PLACEHOLDER_NOTICE } from './DataLedger';
+import { ResultStage } from './ResultStage';
+import { RotationEditor } from './RotationEditor';
+import type { RotationActions } from './RotationEditor';
+import { BrandMark, TopBar } from './TopBar';
+import { Icon, Notice } from './controls';
+import { ZoneDrawer } from './ZoneDrawer';
+import { downloadText, readStore, removeStore, writeStore } from './lib';
+import {
+  docReducer,
+  duplicateSteps,
+  insertStep,
+  moveStep,
+  promoteTeammate,
+  removeSteps,
+  setManyToggles,
+  setPolicy,
+  setStack,
+  toggleOnStep,
+  withEnemy,
+  withEnemyRes,
+  withMember,
+  withStep,
+  withStepAction,
+} from './state';
+import type { DocState } from './state';
 
-// The UI knows no game names, elements or skill types: everything comes from the plugin and data.
-
-export const PLACEHOLDER_NOTICE = '示例数据，非游戏数值';
+export { PLACEHOLDER_NOTICE };
 export const ESTIMATE_NOTICE = '估算，未经实测对照';
 
-function hasPlaceholder(data: GameData): boolean {
-  const all = [...Object.values(data.characters), ...Object.values(data.weapons), ...Object.values(data.echoSets)];
-  return all.some((r) => r.provenance.placeholder === true);
+const SECTION_IDS = ['result', 'build', 'rotation', 'deck', 'calibration', 'ledger'];
+
+interface Toast {
+  id: number;
+  message: string;
+  tone: 'info' | 'ok' | 'bad';
+  action?: { label: string; run: () => void };
 }
 
-function fmt(n: number): string {
-  return n.toLocaleString('zh-CN', { maximumFractionDigits: 4 });
-}
-
-function CharacterTable({ plugin, data }: { plugin: GamePlugin; data: GameData }) {
-  const label = (tag: string) => plugin.tagLabels[tag] ?? tag;
+function Sky() {
   return (
-    <table aria-label="角色列表">
-      <thead>
-        <tr><th>角色</th><th>属性</th><th>武器类型</th><th>数据状态</th></tr>
-      </thead>
-      <tbody>
-        {Object.values(data.characters).map((c) => (
-          <tr key={c.id}>
-            <td>{c.name}</td>
-            <td>{label(c.element)}</td>
-            <td>{label(c.weaponType)}</td>
-            <td>{c.provenance.placeholder ? <span className="badge">{PLACEHOLDER_NOTICE}</span> : c.provenance.status}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="sky" aria-hidden="true">
+      <span className="sky-aurora" />
+      <span className="sky-aurora-2" />
+      <span className="sky-grid" />
+      <span className="sky-grain" />
+      <span className="sky-vignette" />
+    </div>
   );
 }
 
-function ResultView({ result }: { result: CalcResult }) {
-  if (!result.ok) {
-    return <ul className="warn">{result.issues.map((i) => <li key={i.code + i.message}>{i.message}</li>)}</ul>;
-  }
+function isCalibArray(value: unknown): value is CalibRecord[] {
   return (
-    <>
-      <table aria-label="乘区明细">
-        <thead>
-          <tr><th>步骤</th><th>次数</th>{result.steps[0]?.zones.map((z) => <th key={z.key}>{z.label}</th>)}<th>期望伤害</th></tr>
-        </thead>
-        <tbody>
-          {result.steps.map((s) => (
-            <tr key={s.stepIndex}>
-              <td>{s.stepIndex + 1}</td>
-              <td className="num">{s.count}</td>
-              {s.zones.map((z) => <td className="num" key={z.key}>{fmt(z.value)}</td>)}
-              <td className="num">{fmt(s.expected)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p>
-        整轮总计：未暴击 {fmt(result.totalNoCrit)} / 暴击 {fmt(result.totalCrit)} / 期望 {fmt(result.totalExpected)}
-      </p>
-      {result.warnings.length > 0 && (
-        <ul className="warn" aria-label="警告">
-          {result.warnings.map((w) => <li key={w}>{w}</li>)}
-        </ul>
+    Array.isArray(value) &&
+    value.every(
+      (r) =>
+        r !== null &&
+        typeof r === 'object' &&
+        typeof (r as CalibRecord).id === 'string' &&
+        typeof (r as CalibRecord).label === 'string' &&
+        typeof (r as CalibRecord).stepIndex === 'number' &&
+        typeof (r as CalibRecord).note === 'string' &&
+        ((r as CalibRecord).observed === null || typeof (r as CalibRecord).observed === 'number'),
+    )
+  );
+}
+
+function restoreInput(plugin: GamePlugin, data: GameData): CalcInput {
+  const stored = readStore<{ gameId: string; file: string }>('doc');
+  if (stored && stored.gameId === plugin.id && typeof stored.file === 'string') {
+    const parsed = importBuild(stored.file);
+    if (parsed.ok && parsed.value.input.dataVersion === data.manifest.dataVersion) return parsed.value.input;
+  }
+  return plugin.sampleInput?.(data) ?? fallbackInput(data);
+}
+
+function fallbackInput(data: GameData): CalcInput {
+  const first = Object.values(data.characters)[0];
+  const weapon = Object.values(data.weapons)[0];
+  const member: PartyMember = {
+    characterId: first?.id ?? '',
+    level: 90,
+    chain: 0,
+    weaponId: weapon?.id ?? '',
+    weaponLevel: 90,
+    refine: 1,
+    echoes: [],
+  };
+  const skill = first?.skills[0];
+  const step: RotationStep = {
+    action: { id: 'step-1', skillId: skill?.id ?? '', hitLabel: skill?.hits[0]?.label, skillLevel: 10 },
+    count: 1,
+    toggles: [],
+  };
+  return {
+    gameId: data.manifest.gameId,
+    dataVersion: data.manifest.dataVersion,
+    main: member,
+    teammates: [],
+    enemy: { level: 90, res: {} },
+    rotation: { name: '新轮次', steps: [step] },
+    customModifiers: [],
+  };
+}
+
+function Workspace({
+  plugin,
+  data,
+  gameId,
+  onGame,
+}: {
+  plugin: GamePlugin;
+  data: GameData;
+  gameId: string;
+  onGame: (id: string) => void;
+}) {
+  const [doc, dispatch] = useReducer(
+    docReducer,
+    undefined,
+    (): DocState => ({ past: [], present: restoreInput(plugin, data), future: [], lastTag: null }),
+  );
+  const input = doc.present;
+
+  const [mode, setMode] = useState<CalcMode>('crit');
+  const [focus, setFocus] = useState(0);
+  const [matchNameType, setMatchNameType] = useState(false);
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [openZone, setOpenZone] = useState<string | null>(null);
+  const [views, setViews] = useState<SavedView[]>(() => {
+    const stored = readStore<{ id: string; name: string; file: string }[]>('views');
+    if (!Array.isArray(stored)) return [];
+    const out: SavedView[] = [];
+    for (const v of stored) {
+      const parsed = typeof v?.file === 'string' ? importBuild(v.file) : undefined;
+      if (parsed?.ok) out.push({ id: v.id, name: v.name, input: parsed.value.input });
+    }
+    return out;
+  });
+  const [records, setRecords] = useState<CalibRecord[]>(() => {
+    const stored = readStore<unknown>('calib');
+    return isCalibArray(stored) ? stored : SEED_RECORDS;
+  });
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [active, setActive] = useState('result');
+  const fileRef = useRef<HTMLInputElement>(null);
+  const toastId = useRef(0);
+
+  const result = useMemo(
+    () => evaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
+    [plugin, data, input, matchNameType, mode],
+  );
+
+  const modifiers = useMemo(() => {
+    const map = new Map<string, Modifier>();
+    const all = [...plugin.collectModifiers(input, data), ...input.customModifiers, ...(input.enemy.extra ?? [])];
+    for (const m of all) if (!map.has(m.id)) map.set(m.id, m);
+    return map;
+  }, [plugin, data, input]);
+
+  const pushToast = useCallback((message: string, tone: Toast['tone'] = 'info', action?: Toast['action']) => {
+    const id = ++toastId.current;
+    setToasts((t) => [...t.slice(-2), { id, message, tone, action }]);
+    window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 6500);
+  }, []);
+
+  const edit = useCallback((tag: string, produce: (i: CalcInput) => CalcInput) => {
+    dispatch({ type: 'edit', tag, produce });
+  }, []);
+
+  const undo = useCallback(() => dispatch({ type: 'undo' }), []);
+  const redo = useCallback(() => dispatch({ type: 'redo' }), []);
+
+  /* persistence */
+  useEffect(() => {
+    const t = window.setTimeout(() => writeStore('doc', { gameId, file: exportBuild(input) }), 350);
+    return () => window.clearTimeout(t);
+  }, [input, gameId]);
+
+  useEffect(() => {
+    writeStore('views', views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })));
+  }, [views]);
+
+  useEffect(() => {
+    writeStore('calib', records);
+  }, [records]);
+
+  /* keyboard shortcuts */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = target !== null && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if (typing) return;
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [undo, redo]);
+
+  /* scroll spy for the fixed navigation */
+  useEffect(() => {
+    const nodes = SECTION_IDS.map((id) => document.getElementById(id)).filter((n): n is HTMLElement => n !== null);
+    if (nodes.length === 0 || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const first = visible[0];
+        if (first) setActive(first.target.id);
+      },
+      { rootMargin: '-80px 0px -55% 0px', threshold: [0.05, 0.25, 0.5] },
+    );
+    for (const n of nodes) observer.observe(n);
+    return () => observer.disconnect();
+  }, []);
+
+  /* focus and selection are derived, never clamped in an effect */
+  const stepCount = input.rotation.steps.length;
+  const safeFocus = Math.min(focus, Math.max(stepCount - 1, 0));
+  const effectiveSelected = useMemo(
+    () => new Set([...selected].filter((i) => i < stepCount)),
+    [selected, stepCount],
+  );
+
+  const actions: RotationActions = {
+    focus: setFocus,
+    select: (index, on) =>
+      setSelected((s) => {
+        const next = new Set(s);
+        if (on) next.add(index);
+        else next.delete(index);
+        return next;
+      }),
+    selectAll: (indices) => setSelected(new Set(indices)),
+    clearSelection: () => setSelected(new Set()),
+    add: () => {
+      const template = input.rotation.steps[safeFocus];
+      const character = data.characters[input.main.characterId];
+      const skill = character?.skills[0];
+      const step: RotationStep = {
+        action: {
+          id: `step-${Date.now()}`,
+          skillId: template?.action.skillId ?? skill?.id ?? '',
+          hitLabel: template?.action.hitLabel ?? skill?.hits[0]?.label,
+          skillLevel: template?.action.skillLevel ?? 10,
+        },
+        count: 1,
+        toggles: [...(template?.toggles ?? [])],
+      };
+      edit('step.add', (i) => insertStep(i, safeFocus + 1, step));
+      setFocus(safeFocus + 1);
+      pushToast('已新增步骤，增益沿用当前步。', 'ok');
+    },
+    duplicate: (indices) => {
+      edit('step.duplicate', (i) => duplicateSteps(i, indices));
+      pushToast(`已复制 ${indices.length} 个步骤。`, 'ok');
+    },
+    remove: (indices) => {
+      if (indices.length === 0) return;
+      edit('step.remove', (i) => removeSteps(i, indices));
+      setSelected(new Set());
+      setOpenZone(null);
+      pushToast(`已删除 ${indices.length} 个步骤。`, 'bad', { label: '撤销', run: undo });
+    },
+    move: (from, to) => {
+      edit('step.move', (i) => moveStep(i, from, to));
+      setFocus(to);
+    },
+    patchStep: (index, patch, tag) => edit(tag, (i) => withStep(i, index, patch)),
+    patchAction: (index, patch, tag) => edit(tag, (i) => withStepAction(i, index, patch)),
+  };
+
+  const onMember = (which: 'main' | number, patch: Partial<PartyMember>, tag: string) =>
+    edit(tag, (i) => withMember(i, which, patch));
+
+  const loadPreset = (id: string) => {
+    const preset = plugin.presets?.(data).find((p) => p.id === id);
+    if (!preset) return;
+    edit('preset.load', () => preset.input);
+    setFocus(0);
+    setSelected(new Set());
+    setOpenZone(null);
+    pushToast(`已载入视图「${preset.label}」。`, 'ok', { label: '撤销', run: undo });
+  };
+
+  const loadView = (id: string) => {
+    const view = views.find((v) => v.id === id);
+    if (!view) return;
+    edit('view.load', () => view.input);
+    setFocus(0);
+    setSelected(new Set());
+    pushToast(`已载入「${view.name}」。`, 'ok', { label: '撤销', run: undo });
+  };
+
+  const saveView = () => {
+    const name = `视图 ${views.length + 1} · ${input.rotation.steps.length} 步`;
+    const view: SavedView = { id: `v-${Date.now()}`, name, input };
+    setViews((v) => [...v, view]);
+    pushToast(`已保存「${name}」，只存在本机浏览器。`, 'ok');
+  };
+
+  const deleteView = (id: string) => {
+    const view = views.find((v) => v.id === id);
+    if (!view) return;
+    setViews((v) => v.filter((x) => x.id !== id));
+    pushToast(`已删除视图「${view.name}」。`, 'bad', {
+      label: '撤销',
+      run: () => setViews((v) => [...v, view]),
+    });
+  };
+
+  const resetAll = () => {
+    edit('reset', () => plugin.sampleInput?.(data) ?? fallbackInput(data));
+    setSelected(new Set());
+    setOpenZone(null);
+    setFocus(0);
+    pushToast('已重置为示例构筑。', 'bad', { label: '撤销', run: undo });
+  };
+
+  const randomize = () => {
+    edit('randomize', (i) => {
+      const stacks = plugin.collectModifiers(i, data).filter((m) => m.stacks);
+      let next = i;
+      for (const m of stacks) {
+        const max = m.stacks?.max ?? 0;
+        next = setStack(next, m.id, Math.floor(Math.random() * (max + 1)));
+      }
+      const toggles = [...new Set(plugin.collectModifiers(i, data).filter((m) => m.toggle).map((m) => m.toggle!))];
+      const steps = next.rotation.steps.map((s) => ({
+        ...s,
+        toggles: toggles.filter(() => Math.random() < 0.6),
+      }));
+      next = { ...next, rotation: { ...next.rotation, steps } };
+      return withEnemy(next, { level: 80 + Math.floor(Math.random() * 21) });
+    });
+    pushToast('已随机生成一组条件，用于敏感性观察。', 'info', { label: '撤销', run: undo });
+  };
+
+  const clearStep = () => {
+    edit('step.clear', (i) => withStep(i, safeFocus, { toggles: [] }));
+    pushToast(`已清空第 ${safeFocus + 1} 步的增益开关。`, 'info', { label: '撤销', run: undo });
+  };
+
+  const applyTogglesToAll = () => {
+    const source = input.rotation.steps[safeFocus];
+    if (!source) return;
+    const all = plugin.collectModifiers(input, data).filter((m) => m.toggle).map((m) => m.toggle!);
+    const on = new Set(source.toggles);
+    edit('step.applyAll', (i) => {
+      let next = i;
+      for (const t of new Set(all)) next = setManyToggles(next, i.rotation.steps.map((_, n) => n), t, on.has(t));
+      return next;
+    });
+    pushToast(`已把第 ${safeFocus + 1} 步的增益状态套用到全部 ${stepCount} 步。`, 'ok', { label: '撤销', run: undo });
+  };
+
+  const doExport = () => {
+    downloadText(`build-${input.gameId}-${input.rotation.steps.length}steps.json`, exportBuild(input));
+    pushToast('构筑已导出为 JSON。', 'ok');
+  };
+
+  const onFile = async (file: File | undefined) => {
+    if (!file) return;
+    if (!isWithinSizeLimit(file.size)) {
+      pushToast('文件超过 256 KiB，已拒绝。', 'bad');
+      return;
+    }
+    const text = await file.text();
+    const parsed = importBuild(text);
+    if (!parsed.ok) {
+      pushToast(`导入失败：${parsed.message}`, 'bad');
+      return;
+    }
+    if (parsed.value.input.gameId !== plugin.id) {
+      pushToast('导入失败：构筑属于另一个游戏。', 'bad');
+      return;
+    }
+    edit('import', () => parsed.value.input);
+    setSelected(new Set());
+    setFocus(0);
+    pushToast('构筑已导入并通过校验。', 'ok', { label: '撤销', run: undo });
+  };
+
+  const drawerZone = openZone === null ? undefined : result.steps[safeFocus]?.zonesByMode[mode].find((z) => z.key === openZone);
+  const drawerSlot = openZone === null ? 0 : [...plugin.zones].sort((a, b) => a.order - b.order).findIndex((z) => z.key === openZone);
+  const hasPlaceholder = [...Object.values(data.characters), ...Object.values(data.weapons), ...Object.values(data.echoSets)].some(
+    (r) => r.provenance.placeholder === true,
+  );
+
+  return (
+    <div className="shell">
+      <TopBar
+        plugins={gamePlugins}
+        gameId={gameId}
+        onGame={onGame}
+        mode={mode}
+        onMode={setMode}
+        canUndo={doc.past.length > 0}
+        canRedo={doc.future.length > 0}
+        onUndo={undo}
+        onRedo={redo}
+        onImport={() => fileRef.current?.click()}
+        onExport={doExport}
+        onReset={resetAll}
+        active={active}
+      />
+      <input
+        ref={fileRef}
+        type="file"
+        accept="application/json,.json"
+        className="file-input"
+        aria-label="导入构筑文件"
+        onChange={(e) => {
+          void onFile(e.target.files?.[0]);
+          e.target.value = '';
+        }}
+      />
+
+      <div className="wrap">
+        <section className="hero">
+          <div>
+            <span className="eyebrow">DAMAGE PIPELINE · {data.manifest.dataVersion}</span>
+            <h1 className="hero-title">把一段伤害，拆成八个乘区。</h1>
+            <p className="hero-lede">
+              录入构筑与轮次，逐项打开增益，实时看到每个乘区怎么把基础数值推到最终数字。
+              所有结果为估算，未经实测对照。
+            </p>
+            <div className="hero-tags">
+              <span className="chip" data-tone="gold">{plugin.displayName}</span>
+              <span className="chip" data-tone="cyan">{stepCount} 步轮次</span>
+              <span className="chip" data-tone="violet">{plugin.zones.length} 个乘区</span>
+              <span className="chip">{input.teammates.length + 1} 人队伍</span>
+              {hasPlaceholder && <span className="chip" data-tone="warn">{PLACEHOLDER_NOTICE}</span>}
+            </div>
+          </div>
+          <div className="hero-side">
+            <p className="notice" data-tone="info" role="status">
+              <Icon name="info" />
+              <span>{ESTIMATE_NOTICE}</span>
+            </p>
+            <p className="tiny muted">
+              数据状态 <strong>draft</strong> · C01–C10 对照未进行 · 计算结果不是官方数值。
+              截图与账号信息不进仓库。
+            </p>
+          </div>
+        </section>
+
+        <div className="columns">
+          <div className="col col-left">
+            <BuildPanel
+              data={data}
+              plugin={plugin}
+              input={input}
+              onMember={onMember}
+              onPromote={(index) => {
+                edit('member.promote', (i) => promoteTeammate(i, index));
+                pushToast('已切换主输出，轮次技能可能需要重新选择。', 'info', { label: '撤销', run: undo });
+              }}
+            />
+          </div>
+
+          <div className="col col-center">
+            <ResultStage
+              plugin={plugin}
+              input={input}
+              result={result}
+              mode={mode}
+              onMode={setMode}
+              focus={safeFocus}
+              openZone={openZone}
+              onOpenZone={setOpenZone}
+            />
+            {!result.ok && (
+              <Notice tone="bad">
+                输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
+              </Notice>
+            )}
+            <RotationEditor
+              data={data}
+              plugin={plugin}
+              input={input}
+              result={result}
+              mode={mode}
+              focus={safeFocus}
+              selected={effectiveSelected}
+              actions={actions}
+            />
+            <CalibrationPanel
+              result={result}
+              mode={mode}
+              stepCount={stepCount}
+              records={records}
+              onChange={(id, patch) => setRecords((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)))}
+              onAdd={() =>
+                setRecords((rs) => [
+                  ...rs,
+                  {
+                    id: `C${String(rs.length + 1).padStart(2, '0')}`,
+                    label: `第 ${safeFocus + 1} 步 · 新记录`,
+                    observed: null,
+                    stepIndex: safeFocus,
+                    note: '',
+                  },
+                ])
+              }
+              onRemove={(id) => {
+                const gone = records.find((r) => r.id === id);
+                setRecords((rs) => rs.filter((r) => r.id !== id));
+                if (gone) {
+                  pushToast(`已删除记录 ${gone.id}。`, 'bad', { label: '撤销', run: () => setRecords((rs) => [...rs, gone]) });
+                }
+              }}
+              onSeed={() => {
+                setRecords(SEED_RECORDS);
+                pushToast('已载入文档记录的三发比对（非标准用例）。', 'info');
+              }}
+            />
+            <DataLedger data={data} plugin={plugin} />
+          </div>
+
+          <div className="col col-right col-sticky">
+            <ControlDeck
+              plugin={plugin}
+              data={data}
+              input={input}
+              focus={safeFocus}
+              matchNameType={matchNameType}
+              views={views}
+              onPolicy={(key, value, tag) => edit(tag, (i) => setPolicy(i, key, value))}
+              onStack={(id, count, tag) => edit(tag, (i) => setStack(i, id, count))}
+              onToggle={(toggleId, tag) => edit(tag, (i) => toggleOnStep(i, safeFocus, toggleId))}
+              onEnemyLevel={(v) => edit('enemy.level', (i) => withEnemy(i, { level: v }))}
+              onEnemyRes={(element, v) => edit(`enemy.res.${element}`, (i) => withEnemyRes(i, element, v))}
+              onMatchNameType={setMatchNameType}
+              onClearStep={clearStep}
+              onApplyAll={applyTogglesToAll}
+              onRandomize={randomize}
+              onLoadPreset={loadPreset}
+              onLoadView={loadView}
+              onSaveView={saveView}
+              onDeleteView={deleteView}
+            />
+          </div>
+        </div>
+
+        <footer className="footer">
+          <span>
+            <strong>GachaDamageCalc</strong> · 代码 MIT · 数据由个人整理，仅供参考 ·{' '}
+            <a href="/third-party-notices.txt" target="_blank" rel="noopener noreferrer">
+              第三方许可
+            </a>
+          </span>
+          <span>本站为非官方粉丝工具，与游戏发行方无关。v0.1 范围：最多 50 人，不推广、不收费。</span>
+          <span>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                removeStore('doc');
+                removeStore('views');
+                removeStore('calib');
+                resetAll();
+                setViews([]);
+                setRecords(SEED_RECORDS);
+                pushToast('本机存储已清除。', 'info');
+              }}
+            >
+              <Icon name="trash" /> 清除本机存储
+            </button>
+          </span>
+        </footer>
+      </div>
+
+      {drawerZone && (
+        <ZoneDrawer
+          zone={drawerZone}
+          def={plugin.zones.find((z) => z.key === drawerZone.key)}
+          slot={Math.max(drawerSlot, 0)}
+          stepIndex={safeFocus}
+          modifiers={modifiers}
+          onClose={() => setOpenZone(null)}
+        />
       )}
-    </>
+
+      <div className="toast-host" aria-live="polite" aria-label="提示与撤销">
+        {toasts.map((t) => (
+          <div className="toast" key={t.id} data-tone={t.tone} role="status">
+            <Icon name={t.tone === 'bad' ? 'warn' : t.tone === 'ok' ? 'check' : 'info'} />
+            <span>{t.message}</span>
+            {t.action && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  t.action?.run();
+                  setToasts((xs) => xs.filter((x) => x.id !== t.id));
+                }}
+              >
+                <Icon name="undo" /> {t.action.label}
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon btn-sm"
+              aria-label="关闭提示"
+              onClick={() => setToasts((xs) => xs.filter((x) => x.id !== t.id))}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -83,40 +641,43 @@ export function App() {
     const p = findPlugin(gameId);
     if (!p) return;
     p.loadData().then(
-      (data) => { if (!cancelled) { setError(undefined); setLoaded({ gameId, data }); } },
-      (e: unknown) => { if (!cancelled) setError(e instanceof Error ? e.message : String(e)); },
+      (data) => {
+        if (!cancelled) {
+          setError(undefined);
+          setLoaded({ gameId, data });
+        }
+      },
+      (e: unknown) => {
+        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
+      },
     );
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [gameId]);
 
   const data = loaded?.gameId === gameId ? loaded.data : undefined;
-  const result = useMemo(() => {
-    if (!plugin || !data || !plugin.sampleInput) return undefined;
-    return evaluate(plugin, data, plugin.sampleInput(data));
-  }, [plugin, data]);
 
   return (
-    <main>
-      <h1>GachaDamageCalc</h1>
-      <label>
-        游戏
-        <select value={gameId} onChange={(e) => setGameId(e.target.value)}>
-          {gamePlugins.map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
-        </select>
-      </label>
-      {error && <p className="warn" role="alert">数据加载失败：{error}</p>}
-      {!data && !error && <p>加载中…</p>}
-      {plugin && data && (
-        <>
-          {hasPlaceholder(data) && <p className="notice" role="note">{PLACEHOLDER_NOTICE}</p>}
-          <p>数据版本：{data.manifest.dataVersion}</p>
-          <h2>角色</h2>
-          <CharacterTable plugin={plugin} data={data} />
-          <h2>示例计算</h2>
-          <p className="notice" role="status">{ESTIMATE_NOTICE}</p>
-          {result && <ResultView result={result} />}
-        </>
+    <>
+      <Sky />
+      {plugin && data ? (
+        <Workspace key={gameId} plugin={plugin} data={data} gameId={gameId} onGame={setGameId} />
+      ) : (
+        <div className="shell">
+          <div className="wrap boot">
+            <BrandMark />
+            <h1 className="hero-title">GachaDamageCalc</h1>
+            {error ? (
+              <Notice tone="bad">数据加载失败：{error}</Notice>
+            ) : (
+              <p className="muted" role="status">
+                正在载入数据与校验 manifest…
+              </p>
+            )}
+          </div>
+        </div>
       )}
-    </main>
+    </>
   );
 }
