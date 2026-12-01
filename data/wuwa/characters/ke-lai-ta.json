@@ -122,7 +122,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "def",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -603,7 +603,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -621,7 +621,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "def",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -726,7 +726,83 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.ke-lai-ta.circuit",
+      "name": "艺间巡礼",
+      "nameType": "circuit",
+      "dmgType": "skill",
+      "tags": [
+        "char:ke-lai-ta"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 4.2021
+              },
+              {
+                "level": 2,
+                "value": 4.5468
+              },
+              {
+                "level": 3,
+                "value": 4.891
+              },
+              {
+                "level": 4,
+                "value": 5.3734
+              },
+              {
+                "level": 5,
+                "value": 5.7182
+              },
+              {
+                "level": 6,
+                "value": 6.1144
+              },
+              {
+                "level": 7,
+                "value": 6.6657
+              },
+              {
+                "level": 8,
+                "value": 7.2169
+              },
+              {
+                "level": 9,
+                "value": 7.7682
+              },
+              {
+                "level": 10,
+                "value": 8.3536
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为共鸣技能伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -744,7 +820,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "def",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -896,7 +972,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -914,7 +990,7 @@
       "tags": [
         "char:ke-lai-ta"
       ],
-      "scalesWith": "def",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -972,7 +1048,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1321977849344999424",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 def（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1170,7 +1246,7 @@
   "passives": [
     {
       "id": "char.ke-lai-ta.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,
@@ -1194,7 +1270,7 @@
     },
     {
       "id": "char.ke-lai-ta.passive1",
-      "label": "突破加成：暴击 +8.00%",
+      "label": "突破加成：暴击率 +8.00%",
       "target": "stat.critRate",
       "op": "add",
       "value": 0.08,

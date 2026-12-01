@@ -462,7 +462,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -632,7 +632,130 @@
             "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.ka-ka-luo.circuit",
+      "name": "猎杀使命",
+      "nameType": "circuit",
+      "dmgType": "heavy",
+      "tags": [
+        "char:ka-ka-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.967
+              },
+              {
+                "level": 2,
+                "value": 2.1289
+              },
+              {
+                "level": 3,
+                "value": 2.29
+              },
+              {
+                "level": 4,
+                "value": 2.5159
+              },
+              {
+                "level": 5,
+                "value": 2.677
+              },
+              {
+                "level": 6,
+                "value": 2.8629
+              },
+              {
+                "level": 7,
+                "value": 3.1209
+              },
+              {
+                "level": 8,
+                "value": 3.3789
+              },
+              {
+                "level": 9,
+                "value": 3.6369
+              },
+              {
+                "level": 10,
+                "value": 3.911
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 4.9179
+              },
+              {
+                "level": 2,
+                "value": 5.321
+              },
+              {
+                "level": 3,
+                "value": 5.724
+              },
+              {
+                "level": 4,
+                "value": 6.2889
+              },
+              {
+                "level": 5,
+                "value": 6.692
+              },
+              {
+                "level": 6,
+                "value": 7.1559
+              },
+              {
+                "level": 7,
+                "value": 7.801
+              },
+              {
+                "level": 8,
+                "value": 8.446
+              },
+              {
+                "level": 9,
+                "value": 9.091
+              },
+              {
+                "level": 10,
+                "value": 9.7769
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为重击伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -849,7 +972,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -925,7 +1048,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1156,7 +1279,7 @@
   "passives": [
     {
       "id": "char.ka-ka-luo.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,

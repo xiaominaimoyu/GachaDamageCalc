@@ -1,42 +1,42 @@
 {
-  "id": "char.ka-ti-xi-ya",
-  "name": "卡提希娅",
-  "element": "aero",
-  "weaponType": "swiftblade",
+  "id": "char.bu-ling",
+  "name": "卜灵",
+  "element": "electro",
+  "weaponType": "rectifier",
   "baseStats": {
     "hp": {
       "points": [
         {
           "level": 1,
-          "value": 1184
+          "value": 850
         },
         {
           "level": 20,
-          "value": 3868
+          "value": 2777
         },
         {
           "level": 40,
-          "value": 6653
+          "value": 4776
         },
         {
           "level": 50,
-          "value": 8440
+          "value": 6059
         },
         {
           "level": 60,
-          "value": 10227
+          "value": 7342
         },
         {
           "level": 70,
-          "value": 12015
+          "value": 8625
         },
         {
           "level": 80,
-          "value": 13802
+          "value": 9908
         },
         {
           "level": 90,
-          "value": 14800
+          "value": 10625
         }
       ]
     },
@@ -44,35 +44,35 @@
       "points": [
         {
           "level": 1,
-          "value": 25
+          "value": 18
         },
         {
           "level": 20,
-          "value": 83
+          "value": 60
         },
         {
           "level": 40,
-          "value": 144
+          "value": 104
         },
         {
           "level": 50,
-          "value": 184
+          "value": 132
         },
         {
           "level": 60,
-          "value": 224
+          "value": 161
         },
         {
           "level": 70,
-          "value": 257
+          "value": 175
         },
         {
           "level": 80,
-          "value": 291
+          "value": 209
         },
         {
           "level": 90,
-          "value": 312
+          "value": 225
         }
       ]
     },
@@ -80,49 +80,49 @@
       "points": [
         {
           "level": 1,
-          "value": 50
+          "value": 103
         },
         {
           "level": 20,
-          "value": 160
+          "value": 331
         },
         {
           "level": 40,
-          "value": 256
+          "value": 567
         },
         {
           "level": 50,
-          "value": 349
+          "value": 719
         },
         {
           "level": 60,
-          "value": 422
+          "value": 870
         },
         {
           "level": 70,
-          "value": 496
+          "value": 1022
         },
         {
           "level": 80,
-          "value": 569
+          "value": 1174
         },
         {
           "level": 90,
-          "value": 611
+          "value": 1258
         }
       ]
     }
   },
   "skills": [
     {
-      "id": "char.ka-ti-xi-ya.basic",
-      "name": "以剑奉读此身",
+      "id": "char.bu-ling.basic",
+      "name": "卦起雷动",
       "nameType": "basic",
       "dmgType": "basic",
       "tags": [
-        "char:ka-ti-xi-ya"
+        "char:bu-ling"
       ],
-      "scalesWith": "hp",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -130,43 +130,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.0241
+                "value": 0.2086
               },
               {
                 "level": 2,
-                "value": 0.026
+                "value": 0.2256
               },
               {
                 "level": 3,
-                "value": 0.028
+                "value": 0.2428
               },
               {
                 "level": 4,
-                "value": 0.0308
+                "value": 0.2668
               },
               {
                 "level": 5,
-                "value": 0.0327
+                "value": 0.2838
               },
               {
                 "level": 6,
-                "value": 0.035
+                "value": 0.3034
               },
               {
                 "level": 7,
-                "value": 0.0382
+                "value": 0.3308
               },
               {
                 "level": 8,
-                "value": 0.0413
+                "value": 0.3582
               },
               {
                 "level": 9,
-                "value": 0.0445
+                "value": 0.3856
               },
               {
                 "level": 10,
-                "value": 0.0478
+                "value": 0.4146
               }
             ]
           }
@@ -177,43 +177,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.066
+                "value": 0.3366
               },
               {
                 "level": 2,
-                "value": 0.0714
+                "value": 0.3642
               },
               {
                 "level": 3,
-                "value": 0.0769
+                "value": 0.3918
               },
               {
                 "level": 4,
-                "value": 0.0844
+                "value": 0.4304
               },
               {
                 "level": 5,
-                "value": 0.0899
+                "value": 0.458
               },
               {
                 "level": 6,
-                "value": 0.096
+                "value": 0.4898
               },
               {
                 "level": 7,
-                "value": 0.1047
+                "value": 0.5338
               },
               {
                 "level": 8,
-                "value": 0.1133
+                "value": 0.578
               },
               {
                 "level": 9,
-                "value": 0.122
+                "value": 0.6222
               },
               {
                 "level": 10,
-                "value": 0.1313
+                "value": 0.669
               }
             ]
           }
@@ -224,43 +224,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.086
+                "value": 0.2366
               },
               {
                 "level": 2,
-                "value": 0.0932
+                "value": 0.256
               },
               {
                 "level": 3,
-                "value": 0.1004
+                "value": 0.2754
               },
               {
                 "level": 4,
-                "value": 0.11
+                "value": 0.3026
               },
               {
                 "level": 5,
-                "value": 0.1172
+                "value": 0.322
               },
               {
                 "level": 6,
-                "value": 0.1252
+                "value": 0.3442
               },
               {
                 "level": 7,
-                "value": 0.1364
+                "value": 0.3752
               },
               {
                 "level": 8,
-                "value": 0.148
+                "value": 0.4062
               },
               {
                 "level": 9,
-                "value": 0.1592
+                "value": 0.4374
               },
               {
                 "level": 10,
-                "value": 0.1712
+                "value": 0.4702
               }
             ]
           }
@@ -271,43 +271,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.0761
+                "value": 0.471
               },
               {
                 "level": 2,
-                "value": 0.0822
+                "value": 0.5097
               },
               {
                 "level": 3,
-                "value": 0.0886
+                "value": 0.5483
               },
               {
                 "level": 4,
-                "value": 0.0971
+                "value": 0.6024
               },
               {
                 "level": 5,
-                "value": 0.1036
+                "value": 0.641
               },
               {
                 "level": 6,
-                "value": 0.1104
+                "value": 0.6854
               },
               {
                 "level": 7,
-                "value": 0.1205
+                "value": 0.7472
               },
               {
                 "level": 8,
-                "value": 0.1306
+                "value": 0.809
               },
               {
                 "level": 9,
-                "value": 0.1404
+                "value": 0.8708
               },
               {
                 "level": 10,
-                "value": 0.151
+                "value": 0.9364
               }
             ]
           }
@@ -318,43 +318,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.138
+                "value": 0.372
               },
               {
                 "level": 2,
-                "value": 0.1492
+                "value": 0.4026
               },
               {
                 "level": 3,
-                "value": 0.1604
+                "value": 0.4331
               },
               {
                 "level": 4,
-                "value": 0.1764
+                "value": 0.4758
               },
               {
                 "level": 5,
-                "value": 0.1876
+                "value": 0.5063
               },
               {
                 "level": 6,
-                "value": 0.2008
+                "value": 0.5413
               },
               {
                 "level": 7,
-                "value": 0.2188
+                "value": 0.5902
               },
               {
                 "level": 8,
-                "value": 0.2368
+                "value": 0.639
               },
               {
                 "level": 9,
-                "value": 0.2548
+                "value": 0.6878
               },
               {
                 "level": 10,
-                "value": 0.274
+                "value": 0.7396
               }
             ]
           }
@@ -365,43 +365,137 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.0629
+                "value": 0.2366
               },
               {
                 "level": 2,
-                "value": 0.0682
+                "value": 0.256
               },
               {
                 "level": 3,
-                "value": 0.0731
+                "value": 0.2754
               },
               {
                 "level": 4,
-                "value": 0.0803
+                "value": 0.3026
               },
               {
                 "level": 5,
-                "value": 0.0856
+                "value": 0.322
               },
               {
                 "level": 6,
-                "value": 0.0916
+                "value": 0.3442
               },
               {
                 "level": 7,
-                "value": 0.0996
+                "value": 0.3752
               },
               {
                 "level": 8,
-                "value": 0.1079
+                "value": 0.4062
               },
               {
                 "level": 9,
-                "value": 0.1162
+                "value": 0.4374
               },
               {
                 "level": 10,
-                "value": 0.1248
+                "value": 0.4702
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9
+              },
+              {
+                "level": 2,
+                "value": 0.9738
+              },
+              {
+                "level": 3,
+                "value": 1.0476
+              },
+              {
+                "level": 4,
+                "value": 1.151
+              },
+              {
+                "level": 5,
+                "value": 1.2248
+              },
+              {
+                "level": 6,
+                "value": 1.3096
+              },
+              {
+                "level": 7,
+                "value": 1.4277
+              },
+              {
+                "level": 8,
+                "value": 1.5458
+              },
+              {
+                "level": 9,
+                "value": 1.6639
+              },
+              {
+                "level": 10,
+                "value": 1.7893
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.45
+              },
+              {
+                "level": 2,
+                "value": 0.4869
+              },
+              {
+                "level": 3,
+                "value": 0.5238
+              },
+              {
+                "level": 4,
+                "value": 0.5755
+              },
+              {
+                "level": 5,
+                "value": 0.6124
+              },
+              {
+                "level": 6,
+                "value": 0.6548
+              },
+              {
+                "level": 7,
+                "value": 0.7139
+              },
+              {
+                "level": 8,
+                "value": 0.7729
+              },
+              {
+                "level": 9,
+                "value": 0.832
+              },
+              {
+                "level": 10,
+                "value": 0.8947
               }
             ]
           }
@@ -412,10 +506,10 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 hp（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -426,14 +520,14 @@
       }
     },
     {
-      "id": "char.ka-ti-xi-ya.skill",
-      "name": "此剑以人之名",
+      "id": "char.bu-ling.skill",
+      "name": "遁影牵雷",
       "nameType": "skill",
       "dmgType": "skill",
       "tags": [
-        "char:ka-ti-xi-ya"
+        "char:bu-ling"
       ],
-      "scalesWith": "hp",
+      "scalesWith": "atk",
       "hits": [
         {
           "label": "h1",
@@ -441,195 +535,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.1487
+                "value": 0.2937
               },
               {
                 "level": 2,
-                "value": 0.1608
+                "value": 0.3178
               },
               {
                 "level": 3,
-                "value": 0.1731
+                "value": 0.3419
               },
               {
                 "level": 4,
-                "value": 0.1902
+                "value": 0.3756
               },
               {
                 "level": 5,
-                "value": 0.2023
+                "value": 0.3997
               },
               {
                 "level": 6,
-                "value": 0.2164
+                "value": 0.4274
               },
               {
                 "level": 7,
-                "value": 0.2357
+                "value": 0.4659
               },
               {
                 "level": 8,
-                "value": 0.2554
+                "value": 0.5045
               },
               {
                 "level": 9,
-                "value": 0.2747
+                "value": 0.543
               },
               {
                 "level": 10,
-                "value": 0.2953
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
-            "accessedAt": "2026-12-01",
-            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 hp（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
-          }
-        ],
-        "gameVersion": "wiki 未标注",
-        "schemaVersion": 1,
-        "enteredAt": "2026-12-01",
-        "status": "draft",
-        "confidence": "secondary"
-      }
-    },
-    {
-      "id": "char.ka-ti-xi-ya.liberation",
-      "name": "听骑士从心祈愿",
-      "nameType": "liberation",
-      "dmgType": "liberation",
-      "tags": [
-        "char:ka-ti-xi-ya"
-      ],
-      "scalesWith": "hp",
-      "hits": [
-        {
-          "label": "h1",
-          "mv": {
-            "points": [
-              {
-                "level": 1,
-                "value": 0.462
-              },
-              {
-                "level": 2,
-                "value": 0.4998
-              },
-              {
-                "level": 3,
-                "value": 0.5376
-              },
-              {
-                "level": 4,
-                "value": 0.5908
-              },
-              {
-                "level": 5,
-                "value": 0.6286
-              },
-              {
-                "level": 6,
-                "value": 0.6727
-              },
-              {
-                "level": 7,
-                "value": 0.7329
-              },
-              {
-                "level": 8,
-                "value": 0.7938
-              },
-              {
-                "level": 9,
-                "value": 0.854
-              },
-              {
-                "level": 10,
-                "value": 0.9184
-              }
-            ]
-          }
-        }
-      ],
-      "flatDamage": 0,
-      "provenance": {
-        "sources": [
-          {
-            "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
-            "accessedAt": "2026-12-01",
-            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 hp（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
-          }
-        ],
-        "gameVersion": "wiki 未标注",
-        "schemaVersion": 1,
-        "enteredAt": "2026-12-01",
-        "status": "draft",
-        "confidence": "secondary"
-      }
-    },
-    {
-      "id": "char.ka-ti-xi-ya.intro",
-      "name": "此剑，为潮水的过去",
-      "nameType": "intro",
-      "dmgType": "intro",
-      "tags": [
-        "char:ka-ti-xi-ya"
-      ],
-      "scalesWith": "hp",
-      "hits": [
-        {
-          "label": "h1",
-          "mv": {
-            "points": [
-              {
-                "level": 1,
-                "value": 0.0629
-              },
-              {
-                "level": 2,
-                "value": 0.0682
-              },
-              {
-                "level": 3,
-                "value": 0.0731
-              },
-              {
-                "level": 4,
-                "value": 0.0803
-              },
-              {
-                "level": 5,
-                "value": 0.0856
-              },
-              {
-                "level": 6,
-                "value": 0.0916
-              },
-              {
-                "level": 7,
-                "value": 0.0996
-              },
-              {
-                "level": 8,
-                "value": 0.1079
-              },
-              {
-                "level": 9,
-                "value": 0.1162
-              },
-              {
-                "level": 10,
-                "value": 0.1248
+                "value": 0.584
               }
             ]
           }
@@ -640,43 +582,43 @@
             "points": [
               {
                 "level": 1,
-                "value": 0.0717
+                "value": 0.294
               },
               {
                 "level": 2,
-                "value": 0.0776
+                "value": 0.318
               },
               {
                 "level": 3,
-                "value": 0.0835
+                "value": 0.342
               },
               {
                 "level": 4,
-                "value": 0.0916
+                "value": 0.376
               },
               {
                 "level": 5,
-                "value": 0.0976
+                "value": 0.4
               },
               {
                 "level": 6,
-                "value": 0.1043
+                "value": 0.428
               },
               {
                 "level": 7,
-                "value": 0.1137
+                "value": 0.466
               },
               {
                 "level": 8,
-                "value": 0.123
+                "value": 0.505
               },
               {
                 "level": 9,
-                "value": 0.1325
+                "value": 0.543
               },
               {
                 "level": 10,
-                "value": 0.1425
+                "value": 0.584
               }
             ]
           }
@@ -687,10 +629,285 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 hp（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.bu-ling.circuit",
+      "name": "雷炁化生",
+      "nameType": "circuit",
+      "dmgType": "skill",
+      "tags": [
+        "char:bu-ling"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.7
+              },
+              {
+                "level": 2,
+                "value": 2.9214
+              },
+              {
+                "level": 3,
+                "value": 3.1428
+              },
+              {
+                "level": 4,
+                "value": 3.4528
+              },
+              {
+                "level": 5,
+                "value": 3.6742
+              },
+              {
+                "level": 6,
+                "value": 3.9288
+              },
+              {
+                "level": 7,
+                "value": 4.2831
+              },
+              {
+                "level": 8,
+                "value": 4.6373
+              },
+              {
+                "level": 9,
+                "value": 4.9915
+              },
+              {
+                "level": 10,
+                "value": 5.3679
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.1
+              },
+              {
+                "level": 2,
+                "value": 0.1082
+              },
+              {
+                "level": 3,
+                "value": 0.1164
+              },
+              {
+                "level": 4,
+                "value": 0.1279
+              },
+              {
+                "level": 5,
+                "value": 0.1361
+              },
+              {
+                "level": 6,
+                "value": 0.1456
+              },
+              {
+                "level": 7,
+                "value": 0.1587
+              },
+              {
+                "level": 8,
+                "value": 0.1718
+              },
+              {
+                "level": 9,
+                "value": 0.1849
+              },
+              {
+                "level": 10,
+                "value": 0.1989
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型未标明，按共鸣技能计（推断）"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.bu-ling.liberation",
+      "name": "飞雷诀",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:bu-ling"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.8
+              },
+              {
+                "level": 2,
+                "value": 1.9476
+              },
+              {
+                "level": 3,
+                "value": 2.0952
+              },
+              {
+                "level": 4,
+                "value": 2.3019
+              },
+              {
+                "level": 5,
+                "value": 2.4495
+              },
+              {
+                "level": 6,
+                "value": 2.6192
+              },
+              {
+                "level": 7,
+                "value": 2.8554
+              },
+              {
+                "level": 8,
+                "value": 3.0915
+              },
+              {
+                "level": 9,
+                "value": 3.3277
+              },
+              {
+                "level": 10,
+                "value": 3.5786
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.bu-ling.intro",
+      "name": "召劾鬼神",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:bu-ling"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6594
+              },
+              {
+                "level": 2,
+                "value": 0.7135
+              },
+              {
+                "level": 3,
+                "value": 0.7676
+              },
+              {
+                "level": 4,
+                "value": 0.8433
+              },
+              {
+                "level": 5,
+                "value": 0.8974
+              },
+              {
+                "level": 6,
+                "value": 0.9595
+              },
+              {
+                "level": 7,
+                "value": 1.0461
+              },
+              {
+                "level": 8,
+                "value": 1.1326
+              },
+              {
+                "level": 9,
+                "value": 1.2191
+              },
+              {
+                "level": 10,
+                "value": 1.311
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -704,13 +921,39 @@
   "chain": [
     {
       "index": 1,
-      "effects": [],
+      "effects": [
+        {
+          "id": "char.bu-ling.chain1.0-0",
+          "label": "共鸣链 1：自身暴击 +20%（共鸣解放·飞雷诀·归一造成伤害时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放·飞雷诀·归一造成伤害时，此次伤害的暴击提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.bu-ling.chain1.0-0"
+        }
+      ],
       "mvChanges": [],
       "provenance": {
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -731,7 +974,7 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -752,7 +995,7 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -769,9 +1012,9 @@
       "index": 4,
       "effects": [
         {
-          "id": "char.ka-ti-xi-ya.chain4.0-0",
-          "label": "共鸣链 4：全队全属性伤害 +20%（队伍中的角色为目标附加【虚湮效应】、【聚爆效应】、【光噪效应】、【电磁效应】、【霜渐效应】、【风蚀效应】时）",
-          "target": "zone.bonus",
+          "id": "char.bu-ling.chain4.0-0",
+          "label": "共鸣链 4：自身治疗效果 +20%",
+          "target": "stat.healingBonus",
           "op": "add",
           "value": 0.2,
           "appliesTo": "always",
@@ -779,10 +1022,10 @@
             "sources": [
               {
                 "kind": "wiki-crosscheck",
-                "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+                "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
                 "accessedAt": "2026-12-01",
                 "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：队伍中的角色为目标附加【虚湮效应】、【聚爆效应】、【光噪效应】、【电磁效应】、【霜渐效应】、【风蚀效应】时，使队伍中所有角色全属性伤害加成提升20%，持续20秒"
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：卜灵的治疗效果加成提升20%"
               }
             ],
             "gameVersion": "wiki 未标注",
@@ -790,8 +1033,7 @@
             "enteredAt": "2026-12-01",
             "status": "draft",
             "confidence": "secondary"
-          },
-          "toggle": "toggle.char.ka-ti-xi-ya.chain4.0-0"
+          }
         }
       ],
       "mvChanges": [],
@@ -799,7 +1041,7 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -820,7 +1062,7 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -841,7 +1083,7 @@
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "只提取数值事实；机制说明为自撰短语"
@@ -857,17 +1099,17 @@
   ],
   "passives": [
     {
-      "id": "char.ka-ti-xi-ya.passive0",
-      "label": "突破加成：暴击 +8.00%",
-      "target": "stat.critRate",
+      "id": "char.bu-ling.passive0",
+      "label": "突破加成：攻击提升 +12.00%",
+      "target": "stat.atkPct",
       "op": "add",
-      "value": 0.08,
+      "value": 0.12,
       "appliesTo": "always",
       "provenance": {
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
@@ -881,41 +1123,17 @@
       }
     },
     {
-      "id": "char.ka-ti-xi-ya.passive1",
-      "label": "固有强化：暴击 +1.20%",
-      "target": "stat.critRate",
+      "id": "char.bu-ling.passive1",
+      "label": "突破加成：治疗效果加成 +12.00%",
+      "target": "stat.healingBonus",
       "op": "add",
-      "value": 0.012,
+      "value": 0.12,
       "appliesTo": "always",
       "provenance": {
         "sources": [
           {
             "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
-            "accessedAt": "2026-12-01",
-            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
-          }
-        ],
-        "gameVersion": "wiki 未标注",
-        "schemaVersion": 1,
-        "enteredAt": "2026-12-01",
-        "status": "draft",
-        "confidence": "secondary"
-      }
-    },
-    {
-      "id": "char.ka-ti-xi-ya.passive2",
-      "label": "固有强化：暴击 +2.80%",
-      "target": "stat.critRate",
-      "op": "add",
-      "value": 0.028,
-      "appliesTo": "always",
-      "provenance": {
-        "sources": [
-          {
-            "kind": "wiki-crosscheck",
-            "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+            "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
             "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
@@ -933,7 +1151,7 @@
     "sources": [
       {
         "kind": "wiki-crosscheck",
-        "url": "https://wiki.kurobbs.com/mc/item/1370471621924728832",
+        "url": "https://wiki.kurobbs.com/mc/item/1429461100965666816",
         "accessedAt": "2026-12-01",
         "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
         "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"

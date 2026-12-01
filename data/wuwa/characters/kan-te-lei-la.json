@@ -462,7 +462,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -632,7 +632,318 @@
             "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.circuit",
+      "name": "虚实之间",
+      "nameType": "circuit",
+      "dmgType": "basic",
+      "tags": [
+        "char:kan-te-lei-la"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5331
+              },
+              {
+                "level": 2,
+                "value": 0.5769
+              },
+              {
+                "level": 3,
+                "value": 0.6207
+              },
+              {
+                "level": 4,
+                "value": 0.6819
+              },
+              {
+                "level": 5,
+                "value": 0.7254
+              },
+              {
+                "level": 6,
+                "value": 0.7758
+              },
+              {
+                "level": 7,
+                "value": 0.8457
+              },
+              {
+                "level": 8,
+                "value": 0.9156
+              },
+              {
+                "level": 9,
+                "value": 0.9855
+              },
+              {
+                "level": 10,
+                "value": 1.0599
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.633
+              },
+              {
+                "level": 2,
+                "value": 0.685
+              },
+              {
+                "level": 3,
+                "value": 0.737
+              },
+              {
+                "level": 4,
+                "value": 0.8096
+              },
+              {
+                "level": 5,
+                "value": 0.8614
+              },
+              {
+                "level": 6,
+                "value": 0.9212
+              },
+              {
+                "level": 7,
+                "value": 1.0042
+              },
+              {
+                "level": 8,
+                "value": 1.0872
+              },
+              {
+                "level": 9,
+                "value": 1.1704
+              },
+              {
+                "level": 10,
+                "value": 1.2586
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.3
+              },
+              {
+                "level": 2,
+                "value": 1.4068
+              },
+              {
+                "level": 3,
+                "value": 1.5132
+              },
+              {
+                "level": 4,
+                "value": 1.6628
+              },
+              {
+                "level": 5,
+                "value": 1.7692
+              },
+              {
+                "level": 6,
+                "value": 1.892
+              },
+              {
+                "level": 7,
+                "value": 2.0624
+              },
+              {
+                "level": 8,
+                "value": 2.2328
+              },
+              {
+                "level": 9,
+                "value": 2.4036
+              },
+              {
+                "level": 10,
+                "value": 2.5848
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.528
+              },
+              {
+                "level": 2,
+                "value": 0.5714
+              },
+              {
+                "level": 3,
+                "value": 0.6147
+              },
+              {
+                "level": 4,
+                "value": 0.6753
+              },
+              {
+                "level": 5,
+                "value": 0.7187
+              },
+              {
+                "level": 6,
+                "value": 0.7684
+              },
+              {
+                "level": 7,
+                "value": 0.8377
+              },
+              {
+                "level": 8,
+                "value": 0.907
+              },
+              {
+                "level": 9,
+                "value": 0.9762
+              },
+              {
+                "level": 10,
+                "value": 1.0498
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 6.72
+              },
+              {
+                "level": 2,
+                "value": 7.271
+              },
+              {
+                "level": 3,
+                "value": 7.822
+              },
+              {
+                "level": 4,
+                "value": 8.5934
+              },
+              {
+                "level": 5,
+                "value": 9.1444
+              },
+              {
+                "level": 6,
+                "value": 9.7782
+              },
+              {
+                "level": 7,
+                "value": 10.6598
+              },
+              {
+                "level": 8,
+                "value": 11.5414
+              },
+              {
+                "level": 9,
+                "value": 12.423
+              },
+              {
+                "level": 10,
+                "value": 13.3598
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.1331
+              },
+              {
+                "level": 2,
+                "value": 1.2261
+              },
+              {
+                "level": 3,
+                "value": 1.3191
+              },
+              {
+                "level": 4,
+                "value": 1.449
+              },
+              {
+                "level": 5,
+                "value": 1.542
+              },
+              {
+                "level": 6,
+                "value": 1.6488
+              },
+              {
+                "level": 7,
+                "value": 1.7973
+              },
+              {
+                "level": 8,
+                "value": 1.9461
+              },
+              {
+                "level": 9,
+                "value": 2.0946
+              },
+              {
+                "level": 10,
+                "value": 2.2527
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为普攻伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -755,7 +1066,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -878,7 +1189,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1045,7 +1356,7 @@
   "passives": [
     {
       "id": "char.kan-te-lei-la.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,
@@ -1069,7 +1380,7 @@
     },
     {
       "id": "char.kan-te-lei-la.passive1",
-      "label": "突破加成：暴击 +8.00%",
+      "label": "突破加成：暴击率 +8.00%",
       "target": "stat.critRate",
       "op": "add",
       "value": 0.08,

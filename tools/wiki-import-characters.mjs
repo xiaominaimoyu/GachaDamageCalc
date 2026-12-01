@@ -32,7 +32,6 @@ const BATCH = {
   弗洛洛: 'fu-luo-luo',
   露帕: 'lu-pa',
   丹瑾: 'dan-jin',
-  卡提希娅: 'ka-ti-xi-ya',
   渊武: 'yuan-wu',
   桃祈: 'tao-qi',
   白芷: 'bai-zhi',
@@ -43,6 +42,8 @@ const BATCH = {
   鉴心: 'jian-xin',
   维里奈: 'wei-li-nai',
   凌阳: 'ling-yang',
+  // 千咲 / 莉莉 / 卡提希娅 excluded: wiki states no scaling suffix and their basis is
+  // known to be non-ATK; needs in-game verification before import.
   '漂泊者-男-衍射': 'rover-m-spectro',
   '漂泊者-女-衍射': 'rover-f-spectro',
   '漂泊者-男-气动': 'rover-m-aero',
@@ -55,6 +56,16 @@ const BATCH = {
   布兰特: 'bu-lan-te',
   灯灯: 'deng-deng',
   夏空: 'xia-kong',
+  莫宁: 'mo-ning',
+  丽贝卡: 'li-bei-ka',
+  穗穗: 'sui-sui',
+  '陆·赫斯': 'lu-he-si',
+  '秧秧·玄翎': 'yang-yang-xuan-ling',
+  卜灵: 'bu-ling',
+  琳奈: 'lin-nai',
+  爱弥斯: 'ai-mi-si',
+  西格莉卡: 'xi-ge-li-ka',
+  达妮娅: 'da-ni-ya',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
@@ -127,17 +138,18 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
 
   // Ascension bonuses shown as "0%（12%）" / "5%（13%）"; locate by label, not column stride.
   const passives = [];
+  const ASC = { 攻击提升: 'atkPct', 暴击率: 'critRate', 生命提升: 'hpPct', 防御提升: 'defPct', 治疗效果加成: 'healingBonus' };
   const top = (statsComp.tabs ?? []).find((t) => t.title === '90') ?? (statsComp.tabs ?? []).at(-1);
   if (top) {
     for (const cells of rowsOf(top.content)) {
       for (let i = 0; i + 1 < cells.length; i++) {
-        if (cells[i] !== '攻击提升' && cells[i] !== '暴击率') continue;
+        const stat = ASC[cells[i]];
+        if (!stat) continue;
         const m = /^([\d.]+)%（([\d.]+)%）$/.exec(cells[i + 1]);
         if (!m) continue;
         const gain = (Number(m[2]) - Number(m[1])) / 100;
         if (gain <= 0) continue;
-        if (cells[i] === '攻击提升') passives.push({ stat: 'atkPct', value: gain, label: '突破加成：攻击' });
-        if (cells[i] === '暴击率') passives.push({ stat: 'critRate', value: gain, label: '突破加成：暴击' });
+        passives.push({ stat, value: gain, label: `突破加成：${cells[i]}` });
       }
     }
   }
@@ -145,14 +157,20 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
   // Skills: one record per damage tab, hits = table rows, MV summed per level.
   // Scaling basis comes only from the motion-cell suffix (防御 / 生命); description
   // wording is unreliable because HP costs also mention 生命上限.
-  const dmgTabs = (skillsComp.tabs ?? []).filter((t) => SKILL_TABS[t.title]);
+  const dmgTabs = (skillsComp.tabs ?? []).filter((t) => SKILL_TABS[t.title] || t.title === '共鸣回路');
   const rawSkill = dmgTabs.map((t) => t.content).join(' ');
-  const scalesWith = /%\s*防御/.test(rawSkill) ? 'def' : /%\s*生命/.test(rawSkill) ? 'hp' : 'atk';
+  // A scaling suffix sits at a motion-cell boundary ("12.00%防御"); prose such as
+  // "忽视目标15%防御" or "基于莉莉10%生命上限" must not trigger it.
+  const cellSuffix = (stat) => new RegExp(`(?:^|[>+\\s|])[\\d.]+%\\s*${stat}`).test(rawSkill);
+  const suffixEvidence = cellSuffix('防御') || cellSuffix('生命');
+  const scalesWith = cellSuffix('防御') ? 'def' : cellSuffix('生命') ? 'hp' : 'atk';
   const skills = [];
   const skillNames = {};
+  const CIRCUIT_DMG = { 共鸣解放: 'liberation', 共鸣技能: 'skill', 普攻: 'basic', 重击: 'heavy', 变奏技能: 'intro', 延奏技能: 'outro' };
   for (const tab of skillsComp.tabs ?? []) {
     const kind = SKILL_TABS[tab.title];
-    if (!kind) continue;
+    const isCircuit = tab.title === '共鸣回路';
+    if (!kind && !isCircuit) continue;
     const tables = [...tab.content.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
     const mvTable = tables.find((t) => /lv\.?\s*1/i.test(t));
     if (!mvTable) {
@@ -179,17 +197,31 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
     const headText = strip(tab.content.split(/<table/)[0]);
     const named = /^(?:常态攻击|共鸣技能|共鸣回路|共鸣解放|变奏技能|延奏技能|谐度破坏)[：:]\s*([^\s：:]+)/.exec(headText);
     const skillName = named ? named[1] : headText.split(/\s+/)[0] || tab.title;
-    skillNames[skillName] = `${id}.${kind[0]}`;
+    const suffix = isCircuit ? 'circuit' : kind[0];
+    const wording = isCircuit ? /伤害为(共鸣解放|共鸣技能|普攻|重击|变奏技能|延奏技能)伤害/.exec(strip(tab.content)) : null;
+    const nameType = isCircuit ? 'circuit' : kind[0];
+    const dmgType = isCircuit ? (wording ? CIRCUIT_DMG[wording[1]] : 'skill') : kind[1];
+    skillNames[skillName] = `${id}.${suffix}`;
     skills.push({
-      id: `${id}.${kind[0]}`,
+      id: `${id}.${suffix}`,
       name: skillName,
-      nameType: kind[0],
-      dmgType: kind[1],
+      nameType,
+      dmgType,
       tags: [`char:${slug}`],
       scalesWith,
       hits,
       flatDamage: 0,
-      provenance: prov(entryId, LOCATOR, `倍率为表内复合表达式按行合计；倍率基准 ${scalesWith}（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰`),
+      provenance: prov(
+        entryId,
+        LOCATOR,
+        `倍率为表内复合表达式按行合计；倍率基准 ${scalesWith}（${suffixEvidence ? '按倍率单元格后缀' : 'wiki 未标后缀，按 ATK 假设（推断）'}）；${
+          isCircuit
+            ? wording
+              ? `回路结算类型按表述「伤害为${wording[1]}伤害」`
+              : '回路结算类型未标明，按共鸣技能计（推断）'
+            : '只提取数值，技能说明为自撰'
+        }`,
+      ),
     });
   }
 

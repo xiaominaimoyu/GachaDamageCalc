@@ -932,7 +932,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1309566040441675776",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1055,7 +1055,83 @@
             "url": "https://wiki.kurobbs.com/mc/item/1309566040441675776",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.bu-lan-te.circuit",
+      "name": "海中戏剧",
+      "nameType": "circuit",
+      "dmgType": "basic",
+      "tags": [
+        "char:bu-lan-te"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 9.5
+              },
+              {
+                "level": 2,
+                "value": 10.2791
+              },
+              {
+                "level": 3,
+                "value": 11.0581
+              },
+              {
+                "level": 4,
+                "value": 12.149
+              },
+              {
+                "level": 5,
+                "value": 12.9278
+              },
+              {
+                "level": 6,
+                "value": 13.8237
+              },
+              {
+                "level": 7,
+                "value": 15.07
+              },
+              {
+                "level": 8,
+                "value": 16.3167
+              },
+              {
+                "level": 9,
+                "value": 17.5629
+              },
+              {
+                "level": 10,
+                "value": 18.8871
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1309566040441675776",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为普攻伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1131,7 +1207,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1309566040441675776",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1207,7 +1283,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1309566040441675776",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1404,7 +1480,7 @@
   "passives": [
     {
       "id": "char.bu-lan-te.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,
@@ -1428,7 +1504,7 @@
     },
     {
       "id": "char.bu-lan-te.passive1",
-      "label": "突破加成：暴击 +8.00%",
+      "label": "突破加成：暴击率 +8.00%",
       "target": "stat.critRate",
       "op": "add",
       "value": 0.08,

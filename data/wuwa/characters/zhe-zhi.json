@@ -415,7 +415,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1269802618305703936",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -585,7 +585,177 @@
             "url": "https://wiki.kurobbs.com/mc/item/1269802618305703936",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.zhe-zhi.circuit",
+      "name": "妙笔丹青",
+      "nameType": "circuit",
+      "dmgType": "basic",
+      "tags": [
+        "char:zhe-zhi"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.2525
+              },
+              {
+                "level": 2,
+                "value": 1.3554
+              },
+              {
+                "level": 3,
+                "value": 1.458
+              },
+              {
+                "level": 4,
+                "value": 1.6017
+              },
+              {
+                "level": 5,
+                "value": 1.7046
+              },
+              {
+                "level": 6,
+                "value": 1.8228
+              },
+              {
+                "level": 7,
+                "value": 1.9869
+              },
+              {
+                "level": 8,
+                "value": 2.1513
+              },
+              {
+                "level": 9,
+                "value": 2.3157
+              },
+              {
+                "level": 10,
+                "value": 2.4903
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.5
+              },
+              {
+                "level": 2,
+                "value": 1.623
+              },
+              {
+                "level": 3,
+                "value": 1.746
+              },
+              {
+                "level": 4,
+                "value": 1.9182
+              },
+              {
+                "level": 5,
+                "value": 2.0412
+              },
+              {
+                "level": 6,
+                "value": 2.1827
+              },
+              {
+                "level": 7,
+                "value": 2.3795
+              },
+              {
+                "level": 8,
+                "value": 2.5763
+              },
+              {
+                "level": 9,
+                "value": 2.7731
+              },
+              {
+                "level": 10,
+                "value": 2.9822
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.8
+              },
+              {
+                "level": 2,
+                "value": 1.9476
+              },
+              {
+                "level": 3,
+                "value": 2.0952
+              },
+              {
+                "level": 4,
+                "value": 2.3019
+              },
+              {
+                "level": 5,
+                "value": 2.4495
+              },
+              {
+                "level": 6,
+                "value": 2.6193
+              },
+              {
+                "level": 7,
+                "value": 2.8554
+              },
+              {
+                "level": 8,
+                "value": 3.0915
+              },
+              {
+                "level": 9,
+                "value": 3.3279
+              },
+              {
+                "level": 10,
+                "value": 3.5787
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1269802618305703936",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为普攻伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -661,7 +831,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1269802618305703936",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -737,7 +907,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1269802618305703936",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -961,7 +1131,7 @@
   "passives": [
     {
       "id": "char.zhe-zhi.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,
@@ -985,7 +1155,7 @@
     },
     {
       "id": "char.zhe-zhi.passive1",
-      "label": "突破加成：暴击 +8.00%",
+      "label": "突破加成：暴击率 +8.00%",
       "target": "stat.critRate",
       "op": "add",
       "value": 0.08,

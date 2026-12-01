@@ -556,7 +556,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -679,7 +679,224 @@
             "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-aero.circuit",
+      "name": "风息流转",
+      "nameType": "circuit",
+      "dmgType": "skill",
+      "tags": [
+        "char:rover-f-aero"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6479
+              },
+              {
+                "level": 2,
+                "value": 0.701
+              },
+              {
+                "level": 3,
+                "value": 0.7541
+              },
+              {
+                "level": 4,
+                "value": 0.8285
+              },
+              {
+                "level": 5,
+                "value": 0.8816
+              },
+              {
+                "level": 6,
+                "value": 0.9427
+              },
+              {
+                "level": 7,
+                "value": 1.0277
+              },
+              {
+                "level": 8,
+                "value": 1.1127
+              },
+              {
+                "level": 9,
+                "value": 1.1977
+              },
+              {
+                "level": 10,
+                "value": 1.288
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7116
+              },
+              {
+                "level": 2,
+                "value": 0.7699
+              },
+              {
+                "level": 3,
+                "value": 0.8283
+              },
+              {
+                "level": 4,
+                "value": 0.91
+              },
+              {
+                "level": 5,
+                "value": 0.9683
+              },
+              {
+                "level": 6,
+                "value": 1.0354
+              },
+              {
+                "level": 7,
+                "value": 1.1288
+              },
+              {
+                "level": 8,
+                "value": 1.2221
+              },
+              {
+                "level": 9,
+                "value": 1.3155
+              },
+              {
+                "level": 10,
+                "value": 1.4147
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.863
+              },
+              {
+                "level": 2,
+                "value": 0.9335
+              },
+              {
+                "level": 3,
+                "value": 1.0045
+              },
+              {
+                "level": 4,
+                "value": 1.1035
+              },
+              {
+                "level": 5,
+                "value": 1.174
+              },
+              {
+                "level": 6,
+                "value": 1.2555
+              },
+              {
+                "level": 7,
+                "value": 1.3685
+              },
+              {
+                "level": 8,
+                "value": 1.4815
+              },
+              {
+                "level": 9,
+                "value": 1.595
+              },
+              {
+                "level": 10,
+                "value": 1.715
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3.6368
+              },
+              {
+                "level": 2,
+                "value": 3.935
+              },
+              {
+                "level": 3,
+                "value": 4.2332
+              },
+              {
+                "level": 4,
+                "value": 4.6507
+              },
+              {
+                "level": 5,
+                "value": 4.949
+              },
+              {
+                "level": 6,
+                "value": 5.2919
+              },
+              {
+                "level": 7,
+                "value": 5.769
+              },
+              {
+                "level": 8,
+                "value": 6.2462
+              },
+              {
+                "level": 9,
+                "value": 6.7233
+              },
+              {
+                "level": 10,
+                "value": 7.2303
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型按表述「伤害为共鸣技能伤害」"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -755,7 +972,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -831,7 +1048,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1038,8 +1255,32 @@
   "passives": [
     {
       "id": "char.rover-f-aero.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1353293318050545664",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-aero.passive1",
+      "label": "突破加成：治疗效果加成 +12.00%",
+      "target": "stat.healingBonus",
       "op": "add",
       "value": 0.12,
       "appliesTo": "always",

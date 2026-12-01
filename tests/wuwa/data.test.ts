@@ -56,7 +56,7 @@ describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
-    expect(Object.keys(data.characters)).toHaveLength(43);
+    expect(Object.keys(data.characters)).toHaveLength(52);
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }
@@ -98,7 +98,14 @@ describe('M2 data (game version 3.8)', () => {
     expect(own).toBe(412);
     expect(wpn).toBe(587.5);
     expect(own! + wpn!).toBe(999.5);
-    for (const { rel, text } of dataFiles()) {
+    // The 1119 guard targets the M2 baseline panel misread; wiki-layer values may
+    // coincidentally contain 1119 (e.g. a 1.1119 motion value), so scope to baseline files.
+    const baselineFiles = new Set([
+      'characters/hsin.json', 'characters/jinhsi.json', 'characters/shorekeeper.json',
+      'weapons/ages-of-harvest.json', 'weapons/blooming-jadehaven.json', 'weapons/stellar-symphony.json',
+      'echo-sets/fuxing-qu-an.json', 'echo-sets/xianmeng-zhaoshi.json', 'echo-sets/yinshi-huiguang.json',
+    ]);
+    for (const { rel, text } of dataFiles().filter((f) => baselineFiles.has(f.rel))) {
       const nums = numbers(JSON.parse(text) as unknown);
       for (const bad of [1119, 1119 - 587, 1119 - 587.5]) expect(nums, rel).not.toContain(bad);
       expect(text, rel).not.toMatch(/\b1119\b/);

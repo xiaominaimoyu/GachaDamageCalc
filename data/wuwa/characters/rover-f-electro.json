@@ -697,7 +697,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1524702668029300736",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -820,7 +820,788 @@
             "url": "https://wiki.kurobbs.com/mc/item/1524702668029300736",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-electro.circuit",
+      "name": "天机万象",
+      "nameType": "circuit",
+      "dmgType": "skill",
+      "tags": [
+        "char:rover-f-electro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 7.105
+              },
+              {
+                "level": 2,
+                "value": 7.6877
+              },
+              {
+                "level": 3,
+                "value": 8.2704
+              },
+              {
+                "level": 4,
+                "value": 9.086
+              },
+              {
+                "level": 5,
+                "value": 9.6687
+              },
+              {
+                "level": 6,
+                "value": 10.3388
+              },
+              {
+                "level": 7,
+                "value": 11.2711
+              },
+              {
+                "level": 8,
+                "value": 12.2036
+              },
+              {
+                "level": 9,
+                "value": 13.1354
+              },
+              {
+                "level": 10,
+                "value": 14.1258
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4986
+              },
+              {
+                "level": 2,
+                "value": 0.5395
+              },
+              {
+                "level": 3,
+                "value": 0.5804
+              },
+              {
+                "level": 4,
+                "value": 0.6376
+              },
+              {
+                "level": 5,
+                "value": 0.6785
+              },
+              {
+                "level": 6,
+                "value": 0.7255
+              },
+              {
+                "level": 7,
+                "value": 0.7909
+              },
+              {
+                "level": 8,
+                "value": 0.8563
+              },
+              {
+                "level": 9,
+                "value": 0.9217
+              },
+              {
+                "level": 10,
+                "value": 0.9912
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8226
+              },
+              {
+                "level": 2,
+                "value": 0.89
+              },
+              {
+                "level": 3,
+                "value": 0.9576
+              },
+              {
+                "level": 4,
+                "value": 1.052
+              },
+              {
+                "level": 5,
+                "value": 1.1193
+              },
+              {
+                "level": 6,
+                "value": 1.197
+              },
+              {
+                "level": 7,
+                "value": 1.3049
+              },
+              {
+                "level": 8,
+                "value": 1.4127
+              },
+              {
+                "level": 9,
+                "value": 1.5206
+              },
+              {
+                "level": 10,
+                "value": 1.6353
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.2834
+              },
+              {
+                "level": 2,
+                "value": 1.3885
+              },
+              {
+                "level": 3,
+                "value": 1.4938
+              },
+              {
+                "level": 4,
+                "value": 1.6412
+              },
+              {
+                "level": 5,
+                "value": 1.7464
+              },
+              {
+                "level": 6,
+                "value": 1.8674
+              },
+              {
+                "level": 7,
+                "value": 2.0357
+              },
+              {
+                "level": 8,
+                "value": 2.2042
+              },
+              {
+                "level": 9,
+                "value": 2.3725
+              },
+              {
+                "level": 10,
+                "value": 2.5514
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7535
+              },
+              {
+                "level": 2,
+                "value": 0.815
+              },
+              {
+                "level": 3,
+                "value": 0.8769
+              },
+              {
+                "level": 4,
+                "value": 0.9635
+              },
+              {
+                "level": 5,
+                "value": 1.025
+              },
+              {
+                "level": 6,
+                "value": 1.096
+              },
+              {
+                "level": 7,
+                "value": 1.1949
+              },
+              {
+                "level": 8,
+                "value": 1.2938
+              },
+              {
+                "level": 9,
+                "value": 1.3927
+              },
+              {
+                "level": 10,
+                "value": 1.4976
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6958
+              },
+              {
+                "level": 2,
+                "value": 0.7529
+              },
+              {
+                "level": 3,
+                "value": 0.8099
+              },
+              {
+                "level": 4,
+                "value": 0.8898
+              },
+              {
+                "level": 5,
+                "value": 0.9468
+              },
+              {
+                "level": 6,
+                "value": 1.0126
+              },
+              {
+                "level": 7,
+                "value": 1.1037
+              },
+              {
+                "level": 8,
+                "value": 1.1949
+              },
+              {
+                "level": 9,
+                "value": 1.2865
+              },
+              {
+                "level": 10,
+                "value": 1.383
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.0486
+              },
+              {
+                "level": 2,
+                "value": 1.134
+              },
+              {
+                "level": 3,
+                "value": 1.22
+              },
+              {
+                "level": 4,
+                "value": 1.3406
+              },
+              {
+                "level": 5,
+                "value": 1.4266
+              },
+              {
+                "level": 6,
+                "value": 1.525
+              },
+              {
+                "level": 7,
+                "value": 1.6628
+              },
+              {
+                "level": 8,
+                "value": 1.8006
+              },
+              {
+                "level": 9,
+                "value": 1.9378
+              },
+              {
+                "level": 10,
+                "value": 2.0838
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.3677
+              },
+              {
+                "level": 2,
+                "value": 2.5618
+              },
+              {
+                "level": 3,
+                "value": 2.7559
+              },
+              {
+                "level": 4,
+                "value": 3.0277
+              },
+              {
+                "level": 5,
+                "value": 3.2218
+              },
+              {
+                "level": 6,
+                "value": 3.4449
+              },
+              {
+                "level": 7,
+                "value": 3.7557
+              },
+              {
+                "level": 8,
+                "value": 4.066
+              },
+              {
+                "level": 9,
+                "value": 4.3768
+              },
+              {
+                "level": 10,
+                "value": 4.7068
+              }
+            ]
+          }
+        },
+        {
+          "label": "h9",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7952
+              },
+              {
+                "level": 2,
+                "value": 0.8604
+              },
+              {
+                "level": 3,
+                "value": 0.9256
+              },
+              {
+                "level": 4,
+                "value": 1.0169
+              },
+              {
+                "level": 5,
+                "value": 1.0821
+              },
+              {
+                "level": 6,
+                "value": 1.1571
+              },
+              {
+                "level": 7,
+                "value": 1.2614
+              },
+              {
+                "level": 8,
+                "value": 1.3657
+              },
+              {
+                "level": 9,
+                "value": 1.47
+              },
+              {
+                "level": 10,
+                "value": 1.5809
+              }
+            ]
+          }
+        },
+        {
+          "label": "h10",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.2547
+              },
+              {
+                "level": 2,
+                "value": 0.2756
+              },
+              {
+                "level": 3,
+                "value": 0.2965
+              },
+              {
+                "level": 4,
+                "value": 0.3257
+              },
+              {
+                "level": 5,
+                "value": 0.3466
+              },
+              {
+                "level": 6,
+                "value": 0.3706
+              },
+              {
+                "level": 7,
+                "value": 0.404
+              },
+              {
+                "level": 8,
+                "value": 0.4374
+              },
+              {
+                "level": 9,
+                "value": 0.4708
+              },
+              {
+                "level": 10,
+                "value": 0.5063
+              }
+            ]
+          }
+        },
+        {
+          "label": "h11",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.321
+              },
+              {
+                "level": 2,
+                "value": 0.3474
+              },
+              {
+                "level": 3,
+                "value": 0.3737
+              },
+              {
+                "level": 4,
+                "value": 0.4105
+              },
+              {
+                "level": 5,
+                "value": 0.4368
+              },
+              {
+                "level": 6,
+                "value": 0.4671
+              },
+              {
+                "level": 7,
+                "value": 0.5092
+              },
+              {
+                "level": 8,
+                "value": 0.5513
+              },
+              {
+                "level": 9,
+                "value": 0.5935
+              },
+              {
+                "level": 10,
+                "value": 0.6382
+              }
+            ]
+          }
+        },
+        {
+          "label": "h12",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.3949
+              },
+              {
+                "level": 2,
+                "value": 1.5094
+              },
+              {
+                "level": 3,
+                "value": 1.6236
+              },
+              {
+                "level": 4,
+                "value": 1.7837
+              },
+              {
+                "level": 5,
+                "value": 1.8982
+              },
+              {
+                "level": 6,
+                "value": 2.0297
+              },
+              {
+                "level": 7,
+                "value": 2.2127
+              },
+              {
+                "level": 8,
+                "value": 2.3957
+              },
+              {
+                "level": 9,
+                "value": 2.5787
+              },
+              {
+                "level": 10,
+                "value": 2.773
+              }
+            ]
+          }
+        },
+        {
+          "label": "h13",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4256
+              },
+              {
+                "level": 2,
+                "value": 0.4605
+              },
+              {
+                "level": 3,
+                "value": 0.4954
+              },
+              {
+                "level": 4,
+                "value": 0.5443
+              },
+              {
+                "level": 5,
+                "value": 0.5792
+              },
+              {
+                "level": 6,
+                "value": 0.6193
+              },
+              {
+                "level": 7,
+                "value": 0.6751
+              },
+              {
+                "level": 8,
+                "value": 0.731
+              },
+              {
+                "level": 9,
+                "value": 0.7868
+              },
+              {
+                "level": 10,
+                "value": 0.8461
+              }
+            ]
+          }
+        },
+        {
+          "label": "h14",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.49
+              },
+              {
+                "level": 2,
+                "value": 0.5302
+              },
+              {
+                "level": 3,
+                "value": 0.5704
+              },
+              {
+                "level": 4,
+                "value": 0.6266
+              },
+              {
+                "level": 5,
+                "value": 0.6668
+              },
+              {
+                "level": 6,
+                "value": 0.713
+              },
+              {
+                "level": 7,
+                "value": 0.7773
+              },
+              {
+                "level": 8,
+                "value": 0.8416
+              },
+              {
+                "level": 9,
+                "value": 0.9058
+              },
+              {
+                "level": 10,
+                "value": 0.9741
+              }
+            ]
+          }
+        },
+        {
+          "label": "h15",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4209
+              },
+              {
+                "level": 2,
+                "value": 1.5374
+              },
+              {
+                "level": 3,
+                "value": 1.6539
+              },
+              {
+                "level": 4,
+                "value": 1.817
+              },
+              {
+                "level": 5,
+                "value": 1.9335
+              },
+              {
+                "level": 6,
+                "value": 2.0675
+              },
+              {
+                "level": 7,
+                "value": 2.2539
+              },
+              {
+                "level": 8,
+                "value": 2.4403
+              },
+              {
+                "level": 9,
+                "value": 2.6267
+              },
+              {
+                "level": 10,
+                "value": 2.8248
+              }
+            ]
+          }
+        },
+        {
+          "label": "h16",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.2
+              },
+              {
+                "level": 2,
+                "value": 0.2164
+              },
+              {
+                "level": 3,
+                "value": 0.2328
+              },
+              {
+                "level": 4,
+                "value": 0.2558
+              },
+              {
+                "level": 5,
+                "value": 0.2722
+              },
+              {
+                "level": 6,
+                "value": 0.2911
+              },
+              {
+                "level": 7,
+                "value": 0.3173
+              },
+              {
+                "level": 8,
+                "value": 0.3435
+              },
+              {
+                "level": 9,
+                "value": 0.3698
+              },
+              {
+                "level": 10,
+                "value": 0.3977
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1524702668029300736",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型未标明，按共鸣技能计（推断）"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -896,7 +1677,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1524702668029300736",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -972,7 +1753,7 @@
             "url": "https://wiki.kurobbs.com/mc/item/1524702668029300736",
             "accessedAt": "2026-12-01",
             "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
-            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
           }
         ],
         "gameVersion": "wiki 未标注",
@@ -1145,7 +1926,7 @@
   "passives": [
     {
       "id": "char.rover-f-electro.passive0",
-      "label": "突破加成：攻击 +12.00%",
+      "label": "突破加成：攻击提升 +12.00%",
       "target": "stat.atkPct",
       "op": "add",
       "value": 0.12,
@@ -1169,7 +1950,7 @@
     },
     {
       "id": "char.rover-f-electro.passive1",
-      "label": "突破加成：暴击 +8.00%",
+      "label": "突破加成：暴击率 +8.00%",
       "target": "stat.critRate",
       "op": "add",
       "value": 0.08,
