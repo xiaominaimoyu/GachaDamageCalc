@@ -1,0 +1,352 @@
+{
+  "id": "weapon.w1538900888550293504",
+  "name": "云琅",
+  "type": "swiftblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 500
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.36
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1538900888550293504.r1.0-0",
+          "label": "1 精炼：自身攻击 +12%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1538900888550293504.r1.1-0",
+          "label": "1 精炼：自身气动伤害 +11.2%（附加集谐偏移后），5 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.11199999999999999,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：附加集谐偏移后，获得气动伤害加成提升11.2%，持续2秒，最多叠加5层，该效果每0.5秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1538900888550293504.r1.1-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1538900888550293504.r2.0-0",
+          "label": "2 精炼：自身攻击 +15%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1538900888550293504.r2.1-0",
+          "label": "2 精炼：自身气动伤害 +14%（附加集谐偏移后），5 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.14,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：附加集谐偏移后，获得气动伤害加成提升14%，持续2秒，最多叠加5层，该效果每0.5秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1538900888550293504.r2.1-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1538900888550293504.r3.0-0",
+          "label": "3 精炼：自身攻击 +18%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1538900888550293504.r3.1-0",
+          "label": "3 精炼：自身气动伤害 +16.8%（附加集谐偏移后），5 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.168,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：附加集谐偏移后，获得气动伤害加成提升16.8%，持续2秒，最多叠加5层，该效果每0.5秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1538900888550293504.r3.1-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1538900888550293504.r4.0-0",
+          "label": "4 精炼：自身攻击 +21%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1538900888550293504.r4.1-0",
+          "label": "4 精炼：自身气动伤害 +19.6%（附加集谐偏移后），5 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.196,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：附加集谐偏移后，获得气动伤害加成提升19.6%，持续2秒，最多叠加5层，该效果每0.5秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1538900888550293504.r4.1-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1538900888550293504.r5.0-0",
+          "label": "5 精炼：自身攻击 +24%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1538900888550293504.r5.1-0",
+          "label": "5 精炼：自身气动伤害 +22.4%（附加集谐偏移后），5 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.22399999999999998,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：附加集谐偏移后，获得气动伤害加成提升22.4%，持续2秒，最多叠加5层，该效果每0.5秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1538900888550293504.r5.1-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1538900888550293504",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

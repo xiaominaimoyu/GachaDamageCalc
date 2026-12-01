@@ -34,6 +34,22 @@ export function clamp(n: number, lo: number, hi: number): number {
   return Math.min(Math.max(n, lo), hi);
 }
 
+/** Flat stats are absolute numbers; everything else is a decimal fraction. */
+export function statUnit(data: GameData, stat: string): 'flat' | 'pct' {
+  const known = data.substats?.types.find((t) => t.stat === stat);
+  if (known) return known.unit;
+  return stat.endsWith('Flat') ? 'flat' : 'pct';
+}
+
+export function fmtStat(data: GameData, stat: string, value: number): string {
+  return statUnit(data, stat) === 'flat' ? fmtInt(value) : fmtPct(value);
+}
+
+/** Published legal rolls for a substat, empty when the game records no ladder. */
+export function substatRolls(data: GameData, stat: string): { value: number; p: number }[] {
+  return data.substats?.types.find((t) => t.stat === stat)?.rolls ?? [];
+}
+
 /** Tween a number for the headline readout; honours prefers-reduced-motion. */
 export function useAnimatedNumber(target: number, ms = 420): number {
   const [shown, setShown] = useState(target);
@@ -160,16 +176,52 @@ export function uniqueLevels(tables: { points: { level: number }[] }[]): number[
   return [...set].sort((a, b) => a - b);
 }
 
+/**
+ * Every level the base-stat tables can resolve, including interpolated ones. The range
+ * is the intersection of the tables' spans so no offered level fails on a sibling table.
+ */
+export function coveredLevels(tables: { points: { level: number }[] }[]): number[] {
+  const spans = tables
+    .filter((t) => t.points.length > 0)
+    .map((t) => {
+      const levels = t.points.map((p) => p.level);
+      return { lo: Math.min(...levels), hi: Math.max(...levels) };
+    });
+  if (spans.length === 0) return [];
+  const lo = Math.max(...spans.map((s) => s.lo));
+  const hi = Math.min(...spans.map((s) => s.hi));
+  if (lo > hi) return uniqueLevels(tables);
+  const out: number[] = [];
+  for (let l = lo; l <= hi; l++) out.push(l);
+  return out;
+}
+
 export function characterLevels(data: GameData, member: PartyMember): number[] {
   const c = data.characters[member.characterId];
   if (!c) return [];
-  return uniqueLevels([c.baseStats.hp, c.baseStats.atk, c.baseStats.def]);
+  return coveredLevels([c.baseStats.hp, c.baseStats.atk, c.baseStats.def]);
 }
 
 export function weaponLevels(data: GameData, member: PartyMember): number[] {
   const w = data.weapons[member.weaponId];
   if (!w) return [];
-  return uniqueLevels([w.baseAtk, w.subStat.value]);
+  return coveredLevels([w.baseAtk, w.subStat.value]);
+}
+
+function levelHint(tables: { points: { level: number }[] }[], current: number): string | undefined {
+  const recorded = uniqueLevels(tables);
+  if (recorded.length <= 1) return '数据仅录入该等级';
+  return recorded.includes(current) ? undefined : '该等级为突破点间插值估计';
+}
+
+export function characterLevelHint(data: GameData, member: PartyMember): string | undefined {
+  const c = data.characters[member.characterId];
+  return c ? levelHint([c.baseStats.hp, c.baseStats.atk, c.baseStats.def], member.level) : undefined;
+}
+
+export function weaponLevelHint(data: GameData, member: PartyMember): string | undefined {
+  const w = data.weapons[member.weaponId];
+  return w ? levelHint([w.baseAtk, w.subStat.value], member.weaponLevel) : undefined;
 }
 
 export function refineRanks(data: GameData, member: PartyMember): number[] {

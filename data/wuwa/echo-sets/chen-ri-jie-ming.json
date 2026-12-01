@@ -1,0 +1,87 @@
+{
+  "id": "echoset.chen-ri-jie-ming",
+  "name": "沉日劫明",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.chen-ri-jie-ming.2pc.0-0",
+        "label": "2 件：自身湮灭伤害 +10%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:havoc"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233504904249409536",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：湮灭伤害提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.chen-ri-jie-ming.5pc.0-0",
+        "label": "5 件：自身湮灭伤害 +7.5%（使用普攻或重击时），4 层",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.075,
+        "appliesTo": {
+          "any": [
+            "element:havoc"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233504904249409536",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：使用普攻或重击时，湮灭伤害提升7.5%，该效果可叠加4层，持续15秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.chen-ri-jie-ming.5pc.0-0",
+        "stacks": {
+          "max": 4,
+          "default": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1233504904249409536",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

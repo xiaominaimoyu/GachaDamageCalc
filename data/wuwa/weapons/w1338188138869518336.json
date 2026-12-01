@@ -1,0 +1,227 @@
+{
+  "id": "weapon.w1338188138869518336",
+  "name": "大海的馈赠",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 462
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "atkPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.182
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1338188138869518336.r1.0-0",
+          "label": "1 精炼：自身衍射伤害 +6%，4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.06,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：对带有【光噪效应】的敌人造成伤害时获得效果：自身衍射伤害提升6%，每1秒可获得1层，持续6秒，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1338188138869518336.r2.0-0",
+          "label": "2 精炼：自身衍射伤害 +7%，4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.07,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：对带有【光噪效应】的敌人造成伤害时获得效果：自身衍射伤害提升7%，每1秒可获得1层，持续6秒，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1338188138869518336.r3.0-0",
+          "label": "3 精炼：自身衍射伤害 +8%，4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.08,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：对带有【光噪效应】的敌人造成伤害时获得效果：自身衍射伤害提升8%，每1秒可获得1层，持续6秒，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1338188138869518336.r4.0-0",
+          "label": "4 精炼：自身衍射伤害 +9%，4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.09,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：对带有【光噪效应】的敌人造成伤害时获得效果：自身衍射伤害提升9%，每1秒可获得1层，持续6秒，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1338188138869518336.r5.0-0",
+          "label": "5 精炼：自身衍射伤害 +10%，4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：对带有【光噪效应】的敌人造成伤害时获得效果：自身衍射伤害提升10%，每1秒可获得1层，持续6秒，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1338188138869518336",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

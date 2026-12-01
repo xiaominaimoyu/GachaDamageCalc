@@ -1,0 +1,207 @@
+{
+  "id": "weapon.w1236035253667954688",
+  "name": "戍关佩枪·平云",
+  "type": "pistols",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 24
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "atkPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.067
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1236035253667954688.r1.0-0",
+          "label": "1 精炼：自身共鸣技能伤害 +12%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1236035253667954688.r2.0-0",
+          "label": "2 精炼：自身共鸣技能伤害 +15%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1236035253667954688.r3.0-0",
+          "label": "3 精炼：自身共鸣技能伤害 +18%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升18%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1236035253667954688.r4.0-0",
+          "label": "4 精炼：自身共鸣技能伤害 +21%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升21%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1236035253667954688.r5.0-0",
+          "label": "5 精炼：自身共鸣技能伤害 +24%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升24%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1236035253667954688",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

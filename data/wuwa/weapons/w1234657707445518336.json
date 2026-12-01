@@ -1,0 +1,207 @@
+{
+  "id": "weapon.w1234657707445518336",
+  "name": "东落",
+  "type": "broadblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 33
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "atkPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.067
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1234657707445518336.r1.0-0",
+          "label": "1 精炼：自身攻击 +3%，4 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.03,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能后12秒内，每2秒攻击提升3%，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1234657707445518336.r2.0-0",
+          "label": "2 精炼：自身攻击 +3.75%，4 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.0375,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能后12秒内，每2秒攻击提升3.75%，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1234657707445518336.r3.0-0",
+          "label": "3 精炼：自身攻击 +4.5%，4 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.045,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能后12秒内，每2秒攻击提升4.5%，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1234657707445518336.r4.0-0",
+          "label": "4 精炼：自身攻击 +5.25%，4 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.0525,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能后12秒内，每2秒攻击提升5.25%，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1234657707445518336.r5.0-0",
+          "label": "5 精炼：自身攻击 +6%，4 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.06,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能后12秒内，每2秒攻击提升6%，可叠加4层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1234657707445518336",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

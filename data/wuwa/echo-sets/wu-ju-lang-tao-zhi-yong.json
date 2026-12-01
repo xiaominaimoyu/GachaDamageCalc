@@ -1,0 +1,99 @@
+{
+  "id": "echoset.wu-ju-lang-tao-zhi-yong",
+  "name": "无惧浪涛之勇",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.wu-ju-lang-tao-zhi-yong.2pc.0-0",
+        "label": "2 件：自身共鸣效率 +10%",
+        "target": "stat.energyRegen",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321897948803911680",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣效率提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.wu-ju-lang-tao-zhi-yong.5pc.0-0",
+        "label": "5 件：自身攻击 +15%",
+        "target": "stat.atkPct",
+        "op": "add",
+        "value": 0.15,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321897948803911680",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色攻击提升15%，共鸣效率达到250%后，当前角色全属性伤害提升30%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      },
+      {
+        "id": "echoset.wu-ju-lang-tao-zhi-yong.5pc.0-1",
+        "label": "5 件：自身全属性伤害 +30%（共鸣效率达到250%后）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.3,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321897948803911680",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色攻击提升15%，共鸣效率达到250%后，当前角色全属性伤害提升30%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.wu-ju-lang-tao-zhi-yong.5pc.0-1"
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1321897948803911680",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

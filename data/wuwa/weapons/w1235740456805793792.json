@@ -1,0 +1,232 @@
+{
+  "id": "weapon.w1235740456805793792",
+  "name": "飞景",
+  "type": "swiftblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 387
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "atkPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.364
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1235740456805793792.r1.0-0",
+          "label": "1 精炼：自身重击伤害 +20%（施放共鸣技能时），1 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身普攻和重击伤害加成提升20%，可叠加1层，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1235740456805793792.r1.0-0",
+          "stacks": {
+            "max": 1,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1235740456805793792.r2.0-0",
+          "label": "2 精炼：自身重击伤害 +31%（施放共鸣技能时），1 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.31,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身普攻和重击伤害加成提升31%，可叠加1层，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1235740456805793792.r2.0-0",
+          "stacks": {
+            "max": 1,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1235740456805793792.r3.0-0",
+          "label": "3 精炼：自身重击伤害 +42%（施放共鸣技能时），1 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.42,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身普攻和重击伤害加成提升42%，可叠加1层，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1235740456805793792.r3.0-0",
+          "stacks": {
+            "max": 1,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1235740456805793792.r4.0-0",
+          "label": "4 精炼：自身重击伤害 +53%（施放共鸣技能时），1 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.53,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身普攻和重击伤害加成提升53%，可叠加1层，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1235740456805793792.r4.0-0",
+          "stacks": {
+            "max": 1,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1235740456805793792.r5.0-0",
+          "label": "5 精炼：自身重击伤害 +64%（施放共鸣技能时），1 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.64,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身普攻和重击伤害加成提升64%，可叠加1层，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1235740456805793792.r5.0-0",
+          "stacks": {
+            "max": 1,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1235740456805793792",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

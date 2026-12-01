@@ -1,0 +1,497 @@
+{
+  "id": "weapon.w1304884557002854400",
+  "name": "裁春",
+  "type": "swiftblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 47
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.054000000000000006
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1304884557002854400.r1.0-0",
+          "label": "1 精炼：自身攻击 +12%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r1.1-0",
+          "label": "1 精炼：自身普攻伤害 +10%（造成普攻伤害时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻伤害时，自身普攻伤害加成提升10%，持续14秒，每秒可触发1次，可叠加3层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r1.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r1.2-0",
+          "label": "1 精炼：自身普攻伤害 +40%（自身的协奏能量消耗时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗时，自身普攻伤害加成提升 40%，持续10秒，每秒可触发1次，若切换至其他角色则该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r1.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1304884557002854400.r2.0-0",
+          "label": "2 精炼：自身攻击 +15%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r2.1-0",
+          "label": "2 精炼：自身普攻伤害 +12.5%（造成普攻伤害时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.125,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻伤害时，自身普攻伤害加成提升12.5%，持续14秒，每秒可触发1次，可叠加3层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r2.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r2.2-0",
+          "label": "2 精炼：自身普攻伤害 +50%（自身的协奏能量消耗时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.5,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗时，自身普攻伤害加成提升 50%，持续10秒，每秒可触发1次，若切换至其他角色则该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r2.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1304884557002854400.r3.0-0",
+          "label": "3 精炼：自身攻击 +18%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r3.1-0",
+          "label": "3 精炼：自身普攻伤害 +15%（造成普攻伤害时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻伤害时，自身普攻伤害加成提升15%，持续14秒，每秒可触发1次，可叠加3层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r3.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r3.2-0",
+          "label": "3 精炼：自身普攻伤害 +60%（自身的协奏能量消耗时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.6,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗时，自身普攻伤害加成提升 60%，持续10秒，每秒可触发1次，若切换至其他角色则该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r3.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1304884557002854400.r4.0-0",
+          "label": "4 精炼：自身攻击 +21%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r4.1-0",
+          "label": "4 精炼：自身普攻伤害 +17.5%（造成普攻伤害时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.175,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻伤害时，自身普攻伤害加成提升17.5%，持续14秒，每秒可触发1次，可叠加3层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r4.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r4.2-0",
+          "label": "4 精炼：自身普攻伤害 +70%（自身的协奏能量消耗时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.7,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗时，自身普攻伤害加成提升 70%，持续10秒，每秒可触发1次，若切换至其他角色则该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r4.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1304884557002854400.r5.0-0",
+          "label": "5 精炼：自身攻击 +24%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r5.1-0",
+          "label": "5 精炼：自身普攻伤害 +20%（造成普攻伤害时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻伤害时，自身普攻伤害加成提升20%，持续14秒，每秒可触发1次，可叠加3层"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r5.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1304884557002854400.r5.2-0",
+          "label": "5 精炼：自身普攻伤害 +80%（自身的协奏能量消耗时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.8,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗时，自身普攻伤害加成提升 80%，持续10秒，每秒可触发1次，若切换至其他角色则该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1304884557002854400.r5.2-0"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1304884557002854400",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

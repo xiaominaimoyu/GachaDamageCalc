@@ -1,0 +1,48 @@
+{
+  "id": "echoset.xing-gou-xun-hui-zhi-huan",
+  "name": "星构寻辉之环",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.xing-gou-xun-hui-zhi-huan.2pc.0-0",
+        "label": "2 件：自身治疗效果 +10%",
+        "target": "stat.healingBonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1452385855040229376",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：治疗效果提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1452385855040229376",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

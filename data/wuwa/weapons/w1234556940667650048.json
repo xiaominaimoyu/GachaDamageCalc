@@ -1,0 +1,212 @@
+{
+  "id": "weapon.w1234556940667650048",
+  "name": "纹秋",
+  "type": "broadblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 285
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.149
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1234556940667650048.r1.0-0",
+          "label": "1 精炼：自身攻击 +4%（造成普攻或重击伤害时），5 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.04,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击提升4%，可叠加5层，持续7秒，每秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1234556940667650048.r1.0-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1234556940667650048.r2.0-0",
+          "label": "2 精炼：自身攻击 +6.2%（造成普攻或重击伤害时），5 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.062,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击提升6.2%，可叠加5层，持续7秒，每秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1234556940667650048.r2.0-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1234556940667650048.r3.0-0",
+          "label": "3 精炼：自身攻击 +8.4%（造成普攻或重击伤害时），5 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.084,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击提升8.4%，可叠加5层，持续7秒，每秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1234556940667650048.r3.0-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1234556940667650048.r4.0-0",
+          "label": "4 精炼：自身攻击 +10.6%（造成普攻或重击伤害时），5 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.106,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击提升10.6%，可叠加5层，持续7秒，每秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1234556940667650048.r4.0-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1234556940667650048.r5.0-0",
+          "label": "5 精炼：自身攻击 +12.8%（造成普攻或重击伤害时），5 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.128,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击提升12.8%，可叠加5层，持续7秒，每秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1234556940667650048.r5.0-0",
+          "stacks": {
+            "max": 5,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1234556940667650048",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

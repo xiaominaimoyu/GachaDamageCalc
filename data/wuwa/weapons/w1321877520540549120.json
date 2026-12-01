@@ -1,0 +1,192 @@
+{
+  "id": "weapon.w1321877520540549120",
+  "name": "渊海回声",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 337
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "energyRegen",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.518
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1321877520540549120.r1.0-0",
+          "label": "1 精炼：自身治疗效果 +16%（施放共鸣解放时）",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.16,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身治疗效果加成提升16%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1321877520540549120.r1.0-0"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1321877520540549120.r2.0-0",
+          "label": "2 精炼：自身治疗效果 +20%（施放共鸣解放时）",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身治疗效果加成提升20%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1321877520540549120.r2.0-0"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1321877520540549120.r3.0-0",
+          "label": "3 精炼：自身治疗效果 +24%（施放共鸣解放时）",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身治疗效果加成提升24%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1321877520540549120.r3.0-0"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1321877520540549120.r4.0-0",
+          "label": "4 精炼：自身治疗效果 +28%（施放共鸣解放时）",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.28,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身治疗效果加成提升28%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1321877520540549120.r4.0-0"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1321877520540549120.r5.0-0",
+          "label": "5 精炼：自身治疗效果 +32%（施放共鸣解放时）",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.32,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身治疗效果加成提升32%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1321877520540549120.r5.0-0"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1321877520540549120",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

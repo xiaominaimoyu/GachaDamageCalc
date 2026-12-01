@@ -1,0 +1,78 @@
+{
+  "id": "echoset.bu-jue-yu-yin",
+  "name": "不绝余音",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.bu-jue-yu-yin.2pc.0-0",
+        "label": "2 件：自身攻击力 +10%",
+        "target": "stat.atkPct",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233505098310021120",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击力提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.bu-jue-yu-yin.5pc.1-0",
+        "label": "5 件：自身延奏技能伤害 +60%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.6,
+        "appliesTo": {
+          "any": [
+            "outro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233505098310021120",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：延奏技能伤害提升60%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1233505098310021120",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "id": "weapon.w1561782555841314816",
+  "name": "沉冥",
+  "type": "swiftblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 587
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.243
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1561782555841314816.r1.0-0",
+          "label": "1 精炼：自身攻击 +12%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1561782555841314816.r1.1-0",
+          "label": "1 精炼：自身导电伤害 +30%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，导电伤害提升 30%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r1.1-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r1.2-0",
+          "label": "1 精炼：自身导电伤害 +24%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，队伍中角色获得【羁念】效果并移除【怅念】，导电伤害加成提升 24%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r1.2-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r1.4-0",
+          "label": "1 精炼：自身导电伤害 +40%（且消耗值低于 100 时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗，且消耗值低于 100 时，获得【怅念】效果并移除队伍中角色的【羁念】，自身导电伤害额外提升 40%，持续 14 秒，切换至其他角色时，该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r1.4-0"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1561782555841314816.r2.0-0",
+          "label": "2 精炼：自身攻击 +15%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1561782555841314816.r2.1-0",
+          "label": "2 精炼：自身导电伤害 +37.5%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.375,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，导电伤害提升 37.5%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r2.1-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r2.2-0",
+          "label": "2 精炼：自身导电伤害 +30%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，队伍中角色获得【羁念】效果并移除【怅念】，导电伤害加成提升 30%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r2.2-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r2.4-0",
+          "label": "2 精炼：自身导电伤害 +50%（且消耗值低于 100 时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.5,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗，且消耗值低于 100 时，获得【怅念】效果并移除队伍中角色的【羁念】，自身导电伤害额外提升 50%，持续 14 秒，切换至其他角色时，该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r2.4-0"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1561782555841314816.r3.0-0",
+          "label": "3 精炼：自身攻击 +18%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1561782555841314816.r3.1-0",
+          "label": "3 精炼：自身导电伤害 +45%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.45,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，导电伤害提升 45%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r3.1-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r3.2-0",
+          "label": "3 精炼：自身导电伤害 +36%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.36,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，队伍中角色获得【羁念】效果并移除【怅念】，导电伤害加成提升 36%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r3.2-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r3.4-0",
+          "label": "3 精炼：自身导电伤害 +60%（且消耗值低于 100 时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.6,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗，且消耗值低于 100 时，获得【怅念】效果并移除队伍中角色的【羁念】，自身导电伤害额外提升 60%，持续 14 秒，切换至其他角色时，该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r3.4-0"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1561782555841314816.r4.0-0",
+          "label": "4 精炼：自身攻击 +21%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1561782555841314816.r4.1-0",
+          "label": "4 精炼：自身导电伤害 +52.5%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.525,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，导电伤害提升 52.5%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r4.1-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r4.2-0",
+          "label": "4 精炼：自身导电伤害 +42%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.42,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，队伍中角色获得【羁念】效果并移除【怅念】，导电伤害加成提升 42%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r4.2-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r4.4-0",
+          "label": "4 精炼：自身导电伤害 +70%（且消耗值低于 100 时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.7,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗，且消耗值低于 100 时，获得【怅念】效果并移除队伍中角色的【羁念】，自身导电伤害额外提升 70%，持续 14 秒，切换至其他角色时，该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r4.4-0"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1561782555841314816.r5.0-0",
+          "label": "5 精炼：自身攻击 +24%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1561782555841314816.r5.1-0",
+          "label": "5 精炼：自身导电伤害 +60%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.6,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，导电伤害提升 60%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r5.1-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r5.2-0",
+          "label": "5 精炼：自身导电伤害 +48%（未拥有并获得同奏时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.48,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：未拥有并获得同奏时，队伍中角色获得【羁念】效果并移除【怅念】，导电伤害加成提升 48%，持续 30 秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r5.2-0"
+        },
+        {
+          "id": "weapon.w1561782555841314816.r5.4-0",
+          "label": "5 精炼：自身导电伤害 +80%（且消耗值低于 100 时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.8,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：自身的协奏能量消耗，且消耗值低于 100 时，获得【怅念】效果并移除队伍中角色的【羁念】，自身导电伤害额外提升 80%，持续 14 秒，切换至其他角色时，该效果提前结束"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1561782555841314816.r5.4-0"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1561782555841314816",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

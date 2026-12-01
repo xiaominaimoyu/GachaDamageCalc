@@ -7,7 +7,7 @@ export type Id = string;
 export interface SourceRef {
   // DEVIATION: 'placeholder' added so example numbers are never labelled as
   // in-game readings.
-  kind: 'ingame' | 'wiki-crosscheck' | 'measured' | 'forum-crosscheck' | 'placeholder';
+  kind: 'ingame' | 'wiki-crosscheck' | 'measured' | 'forum-crosscheck' | 'official-disclosure' | 'placeholder';
   url?: string;
   accessedAt: string; // ISO date, UTC+8
   locator?: string;
@@ -105,6 +105,34 @@ export interface EchoSetRecord {
   provenance: Provenance;
 }
 
+/** One legal substat roll and its published probability (decimal, not percent). */
+export interface SubstatRoll {
+  value: number;
+  p: number;
+}
+
+export interface SubstatType {
+  stat: string;
+  label: string;
+  unit: 'flat' | 'pct';
+  rolls: SubstatRoll[];
+}
+
+/**
+ * Published substat ladders. `appearance` follows P = 1 / (typeCount - n), where n is
+ * the number of already-activated (tuner) or locked (reconstructor) substats.
+ */
+export interface SubstatTable {
+  id: Id;
+  name: string;
+  types: SubstatType[];
+  appearance: {
+    byActivated: { count: number; p: number }[];
+    byLocked: { locked: number; rerolled: number; p: number }[];
+  };
+  provenance: Provenance;
+}
+
 // A user's own echo; never stored in the data layer.
 export interface EchoInstance {
   setId: Id;
@@ -170,6 +198,7 @@ export interface GameData {
   characters: Record<Id, CharacterRecord>;
   weapons: Record<Id, WeaponRecord>;
   echoSets: Record<Id, EchoSetRecord>;
+  substats?: SubstatTable;
   manifest: {
     gameId: Id;
     dataVersion: string;

@@ -2,7 +2,7 @@
 
 import { sumAdd } from '../../engine/modifiers';
 import type { Issue } from '../../engine/types';
-import { lookupSparse } from '../../schema/sparse';
+import { lookupInterpolated, lookupSparse } from '../../schema/sparse';
 import type {
   CalcInput,
   CharacterRecord,
@@ -118,9 +118,9 @@ function collectMember(member: PartyMember, memberKey: string, data: GameData): 
   const weapon = data.weapons[member.weaponId];
   if (weapon) {
     for (const p of weapon.passive) if (p.rank === member.refine) out.push(...p.effects);
-    const sub = lookupSparse(weapon.subStat.value, member.weaponLevel);
+    const sub = lookupInterpolated(weapon.subStat.value, member.weaponLevel);
     if (sub !== undefined) {
-      const m = statModifier(`${memberKey}.weapon.sub`, `武器副词条 ${weapon.subStat.stat}`, weapon.subStat.stat, sub);
+      const m = statModifier(`${memberKey}.weapon.sub`, `武器副词条 ${weapon.subStat.stat}`, weapon.subStat.stat, sub.value);
       if (m) out.push(m);
     }
   }
@@ -168,14 +168,15 @@ export function wuwaBaseComponents(
   const found = findSkill(input, data, step);
   if (!found) return undefined;
   const { c, s } = found;
-  const white = lookupSparse(c.baseStats[s.scalesWith], input.main.level);
-  if (white === undefined) return undefined;
+  const whiteHit = lookupInterpolated(c.baseStats[s.scalesWith], input.main.level);
+  if (whiteHit === undefined) return undefined;
+  const white = whiteHit.value;
   let weaponBase = 0;
   if (s.scalesWith === 'atk') {
     const w = data.weapons[input.main.weaponId];
-    const v = w ? lookupSparse(w.baseAtk, input.main.weaponLevel) : undefined;
+    const v = w ? lookupInterpolated(w.baseAtk, input.main.weaponLevel) : undefined;
     if (v === undefined) return undefined;
-    weaponBase = v;
+    weaponBase = v.value;
   }
   // UNVERIFIED:F03 -- HP / DEF scaling is assumed to have the same form as ATK.
   const pct = sumAdd(mods.filter((m) => m.target === `stat.${s.scalesWith}Pct`));
@@ -258,6 +259,21 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     warn('enemy.res-missing', `未填写敌人 ${character.element} 抗性，按 0 计算`);
   }
 
+  // Interpolated base stats are estimates, not recorded values; say so once per member.
+  if (character) {
+    const tables = [character.baseStats.hp, character.baseStats.atk, character.baseStats.def];
+    if (tables.some((t) => lookupInterpolated(t, input.main.level)?.interpolated)) {
+      warn('base.interpolated', `角色 ${input.main.level} 级基础数值由已录突破点线性插值估计，不是录入值`);
+    }
+  }
+  const mainWeapon = data.weapons[input.main.weaponId];
+  if (
+    mainWeapon &&
+    [mainWeapon.baseAtk, mainWeapon.subStat.value].some((t) => lookupInterpolated(t, input.main.weaponLevel)?.interpolated)
+  ) {
+    warn('weapon.interpolated', `武器 ${input.main.weaponLevel} 级数值由已录突破点线性插值估计，不是录入值`);
+  }
+
   // P44 (2-piece combat +10%) and P54 (沐光 off-panel +20%) are mutually exclusive
   // spectro readings; a custom input that turns both on would stack to 64%.
   const SPECTRO_P44_TOGGLE = 'toggle.set.fuxing-qu-an.2pc-combat';
@@ -281,7 +297,7 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       err('mv.level-missing', `第 ${i + 1} 步：该技能等级的倍率未录入（不插值）`);
     }
     if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
-      err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级的基础数值未录入（不插值）`);
+      err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级超出已录突破点范围（不外推）`);
     }
     if (skill.nameType !== skill.dmgType) {
       warn('F19', `技能「${skill.name}」按另一类型结算；默认只匹配结算类型 + 属性的增益`);

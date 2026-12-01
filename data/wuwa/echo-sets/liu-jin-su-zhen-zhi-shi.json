@@ -1,0 +1,87 @@
+{
+  "id": "echoset.liu-jin-su-zhen-zhi-shi",
+  "name": "流金溯真之式",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.liu-jin-su-zhen-zhi-shi.2pc.0-0",
+        "label": "2 件：自身衍射伤害 +10%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:spectro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1452395725424975872",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：衍射伤害提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.liu-jin-su-zhen-zhi-shi.5pc.0-0",
+        "label": "5 件：自身衍射伤害 +10%（角色造成普攻伤害时），3 层",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:spectro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1452395725424975872",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色造成普攻伤害时，自身衍射伤害提升10%，该效果可叠加3层，持续5秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.liu-jin-su-zhen-zhi-shi.5pc.0-0",
+        "stacks": {
+          "max": 3,
+          "default": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1452395725424975872",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

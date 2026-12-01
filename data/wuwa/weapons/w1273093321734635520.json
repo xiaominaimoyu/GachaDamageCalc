@@ -1,0 +1,497 @@
+{
+  "id": "weapon.w1273093321734635520",
+  "name": "琼枝冰绡",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 500
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critDmg",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.72
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1273093321734635520.r1.0-0",
+          "label": "1 精炼：自身攻击 +12%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r1.1-0",
+          "label": "1 精炼：自身普攻伤害 +12%（施放共鸣技能时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身在场时普攻伤害加成提升12%，可叠加3层，持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r1.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r1.2-0",
+          "label": "1 精炼：自身普攻伤害 +52%（施放延奏技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.52,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，若已累计3层效果，则移除全部层数，使自身不在场时普攻伤害加成提升52%，持续27秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r1.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1273093321734635520.r2.0-0",
+          "label": "2 精炼：自身攻击 +15%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r2.1-0",
+          "label": "2 精炼：自身普攻伤害 +15%（施放共鸣技能时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身在场时普攻伤害加成提升15%，可叠加3层，持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r2.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r2.2-0",
+          "label": "2 精炼：自身普攻伤害 +65%（施放延奏技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.65,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，若已累计3层效果，则移除全部层数，使自身不在场时普攻伤害加成提升65%，持续27秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r2.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1273093321734635520.r3.0-0",
+          "label": "3 精炼：自身攻击 +18%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r3.1-0",
+          "label": "3 精炼：自身普攻伤害 +18%（施放共鸣技能时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身在场时普攻伤害加成提升18%，可叠加3层，持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r3.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r3.2-0",
+          "label": "3 精炼：自身普攻伤害 +78%（施放延奏技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.78,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，若已累计3层效果，则移除全部层数，使自身不在场时普攻伤害加成提升78%，持续27秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r3.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1273093321734635520.r4.0-0",
+          "label": "4 精炼：自身攻击 +21%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r4.1-0",
+          "label": "4 精炼：自身普攻伤害 +21%（施放共鸣技能时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身在场时普攻伤害加成提升21%，可叠加3层，持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r4.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r4.2-0",
+          "label": "4 精炼：自身普攻伤害 +91%（施放延奏技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.91,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，若已累计3层效果，则移除全部层数，使自身不在场时普攻伤害加成提升91%，持续27秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r4.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1273093321734635520.r5.0-0",
+          "label": "5 精炼：自身攻击 +24%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r5.1-0",
+          "label": "5 精炼：自身普攻伤害 +24%（施放共鸣技能时），3 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身在场时普攻伤害加成提升24%，可叠加3层，持续6秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r5.1-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1273093321734635520.r5.2-0",
+          "label": "5 精炼：自身普攻伤害 +104%（施放延奏技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 1.04,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，若已累计3层效果，则移除全部层数，使自身不在场时普攻伤害加成提升104%，持续27秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1273093321734635520.r5.2-0"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1273093321734635520",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

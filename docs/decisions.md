@@ -87,3 +87,13 @@
 | (1) Q1–Q5 均有答复并记录在 `docs/decisions.md` | 本文件 |
 | (2) 方案审核结论 CRITICAL = 0、MAJOR = 0 | 方案 v1.2 的复审结论为 PASS（CRITICAL 0 / MAJOR 0 / MINOR 10），复审报告在仓库之外 |
 | (3) `python3 verify_plan.py` 退出码 = 0 | 校验脚本在仓库之外，已运行：对 v1.2 终稿 30 项通过，对现行 v1.3 31 项通过，均 0 项失败。该脚本不是公式符合游戏的证据 |
+
+## 数据扩充三决定（用户选择卡亲选，2026-12-01）
+
+背景：要把库街区 WIKI（`wiki.kurobbs.com`）的角色 / 武器 / 声骸数值与使用者提供的韩服副词条概率公示纳入数据层。侦察结论：该站为 Vite SPA，公开接口在 `api.kurobbs.com/wiki/core/...`（请求头 `wiki_type: 9`、`source: h5`、`devcode`，`content-type` 为 `application/x-www-form-urlencoded`）；目录规模为 67 角色、125 武器、205 声骸、37 合鸣套装；角色「角色统计」只公布 1/20/40/50/60/70/80/90 八个突破点，技能倍率 Lv1–10 齐全但为复合表达式（如 `19.61% + 9.81%*3`）。
+
+1. **授权口径：只取数值，描述自撰。** [库街区 WIKI 平台知识产权规则](https://wiki.kurobbs.com/p/intellectual.html) 要求转载用户内容须取得全体著作权人同意、显著署名、附原链，且**不得修改或改编**；改写说明本身即属改编。因此本项目不转载任何 wiki 描述文本：只提取倍率、基础值、百分比等**数值事实**（事实不受著作权保护），所有 `label` 与机制说明用自撰短语，逐条登记 wiki 原链与访问日期，`kind: wiki-crosscheck`、`confidence: secondary`、`status: draft`。原始接口响应含 UGC 文本与解包源图片引用，只落 gitignore 的临时目录，不入仓库。此口径取代 HANDOFF 第 8 节「wiki 只用于核对，说明用自己的话写」中隐含的 CC BY-SA 假设——该假设不适用于库街区。
+2. **等级粒度：改引擎支持插值。** 新增 `lookupInterpolated`（`src/schema/sparse.ts`），仅用于角色 `baseStats` 与武器 `baseAtk` / `subStat`；技能倍率仍走 `lookupSparse` 精确语义（Lv1–10 全公布，无需插值）。**禁止外推**：超出已录突破点范围仍报「未录入」。插值值在 `validate` 中以 `base.interpolated` / `weapon.interpolated` 警告显式标注为估计。局限：突破点之间的真实成长曲线并非线性，线性插值只是估计，不得写成已确认数值。此项属 `src/schema/` 改动，按项目规则单独审查；审查要点为「不改动 `lookupSparse`、不新增 `// UNVERIFIED:Fnn` 标记、不外推」。
+3. **首批范围：先通用层，再分批扩角色。** 第一批为副词条概率表 + 37 合鸣套装 + 125 武器；角色按每批 8–12 个后续扩充。现有今汐 / 守岸人 / 心及其武器、套装为校准基线（`kind: ingame`、`confidence: primary`），**不被 wiki 数据覆盖**。
+
+随决定 1 新增来源种类 `official-disclosure`（官方概率公示），用于韩服副词条公示；该公示未标注游戏版本，故 `substats.json` 的 `gameVersion` 记为「公示未标注」，M2 的 3.8 版本钉只约束 `characters/`、`weapons/`、`echo-sets/` 三个目录。概率按公示的四位小数百分比原样折算，各表合计 99.9998%–100.0000%，单测以 1e-4 容差校验，不强行归一。

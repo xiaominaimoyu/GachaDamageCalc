@@ -20,6 +20,11 @@ for (const game of readdirSync(dataDir, { withFileTypes: true }).filter((d) => d
   const manifestPath = join(gameDir, 'manifest.json');
   const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
   const files = [];
+  for (const name of readdirSync(gameDir).filter((n) => n.endsWith('.json') && n !== 'manifest.json').sort()) {
+    const path = join(gameDir, name);
+    const sha256 = createHash('sha256').update(lf(readFileSync(path))).digest('hex');
+    files.push({ path: name, sha256 });
+  }
   for (const sub of SUBDIRS) {
     const dir = join(gameDir, sub);
     if (!existsSync(dir)) continue;

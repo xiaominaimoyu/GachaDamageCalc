@@ -1,0 +1,87 @@
+{
+  "id": "echoset.che-kong-ming-lei",
+  "name": "彻空冥雷",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.che-kong-ming-lei.2pc.0-0",
+        "label": "2 件：自身导电伤害 +10%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": {
+          "any": [
+            "element:electro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233505002939936768",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：导电伤害提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.che-kong-ming-lei.5pc.0-0",
+        "label": "5 件：自身导电伤害 +15%（使用重击或共鸣技能时），2 层",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.15,
+        "appliesTo": {
+          "any": [
+            "element:electro"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1233505002939936768",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：使用重击或共鸣技能时，各获得一层导电伤害提升15%的效果，该效果可叠加两层，每层各持续15秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.che-kong-ming-lei.5pc.0-0",
+        "stacks": {
+          "max": 2,
+          "default": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1233505002939936768",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

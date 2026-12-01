@@ -13,6 +13,7 @@ const KIND_LABEL: Record<string, string> = {
   'wiki-crosscheck': '公开资料交叉核对',
   measured: '实测',
   'forum-crosscheck': '论坛交叉核对',
+  'official-disclosure': '官方概率公示',
   placeholder: '示例占位',
 };
 

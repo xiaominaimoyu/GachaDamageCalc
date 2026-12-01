@@ -31,9 +31,9 @@ describe('shell and data', () => {
     render(<App />);
     const table = await screen.findByRole('table', { name: '角色列表' });
     for (const name of ['今汐', '心', '守岸人']) expect(within(table).getByText(name)).toBeInTheDocument();
-    expect(within(table).getAllByText('draft')).toHaveLength(3);
-    expect(within(table).getByText('长刃')).toBeInTheDocument();
-    expect(within(table).queryByText('迅刀')).toBeNull();
+    expect(within(table).getAllByText('draft')).toHaveLength(9);
+    expect(within(table).getAllByText('长刃').length).toBeGreaterThan(0);
+    expect(within(table).getAllByText('迅刀').length).toBeGreaterThan(0);
   });
 
   it('renders every zone of the pipeline, the totals and the estimate notice', async () => {

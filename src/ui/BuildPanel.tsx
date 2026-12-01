@@ -5,13 +5,68 @@ import { useState } from 'react';
 import type { GamePlugin } from '../engine';
 import type { CalcInput, EchoInstance, GameData, PartyMember } from '../schema/types';
 import { Field, Icon, Select, Slider } from './controls';
-import { characterLevels, fmtPct, maxChain, refineRanks, setCounts, weaponLevels } from './lib';
+import { characterLevels, characterLevelHint, fmtInt, fmtPct, fmtStat, maxChain, refineRanks, setCounts, statUnit, substatRolls, weaponLevels, weaponLevelHint } from './lib';
 
 const COSTS = [1, 3, 4] as const;
 
 function levelOptions(levels: number[], current: number) {
   const all = levels.includes(current) ? levels : [...levels, current].sort((a, b) => a - b);
   return all.map((l) => ({ value: String(l), label: `${l} 级` }));
+}
+
+/** Substats with a published ladder pick from legal rolls; everything else is typed. */
+function StatValueInput({
+  data,
+  kind,
+  index,
+  i,
+  stat,
+  value,
+  onPatch,
+}: {
+  data: GameData;
+  kind: 'mainStats' | 'subStats';
+  index: number;
+  i: number;
+  stat: string;
+  value: number;
+  onPatch: (patch: { value: number }, tag: string) => void;
+}) {
+  const label = `${kind === 'mainStats' ? '主' : '副'}词条 ${i + 1} 数值`;
+  const tag = `echo${index}.${kind}${i}.value`;
+  const rolls = kind === 'subStats' ? substatRolls(data, stat) : [];
+
+  if (rolls.length === 0) {
+    return (
+      <input
+        className="input num"
+        name={`echo-${index}-${kind}-${i}`}
+        type="number"
+        step="0.001"
+        value={value}
+        aria-label={label}
+        onChange={(e) => {
+          const n = Number(e.target.value);
+          if (Number.isFinite(n)) onPatch({ value: n }, tag);
+        }}
+      />
+    );
+  }
+
+  const flat = statUnit(data, stat) === 'flat';
+  const fmt = (v: number) => (flat ? fmtInt(v) : fmtPct(v));
+  const options = rolls.map((r) => ({ value: String(r.value), label: `${fmt(r.value)} · ${fmtPct(r.p, 2)}` }));
+  if (!rolls.some((r) => r.value === value)) {
+    options.unshift({ value: String(value), label: `${fmt(value)}（自定义）` });
+  }
+  return (
+    <Select
+      label={label}
+      value={String(value)}
+      options={options}
+      onChange={(v) => onPatch({ value: Number(v) }, tag)}
+    />
+  );
 }
 
 function EchoEditor({
@@ -34,7 +89,16 @@ function EchoEditor({
   const stats = plugin.statOptions ?? [];
 
   const patchStat = (kind: 'mainStats' | 'subStats', i: number, patch: Partial<{ stat: string; value: number }>, tag: string) => {
-    const list = echo[kind].map((s, j) => (j === i ? { ...s, ...patch } : s));
+    const list = echo[kind].map((s, j) => {
+      if (j !== i) return s;
+      const next = { ...s, ...patch };
+      // Switching type must not leave a roll that the new type cannot produce.
+      if (patch.stat !== undefined && kind === 'subStats') {
+        const rolls = substatRolls(data, next.stat);
+        if (rolls.length > 0 && !rolls.some((r) => r.value === next.value)) next.value = rolls[0]!.value;
+      }
+      return next;
+    });
     onChange({ ...echo, [kind]: list }, tag);
   };
 
@@ -97,19 +161,16 @@ function EchoEditor({
                     options={stats.some((o) => o.value === s.stat) ? stats : [{ value: s.stat, label: s.stat }, ...stats]}
                     onChange={(v) => patchStat(kind, i, { stat: v }, `echo${index}.${kind}${i}.stat`)}
                   />
-                  <input
-                    className="input num"
-                    name={`echo-${index}-${kind}-${i}`}
-                    type="number"
-                    step="0.001"
+                  <StatValueInput
+                    data={data}
+                    kind={kind}
+                    index={index}
+                    i={i}
+                    stat={s.stat}
                     value={s.value}
-                    aria-label={`${kind === 'mainStats' ? '主' : '副'}词条 ${i + 1} 数值`}
-                    onChange={(e) => {
-                      const n = Number(e.target.value);
-                      if (Number.isFinite(n)) patchStat(kind, i, { value: n }, `echo${index}.${kind}${i}.value`);
-                    }}
+                    onPatch={(patch, tag) => patchStat(kind, i, patch, tag)}
                   />
-                  <span className="echo-stat-read num">{fmtPct(s.value)}</span>
+                  <span className="echo-stat-read num">{fmtStat(data, s.stat, s.value)}</span>
                   <button
                     type="button"
                     className="btn btn-ghost btn-icon btn-sm"
@@ -123,12 +184,14 @@ function EchoEditor({
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() =>
+                onClick={() => {
+                  const stat = stats[0]?.value ?? 'atkPct';
+                  const rolls = kind === 'subStats' ? substatRolls(data, stat) : [];
                   onChange(
-                    { ...echo, [kind]: [...echo[kind], { stat: stats[0]?.value ?? 'atkPct', value: 0 }] },
+                    { ...echo, [kind]: [...echo[kind], { stat, value: rolls[0]?.value ?? 0 }] },
                     `echo${index}.${kind}.add`,
-                  )
-                }
+                  );
+                }}
               >
                 <Icon name="plus" /> 添加词条
               </button>
@@ -208,7 +271,7 @@ function MemberCard({
             onChange={(v) => onMember(which, { weaponId: v }, `${who}.weapon`)}
           />
         </Field>
-        <Field label="角色等级" hint={characterLevels(data, member).length <= 1 ? '数据仅录入该等级' : undefined}>
+        <Field label="角色等级" hint={characterLevelHint(data, member)}>
           <Select
             label="角色等级"
             value={String(member.level)}
@@ -216,7 +279,7 @@ function MemberCard({
             onChange={(v) => onMember(which, { level: Number(v) }, `${who}.level`)}
           />
         </Field>
-        <Field label="武器等级" hint={weaponLevels(data, member).length <= 1 ? '数据仅录入该等级' : undefined}>
+        <Field label="武器等级" hint={weaponLevelHint(data, member)}>
           <Select
             label="武器等级"
             value={String(member.weaponLevel)}

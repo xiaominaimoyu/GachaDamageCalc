@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 
 describe('plugin display labels', () => {
-  it('the broadblade weapon type is shown as 长刃 (not 迅刀)', () => {
+  it('each weapon type keeps its own label; broadblade is 长刃, swiftblade is 迅刀', () => {
     expect(wuwaPlugin.tagLabels.broadblade).toBe('长刃');
-    expect(Object.values(wuwaPlugin.tagLabels)).not.toContain('迅刀');
+    expect(wuwaPlugin.tagLabels.swiftblade).toBe('迅刀');
+    expect(wuwaPlugin.tagLabels.broadblade).not.toBe(wuwaPlugin.tagLabels.swiftblade);
   });
 
   it('every element and weapon type used by the first-batch data has a label', async () => {

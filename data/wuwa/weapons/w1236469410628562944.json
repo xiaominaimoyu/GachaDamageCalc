@@ -1,0 +1,62 @@
+{
+  "id": "weapon.w1236469410628562944",
+  "name": "远行者臂铠·破障",
+  "type": "gauntlets",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 26
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "defPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.068
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": []
+    },
+    {
+      "rank": 2,
+      "effects": []
+    },
+    {
+      "rank": 3,
+      "effects": []
+    },
+    {
+      "rank": 4,
+      "effects": []
+    },
+    {
+      "rank": 5,
+      "effects": []
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1236469410628562944",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

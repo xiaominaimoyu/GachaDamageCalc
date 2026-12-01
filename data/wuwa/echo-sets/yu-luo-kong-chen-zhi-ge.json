@@ -1,0 +1,104 @@
+{
+  "id": "echoset.yu-luo-kong-chen-zhi-ge",
+  "name": "羽落空尘之歌",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.yu-luo-kong-chen-zhi-ge.2pc.0-0",
+        "label": "2 件：自身共鸣效率 +10%",
+        "target": "stat.energyRegen",
+        "op": "add",
+        "value": 0.1,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1524765410731888640",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣效率提升10%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.yu-luo-kong-chen-zhi-ge.5pc.0-0",
+        "label": "5 件：自身暴击 +20%（角色为敌人添加【虚湮效应】时）",
+        "target": "stat.critRate",
+        "op": "add",
+        "value": 0.2,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1524765410731888640",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色为敌人添加【虚湮效应】时，获得【玄翎之羽】：自身暴击提升20%，重击伤害加成提升35%，持续15秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.yu-luo-kong-chen-zhi-ge.5pc.0-0"
+      },
+      {
+        "id": "echoset.yu-luo-kong-chen-zhi-ge.5pc.0-1",
+        "label": "5 件：自身重击伤害 +35%（角色为敌人添加【虚湮效应】时）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.35,
+        "appliesTo": {
+          "any": [
+            "heavy"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1524765410731888640",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色为敌人添加【虚湮效应】时，获得【玄翎之羽】：自身暴击提升20%，重击伤害加成提升35%，持续15秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.yu-luo-kong-chen-zhi-ge.5pc.0-1"
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1524765410731888640",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

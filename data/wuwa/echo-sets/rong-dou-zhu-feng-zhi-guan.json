@@ -1,0 +1,78 @@
+{
+  "id": "echoset.rong-dou-zhu-feng-zhi-guan",
+  "name": "荣斗铸锋之冠",
+  "pieces": {
+    "3": [
+      {
+        "id": "echoset.rong-dou-zhu-feng-zhi-guan.3pc.0-0",
+        "label": "3 件：自身攻击 +6%（角色获得护盾时）",
+        "target": "stat.atkPct",
+        "op": "add",
+        "value": 0.06,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1408881479672999936",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色获得护盾时，自身攻击提升6%，暴击伤害提升4%，该效果可叠加5层，持续4秒，每0.5秒可触发一次"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.rong-dou-zhu-feng-zhi-guan.3pc.0-0"
+      },
+      {
+        "id": "echoset.rong-dou-zhu-feng-zhi-guan.3pc.0-1",
+        "label": "3 件：自身暴击伤害 +4%（角色获得护盾时），5 层",
+        "target": "stat.critDmg",
+        "op": "add",
+        "value": 0.04,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1408881479672999936",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色获得护盾时，自身攻击提升6%，暴击伤害提升4%，该效果可叠加5层，持续4秒，每0.5秒可触发一次"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.rong-dou-zhu-feng-zhi-guan.3pc.0-1",
+        "stacks": {
+          "max": 5,
+          "default": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1408881479672999936",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

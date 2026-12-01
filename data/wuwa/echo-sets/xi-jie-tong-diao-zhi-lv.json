@@ -1,0 +1,53 @@
+{
+  "id": "echoset.xi-jie-tong-diao-zhi-lv",
+  "name": "息界同调之律",
+  "pieces": {
+    "3": [
+      {
+        "id": "echoset.xi-jie-tong-diao-zhi-lv.3pc.0-0",
+        "label": "3 件：自身重击伤害 +30%（角色施放声骸技能时）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.3,
+        "appliesTo": {
+          "any": [
+            "heavy"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1408887728350175232",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色施放声骸技能时，自身重击伤害加成提升30%，持续4秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.xi-jie-tong-diao-zhi-lv.3pc.0-0"
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1408887728350175232",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "id": "weapon.w1407116510169145344",
+  "name": "金穹",
+  "type": "broadblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 412
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critDmg",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.405
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1407116510169145344.r1.0-0",
+          "label": "1 精炼：自身攻击 +7.2%（施放共鸣解放时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.07200000000000001,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升7.2%，重击伤害加成提升10.8%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r1.0-0"
+        },
+        {
+          "id": "weapon.w1407116510169145344.r1.0-1",
+          "label": "1 精炼：自身重击伤害 +10.8%（施放共鸣解放时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.10800000000000001,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升7.2%，重击伤害加成提升10.8%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r1.0-1"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1407116510169145344.r2.0-0",
+          "label": "2 精炼：自身攻击 +11.1%（施放共鸣解放时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.111,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升11.1%，重击伤害加成提升16.7%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r2.0-0"
+        },
+        {
+          "id": "weapon.w1407116510169145344.r2.0-1",
+          "label": "2 精炼：自身重击伤害 +16.7%（施放共鸣解放时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.16699999999999998,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升11.1%，重击伤害加成提升16.7%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r2.0-1"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1407116510169145344.r3.0-0",
+          "label": "3 精炼：自身攻击 +15.1%（施放共鸣解放时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.151,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升15.1%，重击伤害加成提升22.6%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r3.0-0"
+        },
+        {
+          "id": "weapon.w1407116510169145344.r3.0-1",
+          "label": "3 精炼：自身重击伤害 +22.6%（施放共鸣解放时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.226,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升15.1%，重击伤害加成提升22.6%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r3.0-1"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1407116510169145344.r4.0-0",
+          "label": "4 精炼：自身攻击 +19%（施放共鸣解放时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.19,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升19%，重击伤害加成提升28.6%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r4.0-0"
+        },
+        {
+          "id": "weapon.w1407116510169145344.r4.0-1",
+          "label": "4 精炼：自身重击伤害 +28.6%（施放共鸣解放时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.28600000000000003,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升19%，重击伤害加成提升28.6%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r4.0-1"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1407116510169145344.r5.0-0",
+          "label": "5 精炼：自身攻击 +23%（施放共鸣解放时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.23,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升23%，重击伤害加成提升34.5%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r5.0-0"
+        },
+        {
+          "id": "weapon.w1407116510169145344.r5.0-1",
+          "label": "5 精炼：自身重击伤害 +34.5%（施放共鸣解放时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.345,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，攻击提升23%，重击伤害加成提升34.5%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407116510169145344.r5.0-1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1407116510169145344",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

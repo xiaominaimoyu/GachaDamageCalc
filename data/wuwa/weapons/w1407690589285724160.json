@@ -1,0 +1,357 @@
+{
+  "id": "weapon.w1407690589285724160",
+  "name": "阳焰",
+  "type": "pistols",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 412
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.20199999999999999
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1407690589285724160.r1.0-0",
+          "label": "1 精炼：自身攻击 +2.2%（造成普攻或重击伤害时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.022000000000000002,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升2.2%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r1.0-0"
+        },
+        {
+          "id": "weapon.w1407690589285724160.r1.0-1",
+          "label": "1 精炼：自身重击伤害 +2.2%（造成普攻或重击伤害时），4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.022000000000000002,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升2.2%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r1.0-1",
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1407690589285724160.r2.0-0",
+          "label": "2 精炼：自身攻击 +3.4%（造成普攻或重击伤害时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.034,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升3.4%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r2.0-0"
+        },
+        {
+          "id": "weapon.w1407690589285724160.r2.0-1",
+          "label": "2 精炼：自身重击伤害 +3.4%（造成普攻或重击伤害时），4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.034,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升3.4%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r2.0-1",
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1407690589285724160.r3.0-0",
+          "label": "3 精炼：自身攻击 +4.7%（造成普攻或重击伤害时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.047,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升4.7%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r3.0-0"
+        },
+        {
+          "id": "weapon.w1407690589285724160.r3.0-1",
+          "label": "3 精炼：自身重击伤害 +4.7%（造成普攻或重击伤害时），4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.047,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升4.7%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r3.0-1",
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1407690589285724160.r4.0-0",
+          "label": "4 精炼：自身攻击 +5.9%（造成普攻或重击伤害时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.059000000000000004,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升5.9%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r4.0-0"
+        },
+        {
+          "id": "weapon.w1407690589285724160.r4.0-1",
+          "label": "4 精炼：自身重击伤害 +5.9%（造成普攻或重击伤害时），4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.059000000000000004,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升5.9%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r4.0-1",
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1407690589285724160.r5.0-0",
+          "label": "5 精炼：自身攻击 +7.2%（造成普攻或重击伤害时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.07200000000000001,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升7.2%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r5.0-0"
+        },
+        {
+          "id": "weapon.w1407690589285724160.r5.0-1",
+          "label": "5 精炼：自身重击伤害 +7.2%（造成普攻或重击伤害时），4 层",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.07200000000000001,
+          "appliesTo": {
+            "any": [
+              "heavy"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，攻击和重击伤害加成提升7.2%，可叠加4层，持续7秒，每1秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1407690589285724160.r5.0-1",
+          "stacks": {
+            "max": 4,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1407690589285724160",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

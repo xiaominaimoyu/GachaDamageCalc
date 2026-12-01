@@ -1,0 +1,976 @@
+{
+  "id": "char.chi-xia",
+  "name": "炽霞",
+  "element": "fusion",
+  "weaponType": "pistols",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 727
+        },
+        {
+          "level": 20,
+          "value": 1890
+        },
+        {
+          "level": 40,
+          "value": 3600
+        },
+        {
+          "level": 50,
+          "value": 4698
+        },
+        {
+          "level": 60,
+          "value": 5795
+        },
+        {
+          "level": 70,
+          "value": 6892
+        },
+        {
+          "level": 80,
+          "value": 7990
+        },
+        {
+          "level": 90,
+          "value": 9087
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 24
+        },
+        {
+          "level": 20,
+          "value": 62
+        },
+        {
+          "level": 40,
+          "value": 120
+        },
+        {
+          "level": 50,
+          "value": 159
+        },
+        {
+          "level": 60,
+          "value": 197
+        },
+        {
+          "level": 70,
+          "value": 235
+        },
+        {
+          "level": 80,
+          "value": 267
+        },
+        {
+          "level": 90,
+          "value": 300
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 78
+        },
+        {
+          "level": 20,
+          "value": 200
+        },
+        {
+          "level": 40,
+          "value": 379
+        },
+        {
+          "level": 50,
+          "value": 494
+        },
+        {
+          "level": 60,
+          "value": 608
+        },
+        {
+          "level": 70,
+          "value": 723
+        },
+        {
+          "level": 80,
+          "value": 838
+        },
+        {
+          "level": 90,
+          "value": 953
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.chi-xia.basic",
+      "name": "砰砰",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:chi-xia"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.333
+              },
+              {
+                "level": 2,
+                "value": 0.3604
+              },
+              {
+                "level": 3,
+                "value": 0.3877
+              },
+              {
+                "level": 4,
+                "value": 0.4259
+              },
+              {
+                "level": 5,
+                "value": 0.4532
+              },
+              {
+                "level": 6,
+                "value": 0.4846
+              },
+              {
+                "level": 7,
+                "value": 0.5283
+              },
+              {
+                "level": 8,
+                "value": 0.572
+              },
+              {
+                "level": 9,
+                "value": 0.6157
+              },
+              {
+                "level": 10,
+                "value": 0.6621
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.486
+              },
+              {
+                "level": 2,
+                "value": 0.526
+              },
+              {
+                "level": 3,
+                "value": 0.5658
+              },
+              {
+                "level": 4,
+                "value": 0.6216
+              },
+              {
+                "level": 5,
+                "value": 0.6614
+              },
+              {
+                "level": 6,
+                "value": 0.7072
+              },
+              {
+                "level": 7,
+                "value": 0.771
+              },
+              {
+                "level": 8,
+                "value": 0.8348
+              },
+              {
+                "level": 9,
+                "value": 0.8986
+              },
+              {
+                "level": 10,
+                "value": 0.9664
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6752
+              },
+              {
+                "level": 2,
+                "value": 0.7304
+              },
+              {
+                "level": 3,
+                "value": 0.786
+              },
+              {
+                "level": 4,
+                "value": 0.8632
+              },
+              {
+                "level": 5,
+                "value": 0.9188
+              },
+              {
+                "level": 6,
+                "value": 0.9824
+              },
+              {
+                "level": 7,
+                "value": 1.0708
+              },
+              {
+                "level": 8,
+                "value": 1.1596
+              },
+              {
+                "level": 9,
+                "value": 1.248
+              },
+              {
+                "level": 10,
+                "value": 1.342
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.17
+              },
+              {
+                "level": 2,
+                "value": 1.266
+              },
+              {
+                "level": 3,
+                "value": 1.3619
+              },
+              {
+                "level": 4,
+                "value": 1.4962
+              },
+              {
+                "level": 5,
+                "value": 1.5922
+              },
+              {
+                "level": 6,
+                "value": 1.7025
+              },
+              {
+                "level": 7,
+                "value": 1.856
+              },
+              {
+                "level": 8,
+                "value": 2.0095
+              },
+              {
+                "level": 9,
+                "value": 2.163
+              },
+              {
+                "level": 10,
+                "value": 2.3261
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.18
+              },
+              {
+                "level": 2,
+                "value": 0.1948
+              },
+              {
+                "level": 3,
+                "value": 0.2096
+              },
+              {
+                "level": 4,
+                "value": 0.2302
+              },
+              {
+                "level": 5,
+                "value": 0.245
+              },
+              {
+                "level": 6,
+                "value": 0.262
+              },
+              {
+                "level": 7,
+                "value": 0.2856
+              },
+              {
+                "level": 8,
+                "value": 0.3092
+              },
+              {
+                "level": 9,
+                "value": 0.3328
+              },
+              {
+                "level": 10,
+                "value": 0.3579
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.405
+              },
+              {
+                "level": 2,
+                "value": 0.4383
+              },
+              {
+                "level": 3,
+                "value": 0.4715
+              },
+              {
+                "level": 4,
+                "value": 0.518
+              },
+              {
+                "level": 5,
+                "value": 0.5512
+              },
+              {
+                "level": 6,
+                "value": 0.5894
+              },
+              {
+                "level": 7,
+                "value": 0.6425
+              },
+              {
+                "level": 8,
+                "value": 0.6956
+              },
+              {
+                "level": 9,
+                "value": 0.7488
+              },
+              {
+                "level": 10,
+                "value": 0.8052
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.162
+              },
+              {
+                "level": 2,
+                "value": 0.1753
+              },
+              {
+                "level": 3,
+                "value": 0.1886
+              },
+              {
+                "level": 4,
+                "value": 0.2072
+              },
+              {
+                "level": 5,
+                "value": 0.2205
+              },
+              {
+                "level": 6,
+                "value": 0.2358
+              },
+              {
+                "level": 7,
+                "value": 0.257
+              },
+              {
+                "level": 8,
+                "value": 0.2783
+              },
+              {
+                "level": 9,
+                "value": 0.2995
+              },
+              {
+                "level": 10,
+                "value": 0.3221
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.71
+              },
+              {
+                "level": 2,
+                "value": 1.8503
+              },
+              {
+                "level": 3,
+                "value": 1.9905
+              },
+              {
+                "level": 4,
+                "value": 2.1868
+              },
+              {
+                "level": 5,
+                "value": 2.327
+              },
+              {
+                "level": 6,
+                "value": 2.4883
+              },
+              {
+                "level": 7,
+                "value": 2.7126
+              },
+              {
+                "level": 8,
+                "value": 2.937
+              },
+              {
+                "level": 9,
+                "value": 3.1613
+              },
+              {
+                "level": 10,
+                "value": 3.3997
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.chi-xia.skill",
+      "name": "咻咻斗意",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:chi-xia"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.28
+              },
+              {
+                "level": 2,
+                "value": 1.3856
+              },
+              {
+                "level": 3,
+                "value": 1.4904
+              },
+              {
+                "level": 4,
+                "value": 1.6376
+              },
+              {
+                "level": 5,
+                "value": 1.7424
+              },
+              {
+                "level": 6,
+                "value": 1.8632
+              },
+              {
+                "level": 7,
+                "value": 2.0312
+              },
+              {
+                "level": 8,
+                "value": 2.1984
+              },
+              {
+                "level": 9,
+                "value": 2.3664
+              },
+              {
+                "level": 10,
+                "value": 2.5448
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.chi-xia.liberation",
+      "name": "炽烈焰火",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:chi-xia"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 8.001
+              },
+              {
+                "level": 2,
+                "value": 8.6564
+              },
+              {
+                "level": 3,
+                "value": 9.3129
+              },
+              {
+                "level": 4,
+                "value": 10.2314
+              },
+              {
+                "level": 5,
+                "value": 10.8868
+              },
+              {
+                "level": 6,
+                "value": 11.6419
+              },
+              {
+                "level": 7,
+                "value": 12.6908
+              },
+              {
+                "level": 8,
+                "value": 13.7407
+              },
+              {
+                "level": 9,
+                "value": 14.7907
+              },
+              {
+                "level": 10,
+                "value": 15.9053
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.chi-xia.intro",
+      "name": "堂堂登场",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:chi-xia"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9902
+              },
+              {
+                "level": 2,
+                "value": 1.0712
+              },
+              {
+                "level": 3,
+                "value": 1.1526
+              },
+              {
+                "level": 4,
+                "value": 1.2664
+              },
+              {
+                "level": 5,
+                "value": 1.3472
+              },
+              {
+                "level": 6,
+                "value": 1.4408
+              },
+              {
+                "level": 7,
+                "value": 1.571
+              },
+              {
+                "level": 8,
+                "value": 1.7006
+              },
+              {
+                "level": 9,
+                "value": 1.8304
+              },
+              {
+                "level": 10,
+                "value": 1.9686
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [
+        {
+          "id": "char.chi-xia.chain3.0-0",
+          "label": "共鸣链 3：自身全属性伤害 +40%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放炽烈焰火对生命值低于50%的目标，全属性伤害提升40%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.chi-xia.chain6.0-0",
+          "label": "共鸣链 6：全队普攻伤害 +25%（触发共鸣技能轰轰后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：触发共鸣技能轰轰后，队伍中的角色普攻伤害提升25%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.chi-xia.chain6.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.chi-xia.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1240039812638883840",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "echoset.shi-xu-bi-an-zhi-meng",
+  "name": "失序彼岸之梦",
+  "pieces": {
+    "3": [
+      {
+        "id": "echoset.shi-xu-bi-an-zhi-meng.3pc.0-0",
+        "label": "3 件：自身暴击率 +20%（角色共鸣能量为0时）",
+        "target": "stat.critRate",
+        "op": "add",
+        "value": 0.2,
+        "appliesTo": "always",
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1396232328857526272",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色共鸣能量为0时，自身暴击率提升20%，声骸技能伤害加成提升35%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.shi-xu-bi-an-zhi-meng.3pc.0-0"
+      },
+      {
+        "id": "echoset.shi-xu-bi-an-zhi-meng.3pc.0-1",
+        "label": "3 件：自身声骸技能伤害 +35%（角色共鸣能量为0时）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.35,
+        "appliesTo": {
+          "any": [
+            "echo"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1396232328857526272",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：角色共鸣能量为0时，自身暴击率提升20%，声骸技能伤害加成提升35%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.shi-xu-bi-an-zhi-meng.3pc.0-1"
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1396232328857526272",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

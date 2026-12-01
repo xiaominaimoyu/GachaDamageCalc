@@ -16,6 +16,9 @@ function dataFiles(): { rel: string; text: string }[] {
     for (const name of readdirSync(join(dataDir, dir))) out.push({ rel: `${dir}/${name}`, text: readFileSync(join(dataDir, dir, name), 'utf8') });
   }
   out.push({ rel: 'manifest.json', text: readFileSync(join(dataDir, 'manifest.json'), 'utf8') });
+  for (const name of readdirSync(dataDir).filter((n) => n.endsWith('.json') && n !== 'manifest.json')) {
+    out.push({ rel: name, text: readFileSync(join(dataDir, name), 'utf8') });
+  }
   return out;
 }
 
@@ -53,13 +56,18 @@ describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
-    expect(Object.keys(data.characters).sort()).toEqual(['char.hsin', 'char.jinhsi', 'char.shorekeeper']);
-    expect(Object.keys(data.weapons).sort()).toEqual(['weapon.ages-of-harvest', 'weapon.blooming-jadehaven', 'weapon.stellar-symphony']);
-    expect(Object.keys(data.echoSets).sort()).toEqual([
-      'echoset.fuxing-qu-an',
-      'echoset.xianmeng-zhaoshi',
-      'echoset.yinshi-huiguang',
-    ]);
+    expect(Object.keys(data.characters)).toHaveLength(9);
+    for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
+      expect(Object.keys(data.characters), id).toContain(id);
+    }
+    expect(Object.keys(data.weapons)).toHaveLength(128);
+    for (const id of ['weapon.ages-of-harvest', 'weapon.blooming-jadehaven', 'weapon.stellar-symphony']) {
+      expect(Object.keys(data.weapons), id).toContain(id);
+    }
+    expect(Object.keys(data.echoSets)).toHaveLength(37);
+    for (const id of ['echoset.fuxing-qu-an', 'echoset.xianmeng-zhaoshi', 'echoset.yinshi-huiguang']) {
+      expect(Object.keys(data.echoSets), id).toContain(id);
+    }
   });
 
   it('contains the first-batch characters of plan Q1', () => {
@@ -75,7 +83,8 @@ describe('M2 data (game version 3.8)', () => {
       for (const p of provenances(JSON.parse(text) as unknown)) {
         expect(p.placeholder, rel).toBeUndefined();
         expect((p.sources as { kind: string }[]).some((s) => s.kind === 'placeholder'), rel).toBe(false);
-        expect(p.gameVersion, rel).toBe('3.8');
+        // The 3.8 pin applies to in-game-entered M2 records; wiki-derived rows state their own version.
+        if ((p.sources as { kind: string }[]).some((s) => s.kind === 'ingame')) expect(p.gameVersion, rel).toBe('3.8');
         expect(p.status, rel).toBe('draft');
       }
     }
@@ -215,8 +224,14 @@ describe('M2 data (game version 3.8)', () => {
         expect(listed.get(rel), rel).toBe(hash);
       }
     }
+    for (const name of readdirSync(dataDir).filter((n) => n.endsWith('.json') && n !== 'manifest.json')) {
+      onDisk.push(name);
+      const bytes = readFileSync(join(dataDir, name));
+      const hash = createHash('sha256').update(Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')).digest('hex');
+      expect(listed.get(name), name).toBe(hash);
+    }
     expect([...listed.keys()].sort()).toEqual(onDisk.sort());
-    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.4');
+    expect(data.manifest.dataVersion).toBe('3.8-m2-draft.5');
   });
 
   it('the sample input (step 4, default conditions) evaluates without errors', () => {
@@ -227,14 +242,16 @@ describe('M2 data (game version 3.8)', () => {
     expect(result.steps).toHaveLength(2);
   });
 
-  it('every skill hit has a sparse table with distinct levels (level 10 only, no interpolation)', () => {
+  it('every skill hit has a sparse table with distinct levels; baseline is level 10 only, wiki layer Lv1-10', () => {
     for (const c of Object.values(data.characters)) {
+      const baseline = c.provenance.sources.some((s) => s.kind === 'ingame');
       for (const s of c.skills) {
         expect(s.tags, s.id).toContain(`char:${c.id.slice('char.'.length)}`);
         for (const h of s.hits) {
           const levels = h.mv.points.map((p) => p.level);
           expect(new Set(levels).size).toBe(levels.length);
-          expect(levels).toEqual([10]);
+          if (baseline) expect(levels).toEqual([10]);
+          else expect(levels).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
         }
       }
     }

@@ -1,0 +1,212 @@
+{
+  "id": "weapon.w1237128153629786112",
+  "name": "异度",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 33
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "hpPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.067
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1237128153629786112.r1.0-0",
+          "label": "1 精炼：自身治疗效果 +3%（造成普攻或重击伤害时），3 层",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.03,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，治疗效果加成提升3%，持续8秒，可叠加3层，每0.6秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1237128153629786112.r1.0-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1237128153629786112.r2.0-0",
+          "label": "2 精炼：自身治疗效果 +3.5%（造成普攻或重击伤害时），3 层",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.035,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，治疗效果加成提升3.5%，持续8秒，可叠加3层，每0.6秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1237128153629786112.r2.0-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1237128153629786112.r3.0-0",
+          "label": "3 精炼：自身治疗效果 +4%（造成普攻或重击伤害时），3 层",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.04,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，治疗效果加成提升4%，持续8秒，可叠加3层，每0.6秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1237128153629786112.r3.0-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1237128153629786112.r4.0-0",
+          "label": "4 精炼：自身治疗效果 +4.5%（造成普攻或重击伤害时），3 层",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.045,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，治疗效果加成提升4.5%，持续8秒，可叠加3层，每0.6秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1237128153629786112.r4.0-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1237128153629786112.r5.0-0",
+          "label": "5 精炼：自身治疗效果 +5%（造成普攻或重击伤害时），3 层",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.05,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：造成普攻或重击伤害时，治疗效果加成提升5%，持续8秒，可叠加3层，每0.6秒可触发1次"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1237128153629786112.r5.0-0",
+          "stacks": {
+            "max": 3,
+            "default": 0
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1237128153629786112",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

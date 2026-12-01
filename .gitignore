@@ -8,3 +8,4 @@ coverage/
 *.local
 *.log
 .DS_Store
+.wiki-cache/

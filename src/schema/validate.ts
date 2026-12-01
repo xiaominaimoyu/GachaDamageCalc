@@ -9,6 +9,7 @@ import type {
   EchoSetRecord,
   GameData,
   Modifier,
+  SubstatTable,
   TagExpr,
   WeaponRecord,
 } from './types';
@@ -32,7 +33,7 @@ export function isHttpUrl(value: string): boolean {
 const sourceUrl = z.string().max(500).refine(isHttpUrl, 'only http: and https: URLs are allowed');
 
 const sourceRef = z.strictObject({
-  kind: z.enum(['ingame', 'wiki-crosscheck', 'measured', 'forum-crosscheck', 'placeholder']),
+  kind: z.enum(['ingame', 'wiki-crosscheck', 'measured', 'forum-crosscheck', 'official-disclosure', 'placeholder']),
   url: sourceUrl.optional(),
   accessedAt: isoDate,
   locator: text.optional(),
@@ -144,6 +145,42 @@ export const manifestSchema = z.strictObject({
 
 const statPair = z.strictObject({ stat: str, value: num });
 
+const probability = z.number().min(0).max(1);
+
+export const substatTableSchema = z.strictObject({
+  id: str,
+  name: text,
+  types: z
+    .array(
+      z.strictObject({
+        stat: str,
+        label: text,
+        unit: z.enum(['flat', 'pct']),
+        rolls: z
+          .array(z.strictObject({ value: num, p: probability }))
+          .min(1)
+          .max(32),
+      }),
+    )
+    .min(1)
+    .max(32),
+  appearance: z.strictObject({
+    byActivated: z
+      .array(z.strictObject({ count: z.number().int().min(0).max(16), p: probability }))
+      .max(17),
+    byLocked: z
+      .array(
+        z.strictObject({
+          locked: z.number().int().min(0).max(16),
+          rerolled: z.number().int().min(0).max(16),
+          p: probability,
+        }),
+      )
+      .max(17),
+  }),
+  provenance: provenanceSchema,
+});
+
 const echoInstance = z.strictObject({
   setId: str,
   cost: z.union([z.literal(1), z.literal(3), z.literal(4)]),
@@ -200,5 +237,6 @@ type Assert<T, U extends T> = U;
 export type _CheckCharacter = Assert<CharacterRecord, z.infer<typeof characterRecordSchema>>;
 export type _CheckWeapon = Assert<WeaponRecord, z.infer<typeof weaponRecordSchema>>;
 export type _CheckEchoSet = Assert<EchoSetRecord, z.infer<typeof echoSetRecordSchema>>;
+export type _CheckSubstats = Assert<SubstatTable, z.infer<typeof substatTableSchema>>;
 export type _CheckManifest = Assert<GameData['manifest'], z.infer<typeof manifestSchema>>;
 export type _CheckInput = Assert<CalcInput, z.infer<typeof calcInputSchema>>;

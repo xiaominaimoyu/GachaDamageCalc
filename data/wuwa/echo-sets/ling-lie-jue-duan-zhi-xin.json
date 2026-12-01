@@ -1,0 +1,116 @@
+{
+  "id": "echoset.ling-lie-jue-duan-zhi-xin",
+  "name": "凌冽决断之心",
+  "pieces": {
+    "2": [
+      {
+        "id": "echoset.ling-lie-jue-duan-zhi-xin.2pc.0-0",
+        "label": "2 件：自身共鸣技能伤害 +12%",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.12,
+        "appliesTo": {
+          "any": [
+            "skill"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321845428049342464",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害提升12%"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        }
+      }
+    ],
+    "5": [
+      {
+        "id": "echoset.ling-lie-jue-duan-zhi-xin.5pc.0-0",
+        "label": "5 件：自身冷凝伤害 +22.5%（施放共鸣技能时）",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.225,
+        "appliesTo": {
+          "any": [
+            "element:glacio"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321845428049342464",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能时，自身冷凝伤害提升22.5%，持续15秒"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.ling-lie-jue-duan-zhi-xin.5pc.0-0"
+      },
+      {
+        "id": "echoset.ling-lie-jue-duan-zhi-xin.5pc.1-0",
+        "label": "5 件：自身共鸣技能伤害 +18%（施放共鸣解放时），2 层",
+        "target": "zone.bonus",
+        "op": "add",
+        "value": 0.18,
+        "appliesTo": {
+          "any": [
+            "skill"
+          ]
+        },
+        "provenance": {
+          "sources": [
+            {
+              "kind": "wiki-crosscheck",
+              "url": "https://wiki.kurobbs.com/mc/item/1321845428049342464",
+              "accessedAt": "2026-12-01",
+              "locator": "库街区 WIKI 合鸣效果表",
+              "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放时，自身共鸣技能伤害提升18%，持续5秒，可叠加2层"
+            }
+          ],
+          "gameVersion": "wiki 未标注",
+          "schemaVersion": 1,
+          "enteredAt": "2026-12-01",
+          "status": "draft",
+          "confidence": "secondary"
+        },
+        "toggle": "toggle.set.ling-lie-jue-duan-zhi-xin.5pc.1-0",
+        "stacks": {
+          "max": 2,
+          "default": 0
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1321845428049342464",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 合鸣效果表",
+        "note": "只提取数值事实；效果说明为自撰短语，未复制 wiki 原文"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

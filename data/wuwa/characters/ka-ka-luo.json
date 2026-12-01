@@ -1,0 +1,1198 @@
+{
+  "id": "char.ka-ka-luo",
+  "name": "卡卡罗",
+  "element": "electro",
+  "weaponType": "broadblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 840
+        },
+        {
+          "level": 20,
+          "value": 2184
+        },
+        {
+          "level": 40,
+          "value": 4160
+        },
+        {
+          "level": 50,
+          "value": 5428
+        },
+        {
+          "level": 60,
+          "value": 6696
+        },
+        {
+          "level": 70,
+          "value": 7964
+        },
+        {
+          "level": 80,
+          "value": 9232
+        },
+        {
+          "level": 90,
+          "value": 10500
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 35
+        },
+        {
+          "level": 20,
+          "value": 97
+        },
+        {
+          "level": 40,
+          "value": 176
+        },
+        {
+          "level": 50,
+          "value": 232
+        },
+        {
+          "level": 60,
+          "value": 287
+        },
+        {
+          "level": 70,
+          "value": 343
+        },
+        {
+          "level": 80,
+          "value": 390
+        },
+        {
+          "level": 90,
+          "value": 437
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 97
+        },
+        {
+          "level": 20,
+          "value": 248
+        },
+        {
+          "level": 40,
+          "value": 471
+        },
+        {
+          "level": 50,
+          "value": 614
+        },
+        {
+          "level": 60,
+          "value": 757
+        },
+        {
+          "level": 70,
+          "value": 899
+        },
+        {
+          "level": 80,
+          "value": 1042
+        },
+        {
+          "level": 90,
+          "value": 1185
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.ka-ka-luo.basic",
+      "name": "猎犬剑技·獠牙撕扯",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:ka-ka-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.46
+              },
+              {
+                "level": 2,
+                "value": 0.4978
+              },
+              {
+                "level": 3,
+                "value": 0.5356
+              },
+              {
+                "level": 4,
+                "value": 0.5884
+              },
+              {
+                "level": 5,
+                "value": 0.626
+              },
+              {
+                "level": 6,
+                "value": 0.6694
+              },
+              {
+                "level": 7,
+                "value": 0.7298
+              },
+              {
+                "level": 8,
+                "value": 0.7902
+              },
+              {
+                "level": 9,
+                "value": 0.8506
+              },
+              {
+                "level": 10,
+                "value": 0.9146
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5
+              },
+              {
+                "level": 2,
+                "value": 0.541
+              },
+              {
+                "level": 3,
+                "value": 0.582
+              },
+              {
+                "level": 4,
+                "value": 0.6394
+              },
+              {
+                "level": 5,
+                "value": 0.6804
+              },
+              {
+                "level": 6,
+                "value": 0.7276
+              },
+              {
+                "level": 7,
+                "value": 0.7932
+              },
+              {
+                "level": 8,
+                "value": 0.8588
+              },
+              {
+                "level": 9,
+                "value": 0.9244
+              },
+              {
+                "level": 10,
+                "value": 0.9941
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.071
+              },
+              {
+                "level": 2,
+                "value": 1.159
+              },
+              {
+                "level": 3,
+                "value": 1.2469
+              },
+              {
+                "level": 4,
+                "value": 1.3699
+              },
+              {
+                "level": 5,
+                "value": 1.4575
+              },
+              {
+                "level": 6,
+                "value": 1.5585
+              },
+              {
+                "level": 7,
+                "value": 1.699
+              },
+              {
+                "level": 8,
+                "value": 1.8395
+              },
+              {
+                "level": 9,
+                "value": 1.98
+              },
+              {
+                "level": 10,
+                "value": 2.1295
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.333
+              },
+              {
+                "level": 2,
+                "value": 1.4424
+              },
+              {
+                "level": 3,
+                "value": 1.5517
+              },
+              {
+                "level": 4,
+                "value": 1.7047
+              },
+              {
+                "level": 5,
+                "value": 1.814
+              },
+              {
+                "level": 6,
+                "value": 1.9397
+              },
+              {
+                "level": 7,
+                "value": 2.1147
+              },
+              {
+                "level": 8,
+                "value": 2.2896
+              },
+              {
+                "level": 9,
+                "value": 2.4644
+              },
+              {
+                "level": 10,
+                "value": 2.6503
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.04
+              },
+              {
+                "level": 2,
+                "value": 1.1255
+              },
+              {
+                "level": 3,
+                "value": 1.211
+              },
+              {
+                "level": 4,
+                "value": 1.33
+              },
+              {
+                "level": 5,
+                "value": 1.4155
+              },
+              {
+                "level": 6,
+                "value": 1.5135
+              },
+              {
+                "level": 7,
+                "value": 1.65
+              },
+              {
+                "level": 8,
+                "value": 1.7865
+              },
+              {
+                "level": 9,
+                "value": 1.923
+              },
+              {
+                "level": 10,
+                "value": 2.068
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.62
+              },
+              {
+                "level": 2,
+                "value": 0.6709
+              },
+              {
+                "level": 3,
+                "value": 0.7217
+              },
+              {
+                "level": 4,
+                "value": 0.7929
+              },
+              {
+                "level": 5,
+                "value": 0.8437
+              },
+              {
+                "level": 6,
+                "value": 0.9022
+              },
+              {
+                "level": 7,
+                "value": 0.9836
+              },
+              {
+                "level": 8,
+                "value": 1.0649
+              },
+              {
+                "level": 9,
+                "value": 1.1462
+              },
+              {
+                "level": 10,
+                "value": 1.2327
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4331
+              },
+              {
+                "level": 2,
+                "value": 1.5506
+              },
+              {
+                "level": 3,
+                "value": 1.6684
+              },
+              {
+                "level": 4,
+                "value": 1.8326
+              },
+              {
+                "level": 5,
+                "value": 1.9504
+              },
+              {
+                "level": 6,
+                "value": 2.0854
+              },
+              {
+                "level": 7,
+                "value": 2.2735
+              },
+              {
+                "level": 8,
+                "value": 2.4613
+              },
+              {
+                "level": 9,
+                "value": 2.6494
+              },
+              {
+                "level": 10,
+                "value": 2.8491
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.ka-ka-luo.skill",
+      "name": "灭杀指令",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:ka-ka-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8647
+              },
+              {
+                "level": 2,
+                "value": 0.9356
+              },
+              {
+                "level": 3,
+                "value": 1.0066
+              },
+              {
+                "level": 4,
+                "value": 1.1057
+              },
+              {
+                "level": 5,
+                "value": 1.1767
+              },
+              {
+                "level": 6,
+                "value": 1.2583
+              },
+              {
+                "level": 7,
+                "value": 1.3717
+              },
+              {
+                "level": 8,
+                "value": 1.485
+              },
+              {
+                "level": 9,
+                "value": 1.5986
+              },
+              {
+                "level": 10,
+                "value": 1.719
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.297
+              },
+              {
+                "level": 2,
+                "value": 1.4033
+              },
+              {
+                "level": 3,
+                "value": 1.5097
+              },
+              {
+                "level": 4,
+                "value": 1.6586
+              },
+              {
+                "level": 5,
+                "value": 1.765
+              },
+              {
+                "level": 6,
+                "value": 1.8873
+              },
+              {
+                "level": 7,
+                "value": 2.0574
+              },
+              {
+                "level": 8,
+                "value": 2.2276
+              },
+              {
+                "level": 9,
+                "value": 2.3977
+              },
+              {
+                "level": 10,
+                "value": 2.5786
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.1616
+              },
+              {
+                "level": 2,
+                "value": 2.3388
+              },
+              {
+                "level": 3,
+                "value": 2.516
+              },
+              {
+                "level": 4,
+                "value": 2.7642
+              },
+              {
+                "level": 5,
+                "value": 2.9414
+              },
+              {
+                "level": 6,
+                "value": 3.1452
+              },
+              {
+                "level": 7,
+                "value": 3.4288
+              },
+              {
+                "level": 8,
+                "value": 3.7124
+              },
+              {
+                "level": 9,
+                "value": 3.996
+              },
+              {
+                "level": 10,
+                "value": 4.2974
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.ka-ka-luo.liberation",
+      "name": "幻影蚀刻",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:ka-ka-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3
+              },
+              {
+                "level": 2,
+                "value": 3.246
+              },
+              {
+                "level": 3,
+                "value": 3.492
+              },
+              {
+                "level": 4,
+                "value": 3.8364
+              },
+              {
+                "level": 5,
+                "value": 4.0824
+              },
+              {
+                "level": 6,
+                "value": 4.3653
+              },
+              {
+                "level": 7,
+                "value": 4.7589
+              },
+              {
+                "level": 8,
+                "value": 5.1525
+              },
+              {
+                "level": 9,
+                "value": 5.5461
+              },
+              {
+                "level": 10,
+                "value": 5.9643
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2
+              },
+              {
+                "level": 2,
+                "value": 2.164
+              },
+              {
+                "level": 3,
+                "value": 2.328
+              },
+              {
+                "level": 4,
+                "value": 2.5576
+              },
+              {
+                "level": 5,
+                "value": 2.7216
+              },
+              {
+                "level": 6,
+                "value": 2.9102
+              },
+              {
+                "level": 7,
+                "value": 3.1726
+              },
+              {
+                "level": 8,
+                "value": 3.435
+              },
+              {
+                "level": 9,
+                "value": 3.6974
+              },
+              {
+                "level": 10,
+                "value": 3.9762
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.56
+              },
+              {
+                "level": 2,
+                "value": 1.688
+              },
+              {
+                "level": 3,
+                "value": 1.816
+              },
+              {
+                "level": 4,
+                "value": 1.995
+              },
+              {
+                "level": 5,
+                "value": 2.123
+              },
+              {
+                "level": 6,
+                "value": 2.27
+              },
+              {
+                "level": 7,
+                "value": 2.475
+              },
+              {
+                "level": 8,
+                "value": 2.6795
+              },
+              {
+                "level": 9,
+                "value": 2.884
+              },
+              {
+                "level": 10,
+                "value": 3.1015
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.7202
+              },
+              {
+                "level": 2,
+                "value": 1.8612
+              },
+              {
+                "level": 3,
+                "value": 2.0022
+              },
+              {
+                "level": 4,
+                "value": 2.1996
+              },
+              {
+                "level": 5,
+                "value": 2.3406
+              },
+              {
+                "level": 6,
+                "value": 2.5032
+              },
+              {
+                "level": 7,
+                "value": 2.7288
+              },
+              {
+                "level": 8,
+                "value": 2.9544
+              },
+              {
+                "level": 9,
+                "value": 3.18
+              },
+              {
+                "level": 10,
+                "value": 3.4194
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.ka-ka-luo.intro",
+      "name": "全境通缉",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:ka-ka-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1
+              },
+              {
+                "level": 2,
+                "value": 1.082
+              },
+              {
+                "level": 3,
+                "value": 1.164
+              },
+              {
+                "level": 4,
+                "value": 1.279
+              },
+              {
+                "level": 5,
+                "value": 1.361
+              },
+              {
+                "level": 6,
+                "value": 1.4554
+              },
+              {
+                "level": 7,
+                "value": 1.5864
+              },
+              {
+                "level": 8,
+                "value": 1.7176
+              },
+              {
+                "level": 9,
+                "value": 1.849
+              },
+              {
+                "level": 10,
+                "value": 1.9884
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.ka-ka-luo.chain2.0-0",
+          "label": "共鸣链 2：自身共鸣技能伤害 +30%（施放变奏技能全境通缉或变奏技能「必要的手段」后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放变奏技能全境通缉或变奏技能「必要的手段」后，共鸣技能伤害加成提升30%，持续15秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.ka-ka-luo.chain2.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [
+        {
+          "id": "char.ka-ka-luo.chain3.0-0",
+          "label": "共鸣链 3：自身导电伤害 +25%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放杀戮武装状态持续期间，卡卡罗的导电伤害加成提升25%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.ka-ka-luo.chain4.0-0",
+          "label": "共鸣链 4：全队导电伤害 +20%（施放延奏技能掠影奇袭时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": {
+            "any": [
+              "element:electro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能掠影奇袭时，队伍中的角色导电伤害加成提升20%，持续30秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.ka-ka-luo.chain4.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.ka-ka-luo.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1242295483584421888",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

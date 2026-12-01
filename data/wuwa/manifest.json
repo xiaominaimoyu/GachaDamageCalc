@@ -1,19 +1,47 @@
 {
   "gameId": "wuwa",
-  "dataVersion": "3.8-m2-draft.4",
+  "dataVersion": "3.8-m2-draft.5",
   "schemaVersion": 1,
   "files": [
     {
+      "path": "substats.json",
+      "sha256": "a71fc450e55f8292fb6c05a06249026ed3666a9a8c9b667e4d3e6bfe5c07e339"
+    },
+    {
+      "path": "characters/an-ke.json",
+      "sha256": "d03a00940b07b255249f636b1c55b34964327821422961c3e5c198318cdbfa5b"
+    },
+    {
+      "path": "characters/chang-li.json",
+      "sha256": "38a0c357a1f55daa0c62a65b9422a7ee41caa1587181e89b6529f7ea7c365f30"
+    },
+    {
+      "path": "characters/chi-xia.json",
+      "sha256": "bad3c643555296460170a7fdc03e18dc60f8bb901f58743327d83d1c4bc59877"
+    },
+    {
       "path": "characters/hsin.json",
       "sha256": "57d3056846ca84a9e877b7506c4629be18459dae3677b48c019167e66bb12dee"
+    },
+    {
+      "path": "characters/ji-yan.json",
+      "sha256": "9935a2aeffe7329b62325dc0bce30bf8c8b35681a577ddafc43c681c5f9f5a47"
     },
     {
       "path": "characters/jinhsi.json",
       "sha256": "9d85e1b7ee582bd3449929b5ab4f07ac4b913f0110dc4768f7a18a38c0a008dc"
     },
     {
+      "path": "characters/ka-ka-luo.json",
+      "sha256": "8a325852e55fafd27482e66a0b2045f33ae1118eec0b2744a3babbf95ffd6755"
+    },
+    {
       "path": "characters/shorekeeper.json",
       "sha256": "fab442c9a430a8decd4cc5c80a95c5047a14c0fcd5316c8975ea7c2c9e00217d"
+    },
+    {
+      "path": "characters/yin-lin.json",
+      "sha256": "bcf8e925918b907791e0a9a89805bdc38fa47185d6d5e983cf4ebd4a9488fb9a"
     },
     {
       "path": "weapons/ages-of-harvest.json",
@@ -28,16 +56,652 @@
       "sha256": "6f01bf1fa9ff9c1126c44bedae98a000df25ed20b8147f0a15ed0fc88d859e95"
     },
     {
+      "path": "weapons/w1212075560371568640.json",
+      "sha256": "1893149e06121a973976b6f426b0d73faa6ec848eeddc8ab3af4d7798713ff4a"
+    },
+    {
+      "path": "weapons/w1234520763155677184.json",
+      "sha256": "cf676957f9e7482034e6f277fec048562a58122b604293a3d312ac43419f1775"
+    },
+    {
+      "path": "weapons/w1234524207241297920.json",
+      "sha256": "74942eec985ea5f40220ee8ed68bf31c041040614c3924975bb8fdf1517c7bb2"
+    },
+    {
+      "path": "weapons/w1234527199221444608.json",
+      "sha256": "136e6223b9d416576b69d20179e12adba54a0a3bc5586988b45a73a423ada59a"
+    },
+    {
+      "path": "weapons/w1234529824660062208.json",
+      "sha256": "eaee9c614a716476cef558e3e4724f1a3a8586dae5b529c9cc51ee03849392ac"
+    },
+    {
+      "path": "weapons/w1234531534143680512.json",
+      "sha256": "3f7483e5418ed357ec3b616238920ba5626275766d3bf677310b7735755e158b"
+    },
+    {
+      "path": "weapons/w1234532918475161600.json",
+      "sha256": "f4d914d9cbed3aa5045e51b2a14ba1f2778c6c86c6f4db5dd42b7560041e085d"
+    },
+    {
+      "path": "weapons/w1234546642669862912.json",
+      "sha256": "5b6333346a61d877706275ba7d562cafb5bc5411fd5d3494c3fdd7b37310daab"
+    },
+    {
+      "path": "weapons/w1234552553262088192.json",
+      "sha256": "e878e918eebb9f3658a6a24ab899008654ac053a30c1eb6033b271fb505b1c64"
+    },
+    {
+      "path": "weapons/w1234556940667650048.json",
+      "sha256": "82f70bb9683cd6d5f4d0314a00a540da212268ef32c619d7ab150a782ca142bb"
+    },
+    {
+      "path": "weapons/w1234655249734369280.json",
+      "sha256": "6c6585e15afba109dbdbac97c3f5ab05cf0d226e677c9222ee59c4ed8cd28651"
+    },
+    {
+      "path": "weapons/w1234657707445518336.json",
+      "sha256": "f485976621dac5532f84b2ceb162c7f43c92b0c777c6a253477e64afa2e85371"
+    },
+    {
+      "path": "weapons/w1234660319850987520.json",
+      "sha256": "9ac964c899477b5214e0a04618664ab4c04bc457cb387fb1044ae9e907a1bdc2"
+    },
+    {
+      "path": "weapons/w1235726363255042048.json",
+      "sha256": "c13d5d4b87adaea213cd6b500aaa18d9e3ef0244b1e4a3c1f76f02f9bc004ad4"
+    },
+    {
+      "path": "weapons/w1235727892780744704.json",
+      "sha256": "8ecb99b923bc981901cea47f6b05a415fa4374cc4e85f0a55aac077c3d47cf81"
+    },
+    {
+      "path": "weapons/w1235728896129564672.json",
+      "sha256": "c5e4ab2f2c97084a9d5360cb09f1ea59180be49e438461d0ac8b61e9e24ef292"
+    },
+    {
+      "path": "weapons/w1235730447443230720.json",
+      "sha256": "14e0d94fff17213f263f905f6155a99c7e7c3a31fb413e7d3f01115cc4425214"
+    },
+    {
+      "path": "weapons/w1235731923329282048.json",
+      "sha256": "d68cc2bf053cdc31b31d33280eb36ffa201c86274232ba4f73fcb444877582d7"
+    },
+    {
+      "path": "weapons/w1235733364892041216.json",
+      "sha256": "0305b6e1de5997124ba1fb7873e3087d780f59b0854bca330bcad8f6c415ebc1"
+    },
+    {
+      "path": "weapons/w1235734921134014464.json",
+      "sha256": "91d49ca118901d19abee769564f4d0aefa2b4288ba033bd3703ea1746f5f08a6"
+    },
+    {
+      "path": "weapons/w1235736228783783936.json",
+      "sha256": "b342e2db7d50fe61962298c54d125dfc75df4d6411e6fbe1b9e85201245d5059"
+    },
+    {
+      "path": "weapons/w1235737480380874752.json",
+      "sha256": "3e1d9ec12c38770930653506b61ff6ec9235c33a728884845b26c892d54f51f9"
+    },
+    {
+      "path": "weapons/w1235738854938181632.json",
+      "sha256": "0dbbbdcb165e6fe77278ffe83e2c51c5f5b7d58a62dd7f3c28817dc0a5012e73"
+    },
+    {
+      "path": "weapons/w1235740456805793792.json",
+      "sha256": "af295a26ec67622004e6c5379b2bbda4f0c75a60154a84f06a135570988e2453"
+    },
+    {
+      "path": "weapons/w1235741466408321024.json",
+      "sha256": "ea499e10a0e7ffb391c778147462523823a6d5fafcb5906992de9097df55b415"
+    },
+    {
+      "path": "weapons/w1236030951984132096.json",
+      "sha256": "709a9263682b556e54deef9a3a247248849685b1945f236047690605bd3bb667"
+    },
+    {
+      "path": "weapons/w1236032772573560832.json",
+      "sha256": "3d2037f1cac351db488e94d60ff4b7aa5203d7f77cff0534149d70e14de63b93"
+    },
+    {
+      "path": "weapons/w1236034125207240704.json",
+      "sha256": "2d58278572767a59433fe28210d55a6751e85cf15d3da33077ec9f77b70ffe34"
+    },
+    {
+      "path": "weapons/w1236035253667954688.json",
+      "sha256": "4a3b9d08fe378314d44d710eef50b1cac1ba2e71e0da1a3f40d70f65a1943c07"
+    },
+    {
+      "path": "weapons/w1236035898198261760.json",
+      "sha256": "c8cc45a36e0221a747f8e882926dd8dca40b55a5fd0c85acaf2b2c18550edbb2"
+    },
+    {
+      "path": "weapons/w1236037565722062848.json",
+      "sha256": "a0c32531560eaca6430504766f0c005c332d9d4ede98e4d5e11cb9a9088911fd"
+    },
+    {
+      "path": "weapons/w1236038785232728064.json",
+      "sha256": "9f731f6347af7d17dab6964b8bc891e546cfff2b8d2d2338b8196cad84a179b1"
+    },
+    {
+      "path": "weapons/w1236039842291056640.json",
+      "sha256": "e5271fc7d7708211624bc3bff3bfdc1d3a47beab22b174a479e1e39dcdad684d"
+    },
+    {
+      "path": "weapons/w1236041531165310976.json",
+      "sha256": "8ca69fa2a812e4add6ec73265bf5c0d126f54b459749e1787f83173347dd078a"
+    },
+    {
+      "path": "weapons/w1236042844271869952.json",
+      "sha256": "784fcc0e3b15dfe95bf1ecedd52f0690b1ba1bc8dd98383f6764df462e4c48af"
+    },
+    {
+      "path": "weapons/w1236043792183128064.json",
+      "sha256": "d987d8aa76330a9f356aad612c3e71569fba158e7f2dae203eec322a56468fb1"
+    },
+    {
+      "path": "weapons/w1236044731675115520.json",
+      "sha256": "7912d8dd04ea0a20bfbf450e1831e970022300cc88a31b945443aa0a2c4260d0"
+    },
+    {
+      "path": "weapons/w1236464707693899776.json",
+      "sha256": "c9e599b7e6af71e1d6232b19bd9231bf5afe66a05e2e0b31f590292c9c948d7b"
+    },
+    {
+      "path": "weapons/w1236465696937275392.json",
+      "sha256": "c7ffcb529d27c2f043727cac468abf98ad3150932306950cfeaa02b7fb7e9237"
+    },
+    {
+      "path": "weapons/w1236466103190618112.json",
+      "sha256": "1eb6e70cf9ffbcc67118ad7bc7eb88a4bc96961a59eaa9a2bfbf65a1b5f615c8"
+    },
+    {
+      "path": "weapons/w1236467667162693632.json",
+      "sha256": "fb3dff235b7f9c2a9975c0e7c85d5644dc2cf61ced34f4a62ab64fe3a201fafc"
+    },
+    {
+      "path": "weapons/w1236468638647386112.json",
+      "sha256": "de4546f04fec555de9dba65ba7cf3ad869a248012880736191365ea48e86c698"
+    },
+    {
+      "path": "weapons/w1236469410628562944.json",
+      "sha256": "fa94944ea08b1e31ff5f1de8f79bc17bbb6ca8bd343704f1e7faf5616341d21c"
+    },
+    {
+      "path": "weapons/w1236470883560521728.json",
+      "sha256": "ae1274461cc6b708d1a2c81f2370681142d5c6538846c19dbc4331623e540440"
+    },
+    {
+      "path": "weapons/w1236471541259497472.json",
+      "sha256": "410abbf57f481da1015b1b574d8dc867f0d77d0db88e22a3c178b39e75c7816e"
+    },
+    {
+      "path": "weapons/w1236473086564171776.json",
+      "sha256": "cb13260c9ac0ce6f6e596ef2b823acc24b26dd41610a71236234b8572a3f1f36"
+    },
+    {
+      "path": "weapons/w1236474584931692544.json",
+      "sha256": "36e4f0308ba672300be50448fdaf3c709fd09c19a56586e168939c40db281fdc"
+    },
+    {
+      "path": "weapons/w1236475489592733696.json",
+      "sha256": "e554c0bdb38fd621ef0c7d6397ed0be5cb60a115d7ac849b6cfa3c1a99642660"
+    },
+    {
+      "path": "weapons/w1236476554553131008.json",
+      "sha256": "2f9b4acf9244b8924315ca67c2e0e0edfef2d76fc34de4b5b8b35dbd3e63eaf9"
+    },
+    {
+      "path": "weapons/w1236789215576784896.json",
+      "sha256": "1020b32baffff692dac36cb435e9b0b23398c36a53ad54f73037be241772c1d4"
+    },
+    {
+      "path": "weapons/w1236801536653717504.json",
+      "sha256": "d4f574f801c9dbaa846d41a02b676116f736700fc3f213dc44f94c6a83edbf76"
+    },
+    {
+      "path": "weapons/w1237119572410957824.json",
+      "sha256": "46ea553a971c22057ffac1d526c65eea5e6402ee035b54b9db5efad4b32c06b5"
+    },
+    {
+      "path": "weapons/w1237120942685880320.json",
+      "sha256": "17fafa74da578931f9ebf1e507918641caf85731218e9bfd2f6bed0f294e8a81"
+    },
+    {
+      "path": "weapons/w1237123211850481664.json",
+      "sha256": "fc29e4d8b69166dc27fb1111455736135319be9b970166ddb3c7e9133905c226"
+    },
+    {
+      "path": "weapons/w1237123692203147264.json",
+      "sha256": "2cb8b92111594e3f30f936e3fb35720c9fc062e389d2d736861e978b8936e693"
+    },
+    {
+      "path": "weapons/w1237124902078050304.json",
+      "sha256": "4c936df32b8b4317262822422383eac819df7c9738d46c68c6f85f7f8cfdb2f6"
+    },
+    {
+      "path": "weapons/w1237126664622505984.json",
+      "sha256": "90c5aa1af02bd1b7147a10a9399800b4879c19e203b6d1bb9aae3880cc2f1bbe"
+    },
+    {
+      "path": "weapons/w1237127161969045504.json",
+      "sha256": "5c993d7e0295df3e61f6589fc3c344107aa560c6eb351df05362df73b08ecaa7"
+    },
+    {
+      "path": "weapons/w1237128153629786112.json",
+      "sha256": "05873d6c97cca5ef76a1f4e64c415f6292de7c2a64a62ec75d3cb5f41f4d1ee5"
+    },
+    {
+      "path": "weapons/w1237130153218080768.json",
+      "sha256": "e00c76a29772e0d0b6389e95d7a14f619770ee1dd2fc68416bbf4d01ec9fb279"
+    },
+    {
+      "path": "weapons/w1237352221406724096.json",
+      "sha256": "0c10e2a3a5b7e4695a9f84e86ade1854fffaf845829d88aa3b02bb5dc303ece5"
+    },
+    {
+      "path": "weapons/w1237354288028385280.json",
+      "sha256": "b7ef8b4478c6ea6687e770b9f901e17aa1bff2149a3fc7a4559605f4b2075378"
+    },
+    {
+      "path": "weapons/w1255840252920909824.json",
+      "sha256": "beaef1093fcfd9f1d86a97e48cc22be7eb9fba64d969262df1b22b5bbef80e8a"
+    },
+    {
+      "path": "weapons/w1255842461463085056.json",
+      "sha256": "b171cfbf8a5b2f3a27b9e352f89ca192fbaa506b6753a5723d17e12fe49cb8de"
+    },
+    {
+      "path": "weapons/w1264219793924734976.json",
+      "sha256": "647b0700f1e7d9819684580c5b30a5d4ec018bd27446535214265023079529ef"
+    },
+    {
+      "path": "weapons/w1273093321734635520.json",
+      "sha256": "7fc06a974bf0e4391c187f1561649a32d71c3e6285aefd29d9ed9d5e8af1a4aa"
+    },
+    {
+      "path": "weapons/w1280813703350870016.json",
+      "sha256": "8f926e5856c6e3b6ffd1ebf28e278b0fc0933a68909994ac462ccd079f9f6ab2"
+    },
+    {
+      "path": "weapons/w1289333623412822016.json",
+      "sha256": "04a3f751044cad60e02707522463fd9f254815e4894168bb74c49e035b957728"
+    },
+    {
+      "path": "weapons/w1289334251444592640.json",
+      "sha256": "e52bfd3b94adf3882c0a45975da28027a801e6c56d1bced767fc8a4b72b2f2ea"
+    },
+    {
+      "path": "weapons/w1289337701683257344.json",
+      "sha256": "8d6d40badadb0061cc732280b43e5e68e92d8170f4502a57e13892bd0f3e635d"
+    },
+    {
+      "path": "weapons/w1289338258391371776.json",
+      "sha256": "04cca900a8f04a5b62f062c7d1015b710cedd66067d1d77670df859395261ecb"
+    },
+    {
+      "path": "weapons/w1289338644902535168.json",
+      "sha256": "f3e1cf5505ed07c0c160b9e14eaef4b04e42712d0d65a6d858f66d73bbb3c44c"
+    },
+    {
+      "path": "weapons/w1289340417671766016.json",
+      "sha256": "5a1055aa7f91012eb776b74d120335849b95849b59316af7609d1fe66f3cddb0"
+    },
+    {
+      "path": "weapons/w1304884557002854400.json",
+      "sha256": "dfb2d4cfd6d2feeff1b50b1fd53ba0f5216418a97c3522c1645c7f5ddd5ee7ec"
+    },
+    {
+      "path": "weapons/w1305717970844463104.json",
+      "sha256": "72cc597d447a2baca5200154610064bfb7d83df3b0d30459fbbf6050d6b02ee1"
+    },
+    {
+      "path": "weapons/w1321264324460343296.json",
+      "sha256": "f6f7672a489d5852f228d4fa7616a2b3d3fc6ae06ecab8e0b48288242d72a3c0"
+    },
+    {
+      "path": "weapons/w1321877520540549120.json",
+      "sha256": "0a4fc53fff72332f42b8a9cfe59bd9919807f9c93372215731059c8d735431e6"
+    },
+    {
+      "path": "weapons/w1321879342078644224.json",
+      "sha256": "0550200b8e73617365aefe2159fb2231fd18f9ec2664ca5ca2bb29333155bcf8"
+    },
+    {
+      "path": "weapons/w1321880032035258368.json",
+      "sha256": "35e5b519c009f7392188757ecf4f7026da3247f9fcddaef1dbce5e4ade04fb24"
+    },
+    {
+      "path": "weapons/w1321881286836797440.json",
+      "sha256": "964f285b0586ccf4d540061659a801e7a00f5b616dd4ff5b75a5856da3c7f050"
+    },
+    {
+      "path": "weapons/w1321881912408207360.json",
+      "sha256": "b2401e54b8e993966ecbff176619a98a2b5683b8b7585f272231d44e1db25433"
+    },
+    {
+      "path": "weapons/w1321882356887633920.json",
+      "sha256": "f1e1870ed52c7c074f580c0145f3d049f7a5f773d2c98b485e8656303b5ecb3a"
+    },
+    {
+      "path": "weapons/w1329161191058202624.json",
+      "sha256": "02830bb3f454a9509682d2b1ba87a78d2a5bbb66c5605eb9383434ab7102f5f9"
+    },
+    {
+      "path": "weapons/w1338186036581056512.json",
+      "sha256": "10d442f95b9a04c845dc97fd376c9dfa1b36ce74ab83f3eea8e633cc03e9d80c"
+    },
+    {
+      "path": "weapons/w1338188138869518336.json",
+      "sha256": "305d20f3624f36a4804febbc8bde71f94281867cd27956e473efa2f11b299d29"
+    },
+    {
+      "path": "weapons/w1347030627042816000.json",
+      "sha256": "f9e2b3b75b1d99882c7fa1306de538bd6392640537988de942a113ad93b58655"
+    },
+    {
+      "path": "weapons/w1350972171197784064.json",
+      "sha256": "a072f968663395a3fecf87ec5a0a9dfbb56458844ea808a42dabef2981d6bff0"
+    },
+    {
+      "path": "weapons/w1351371642859593728.json",
+      "sha256": "ac2bf840b8af57a4ff2e9988abe0e99da981edd6da36e4be2d66ccff4ae1687a"
+    },
+    {
+      "path": "weapons/w1364761927698259968.json",
+      "sha256": "60dd988bd651133ae6f474f2602c5ad2aeb8ff7bc7cd5cab5f3b7c760c504997"
+    },
+    {
+      "path": "weapons/w1364764186496806912.json",
+      "sha256": "d8ed6622badb8281d75ad819e1b674a56b13d4cbf1037b636116e18bd9c5518c"
+    },
+    {
+      "path": "weapons/w1380393629298216960.json",
+      "sha256": "5da255a9122fb9dd2af5f2f4189a4f9828ed21037c91629472055af7856bb5b9"
+    },
+    {
+      "path": "weapons/w1385353740506890240.json",
+      "sha256": "e0253165c18bdeb86b854bf0db35ad96623219e64d27677bbb44c0ad3304ebe7"
+    },
+    {
+      "path": "weapons/w1396308260537577472.json",
+      "sha256": "89ea783d3d7f04d30055f3fec2dd16bc7a389aba04845e35a156009cc7b778c0"
+    },
+    {
+      "path": "weapons/w1405274897448968192.json",
+      "sha256": "64a7fe3384efe762c2dc1259236d668d75add3272cb1c8f912c2c208ba377c5f"
+    },
+    {
+      "path": "weapons/w1406657702170992640.json",
+      "sha256": "a471bb27cbfbad09b60aa7ec4b9a97201962d2fcfe487f77e721cabe9e9c854a"
+    },
+    {
+      "path": "weapons/w1407116510169145344.json",
+      "sha256": "37ab896aa8cc8340dd69af9dc4f48032722d1b82597837dd276787aee0027dfe"
+    },
+    {
+      "path": "weapons/w1407687913680482304.json",
+      "sha256": "3326932faddfa79370b390fe6202a76ac3a2366198f72e62b5c5dc91fa2a842a"
+    },
+    {
+      "path": "weapons/w1407690589285724160.json",
+      "sha256": "be1b664892f03404b6074e519f4d94985e7823ffee7e842738ba534fdd750216"
+    },
+    {
+      "path": "weapons/w1407692413339414528.json",
+      "sha256": "88b0c6d26f9d943a5312ec7b3501197bfde5a8ef2790204dcd414d8ecbdd0f81"
+    },
+    {
+      "path": "weapons/w1407694189462368256.json",
+      "sha256": "ff631db9f43be2206db25ef515a1c6c9da3557895249fba2dc7ce7ca2e0a3211"
+    },
+    {
+      "path": "weapons/w1421945933416558592.json",
+      "sha256": "90acd4d28cb28c965a1bbe8354341f27346a5f18924b0f33ed67f4bf7f5a68b7"
+    },
+    {
+      "path": "weapons/w1422284444117069824.json",
+      "sha256": "4585c6473f3bbdd29dc80d038711b94f5cb06f90a820a368e564469ddea28dc3"
+    },
+    {
+      "path": "weapons/w1438830164665520128.json",
+      "sha256": "a52ea3132d61d02c1cf46115f0622286c636e61d317224c092ebaf6652c0f6b7"
+    },
+    {
+      "path": "weapons/w1449157687111086080.json",
+      "sha256": "4c23dcbea147ee55e3220a2149e907a554536844c0fd9b9e756730a905f03454"
+    },
+    {
+      "path": "weapons/w1449160684043419648.json",
+      "sha256": "ac69e64ffe694f4124a57571c23e102f4d2ae5a8b4601cc12ca7a19e0a2083e9"
+    },
+    {
+      "path": "weapons/w1449166735302750208.json",
+      "sha256": "a29b0f713edc25f20cca0f84a4f33bc092fab24f19b880de2826eeea0b6bcfd1"
+    },
+    {
+      "path": "weapons/w1452696730880598016.json",
+      "sha256": "4bb60fbfe324d4486d24b1da2355ac35170b526300692104ca83f6de8894705b"
+    },
+    {
+      "path": "weapons/w1452708158811205632.json",
+      "sha256": "57c5554e8e92c4cee9c74c39557e83b88d45f447cf64be579abed71693429648"
+    },
+    {
+      "path": "weapons/w1452709101319970816.json",
+      "sha256": "119f2dcecd82cc17c6f75f39d199a639845fabfb9722c8270d0531b68e2058cc"
+    },
+    {
+      "path": "weapons/w1452709596494942208.json",
+      "sha256": "7ed74047699206e9771136ed4de51da63a207459a47d432c8c90d1187e82dacf"
+    },
+    {
+      "path": "weapons/w1467166360379940864.json",
+      "sha256": "90976a07e293d1a10f32cee407e4e8012a86018f8ea573742139505f2dc5d063"
+    },
+    {
+      "path": "weapons/w1467167453366157312.json",
+      "sha256": "1d4d79c7ff3c66b04f3e61b6c7b1e1f810f467bad05b4cf346333fab6b399d92"
+    },
+    {
+      "path": "weapons/w1482886188290220032.json",
+      "sha256": "7fd0b440fe814efba213577f03814cdfc577d21756914ed93a5d46a342edf69a"
+    },
+    {
+      "path": "weapons/w1498421660511735808.json",
+      "sha256": "f517198588d46b6bad818506a883c7e6558b119a2fd11f45b7ec9c71c339838a"
+    },
+    {
+      "path": "weapons/w1506107908334694400.json",
+      "sha256": "8dc13d6f07374c0d2e1e3a95969657270afe363c182f3013d9c062b03741cf1c"
+    },
+    {
+      "path": "weapons/w1513160534816538624.json",
+      "sha256": "5be6401739f351b8f3b944884ac0c630fc958d07a06388e71af0349820cf5ccf"
+    },
+    {
+      "path": "weapons/w1513162461698199552.json",
+      "sha256": "2fc41a5f93eae0bdfc7f8eea2296d1341a1985ec12f5b0ddf84abdec11f51109"
+    },
+    {
+      "path": "weapons/w1514988820060258304.json",
+      "sha256": "cf5c009535f32345bfd0ec2eef9ad7041492eac522ea8f88665bc269486c9c67"
+    },
+    {
+      "path": "weapons/w1523658192970907648.json",
+      "sha256": "07758484e8a104fc89327d6036bd927db2d7a73542c03705b1de2e629bbbbcf7"
+    },
+    {
+      "path": "weapons/w1531031469563863040.json",
+      "sha256": "8982bfb27ef60e226435b75f76a75e4e296a81b5406af9563af9488e3edc3a2d"
+    },
+    {
+      "path": "weapons/w1538900888550293504.json",
+      "sha256": "b2c39bbb55a802c1a6820b6dd5f12b46ad130abb8f267bcce9c7b19b491df931"
+    },
+    {
+      "path": "weapons/w1539728419079364608.json",
+      "sha256": "3cf096c1c5035e569dd4338ff653c5e6a5866c74c1d215ded91957e2d2898500"
+    },
+    {
+      "path": "weapons/w1553149741704716288.json",
+      "sha256": "e61faa7c6e815f057df772ab81b25e70fd85971b7c42fdb7fe7f6a196686f2ae"
+    },
+    {
+      "path": "weapons/w1561782555841314816.json",
+      "sha256": "b5973ddbf6b0055acb55d8be71e0b99deed69a2661fd6f033b8952f27481f349"
+    },
+    {
+      "path": "weapons/w1569476457330941952.json",
+      "sha256": "9f0de29b9a5275e6e7d1d5c6d9744515c3a107ff6e22d5e97973b068f9768b2f"
+    },
+    {
+      "path": "echo-sets/ban-bo-fen-shi-zhi-mo.json",
+      "sha256": "4d8264849b2feb15c13c93887c44c9bed1d693205fbfde0d2b04dc8471e4808c"
+    },
+    {
+      "path": "echo-sets/ben-lang-liao-yuan-zhi-yan.json",
+      "sha256": "a3155816bb99842c1534cc5e0cde10ed010e0f576d41a3d8fd79652c72a1c336"
+    },
+    {
+      "path": "echo-sets/bu-jue-yu-yin.json",
+      "sha256": "309a2185f75909bf50ddeec53b6d2a956aa74850a8b627a3922f3637def4bde2"
+    },
+    {
+      "path": "echo-sets/chang-lu-qi-hang-zhi-xing.json",
+      "sha256": "ab38b4ea5f47e27434194b531081bf0753a7a6102c8e3014be0169ea92eda5f2"
+    },
+    {
+      "path": "echo-sets/che-kong-ming-lei.json",
+      "sha256": "18b2282b55599173060c8e2970eb8f784f6cf2ac1529f5c1363c1947a8b50dfe"
+    },
+    {
+      "path": "echo-sets/chen-ri-jie-ming.json",
+      "sha256": "c26e6337387a8de9147d434d5d33be11ad114c86b7492fdaab7c6553d2787d27"
+    },
+    {
+      "path": "echo-sets/ci-jian-yong-zhu-zhi-guang.json",
+      "sha256": "2a4d95956680850e63c420fd4ed9bed7dcff6175a50fc754b0d7475d25900310"
+    },
+    {
+      "path": "echo-sets/fen-yu-lie-mo-zhi-ying.json",
+      "sha256": "9a71454aa5cd693e750558d51a8f2f728307be65fa626f3c7caba6f4af4d701c"
+    },
+    {
       "path": "echo-sets/fuxing-qu-an.json",
       "sha256": "9567bbce3b179191d79d6123af136bdf98824ac951c3a5c965a7a44068c556c4"
+    },
+    {
+      "path": "echo-sets/gao-tian-gong-zou-zhi-qu.json",
+      "sha256": "a4d82ce4ef5d689cadfb632f8991ed9cc73c1eca27f34aef33cf91d8f54b02e0"
+    },
+    {
+      "path": "echo-sets/jian-xin-ji-meng-zhi-ying.json",
+      "sha256": "90329c84abce4fc77edd157c2080f1278f8b59e370bcb9aaa8dcb0922019ecab"
+    },
+    {
+      "path": "echo-sets/jing-ying-liu-dian-zhi-shun.json",
+      "sha256": "0040615a9aabbad88431b4fc33efd7daf0b21db6eeecdae49a83d4d2df4de7a2"
+    },
+    {
+      "path": "echo-sets/ling-lie-jue-duan-zhi-xin.json",
+      "sha256": "e782bc3efb795409e088f14241da04d08f8f304be25c10c4856a8901a916ebf9"
+    },
+    {
+      "path": "echo-sets/liu-jin-su-zhen-zhi-shi.json",
+      "sha256": "f2a8b7321065a9ba716b92562e8c09ca93fdc822a289db554f629efb305b9f51"
+    },
+    {
+      "path": "echo-sets/liu-yun-shi-jin-zhi-kong.json",
+      "sha256": "9948070f29466e7a1aae4a51a01f39187b619bdeaf9523d46e0494ad99af138e"
+    },
+    {
+      "path": "echo-sets/ming-li-beng-hui-zhi-xian.json",
+      "sha256": "5d788995a4078b90f3a882949b1bead8fb3e4129d57a1f67419e421dd4c88f94"
+    },
+    {
+      "path": "echo-sets/ming-tu-ye-xing-zhi-deng.json",
+      "sha256": "6fe4f691539f04458460709c1eeb955a24afbe1379b0c4503854e28a4cfe9b5e"
+    },
+    {
+      "path": "echo-sets/ni-guang-yue-cai-zhi-yue.json",
+      "sha256": "db89c691cd422a9cd499c58f994ac208974213b2cc7a85a9b616eca567e667de"
+    },
+    {
+      "path": "echo-sets/ning-ye-bai-shuang.json",
+      "sha256": "b87c99c713983af67a7ba770efe8b1b13e94ed0ac52db76670303ee41e56995c"
+    },
+    {
+      "path": "echo-sets/qian-ran-huai-xiang-zhi-hua.json",
+      "sha256": "3cb39e7e04f17ab506d7f1f93e8a9b25ccc52e83aeb4719a5a62325482490c87"
+    },
+    {
+      "path": "echo-sets/qing-xie-dang-sha-zhi-xin.json",
+      "sha256": "0d77a3671836a1d3be3924c619e2633170ee2194c29ea83b8289429d12e84a60"
+    },
+    {
+      "path": "echo-sets/qing-yun-chu-yue.json",
+      "sha256": "c2a84c6a7b9592ef3950b5dc25754db5a63a13975c031b281cb29b680396c272"
+    },
+    {
+      "path": "echo-sets/rong-dou-zhu-feng-zhi-guan.json",
+      "sha256": "8e81a45a223bc6acbe33ca877a56306100decd03e5c07f9ac5c7c8d60897b4b2"
+    },
+    {
+      "path": "echo-sets/rong-shan-lie-gu.json",
+      "sha256": "b9c88612c3ff5bb37d3d8effd7d408a62bc7fee605591d8255716626854d6c1f"
+    },
+    {
+      "path": "echo-sets/shi-xu-bi-an-zhi-meng.json",
+      "sha256": "23d4ec5f4ee60278ed9aec05fd6cade9d6540d2327cb5594dc66f3947770c898"
+    },
+    {
+      "path": "echo-sets/sui-meng-wang-gui-zhi-yan.json",
+      "sha256": "1d31b2d315f1849a72b5663fe2a2d5ac84da5b396ed0832a021604ef05782a3e"
+    },
+    {
+      "path": "echo-sets/ting-huan-yu-yi-zhi-yuan.json",
+      "sha256": "c851b63378a7c58b8f5b21ddd02816790a8416ced36ba75bd8e89710de5b8a2a"
+    },
+    {
+      "path": "echo-sets/wu-ju-lang-tao-zhi-yong.json",
+      "sha256": "7b118480b9ad2a41b100dd3d726f19476099b5c44af61448bc841b34dd921eff"
+    },
+    {
+      "path": "echo-sets/xi-jie-tong-diao-zhi-lv.json",
+      "sha256": "abf57ce226976a8d571a39bd24ae73e805359b09efb1c0659708c167e7f20da9"
     },
     {
       "path": "echo-sets/xianmeng-zhaoshi.json",
       "sha256": "4ea9f84cddc68c5267fca0b3f12594966cc3eebd8c976dc65ceb5a2bdd0a35c4"
     },
     {
+      "path": "echo-sets/xiao-gu-chang-feng.json",
+      "sha256": "8fe69e19d06e79aac1b21f1589518f116becbd0a38a3744150bd2b5b4436b009"
+    },
+    {
+      "path": "echo-sets/xing-gou-xun-hui-zhi-huan.json",
+      "sha256": "4eac37c8c1379f19f05abd90c71cb9ae387220251414dc18f148c452e6d2cabe"
+    },
+    {
+      "path": "echo-sets/xue-luo-wu-sheng-zhi-yuan.json",
+      "sha256": "e3d6b181693655498db402c5f2d536391400af9852c10613164d4d0b8703d08c"
+    },
+    {
       "path": "echo-sets/yinshi-huiguang.json",
       "sha256": "b570372e27576082102fcb49202f365401f54c0082921a15bf58ab4a813a4570"
+    },
+    {
+      "path": "echo-sets/you-ye-yin-ni-zhi-wei.json",
+      "sha256": "e1bece3df0ef57c992ea96fe565c01ef30c0bb8775966b25674a4070592bb593"
+    },
+    {
+      "path": "echo-sets/yu-luo-kong-chen-zhi-ge.json",
+      "sha256": "316e58588106707e1a1579c3ddb2cf7f0dc4cf12dbbe3af52bf5df99e6b785cd"
+    },
+    {
+      "path": "echo-sets/yuan-dai-rong-guang-zhi-lv.json",
+      "sha256": "f84bb879e0ea9d407ec6896f5f007995921d22a3dc6170e2f3d9caf10508d7ae"
     }
   ]
 }

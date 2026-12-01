@@ -1,0 +1,332 @@
+{
+  "id": "weapon.w1305717970844463104",
+  "name": "心之锚",
+  "type": "swiftblade",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 462
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "atkPct",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.182
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1305717970844463104.r1.1-0",
+          "label": "1 精炼：自身攻击 +2%，10 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.02,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】：每1层使自身攻击提升2% ，持续3秒，可叠加10层，角色离场时，清除所有层数"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 10,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1305717970844463104.r1.2-0",
+          "label": "1 精炼：自身暴击 +6%（【凶猛】为10层时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.06,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】为10层时，自身暴击提升6%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1305717970844463104.r1.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1305717970844463104.r2.1-0",
+          "label": "2 精炼：自身攻击 +2.5%，10 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.025,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】：每1层使自身攻击提升2.5% ，持续3秒，可叠加10层，角色离场时，清除所有层数"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 10,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1305717970844463104.r2.2-0",
+          "label": "2 精炼：自身暴击 +7.5%（【凶猛】为10层时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.075,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】为10层时，自身暴击提升7.5%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1305717970844463104.r2.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1305717970844463104.r3.1-0",
+          "label": "3 精炼：自身攻击 +3%，10 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.03,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】：每1层使自身攻击提升3% ，持续3秒，可叠加10层，角色离场时，清除所有层数"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 10,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1305717970844463104.r3.2-0",
+          "label": "3 精炼：自身暴击 +9%（【凶猛】为10层时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.09,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】为10层时，自身暴击提升9%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1305717970844463104.r3.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1305717970844463104.r4.1-0",
+          "label": "4 精炼：自身攻击 +3.5%，10 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.035,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】：每1层使自身攻击提升3.5% ，持续3秒，可叠加10层，角色离场时，清除所有层数"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 10,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1305717970844463104.r4.2-0",
+          "label": "4 精炼：自身暴击 +10.5%（【凶猛】为10层时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.105,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】为10层时，自身暴击提升10.5%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1305717970844463104.r4.2-0"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1305717970844463104.r5.1-0",
+          "label": "5 精炼：自身攻击 +4%，10 层",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.04,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】：每1层使自身攻击提升4% ，持续3秒，可叠加10层，角色离场时，清除所有层数"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "stacks": {
+            "max": 10,
+            "default": 0
+          }
+        },
+        {
+          "id": "weapon.w1305717970844463104.r5.2-0",
+          "label": "5 精炼：自身暴击 +12%（【凶猛】为10层时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：【凶猛】为10层时，自身暴击提升12%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1305717970844463104.r5.2-0"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1305717970844463104",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}
