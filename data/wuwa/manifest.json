@@ -9,15 +9,27 @@
     },
     {
       "path": "characters/an-ke.json",
-      "sha256": "d03a00940b07b255249f636b1c55b34964327821422961c3e5c198318cdbfa5b"
+      "sha256": "3537267b3e3abe99bd070e57cf1b3ff3e931dd488b8f79462af14c774c91cc2e"
     },
     {
       "path": "characters/chang-li.json",
-      "sha256": "38a0c357a1f55daa0c62a65b9422a7ee41caa1587181e89b6529f7ea7c365f30"
+      "sha256": "9bee461d7e8394fec26abb8e632ee2129539094382a42dc09b09fc717b4b199e"
     },
     {
       "path": "characters/chi-xia.json",
-      "sha256": "bad3c643555296460170a7fdc03e18dc60f8bb901f58743327d83d1c4bc59877"
+      "sha256": "627acb4884f8b2d9b3e245f0e935be7b1341049e4db4391b277b56f2ab831ef8"
+    },
+    {
+      "path": "characters/chun.json",
+      "sha256": "556ae92ba38b34cb7d5166283ef39f5c34e109e2ba844cb810b05ee10fa36158"
+    },
+    {
+      "path": "characters/fei-bi.json",
+      "sha256": "2d24c02c56551c92d4f330fd4042a381ef5ae5b1d29089c4de8c702808aa1e4f"
+    },
+    {
+      "path": "characters/fu-luo-luo.json",
+      "sha256": "6cff6e5341a1ceb70e6b6aded01b145c56df35584e52a240a2cd0485ca943b5e"
     },
     {
       "path": "characters/hsin.json",
@@ -25,7 +37,7 @@
     },
     {
       "path": "characters/ji-yan.json",
-      "sha256": "9935a2aeffe7329b62325dc0bce30bf8c8b35681a577ddafc43c681c5f9f5a47"
+      "sha256": "5cfee35e271b8200c499d4c939978f7d6e236bf41dddcac754d0be0accda5c32"
     },
     {
       "path": "characters/jinhsi.json",
@@ -33,15 +45,43 @@
     },
     {
       "path": "characters/ka-ka-luo.json",
-      "sha256": "8a325852e55fafd27482e66a0b2045f33ae1118eec0b2744a3babbf95ffd6755"
+      "sha256": "17cfe7c0b16b847f44b647c04492e17da57d96d8f9fad04a333d73a4426551a5"
+    },
+    {
+      "path": "characters/kan-te-lei-la.json",
+      "sha256": "66a2b9fd05afde22185c66b35ee80d3e1b045be434c288f32c63324742130b50"
+    },
+    {
+      "path": "characters/ke-lai-ta.json",
+      "sha256": "3abe12bd5f89acd785cee849d41b33e661fba84507e6183cf15f01ac4a8b39fc"
+    },
+    {
+      "path": "characters/lu-pa.json",
+      "sha256": "10e4a4356ac34239021ecfec322a85c36522bd458cb9626d51d6a766b0f4a147"
+    },
+    {
+      "path": "characters/luo-ke-ke.json",
+      "sha256": "196848810d342da1b0b6a9a1135676a529a776e38c9513366283d5a128b0002a"
     },
     {
       "path": "characters/shorekeeper.json",
       "sha256": "fab442c9a430a8decd4cc5c80a95c5047a14c0fcd5316c8975ea7c2c9e00217d"
     },
     {
+      "path": "characters/xiang-li-yao.json",
+      "sha256": "12f104b24a8cabb0cd542770dab047f8131d2bab024ac6b06ef2ffa6e9425461"
+    },
+    {
       "path": "characters/yin-lin.json",
-      "sha256": "bcf8e925918b907791e0a9a89805bdc38fa47185d6d5e983cf4ebd4a9488fb9a"
+      "sha256": "d44172fbe715b1bda5f9becbd59a3614b48f5453da87b6b879a220fce3f2724a"
+    },
+    {
+      "path": "characters/zan-ni.json",
+      "sha256": "efa093b8346489095d485d58720d1abc3d868213b1bf5c91c91268099f605a27"
+    },
+    {
+      "path": "characters/zhe-zhi.json",
+      "sha256": "08c26714b235e02d5a5dc91fb72d86afe53d2a31dd295c3df70fdca9081deaa7"
     },
     {
       "path": "weapons/ages-of-harvest.json",

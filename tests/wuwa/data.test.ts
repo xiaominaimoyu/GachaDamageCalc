@@ -56,7 +56,7 @@ describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
-    expect(Object.keys(data.characters)).toHaveLength(9);
+    expect(Object.keys(data.characters)).toHaveLength(19);
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }

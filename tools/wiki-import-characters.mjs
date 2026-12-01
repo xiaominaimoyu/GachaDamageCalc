@@ -21,6 +21,16 @@ const BATCH = {
   卡卡罗: 'ka-ka-luo',
   安可: 'an-ke',
   炽霞: 'chi-xia',
+  椿: 'chun',
+  洛可可: 'luo-ke-ke',
+  菲比: 'fei-bi',
+  赞妮: 'zan-ni',
+  坎特蕾拉: 'kan-te-lei-la',
+  珂莱塔: 'ke-lai-ta',
+  相里要: 'xiang-li-yao',
+  折枝: 'zhe-zhi',
+  弗洛洛: 'fu-luo-luo',
+  露帕: 'lu-pa',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
@@ -105,19 +115,22 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
   }
 
   // Skills: one record per damage tab, hits = table rows, MV summed per level.
+  // Scaling basis: HP / DEF scalers state it in the damage text; otherwise ATK.
+  const dmgText = (skillsComp.tabs ?? []).filter((t) => SKILL_TABS[t.title]).map((t) => strip(t.content)).join(' ');
+  const scalesWith = /生命上限|生命值上限/.test(dmgText) ? 'hp' : /防御上限|防御力上限/.test(dmgText) ? 'def' : 'atk';
   const skills = [];
   const skillNames = {};
   for (const tab of skillsComp.tabs ?? []) {
     const kind = SKILL_TABS[tab.title];
     if (!kind) continue;
     const tables = [...tab.content.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
-    const mvTable = tables.find((t) => /Lv\s*1/.test(t));
+    const mvTable = tables.find((t) => /Lv\.?\s*1/.test(t));
     if (!mvTable) {
       deferred.push({ character: name, skill: tab.title, reason: 'no Lv1-10 motion table' });
       continue;
     }
     const rows = rowsOf(mvTable);
-    const header = rows.findIndex((r) => /Lv\s*1/.test(r[0] ?? '') || r.some((c) => /Lv\s*1/.test(c)));
+    const header = rows.findIndex((r) => /Lv\.?\s*1/.test(r[0] ?? '') || r.some((c) => /Lv\.?\s*1/.test(c)));
     const hits = [];
     for (const cells of rows.slice(header + 1)) {
       if (!cells[0] || !/伤害|倍率/.test(cells[0])) continue;
@@ -133,7 +146,9 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
       deferred.push({ character: name, skill: tab.title, reason: 'no parseable motion rows' });
       continue;
     }
-    const skillName = strip(tab.content.split(/<table/)[0]).split(/\s+/)[0] || tab.title;
+    const headText = strip(tab.content.split(/<table/)[0]);
+    const named = /^(?:常态攻击|共鸣技能|共鸣回路|共鸣解放|变奏技能|延奏技能|谐度破坏)[：:]\s*([^\s：:]+)/.exec(headText);
+    const skillName = named ? named[1] : headText.split(/\s+/)[0] || tab.title;
     skillNames[skillName] = `${id}.${kind[0]}`;
     skills.push({
       id: `${id}.${kind[0]}`,
@@ -141,10 +156,10 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
       nameType: kind[0],
       dmgType: kind[1],
       tags: [`char:${slug}`],
-      scalesWith: 'atk',
+      scalesWith,
       hits,
       flatDamage: 0,
-      provenance: prov(entryId, LOCATOR, '倍率为表内复合表达式按行合计；只提取数值，技能说明为自撰'),
+      provenance: prov(entryId, LOCATOR, `倍率为表内复合表达式按行合计；倍率基准 ${scalesWith}（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰`),
     });
   }
 
@@ -170,9 +185,10 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
     const mvChanges = [];
     // multiplier grants target the named skill
     for (const m of [...text.matchAll(/([\u4e00-\u9fa5A-Za-z·]+)倍率提升([\d.]+)%/g)]) {
-      const target = skillNames[m[1]];
+      const move = m[1].replace(/^(共鸣解放|共鸣技能|变奏技能|延奏技能|共鸣回路|重击|普攻)/, '').replace(/伤害$/, '');
+      const target = skillNames[move];
       if (target) mvChanges.push({ skillId: target, kind: 'multiplicative', value: Number(m[2]) / 100 });
-      else deferred.push({ character: name, chain: index, reason: `multiplier target unknown: ${m[1]}` });
+      else deferred.push({ character: name, chain: index, reason: `multiplier target unknown: ${move}` });
     }
     text = text.replace(/([\u4e00-\u9fa5A-Za-z·]+)倍率提升([\d.]+)%/g, '');
     // def ignore applies to the named skills

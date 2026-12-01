@@ -1,0 +1,1331 @@
+{
+  "id": "char.fu-luo-luo",
+  "name": "弗洛洛",
+  "element": "havoc",
+  "weaponType": "rectifier",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 862
+        },
+        {
+          "level": 20,
+          "value": 2242
+        },
+        {
+          "level": 40,
+          "value": 4269
+        },
+        {
+          "level": 50,
+          "value": 5570
+        },
+        {
+          "level": 60,
+          "value": 6871
+        },
+        {
+          "level": 70,
+          "value": 8172
+        },
+        {
+          "level": 80,
+          "value": 9473
+        },
+        {
+          "level": 90,
+          "value": 10775
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 35
+        },
+        {
+          "level": 20,
+          "value": 91
+        },
+        {
+          "level": 40,
+          "value": 176
+        },
+        {
+          "level": 50,
+          "value": 232
+        },
+        {
+          "level": 60,
+          "value": 287
+        },
+        {
+          "level": 70,
+          "value": 343
+        },
+        {
+          "level": 80,
+          "value": 390
+        },
+        {
+          "level": 90,
+          "value": 437
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 93
+        },
+        {
+          "level": 20,
+          "value": 238
+        },
+        {
+          "level": 40,
+          "value": 452
+        },
+        {
+          "level": 50,
+          "value": 589
+        },
+        {
+          "level": 60,
+          "value": 725
+        },
+        {
+          "level": 70,
+          "value": 862
+        },
+        {
+          "level": 80,
+          "value": 999
+        },
+        {
+          "level": 90,
+          "value": 1136
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.fu-luo-luo.basic",
+      "name": "生与死的乐章",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:fu-luo-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5376
+              },
+              {
+                "level": 2,
+                "value": 0.5818
+              },
+              {
+                "level": 3,
+                "value": 0.6258
+              },
+              {
+                "level": 4,
+                "value": 0.6876
+              },
+              {
+                "level": 5,
+                "value": 0.7316
+              },
+              {
+                "level": 6,
+                "value": 0.7824
+              },
+              {
+                "level": 7,
+                "value": 0.8528
+              },
+              {
+                "level": 8,
+                "value": 0.9234
+              },
+              {
+                "level": 9,
+                "value": 0.994
+              },
+              {
+                "level": 10,
+                "value": 1.069
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.48
+              },
+              {
+                "level": 2,
+                "value": 0.5194
+              },
+              {
+                "level": 3,
+                "value": 0.5588
+              },
+              {
+                "level": 4,
+                "value": 0.6139
+              },
+              {
+                "level": 5,
+                "value": 0.6532
+              },
+              {
+                "level": 6,
+                "value": 0.6985
+              },
+              {
+                "level": 7,
+                "value": 0.7615
+              },
+              {
+                "level": 8,
+                "value": 0.8244
+              },
+              {
+                "level": 9,
+                "value": 0.8874
+              },
+              {
+                "level": 10,
+                "value": 0.9543
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9864
+              },
+              {
+                "level": 2,
+                "value": 1.0674
+              },
+              {
+                "level": 3,
+                "value": 1.1484
+              },
+              {
+                "level": 4,
+                "value": 1.2618
+              },
+              {
+                "level": 5,
+                "value": 1.3428
+              },
+              {
+                "level": 6,
+                "value": 1.4358
+              },
+              {
+                "level": 7,
+                "value": 1.5648
+              },
+              {
+                "level": 8,
+                "value": 1.6944
+              },
+              {
+                "level": 9,
+                "value": 1.824
+              },
+              {
+                "level": 10,
+                "value": 1.9614
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8032
+              },
+              {
+                "level": 2,
+                "value": 0.8692
+              },
+              {
+                "level": 3,
+                "value": 0.935
+              },
+              {
+                "level": 4,
+                "value": 1.0272
+              },
+              {
+                "level": 5,
+                "value": 1.093
+              },
+              {
+                "level": 6,
+                "value": 1.1688
+              },
+              {
+                "level": 7,
+                "value": 1.2742
+              },
+              {
+                "level": 8,
+                "value": 1.3796
+              },
+              {
+                "level": 9,
+                "value": 1.485
+              },
+              {
+                "level": 10,
+                "value": 1.597
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3.3209
+              },
+              {
+                "level": 2,
+                "value": 3.5932
+              },
+              {
+                "level": 3,
+                "value": 3.8654
+              },
+              {
+                "level": 4,
+                "value": 4.247
+              },
+              {
+                "level": 5,
+                "value": 4.5193
+              },
+              {
+                "level": 6,
+                "value": 4.8317
+              },
+              {
+                "level": 7,
+                "value": 5.2676
+              },
+              {
+                "level": 8,
+                "value": 5.7035
+              },
+              {
+                "level": 9,
+                "value": 6.1387
+              },
+              {
+                "level": 10,
+                "value": 6.6016
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4153
+              },
+              {
+                "level": 2,
+                "value": 0.449
+              },
+              {
+                "level": 3,
+                "value": 0.4836
+              },
+              {
+                "level": 4,
+                "value": 0.5313
+              },
+              {
+                "level": 5,
+                "value": 0.565
+              },
+              {
+                "level": 6,
+                "value": 0.6038
+              },
+              {
+                "level": 7,
+                "value": 0.6558
+              },
+              {
+                "level": 8,
+                "value": 0.7132
+              },
+              {
+                "level": 9,
+                "value": 0.7675
+              },
+              {
+                "level": 10,
+                "value": 0.8255
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.64
+              },
+              {
+                "level": 2,
+                "value": 0.6925
+              },
+              {
+                "level": 3,
+                "value": 0.745
+              },
+              {
+                "level": 4,
+                "value": 0.8185
+              },
+              {
+                "level": 5,
+                "value": 0.871
+              },
+              {
+                "level": 6,
+                "value": 0.9313
+              },
+              {
+                "level": 7,
+                "value": 1.0153
+              },
+              {
+                "level": 8,
+                "value": 1.0992
+              },
+              {
+                "level": 9,
+                "value": 1.1832
+              },
+              {
+                "level": 10,
+                "value": 1.2724
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6136
+              },
+              {
+                "level": 2,
+                "value": 0.664
+              },
+              {
+                "level": 3,
+                "value": 0.7143
+              },
+              {
+                "level": 4,
+                "value": 0.7847
+              },
+              {
+                "level": 5,
+                "value": 0.835
+              },
+              {
+                "level": 6,
+                "value": 0.8929
+              },
+              {
+                "level": 7,
+                "value": 0.9734
+              },
+              {
+                "level": 8,
+                "value": 1.0539
+              },
+              {
+                "level": 9,
+                "value": 1.1344
+              },
+              {
+                "level": 10,
+                "value": 1.2199
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.skill",
+      "name": "稍纵即逝的梦呓",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:fu-luo-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.066
+              },
+              {
+                "level": 2,
+                "value": 1.1536
+              },
+              {
+                "level": 3,
+                "value": 1.241
+              },
+              {
+                "level": 4,
+                "value": 1.3634
+              },
+              {
+                "level": 5,
+                "value": 1.4508
+              },
+              {
+                "level": 6,
+                "value": 1.5512
+              },
+              {
+                "level": 7,
+                "value": 1.691
+              },
+              {
+                "level": 8,
+                "value": 1.831
+              },
+              {
+                "level": 9,
+                "value": 1.9708
+              },
+              {
+                "level": 10,
+                "value": 2.1194
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.liberation",
+      "name": "往日深渊的圆舞曲",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:fu-luo-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.14
+              },
+              {
+                "level": 2,
+                "value": 0.1515
+              },
+              {
+                "level": 3,
+                "value": 0.163
+              },
+              {
+                "level": 4,
+                "value": 0.1791
+              },
+              {
+                "level": 5,
+                "value": 0.1906
+              },
+              {
+                "level": 6,
+                "value": 0.2038
+              },
+              {
+                "level": 7,
+                "value": 0.2221
+              },
+              {
+                "level": 8,
+                "value": 0.2405
+              },
+              {
+                "level": 9,
+                "value": 0.2589
+              },
+              {
+                "level": 10,
+                "value": 0.2784
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.14
+              },
+              {
+                "level": 2,
+                "value": 0.1516
+              },
+              {
+                "level": 3,
+                "value": 0.163
+              },
+              {
+                "level": 4,
+                "value": 0.1792
+              },
+              {
+                "level": 5,
+                "value": 0.1906
+              },
+              {
+                "level": 6,
+                "value": 0.2038
+              },
+              {
+                "level": 7,
+                "value": 0.2222
+              },
+              {
+                "level": 8,
+                "value": 0.2406
+              },
+              {
+                "level": 9,
+                "value": 0.259
+              },
+              {
+                "level": 10,
+                "value": 0.2784
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.75
+              },
+              {
+                "level": 2,
+                "value": 1.8936
+              },
+              {
+                "level": 3,
+                "value": 2.037
+              },
+              {
+                "level": 4,
+                "value": 2.238
+              },
+              {
+                "level": 5,
+                "value": 2.3815
+              },
+              {
+                "level": 6,
+                "value": 2.5465
+              },
+              {
+                "level": 7,
+                "value": 2.7762
+              },
+              {
+                "level": 8,
+                "value": 3.0057
+              },
+              {
+                "level": 9,
+                "value": 3.2353
+              },
+              {
+                "level": 10,
+                "value": 3.4793
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.6626
+              },
+              {
+                "level": 2,
+                "value": 1.7989
+              },
+              {
+                "level": 3,
+                "value": 1.9353
+              },
+              {
+                "level": 4,
+                "value": 2.1262
+              },
+              {
+                "level": 5,
+                "value": 2.2624
+              },
+              {
+                "level": 6,
+                "value": 2.4192
+              },
+              {
+                "level": 7,
+                "value": 2.6373
+              },
+              {
+                "level": 8,
+                "value": 2.8555
+              },
+              {
+                "level": 9,
+                "value": 3.0736
+              },
+              {
+                "level": 10,
+                "value": 3.3053
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.75
+              },
+              {
+                "level": 2,
+                "value": 1.8936
+              },
+              {
+                "level": 3,
+                "value": 2.037
+              },
+              {
+                "level": 4,
+                "value": 2.238
+              },
+              {
+                "level": 5,
+                "value": 2.3815
+              },
+              {
+                "level": 6,
+                "value": 2.5465
+              },
+              {
+                "level": 7,
+                "value": 2.7762
+              },
+              {
+                "level": 8,
+                "value": 3.0057
+              },
+              {
+                "level": 9,
+                "value": 3.2353
+              },
+              {
+                "level": 10,
+                "value": 3.4793
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.34
+              },
+              {
+                "level": 2,
+                "value": 2.5313
+              },
+              {
+                "level": 3,
+                "value": 2.7238
+              },
+              {
+                "level": 4,
+                "value": 2.9924
+              },
+              {
+                "level": 5,
+                "value": 3.1843
+              },
+              {
+                "level": 6,
+                "value": 3.405
+              },
+              {
+                "level": 7,
+                "value": 3.712
+              },
+              {
+                "level": 8,
+                "value": 4.019
+              },
+              {
+                "level": 9,
+                "value": 4.326
+              },
+              {
+                "level": 10,
+                "value": 4.6522
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.intro",
+      "name": "致命组歌",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:fu-luo-luo"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.0137
+              },
+              {
+                "level": 2,
+                "value": 1.0968
+              },
+              {
+                "level": 3,
+                "value": 1.1799
+              },
+              {
+                "level": 4,
+                "value": 1.2963
+              },
+              {
+                "level": 5,
+                "value": 1.3794
+              },
+              {
+                "level": 6,
+                "value": 1.475
+              },
+              {
+                "level": 7,
+                "value": 1.608
+              },
+              {
+                "level": 8,
+                "value": 1.741
+              },
+              {
+                "level": 9,
+                "value": 1.874
+              },
+              {
+                "level": 10,
+                "value": 2.0152
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3
+              },
+              {
+                "level": 2,
+                "value": 3.246
+              },
+              {
+                "level": 3,
+                "value": 3.492
+              },
+              {
+                "level": 4,
+                "value": 3.8364
+              },
+              {
+                "level": 5,
+                "value": 4.0824
+              },
+              {
+                "level": 6,
+                "value": 4.3653
+              },
+              {
+                "level": 7,
+                "value": 4.7589
+              },
+              {
+                "level": 8,
+                "value": 5.1525
+              },
+              {
+                "level": 9,
+                "value": 5.5461
+              },
+              {
+                "level": 10,
+                "value": 5.9643
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.fu-luo-luo.chain4.0-0",
+          "label": "共鸣链 4：全队全属性伤害 +20%（施放声骸技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放声骸技能时，队伍中的角色全属性伤害加成提升20%，持续30秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.fu-luo-luo.chain4.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.fu-luo-luo.chain6.3-0",
+          "label": "共鸣链 6：自身湮灭伤害 +60%（处于指挥状态时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.6,
+          "appliesTo": {
+            "any": [
+              "element:havoc"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：处于指挥状态时，若弗洛洛为队伍中登场角色，湮灭伤害加成提升60%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.fu-luo-luo.chain6.3-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.fu-luo-luo.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.passive1",
+      "label": "突破加成：暴击 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.fu-luo-luo.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1386685588185022464",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

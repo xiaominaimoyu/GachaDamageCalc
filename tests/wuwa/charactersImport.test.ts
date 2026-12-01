@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { matchTarget } from '../../src/engine';
+import { evaluate, matchTarget } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
-import type { GameData } from '../../src/schema/types';
+import type { CalcInput, GameData } from '../../src/schema/types';
 
 const BASELINE = ['char.hsin', 'char.jinhsi', 'char.shorekeeper'];
 const BREAKPOINTS = [1, 20, 40, 50, 60, 70, 80, 90];
@@ -12,10 +12,10 @@ async function load() {
   return data;
 }
 
-describe('wiki character layer (batch 1)', () => {
-  it('keeps the three in-game baseline characters and adds six wiki characters', async () => {
+describe('wiki character layer (batches 1-2)', () => {
+  it('keeps the three in-game baseline characters and adds sixteen wiki characters', async () => {
     const d = await load();
-    expect(Object.keys(d.characters)).toHaveLength(9);
+    expect(Object.keys(d.characters)).toHaveLength(19);
     for (const id of BASELINE) {
       expect(d.characters[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }
@@ -68,6 +68,35 @@ describe('wiki character layer (batch 1)', () => {
       for (const n of c.chain) {
         for (const mv of n.mvChanges) expect(c.skills.some((s) => s.id === mv.skillId), mv.skillId).toBe(true);
       }
+    }
+  });
+});
+
+describe('wiki characters evaluate end-to-end at an interpolated level', () => {
+  it('every wiki character produces a finite damage with no errors at level 45, chain 6', async () => {
+    const d = await load();
+    for (const c of Object.values(d.characters)) {
+      if (BASELINE.includes(c.id)) continue;
+      const weapon = Object.values(d.weapons).find((w) => w.type === c.weaponType && w.id.startsWith('weapon.w'));
+      expect(weapon, `${c.id} needs a ${c.weaponType}`).toBeDefined();
+      const input: CalcInput = {
+        gameId: 'wuwa',
+        dataVersion: d.manifest.dataVersion,
+        main: { characterId: c.id, level: 45, chain: 6, weaponId: weapon!.id, weaponLevel: 90, refine: 1, echoes: [] },
+        teammates: [],
+        enemy: { level: 90, res: { [c.element]: 0 } },
+        rotation: {
+          name: 'smoke',
+          steps: [{ action: { id: 'a', skillId: c.skills[0]!.id, skillLevel: 10 }, count: 1, toggles: [] }],
+        },
+        customModifiers: [],
+      };
+      const r = evaluate(wuwaPlugin, d, input);
+      expect(r.issues.filter((i) => i.level === 'error'), c.id).toEqual([]);
+      expect(r.ok, c.id).toBe(true);
+      expect(Number.isFinite(r.totalNoCrit), c.id).toBe(true);
+      expect(r.totalNoCrit, c.id).toBeGreaterThan(0);
+      expect(r.issues.some((i) => i.code === 'base.interpolated'), c.id).toBe(true);
     }
   });
 });

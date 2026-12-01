@@ -1,0 +1,1159 @@
+{
+  "id": "char.kan-te-lei-la",
+  "name": "坎特蕾拉",
+  "element": "havoc",
+  "weaponType": "rectifier",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 928
+        },
+        {
+          "level": 20,
+          "value": 2413
+        },
+        {
+          "level": 40,
+          "value": 4596
+        },
+        {
+          "level": 50,
+          "value": 5997
+        },
+        {
+          "level": 60,
+          "value": 7397
+        },
+        {
+          "level": 70,
+          "value": 8798
+        },
+        {
+          "level": 80,
+          "value": 10199
+        },
+        {
+          "level": 90,
+          "value": 11600
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 32
+        },
+        {
+          "level": 20,
+          "value": 83
+        },
+        {
+          "level": 40,
+          "value": 161
+        },
+        {
+          "level": 50,
+          "value": 212
+        },
+        {
+          "level": 60,
+          "value": 263
+        },
+        {
+          "level": 70,
+          "value": 314
+        },
+        {
+          "level": 80,
+          "value": 357
+        },
+        {
+          "level": 90,
+          "value": 400
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 90
+        },
+        {
+          "level": 20,
+          "value": 230
+        },
+        {
+          "level": 40,
+          "value": 437
+        },
+        {
+          "level": 50,
+          "value": 570
+        },
+        {
+          "level": 60,
+          "value": 702
+        },
+        {
+          "level": 70,
+          "value": 835
+        },
+        {
+          "level": 80,
+          "value": 967
+        },
+        {
+          "level": 90,
+          "value": 1099
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.kan-te-lei-la.basic",
+      "name": "虚像陷落",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:kan-te-lei-la"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4
+              },
+              {
+                "level": 2,
+                "value": 0.4328
+              },
+              {
+                "level": 3,
+                "value": 0.4656
+              },
+              {
+                "level": 4,
+                "value": 0.5116
+              },
+              {
+                "level": 5,
+                "value": 0.5444
+              },
+              {
+                "level": 6,
+                "value": 0.5821
+              },
+              {
+                "level": 7,
+                "value": 0.6346
+              },
+              {
+                "level": 8,
+                "value": 0.687
+              },
+              {
+                "level": 9,
+                "value": 0.7395
+              },
+              {
+                "level": 10,
+                "value": 0.7953
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7332
+              },
+              {
+                "level": 2,
+                "value": 0.7932
+              },
+              {
+                "level": 3,
+                "value": 0.8536
+              },
+              {
+                "level": 4,
+                "value": 0.9376
+              },
+              {
+                "level": 5,
+                "value": 0.9976
+              },
+              {
+                "level": 6,
+                "value": 1.0668
+              },
+              {
+                "level": 7,
+                "value": 1.1628
+              },
+              {
+                "level": 8,
+                "value": 1.2592
+              },
+              {
+                "level": 9,
+                "value": 1.3552
+              },
+              {
+                "level": 10,
+                "value": 1.4576
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.73
+              },
+              {
+                "level": 2,
+                "value": 0.79
+              },
+              {
+                "level": 3,
+                "value": 0.8498
+              },
+              {
+                "level": 4,
+                "value": 0.9336
+              },
+              {
+                "level": 5,
+                "value": 0.9934
+              },
+              {
+                "level": 6,
+                "value": 1.0624
+              },
+              {
+                "level": 7,
+                "value": 1.158
+              },
+              {
+                "level": 8,
+                "value": 1.2538
+              },
+              {
+                "level": 9,
+                "value": 1.3496
+              },
+              {
+                "level": 10,
+                "value": 1.4514
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5752
+              },
+              {
+                "level": 2,
+                "value": 0.6224
+              },
+              {
+                "level": 3,
+                "value": 0.6696
+              },
+              {
+                "level": 4,
+                "value": 0.7356
+              },
+              {
+                "level": 5,
+                "value": 0.7828
+              },
+              {
+                "level": 6,
+                "value": 0.837
+              },
+              {
+                "level": 7,
+                "value": 0.9126
+              },
+              {
+                "level": 8,
+                "value": 0.988
+              },
+              {
+                "level": 9,
+                "value": 1.0634
+              },
+              {
+                "level": 10,
+                "value": 1.1436
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5336
+              },
+              {
+                "level": 2,
+                "value": 0.5774
+              },
+              {
+                "level": 3,
+                "value": 0.6212
+              },
+              {
+                "level": 4,
+                "value": 0.6824
+              },
+              {
+                "level": 5,
+                "value": 0.7262
+              },
+              {
+                "level": 6,
+                "value": 0.7766
+              },
+              {
+                "level": 7,
+                "value": 0.8466
+              },
+              {
+                "level": 8,
+                "value": 0.9166
+              },
+              {
+                "level": 9,
+                "value": 0.9866
+              },
+              {
+                "level": 10,
+                "value": 1.061
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.528
+              },
+              {
+                "level": 2,
+                "value": 0.5714
+              },
+              {
+                "level": 3,
+                "value": 0.6147
+              },
+              {
+                "level": 4,
+                "value": 0.6753
+              },
+              {
+                "level": 5,
+                "value": 0.7187
+              },
+              {
+                "level": 6,
+                "value": 0.7684
+              },
+              {
+                "level": 7,
+                "value": 0.8377
+              },
+              {
+                "level": 8,
+                "value": 0.907
+              },
+              {
+                "level": 9,
+                "value": 0.9762
+              },
+              {
+                "level": 10,
+                "value": 1.0498
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.0664
+              },
+              {
+                "level": 2,
+                "value": 1.154
+              },
+              {
+                "level": 3,
+                "value": 1.2416
+              },
+              {
+                "level": 4,
+                "value": 1.364
+              },
+              {
+                "level": 5,
+                "value": 1.4512
+              },
+              {
+                "level": 6,
+                "value": 1.552
+              },
+              {
+                "level": 7,
+                "value": 1.692
+              },
+              {
+                "level": 8,
+                "value": 1.8316
+              },
+              {
+                "level": 9,
+                "value": 1.9716
+              },
+              {
+                "level": 10,
+                "value": 2.1204
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.skill",
+      "name": "幽影共舞",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:kan-te-lei-la"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7404
+              },
+              {
+                "level": 2,
+                "value": 0.8012
+              },
+              {
+                "level": 3,
+                "value": 0.862
+              },
+              {
+                "level": 4,
+                "value": 0.947
+              },
+              {
+                "level": 5,
+                "value": 1.0076
+              },
+              {
+                "level": 6,
+                "value": 1.0774
+              },
+              {
+                "level": 7,
+                "value": 1.1746
+              },
+              {
+                "level": 8,
+                "value": 1.2718
+              },
+              {
+                "level": 9,
+                "value": 1.3688
+              },
+              {
+                "level": 10,
+                "value": 1.472
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.987
+              },
+              {
+                "level": 2,
+                "value": 1.068
+              },
+              {
+                "level": 3,
+                "value": 1.1489
+              },
+              {
+                "level": 4,
+                "value": 1.2622
+              },
+              {
+                "level": 5,
+                "value": 1.3432
+              },
+              {
+                "level": 6,
+                "value": 1.4362
+              },
+              {
+                "level": 7,
+                "value": 1.5657
+              },
+              {
+                "level": 8,
+                "value": 1.6952
+              },
+              {
+                "level": 9,
+                "value": 1.8247
+              },
+              {
+                "level": 10,
+                "value": 1.9623
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1
+              },
+              {
+                "level": 2,
+                "value": 1.082
+              },
+              {
+                "level": 3,
+                "value": 1.164
+              },
+              {
+                "level": 4,
+                "value": 1.2788
+              },
+              {
+                "level": 5,
+                "value": 1.3608
+              },
+              {
+                "level": 6,
+                "value": 1.4551
+              },
+              {
+                "level": 7,
+                "value": 1.5863
+              },
+              {
+                "level": 8,
+                "value": 1.7175
+              },
+              {
+                "level": 9,
+                "value": 1.8487
+              },
+              {
+                "level": 10,
+                "value": 1.9881
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.liberation",
+      "name": "海面之下",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:kan-te-lei-la"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.8913
+              },
+              {
+                "level": 2,
+                "value": 2.0464
+              },
+              {
+                "level": 3,
+                "value": 2.2015
+              },
+              {
+                "level": 4,
+                "value": 2.4186
+              },
+              {
+                "level": 5,
+                "value": 2.5737
+              },
+              {
+                "level": 6,
+                "value": 2.752
+              },
+              {
+                "level": 7,
+                "value": 3.0001
+              },
+              {
+                "level": 8,
+                "value": 3.2483
+              },
+              {
+                "level": 9,
+                "value": 3.4964
+              },
+              {
+                "level": 10,
+                "value": 3.76
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.5351
+              },
+              {
+                "level": 2,
+                "value": 1.6611
+              },
+              {
+                "level": 3,
+                "value": 1.7871
+              },
+              {
+                "level": 4,
+                "value": 1.9635
+              },
+              {
+                "level": 5,
+                "value": 2.0895
+              },
+              {
+                "level": 6,
+                "value": 2.2344
+              },
+              {
+                "level": 7,
+                "value": 2.436
+              },
+              {
+                "level": 8,
+                "value": 2.6376
+              },
+              {
+                "level": 9,
+                "value": 2.8392
+              },
+              {
+                "level": 10,
+                "value": 3.0534
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.intro",
+      "name": "游弋",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:kan-te-lei-la"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.85
+              },
+              {
+                "level": 2,
+                "value": 0.92
+              },
+              {
+                "level": 3,
+                "value": 0.9896
+              },
+              {
+                "level": 4,
+                "value": 1.0872
+              },
+              {
+                "level": 5,
+                "value": 1.1568
+              },
+              {
+                "level": 6,
+                "value": 1.2372
+              },
+              {
+                "level": 7,
+                "value": 1.3484
+              },
+              {
+                "level": 8,
+                "value": 1.46
+              },
+              {
+                "level": 9,
+                "value": 1.5716
+              },
+              {
+                "level": 10,
+                "value": 1.69
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.85
+              },
+              {
+                "level": 2,
+                "value": 0.9198
+              },
+              {
+                "level": 3,
+                "value": 0.9896
+              },
+              {
+                "level": 4,
+                "value": 1.087
+              },
+              {
+                "level": 5,
+                "value": 1.1568
+              },
+              {
+                "level": 6,
+                "value": 1.2369
+              },
+              {
+                "level": 7,
+                "value": 1.3486
+              },
+              {
+                "level": 8,
+                "value": 1.46
+              },
+              {
+                "level": 9,
+                "value": 1.5716
+              },
+              {
+                "level": 10,
+                "value": 1.69
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.kan-te-lei-la.chain4.0-0",
+          "label": "共鸣链 4：自身治疗效果 +25%",
+          "target": "stat.healingBonus",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：蜃镜状态期间，治疗效果加成提升25%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.kan-te-lei-la.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.passive1",
+      "label": "突破加成：暴击 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.kan-te-lei-la.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1342471419668557824",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}
