@@ -1,0 +1,1759 @@
+{
+  "id": "char.suo-ming",
+  "name": "锁暝",
+  "element": "electro",
+  "weaponType": "swiftblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 824
+        },
+        {
+          "level": 20,
+          "value": 2692
+        },
+        {
+          "level": 40,
+          "value": 4630
+        },
+        {
+          "level": 50,
+          "value": 5874
+        },
+        {
+          "level": 60,
+          "value": 7118
+        },
+        {
+          "level": 70,
+          "value": 8361
+        },
+        {
+          "level": 80,
+          "value": 9605
+        },
+        {
+          "level": 90,
+          "value": 10300
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 37
+        },
+        {
+          "level": 20,
+          "value": 123
+        },
+        {
+          "level": 40,
+          "value": 214
+        },
+        {
+          "level": 50,
+          "value": 273
+        },
+        {
+          "level": 60,
+          "value": 331
+        },
+        {
+          "level": 70,
+          "value": 381
+        },
+        {
+          "level": 80,
+          "value": 431
+        },
+        {
+          "level": 90,
+          "value": 462
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 91
+        },
+        {
+          "level": 20,
+          "value": 292
+        },
+        {
+          "level": 40,
+          "value": 501
+        },
+        {
+          "level": 50,
+          "value": 635
+        },
+        {
+          "level": 60,
+          "value": 769
+        },
+        {
+          "level": 70,
+          "value": 903
+        },
+        {
+          "level": 80,
+          "value": 1037
+        },
+        {
+          "level": 90,
+          "value": 1112
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.suo-ming.basic",
+      "name": "拢伞形",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:suo-ming"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.1587
+              },
+              {
+                "level": 2,
+                "value": 0.1717
+              },
+              {
+                "level": 3,
+                "value": 0.1848
+              },
+              {
+                "level": 4,
+                "value": 0.203
+              },
+              {
+                "level": 5,
+                "value": 0.216
+              },
+              {
+                "level": 6,
+                "value": 0.2309
+              },
+              {
+                "level": 7,
+                "value": 0.2518
+              },
+              {
+                "level": 8,
+                "value": 0.2726
+              },
+              {
+                "level": 9,
+                "value": 0.2934
+              },
+              {
+                "level": 10,
+                "value": 0.3155
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3167
+              },
+              {
+                "level": 2,
+                "value": 0.3424
+              },
+              {
+                "level": 3,
+                "value": 0.3684
+              },
+              {
+                "level": 4,
+                "value": 0.4048
+              },
+              {
+                "level": 5,
+                "value": 0.4308
+              },
+              {
+                "level": 6,
+                "value": 0.4607
+              },
+              {
+                "level": 7,
+                "value": 0.502
+              },
+              {
+                "level": 8,
+                "value": 0.5436
+              },
+              {
+                "level": 9,
+                "value": 0.5852
+              },
+              {
+                "level": 10,
+                "value": 0.6292
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5535
+              },
+              {
+                "level": 2,
+                "value": 0.599
+              },
+              {
+                "level": 3,
+                "value": 0.6444
+              },
+              {
+                "level": 4,
+                "value": 0.708
+              },
+              {
+                "level": 5,
+                "value": 0.7534
+              },
+              {
+                "level": 6,
+                "value": 0.8055
+              },
+              {
+                "level": 7,
+                "value": 0.878
+              },
+              {
+                "level": 8,
+                "value": 0.9509
+              },
+              {
+                "level": 9,
+                "value": 1.0234
+              },
+              {
+                "level": 10,
+                "value": 1.1005
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6583
+              },
+              {
+                "level": 2,
+                "value": 0.7123
+              },
+              {
+                "level": 3,
+                "value": 0.7663
+              },
+              {
+                "level": 4,
+                "value": 0.8416
+              },
+              {
+                "level": 5,
+                "value": 0.8956
+              },
+              {
+                "level": 6,
+                "value": 0.9579
+              },
+              {
+                "level": 7,
+                "value": 1.044
+              },
+              {
+                "level": 8,
+                "value": 1.1304
+              },
+              {
+                "level": 9,
+                "value": 1.2168
+              },
+              {
+                "level": 10,
+                "value": 1.3084
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.1508
+              },
+              {
+                "level": 2,
+                "value": 1.2454
+              },
+              {
+                "level": 3,
+                "value": 1.3397
+              },
+              {
+                "level": 4,
+                "value": 1.4718
+              },
+              {
+                "level": 5,
+                "value": 1.5664
+              },
+              {
+                "level": 6,
+                "value": 1.6746
+              },
+              {
+                "level": 7,
+                "value": 1.8257
+              },
+              {
+                "level": 8,
+                "value": 1.9768
+              },
+              {
+                "level": 9,
+                "value": 2.1276
+              },
+              {
+                "level": 10,
+                "value": 2.2882
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.18
+              },
+              {
+                "level": 2,
+                "value": 1.2768
+              },
+              {
+                "level": 3,
+                "value": 1.3736
+              },
+              {
+                "level": 4,
+                "value": 1.5088
+              },
+              {
+                "level": 5,
+                "value": 1.6056
+              },
+              {
+                "level": 6,
+                "value": 1.7168
+              },
+              {
+                "level": 7,
+                "value": 1.8716
+              },
+              {
+                "level": 8,
+                "value": 2.0264
+              },
+              {
+                "level": 9,
+                "value": 2.1812
+              },
+              {
+                "level": 10,
+                "value": 2.3456
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.7984
+              },
+              {
+                "level": 2,
+                "value": 1.9459
+              },
+              {
+                "level": 3,
+                "value": 2.0933
+              },
+              {
+                "level": 4,
+                "value": 2.2996
+              },
+              {
+                "level": 5,
+                "value": 2.4471
+              },
+              {
+                "level": 6,
+                "value": 2.6167
+              },
+              {
+                "level": 7,
+                "value": 2.8528
+              },
+              {
+                "level": 8,
+                "value": 3.0884
+              },
+              {
+                "level": 9,
+                "value": 3.3245
+              },
+              {
+                "level": 10,
+                "value": 3.5751
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5567
+              },
+              {
+                "level": 2,
+                "value": 0.6023
+              },
+              {
+                "level": 3,
+                "value": 0.6479
+              },
+              {
+                "level": 4,
+                "value": 0.7116
+              },
+              {
+                "level": 5,
+                "value": 0.7575
+              },
+              {
+                "level": 6,
+                "value": 0.8099
+              },
+              {
+                "level": 7,
+                "value": 0.8828
+              },
+              {
+                "level": 8,
+                "value": 0.9559
+              },
+              {
+                "level": 9,
+                "value": 1.0288
+              },
+              {
+                "level": 10,
+                "value": 1.1064
+              }
+            ]
+          }
+        },
+        {
+          "label": "h9",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.7508
+              },
+              {
+                "level": 2,
+                "value": 1.8946
+              },
+              {
+                "level": 3,
+                "value": 2.0381
+              },
+              {
+                "level": 4,
+                "value": 2.2391
+              },
+              {
+                "level": 5,
+                "value": 2.3826
+              },
+              {
+                "level": 6,
+                "value": 2.5476
+              },
+              {
+                "level": 7,
+                "value": 2.7774
+              },
+              {
+                "level": 8,
+                "value": 3.0071
+              },
+              {
+                "level": 9,
+                "value": 3.2369
+              },
+              {
+                "level": 10,
+                "value": 3.481
+              }
+            ]
+          }
+        },
+        {
+          "label": "h10",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4235
+              },
+              {
+                "level": 2,
+                "value": 0.4583
+              },
+              {
+                "level": 3,
+                "value": 0.493
+              },
+              {
+                "level": 4,
+                "value": 0.5416
+              },
+              {
+                "level": 5,
+                "value": 0.5763
+              },
+              {
+                "level": 6,
+                "value": 0.6163
+              },
+              {
+                "level": 7,
+                "value": 0.6718
+              },
+              {
+                "level": 8,
+                "value": 0.7274
+              },
+              {
+                "level": 9,
+                "value": 0.7829
+              },
+              {
+                "level": 10,
+                "value": 0.842
+              }
+            ]
+          }
+        },
+        {
+          "label": "h11",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4752
+              },
+              {
+                "level": 2,
+                "value": 1.596
+              },
+              {
+                "level": 3,
+                "value": 1.7173
+              },
+              {
+                "level": 4,
+                "value": 1.8864
+              },
+              {
+                "level": 5,
+                "value": 2.0072
+              },
+              {
+                "level": 6,
+                "value": 2.1464
+              },
+              {
+                "level": 7,
+                "value": 2.34
+              },
+              {
+                "level": 8,
+                "value": 2.5336
+              },
+              {
+                "level": 9,
+                "value": 2.7272
+              },
+              {
+                "level": 10,
+                "value": 2.9328
+              }
+            ]
+          }
+        },
+        {
+          "label": "h12",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4255
+              },
+              {
+                "level": 2,
+                "value": 1.5425
+              },
+              {
+                "level": 3,
+                "value": 1.6595
+              },
+              {
+                "level": 4,
+                "value": 1.823
+              },
+              {
+                "level": 5,
+                "value": 1.94
+              },
+              {
+                "level": 6,
+                "value": 2.0745
+              },
+              {
+                "level": 7,
+                "value": 2.2615
+              },
+              {
+                "level": 8,
+                "value": 2.4485
+              },
+              {
+                "level": 9,
+                "value": 2.6355
+              },
+              {
+                "level": 10,
+                "value": 2.8345
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.skill",
+      "name": "拢伞形·破隙",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:suo-ming"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5362
+              },
+              {
+                "level": 2,
+                "value": 0.5802
+              },
+              {
+                "level": 3,
+                "value": 0.6242
+              },
+              {
+                "level": 4,
+                "value": 0.6857
+              },
+              {
+                "level": 5,
+                "value": 0.7297
+              },
+              {
+                "level": 6,
+                "value": 0.7803
+              },
+              {
+                "level": 7,
+                "value": 0.8506
+              },
+              {
+                "level": 8,
+                "value": 0.921
+              },
+              {
+                "level": 9,
+                "value": 0.9913
+              },
+              {
+                "level": 10,
+                "value": 1.0661
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7924
+              },
+              {
+                "level": 2,
+                "value": 0.8573
+              },
+              {
+                "level": 3,
+                "value": 0.9224
+              },
+              {
+                "level": 4,
+                "value": 1.0133
+              },
+              {
+                "level": 5,
+                "value": 1.078
+              },
+              {
+                "level": 6,
+                "value": 1.153
+              },
+              {
+                "level": 7,
+                "value": 1.2567
+              },
+              {
+                "level": 8,
+                "value": 1.3607
+              },
+              {
+                "level": 9,
+                "value": 1.4646
+              },
+              {
+                "level": 10,
+                "value": 1.5751
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.circuit",
+      "name": "囚执化念",
+      "nameType": "circuit",
+      "dmgType": "skill",
+      "tags": [
+        "char:suo-ming"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.2632
+              },
+              {
+                "level": 2,
+                "value": 1.367
+              },
+              {
+                "level": 3,
+                "value": 1.4704
+              },
+              {
+                "level": 4,
+                "value": 1.6158
+              },
+              {
+                "level": 5,
+                "value": 1.719
+              },
+              {
+                "level": 6,
+                "value": 1.8382
+              },
+              {
+                "level": 7,
+                "value": 2.004
+              },
+              {
+                "level": 8,
+                "value": 2.1696
+              },
+              {
+                "level": 9,
+                "value": 2.3352
+              },
+              {
+                "level": 10,
+                "value": 2.5112
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7679
+              },
+              {
+                "level": 2,
+                "value": 0.8309
+              },
+              {
+                "level": 3,
+                "value": 0.8939
+              },
+              {
+                "level": 4,
+                "value": 0.982
+              },
+              {
+                "level": 5,
+                "value": 1.045
+              },
+              {
+                "level": 6,
+                "value": 1.1174
+              },
+              {
+                "level": 7,
+                "value": 1.2182
+              },
+              {
+                "level": 8,
+                "value": 1.3189
+              },
+              {
+                "level": 9,
+                "value": 1.4197
+              },
+              {
+                "level": 10,
+                "value": 1.5267
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 7.8037
+              },
+              {
+                "level": 2,
+                "value": 8.4437
+              },
+              {
+                "level": 3,
+                "value": 9.0833
+              },
+              {
+                "level": 4,
+                "value": 9.9793
+              },
+              {
+                "level": 5,
+                "value": 10.6192
+              },
+              {
+                "level": 6,
+                "value": 11.3551
+              },
+              {
+                "level": 7,
+                "value": 12.379
+              },
+              {
+                "level": 8,
+                "value": 13.403
+              },
+              {
+                "level": 9,
+                "value": 14.4262
+              },
+              {
+                "level": 10,
+                "value": 15.5141
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.952
+              },
+              {
+                "level": 2,
+                "value": 2.112
+              },
+              {
+                "level": 3,
+                "value": 2.272
+              },
+              {
+                "level": 4,
+                "value": 2.496
+              },
+              {
+                "level": 5,
+                "value": 2.656
+              },
+              {
+                "level": 6,
+                "value": 2.84
+              },
+              {
+                "level": 7,
+                "value": 3.096
+              },
+              {
+                "level": 8,
+                "value": 3.352
+              },
+              {
+                "level": 9,
+                "value": 3.608
+              },
+              {
+                "level": 10,
+                "value": 3.8792
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；回路结算类型未标明，按共鸣技能计（推断）"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.liberation",
+      "name": "暝伞形·重锁狱瘴",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:suo-ming"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 3.5004
+              },
+              {
+                "level": 2,
+                "value": 3.7873
+              },
+              {
+                "level": 3,
+                "value": 4.0742
+              },
+              {
+                "level": 4,
+                "value": 4.4764
+              },
+              {
+                "level": 5,
+                "value": 4.7633
+              },
+              {
+                "level": 6,
+                "value": 5.0935
+              },
+              {
+                "level": 7,
+                "value": 5.5529
+              },
+              {
+                "level": 8,
+                "value": 6.0114
+              },
+              {
+                "level": 9,
+                "value": 6.4708
+              },
+              {
+                "level": 10,
+                "value": 6.9588
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3
+              },
+              {
+                "level": 2,
+                "value": 0.3246
+              },
+              {
+                "level": 3,
+                "value": 0.3492
+              },
+              {
+                "level": 4,
+                "value": 0.3837
+              },
+              {
+                "level": 5,
+                "value": 0.4083
+              },
+              {
+                "level": 6,
+                "value": 0.4366
+              },
+              {
+                "level": 7,
+                "value": 0.4759
+              },
+              {
+                "level": 8,
+                "value": 0.5153
+              },
+              {
+                "level": 9,
+                "value": 0.5547
+              },
+              {
+                "level": 10,
+                "value": 0.5965
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.intro",
+      "name": "拢伞形·闪裂",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:suo-ming"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.8596
+              },
+              {
+                "level": 2,
+                "value": 2.0118
+              },
+              {
+                "level": 3,
+                "value": 2.164
+              },
+              {
+                "level": 4,
+                "value": 2.3778
+              },
+              {
+                "level": 5,
+                "value": 2.53
+              },
+              {
+                "level": 6,
+                "value": 2.7056
+              },
+              {
+                "level": 7,
+                "value": 2.9496
+              },
+              {
+                "level": 8,
+                "value": 3.1936
+              },
+              {
+                "level": 9,
+                "value": 3.437
+              },
+              {
+                "level": 10,
+                "value": 3.6966
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.6445
+              },
+              {
+                "level": 2,
+                "value": 2.8613
+              },
+              {
+                "level": 3,
+                "value": 3.0781
+              },
+              {
+                "level": 4,
+                "value": 3.3816
+              },
+              {
+                "level": 5,
+                "value": 3.5984
+              },
+              {
+                "level": 6,
+                "value": 3.8477
+              },
+              {
+                "level": 7,
+                "value": 4.1949
+              },
+              {
+                "level": 8,
+                "value": 4.5416
+              },
+              {
+                "level": 9,
+                "value": 4.8885
+              },
+              {
+                "level": 10,
+                "value": 5.2573
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.8596
+              },
+              {
+                "level": 2,
+                "value": 2.0118
+              },
+              {
+                "level": 3,
+                "value": 2.164
+              },
+              {
+                "level": 4,
+                "value": 2.3778
+              },
+              {
+                "level": 5,
+                "value": 2.53
+              },
+              {
+                "level": 6,
+                "value": 2.7056
+              },
+              {
+                "level": 7,
+                "value": 2.9496
+              },
+              {
+                "level": 8,
+                "value": 3.1936
+              },
+              {
+                "level": 9,
+                "value": 3.437
+              },
+              {
+                "level": 10,
+                "value": 3.6966
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.6445
+              },
+              {
+                "level": 2,
+                "value": 2.8613
+              },
+              {
+                "level": 3,
+                "value": 3.0781
+              },
+              {
+                "level": 4,
+                "value": 3.3816
+              },
+              {
+                "level": 5,
+                "value": 3.5984
+              },
+              {
+                "level": 6,
+                "value": 3.8477
+              },
+              {
+                "level": 7,
+                "value": 4.1949
+              },
+              {
+                "level": 8,
+                "value": 4.5416
+              },
+              {
+                "level": 9,
+                "value": 4.8885
+              },
+              {
+                "level": 10,
+                "value": 5.2573
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（wiki 未标后缀，按 ATK 假设（推断））；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.suo-ming.chain2.0-0",
+          "label": "共鸣链 2：自身暴击伤害 +40%",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：暴击伤害提升40%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "char.suo-ming.chain2.1-0",
+          "label": "共鸣链 2：自身暴击伤害 +10%（施放延奏技能时）",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 0.1,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，下一位登场的角色暴击伤害提升10%，每拥有一层【同奏增益】，暴击伤害额外提升6%，最多额外提升24%，持续30秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.suo-ming.chain2.1-0"
+        },
+        {
+          "id": "char.suo-ming.chain2.1-1",
+          "label": "共鸣链 2：自身暴击伤害 +6%（施放延奏技能时）",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 0.06,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放延奏技能时，下一位登场的角色暴击伤害提升10%，每拥有一层【同奏增益】，暴击伤害额外提升6%，最多额外提升24%，持续30秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.suo-ming.chain2.1-1"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.suo-ming.chain4.0-0",
+          "label": "共鸣链 4：自身攻击 +20%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：锁暝攻击提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.suo-ming.chain6.1-0",
+          "label": "共鸣链 6：自身暴击伤害 +200%（拥有禁锁契主效果时）",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：拥有禁锁契主效果时，锁暝暴击伤害额外提升200%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.suo-ming.chain6.1-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.suo-ming.passive0",
+      "label": "突破加成：攻击提升 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.passive1",
+      "label": "突破加成：暴击率 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.suo-ming.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1543075487722901504",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

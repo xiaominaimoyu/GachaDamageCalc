@@ -66,6 +66,18 @@ const BATCH = {
   爱弥斯: 'ai-mi-si',
   西格莉卡: 'xi-ge-li-ka',
   达妮娅: 'da-ni-ya',
+  奥古斯塔: 'ao-gu-si-ta',
+  尤诺: 'you-nuo',
+  嘉贝莉娜: 'jia-bei-li-na',
+  仇远: 'qiu-yuan',
+  绯雪: 'fei-xue',
+  露西: 'lu-xi',
+  洛瑟菈: 'luo-se-la',
+  景燃: 'jing-ran',
+  清宵: 'qing-xiao',
+  锁暝: 'suo-ming',
+  露希尔: 'lu-xi-er',
+  安娜: 'an-na',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
