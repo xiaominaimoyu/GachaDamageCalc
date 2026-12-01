@@ -1,0 +1,976 @@
+{
+  "id": "char.rover-f-havoc",
+  "name": "漂泊者-女-湮灭",
+  "element": "havoc",
+  "weaponType": "swiftblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 866
+        },
+        {
+          "level": 20,
+          "value": 2829
+        },
+        {
+          "level": 40,
+          "value": 4866
+        },
+        {
+          "level": 50,
+          "value": 6173
+        },
+        {
+          "level": 60,
+          "value": 7480
+        },
+        {
+          "level": 70,
+          "value": 8788
+        },
+        {
+          "level": 80,
+          "value": 10095
+        },
+        {
+          "level": 90,
+          "value": 10825
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 33
+        },
+        {
+          "level": 20,
+          "value": 110
+        },
+        {
+          "level": 40,
+          "value": 190
+        },
+        {
+          "level": 50,
+          "value": 243
+        },
+        {
+          "level": 60,
+          "value": 296
+        },
+        {
+          "level": 70,
+          "value": 340
+        },
+        {
+          "level": 80,
+          "value": 384
+        },
+        {
+          "level": 90,
+          "value": 412
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 103
+        },
+        {
+          "level": 20,
+          "value": 331
+        },
+        {
+          "level": 40,
+          "value": 567
+        },
+        {
+          "level": 50,
+          "value": 719
+        },
+        {
+          "level": 60,
+          "value": 870
+        },
+        {
+          "level": 70,
+          "value": 1022
+        },
+        {
+          "level": 80,
+          "value": 1174
+        },
+        {
+          "level": 90,
+          "value": 1258
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.rover-f-havoc.basic",
+      "name": "裁羽弑音",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:rover-f-havoc"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.285
+              },
+              {
+                "level": 2,
+                "value": 0.3084
+              },
+              {
+                "level": 3,
+                "value": 0.3318
+              },
+              {
+                "level": 4,
+                "value": 0.3645
+              },
+              {
+                "level": 5,
+                "value": 0.3879
+              },
+              {
+                "level": 6,
+                "value": 0.4148
+              },
+              {
+                "level": 7,
+                "value": 0.4521
+              },
+              {
+                "level": 8,
+                "value": 0.4895
+              },
+              {
+                "level": 9,
+                "value": 0.5269
+              },
+              {
+                "level": 10,
+                "value": 0.5667
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.57
+              },
+              {
+                "level": 2,
+                "value": 0.6168
+              },
+              {
+                "level": 3,
+                "value": 0.6636
+              },
+              {
+                "level": 4,
+                "value": 0.729
+              },
+              {
+                "level": 5,
+                "value": 0.7758
+              },
+              {
+                "level": 6,
+                "value": 0.8296
+              },
+              {
+                "level": 7,
+                "value": 0.9042
+              },
+              {
+                "level": 8,
+                "value": 0.979
+              },
+              {
+                "level": 9,
+                "value": 1.0538
+              },
+              {
+                "level": 10,
+                "value": 1.1334
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4275
+              },
+              {
+                "level": 2,
+                "value": 0.4626
+              },
+              {
+                "level": 3,
+                "value": 0.4977
+              },
+              {
+                "level": 4,
+                "value": 0.5467
+              },
+              {
+                "level": 5,
+                "value": 0.5818
+              },
+              {
+                "level": 6,
+                "value": 0.6221
+              },
+              {
+                "level": 7,
+                "value": 0.6782
+              },
+              {
+                "level": 8,
+                "value": 0.7343
+              },
+              {
+                "level": 9,
+                "value": 0.7904
+              },
+              {
+                "level": 10,
+                "value": 0.85
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6081
+              },
+              {
+                "level": 2,
+                "value": 0.6579
+              },
+              {
+                "level": 3,
+                "value": 0.708
+              },
+              {
+                "level": 4,
+                "value": 0.7776
+              },
+              {
+                "level": 5,
+                "value": 0.8274
+              },
+              {
+                "level": 6,
+                "value": 0.885
+              },
+              {
+                "level": 7,
+                "value": 0.9645
+              },
+              {
+                "level": 8,
+                "value": 1.0443
+              },
+              {
+                "level": 9,
+                "value": 1.1241
+              },
+              {
+                "level": 10,
+                "value": 1.209
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.95
+              },
+              {
+                "level": 2,
+                "value": 1.028
+              },
+              {
+                "level": 3,
+                "value": 1.1058
+              },
+              {
+                "level": 4,
+                "value": 1.215
+              },
+              {
+                "level": 5,
+                "value": 1.2928
+              },
+              {
+                "level": 6,
+                "value": 1.3824
+              },
+              {
+                "level": 7,
+                "value": 1.507
+              },
+              {
+                "level": 8,
+                "value": 1.6318
+              },
+              {
+                "level": 9,
+                "value": 1.7564
+              },
+              {
+                "level": 10,
+                "value": 1.8888
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.48
+              },
+              {
+                "level": 2,
+                "value": 0.5194
+              },
+              {
+                "level": 3,
+                "value": 0.5588
+              },
+              {
+                "level": 4,
+                "value": 0.6139
+              },
+              {
+                "level": 5,
+                "value": 0.6532
+              },
+              {
+                "level": 6,
+                "value": 0.6985
+              },
+              {
+                "level": 7,
+                "value": 0.7615
+              },
+              {
+                "level": 8,
+                "value": 0.8244
+              },
+              {
+                "level": 9,
+                "value": 0.8874
+              },
+              {
+                "level": 10,
+                "value": 0.9543
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.589
+              },
+              {
+                "level": 2,
+                "value": 0.6373
+              },
+              {
+                "level": 3,
+                "value": 0.6856
+              },
+              {
+                "level": 4,
+                "value": 0.7533
+              },
+              {
+                "level": 5,
+                "value": 0.8016
+              },
+              {
+                "level": 6,
+                "value": 0.8571
+              },
+              {
+                "level": 7,
+                "value": 0.9344
+              },
+              {
+                "level": 8,
+                "value": 1.0117
+              },
+              {
+                "level": 9,
+                "value": 1.0889
+              },
+              {
+                "level": 10,
+                "value": 1.171
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9025
+              },
+              {
+                "level": 2,
+                "value": 0.9766
+              },
+              {
+                "level": 3,
+                "value": 1.0506
+              },
+              {
+                "level": 4,
+                "value": 1.1542
+              },
+              {
+                "level": 5,
+                "value": 1.2282
+              },
+              {
+                "level": 6,
+                "value": 1.3133
+              },
+              {
+                "level": 7,
+                "value": 1.4317
+              },
+              {
+                "level": 8,
+                "value": 1.5501
+              },
+              {
+                "level": 9,
+                "value": 1.6685
+              },
+              {
+                "level": 10,
+                "value": 1.7943
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-havoc.skill",
+      "name": "行刃",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:rover-f-havoc"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 2.88
+              },
+              {
+                "level": 2,
+                "value": 3.1162
+              },
+              {
+                "level": 3,
+                "value": 3.3524
+              },
+              {
+                "level": 4,
+                "value": 3.683
+              },
+              {
+                "level": 5,
+                "value": 3.9192
+              },
+              {
+                "level": 6,
+                "value": 4.1908
+              },
+              {
+                "level": 7,
+                "value": 4.5686
+              },
+              {
+                "level": 8,
+                "value": 4.9464
+              },
+              {
+                "level": 9,
+                "value": 5.3244
+              },
+              {
+                "level": 10,
+                "value": 5.7258
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-havoc.liberation",
+      "name": "临渊死寂",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:rover-f-havoc"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 7.65
+              },
+              {
+                "level": 2,
+                "value": 8.2773
+              },
+              {
+                "level": 3,
+                "value": 8.9046
+              },
+              {
+                "level": 4,
+                "value": 9.7829
+              },
+              {
+                "level": 5,
+                "value": 10.4102
+              },
+              {
+                "level": 6,
+                "value": 11.1316
+              },
+              {
+                "level": 7,
+                "value": 12.1352
+              },
+              {
+                "level": 8,
+                "value": 13.1389
+              },
+              {
+                "level": 9,
+                "value": 14.1426
+              },
+              {
+                "level": 10,
+                "value": 15.209
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-havoc.intro",
+      "name": "化刹",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:rover-f-havoc"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1
+              },
+              {
+                "level": 2,
+                "value": 1.082
+              },
+              {
+                "level": 3,
+                "value": 1.164
+              },
+              {
+                "level": 4,
+                "value": 1.2788
+              },
+              {
+                "level": 5,
+                "value": 1.3608
+              },
+              {
+                "level": 6,
+                "value": 1.4551
+              },
+              {
+                "level": 7,
+                "value": 1.5863
+              },
+              {
+                "level": 8,
+                "value": 1.7175
+              },
+              {
+                "level": 9,
+                "value": 1.8487
+              },
+              {
+                "level": 10,
+                "value": 1.9881
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [
+        {
+          "id": "char.rover-f-havoc.chain1.0-0",
+          "label": "共鸣链 1：自身共鸣技能伤害 +30%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "skill"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣技能伤害加成提升30%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.rover-f-havoc.chain6.0-0",
+          "label": "共鸣链 6：自身暴击 +25%（处于暗涌状态时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.25,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：处于暗涌状态时，漂泊者的暴击提升25%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.rover-f-havoc.chain6.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.rover-f-havoc.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1242103196649603072",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

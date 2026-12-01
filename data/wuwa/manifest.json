@@ -16,6 +16,10 @@
       "sha256": "51f83fb6e774ccf21137c4d9b3cee0f0190d21553bd0ce79c390c32b7bcdbf07"
     },
     {
+      "path": "characters/bu-lan-te.json",
+      "sha256": "e03e130e6a6f21f3bd0692161cea4e80e3793c79105ce2df08102050b9aef603"
+    },
+    {
       "path": "characters/chang-li.json",
       "sha256": "4da7ff2bb3b6fdb0dcb794b426ecc31e0f1516568065a875ba4bb1e026129752"
     },
@@ -30,6 +34,10 @@
     {
       "path": "characters/dan-jin.json",
       "sha256": "26b83ffb6c6422ae134d1e5f5017886faeb6a28749f726eb236af9bb400811fa"
+    },
+    {
+      "path": "characters/deng-deng.json",
+      "sha256": "05c3e19d7fefefffe6cd2b49b6c463c460bdd6b85f6ced81d95dba45d0e6b68d"
     },
     {
       "path": "characters/fei-bi.json",
@@ -92,6 +100,38 @@
       "sha256": "e360eabb0ab0e2ca930b7d8154093cf993b15e24709d6552ca8f2306acb4920e"
     },
     {
+      "path": "characters/rover-f-aero.json",
+      "sha256": "12486dbe3deeca4804e4854ceae89527153030a220c3ef24bd73088cad49fee3"
+    },
+    {
+      "path": "characters/rover-f-electro.json",
+      "sha256": "a74dcc172a3450125cdf2d49d4ccda6379d875c4286f26075ee8b5e2de53a9d4"
+    },
+    {
+      "path": "characters/rover-f-havoc.json",
+      "sha256": "d40eae6592305a96fac8ad77e0fd592bd881fb177a12442eb392b21203c466aa"
+    },
+    {
+      "path": "characters/rover-f-spectro.json",
+      "sha256": "7b9cc9d12b8015745059dc755bb023e61e5e47475e7b07b947ec0a3b7f7fb8fb"
+    },
+    {
+      "path": "characters/rover-m-aero.json",
+      "sha256": "8717d4de073e62cc66283fea09f1ed117b11dbb41cb52a8177231ec46b0680e9"
+    },
+    {
+      "path": "characters/rover-m-electro.json",
+      "sha256": "da48fffba085cae7053e91d7546631dc504ba17fd73814a4c8afb18ef859fdb8"
+    },
+    {
+      "path": "characters/rover-m-havoc.json",
+      "sha256": "2d044c1961f304f05d3bd2debe357bb8686c174471fdbd82086ba3891f1b2957"
+    },
+    {
+      "path": "characters/rover-m-spectro.json",
+      "sha256": "3640cb8c16138b9c852c52b265b28f32c42f17f01ed7aa666372c7f99c61bc05"
+    },
+    {
       "path": "characters/san-hua.json",
       "sha256": "4b77c585294d56723c245522fa23371b12bc10e3000975a26c1aa40283133c75"
     },
@@ -108,6 +148,10 @@
       "sha256": "74634790a3b243f67d64e9243d34c6909faf0d362059f7663db1473b7900c830"
     },
     {
+      "path": "characters/xia-kong.json",
+      "sha256": "671670e0a6e9c67ef1234ed6d7f45fbca7578c728c10580f660d9adf191edb91"
+    },
+    {
       "path": "characters/xiang-li-yao.json",
       "sha256": "3239a8c85b7a375f4d1d4e4afa7d3f146a35d0b8d8b1bf75e619aadd417b7681"
     },
@@ -118,6 +162,10 @@
     {
       "path": "characters/yin-lin.json",
       "sha256": "e1e92f9c34962916a19ca69e0d1f8ec43bb7f20a85059e4e353e531f9f861250"
+    },
+    {
+      "path": "characters/you-hu.json",
+      "sha256": "7726af03e8ccc70aaf11d086b8c5741adfa027173ae0014ce1a57bca85f1aaba"
     },
     {
       "path": "characters/yuan-wu.json",

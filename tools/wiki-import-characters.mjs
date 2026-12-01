@@ -43,6 +43,18 @@ const BATCH = {
   鉴心: 'jian-xin',
   维里奈: 'wei-li-nai',
   凌阳: 'ling-yang',
+  '漂泊者-男-衍射': 'rover-m-spectro',
+  '漂泊者-女-衍射': 'rover-f-spectro',
+  '漂泊者-男-气动': 'rover-m-aero',
+  '漂泊者-女-气动': 'rover-f-aero',
+  '漂泊者-男-导电': 'rover-m-electro',
+  '漂泊者-女-导电': 'rover-f-electro',
+  '漂泊者-男-湮灭': 'rover-m-havoc',
+  '漂泊者-女-湮灭': 'rover-f-havoc',
+  釉瑚: 'you-hu',
+  布兰特: 'bu-lan-te',
+  灯灯: 'deng-deng',
+  夏空: 'xia-kong',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
@@ -142,13 +154,13 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
     const kind = SKILL_TABS[tab.title];
     if (!kind) continue;
     const tables = [...tab.content.matchAll(/<table[\s\S]*?<\/table>/g)].map((m) => m[0]);
-    const mvTable = tables.find((t) => /Lv\.?\s*1/.test(t));
+    const mvTable = tables.find((t) => /lv\.?\s*1/i.test(t));
     if (!mvTable) {
       deferred.push({ character: name, skill: tab.title, reason: 'no Lv1-10 motion table' });
       continue;
     }
     const rows = rowsOf(mvTable);
-    const header = rows.findIndex((r) => /Lv\.?\s*1/.test(r[0] ?? '') || r.some((c) => /Lv\.?\s*1/.test(c)));
+    const header = rows.findIndex((r) => /lv\.?\s*1/i.test(r[0] ?? '') || r.some((c) => /lv\.?\s*1/i.test(c)));
     const hits = [];
     for (const cells of rows.slice(header + 1)) {
       if (!cells[0] || !/伤害|倍率/.test(cells[0])) continue;

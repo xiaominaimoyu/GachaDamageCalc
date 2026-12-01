@@ -1,0 +1,1146 @@
+{
+  "id": "char.xia-kong",
+  "name": "夏空",
+  "element": "aero",
+  "weaponType": "pistols",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 979
+        },
+        {
+          "level": 20,
+          "value": 3199
+        },
+        {
+          "level": 40,
+          "value": 5501
+        },
+        {
+          "level": 50,
+          "value": 6979
+        },
+        {
+          "level": 60,
+          "value": 8457
+        },
+        {
+          "level": 70,
+          "value": 9934
+        },
+        {
+          "level": 80,
+          "value": 11412
+        },
+        {
+          "level": 90,
+          "value": 12237
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 30
+        },
+        {
+          "level": 20,
+          "value": 100
+        },
+        {
+          "level": 40,
+          "value": 173
+        },
+        {
+          "level": 50,
+          "value": 221
+        },
+        {
+          "level": 60,
+          "value": 269
+        },
+        {
+          "level": 70,
+          "value": 309
+        },
+        {
+          "level": 80,
+          "value": 349
+        },
+        {
+          "level": 90,
+          "value": 375
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 98
+        },
+        {
+          "level": 20,
+          "value": 315
+        },
+        {
+          "level": 40,
+          "value": 540
+        },
+        {
+          "level": 50,
+          "value": 684
+        },
+        {
+          "level": 60,
+          "value": 828
+        },
+        {
+          "level": 70,
+          "value": 972
+        },
+        {
+          "level": 80,
+          "value": 1117
+        },
+        {
+          "level": 90,
+          "value": 1197
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.xia-kong.basic",
+      "name": "四拍的舞曲",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:xia-kong"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.287
+              },
+              {
+                "level": 2,
+                "value": 0.3106
+              },
+              {
+                "level": 3,
+                "value": 0.3341
+              },
+              {
+                "level": 4,
+                "value": 0.3671
+              },
+              {
+                "level": 5,
+                "value": 0.3906
+              },
+              {
+                "level": 6,
+                "value": 0.4177
+              },
+              {
+                "level": 7,
+                "value": 0.4553
+              },
+              {
+                "level": 8,
+                "value": 0.493
+              },
+              {
+                "level": 9,
+                "value": 0.5306
+              },
+              {
+                "level": 10,
+                "value": 0.5706
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.82
+              },
+              {
+                "level": 2,
+                "value": 0.8873
+              },
+              {
+                "level": 3,
+                "value": 0.9546
+              },
+              {
+                "level": 4,
+                "value": 1.0487
+              },
+              {
+                "level": 5,
+                "value": 1.116
+              },
+              {
+                "level": 6,
+                "value": 1.1933
+              },
+              {
+                "level": 7,
+                "value": 1.3011
+              },
+              {
+                "level": 8,
+                "value": 1.4086
+              },
+              {
+                "level": 9,
+                "value": 1.516
+              },
+              {
+                "level": 10,
+                "value": 1.6304
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6644
+              },
+              {
+                "level": 2,
+                "value": 0.7188
+              },
+              {
+                "level": 3,
+                "value": 0.7732
+              },
+              {
+                "level": 4,
+                "value": 0.8496
+              },
+              {
+                "level": 5,
+                "value": 0.904
+              },
+              {
+                "level": 6,
+                "value": 0.9668
+              },
+              {
+                "level": 7,
+                "value": 1.054
+              },
+              {
+                "level": 8,
+                "value": 1.1408
+              },
+              {
+                "level": 9,
+                "value": 1.228
+              },
+              {
+                "level": 10,
+                "value": 1.3208
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.23
+              },
+              {
+                "level": 2,
+                "value": 1.3312
+              },
+              {
+                "level": 3,
+                "value": 1.432
+              },
+              {
+                "level": 4,
+                "value": 1.5732
+              },
+              {
+                "level": 5,
+                "value": 1.674
+              },
+              {
+                "level": 6,
+                "value": 1.79
+              },
+              {
+                "level": 7,
+                "value": 1.9512
+              },
+              {
+                "level": 8,
+                "value": 2.1128
+              },
+              {
+                "level": 9,
+                "value": 2.274
+              },
+              {
+                "level": 10,
+                "value": 2.4456
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5412
+              },
+              {
+                "level": 2,
+                "value": 0.5856
+              },
+              {
+                "level": 3,
+                "value": 0.63
+              },
+              {
+                "level": 4,
+                "value": 0.6921
+              },
+              {
+                "level": 5,
+                "value": 0.7365
+              },
+              {
+                "level": 6,
+                "value": 0.7876
+              },
+              {
+                "level": 7,
+                "value": 0.8586
+              },
+              {
+                "level": 8,
+                "value": 0.9296
+              },
+              {
+                "level": 9,
+                "value": 1.0006
+              },
+              {
+                "level": 10,
+                "value": 1.076
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.164
+              },
+              {
+                "level": 2,
+                "value": 0.1775
+              },
+              {
+                "level": 3,
+                "value": 0.1909
+              },
+              {
+                "level": 4,
+                "value": 0.2098
+              },
+              {
+                "level": 5,
+                "value": 0.2232
+              },
+              {
+                "level": 6,
+                "value": 0.2387
+              },
+              {
+                "level": 7,
+                "value": 0.2602
+              },
+              {
+                "level": 8,
+                "value": 0.2817
+              },
+              {
+                "level": 9,
+                "value": 0.3032
+              },
+              {
+                "level": 10,
+                "value": 0.3261
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.369
+              },
+              {
+                "level": 2,
+                "value": 0.3993
+              },
+              {
+                "level": 3,
+                "value": 0.4296
+              },
+              {
+                "level": 4,
+                "value": 0.4719
+              },
+              {
+                "level": 5,
+                "value": 0.5022
+              },
+              {
+                "level": 6,
+                "value": 0.537
+              },
+              {
+                "level": 7,
+                "value": 0.5854
+              },
+              {
+                "level": 8,
+                "value": 0.6338
+              },
+              {
+                "level": 9,
+                "value": 0.6822
+              },
+              {
+                "level": 10,
+                "value": 0.7337
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5576
+              },
+              {
+                "level": 2,
+                "value": 0.6034
+              },
+              {
+                "level": 3,
+                "value": 0.6492
+              },
+              {
+                "level": 4,
+                "value": 0.7132
+              },
+              {
+                "level": 5,
+                "value": 0.7588
+              },
+              {
+                "level": 6,
+                "value": 0.8114
+              },
+              {
+                "level": 7,
+                "value": 0.8846
+              },
+              {
+                "level": 8,
+                "value": 0.9578
+              },
+              {
+                "level": 9,
+                "value": 1.031
+              },
+              {
+                "level": 10,
+                "value": 1.1086
+              }
+            ]
+          }
+        },
+        {
+          "label": "h9",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.492
+              },
+              {
+                "level": 2,
+                "value": 0.5324
+              },
+              {
+                "level": 3,
+                "value": 0.5728
+              },
+              {
+                "level": 4,
+                "value": 0.6292
+              },
+              {
+                "level": 5,
+                "value": 0.6696
+              },
+              {
+                "level": 6,
+                "value": 0.716
+              },
+              {
+                "level": 7,
+                "value": 0.7808
+              },
+              {
+                "level": 8,
+                "value": 0.8452
+              },
+              {
+                "level": 9,
+                "value": 0.9096
+              },
+              {
+                "level": 10,
+                "value": 0.9784
+              }
+            ]
+          }
+        },
+        {
+          "label": "h10",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.1504
+              },
+              {
+                "level": 2,
+                "value": 1.2448
+              },
+              {
+                "level": 3,
+                "value": 1.3392
+              },
+              {
+                "level": 4,
+                "value": 1.4712
+              },
+              {
+                "level": 5,
+                "value": 1.5652
+              },
+              {
+                "level": 6,
+                "value": 1.674
+              },
+              {
+                "level": 7,
+                "value": 1.8248
+              },
+              {
+                "level": 8,
+                "value": 1.9756
+              },
+              {
+                "level": 9,
+                "value": 2.1264
+              },
+              {
+                "level": 10,
+                "value": 2.2868
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.xia-kong.skill",
+      "name": "谐律速奏",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:xia-kong"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8128
+              },
+              {
+                "level": 2,
+                "value": 0.8792
+              },
+              {
+                "level": 3,
+                "value": 0.946
+              },
+              {
+                "level": 4,
+                "value": 1.0392
+              },
+              {
+                "level": 5,
+                "value": 1.106
+              },
+              {
+                "level": 6,
+                "value": 1.1824
+              },
+              {
+                "level": 7,
+                "value": 1.2892
+              },
+              {
+                "level": 8,
+                "value": 1.3956
+              },
+              {
+                "level": 9,
+                "value": 1.5024
+              },
+              {
+                "level": 10,
+                "value": 1.6156
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.xia-kong.liberation",
+      "name": "歌者的三重华彩",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:xia-kong"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 5.535
+              },
+              {
+                "level": 2,
+                "value": 5.9889
+              },
+              {
+                "level": 3,
+                "value": 6.4428
+              },
+              {
+                "level": 4,
+                "value": 7.0782
+              },
+              {
+                "level": 5,
+                "value": 7.5321
+              },
+              {
+                "level": 6,
+                "value": 8.054
+              },
+              {
+                "level": 7,
+                "value": 8.7802
+              },
+              {
+                "level": 8,
+                "value": 9.5064
+              },
+              {
+                "level": 9,
+                "value": 10.2326
+              },
+              {
+                "level": 10,
+                "value": 11.0042
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.616
+              },
+              {
+                "level": 2,
+                "value": 0.666
+              },
+              {
+                "level": 3,
+                "value": 0.716
+              },
+              {
+                "level": 4,
+                "value": 0.788
+              },
+              {
+                "level": 5,
+                "value": 0.838
+              },
+              {
+                "level": 6,
+                "value": 0.896
+              },
+              {
+                "level": 7,
+                "value": 0.976
+              },
+              {
+                "level": 8,
+                "value": 1.058
+              },
+              {
+                "level": 9,
+                "value": 1.138
+              },
+              {
+                "level": 10,
+                "value": 1.224
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.xia-kong.intro",
+      "name": "携风吟游",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:xia-kong"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9512
+              },
+              {
+                "level": 2,
+                "value": 1.0292
+              },
+              {
+                "level": 3,
+                "value": 1.1072
+              },
+              {
+                "level": 4,
+                "value": 1.2164
+              },
+              {
+                "level": 5,
+                "value": 1.2944
+              },
+              {
+                "level": 6,
+                "value": 1.3841
+              },
+              {
+                "level": 7,
+                "value": 1.5089
+              },
+              {
+                "level": 8,
+                "value": 1.6337
+              },
+              {
+                "level": 9,
+                "value": 1.7585
+              },
+              {
+                "level": 10,
+                "value": 1.8911
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [
+        {
+          "id": "char.xia-kong.chain1.1-0",
+          "label": "共鸣链 1：自身攻击 +35%（施放普攻时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.35,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放普攻时，夏空的攻击提升35%，持续10秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.xia-kong.chain1.1-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.xia-kong.chain2.0-0",
+          "label": "共鸣链 2：全队气动伤害 +40%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": {
+            "any": [
+              "element:aero"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放歌者的三重华彩持续期间队伍中的角色气动伤害加成提升40%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [
+        {
+          "id": "char.xia-kong.chain5.0-0",
+          "label": "共鸣链 5：自身共鸣解放伤害 +40%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": {
+            "any": [
+              "liberation"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：夏空共鸣解放伤害加成提升40%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.xia-kong.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1357568005112766464",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

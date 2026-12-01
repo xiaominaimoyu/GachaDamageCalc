@@ -1,0 +1,1211 @@
+{
+  "id": "char.you-hu",
+  "name": "釉瑚",
+  "element": "glacio",
+  "weaponType": "gauntlets",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 798
+        },
+        {
+          "level": 20,
+          "value": 2607
+        },
+        {
+          "level": 40,
+          "value": 4484
+        },
+        {
+          "level": 50,
+          "value": 5689
+        },
+        {
+          "level": 60,
+          "value": 6893
+        },
+        {
+          "level": 70,
+          "value": 8098
+        },
+        {
+          "level": 80,
+          "value": 9302
+        },
+        {
+          "level": 90,
+          "value": 9975
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 21
+        },
+        {
+          "level": 20,
+          "value": 70
+        },
+        {
+          "level": 40,
+          "value": 121
+        },
+        {
+          "level": 50,
+          "value": 154
+        },
+        {
+          "level": 60,
+          "value": 188
+        },
+        {
+          "level": 70,
+          "value": 216
+        },
+        {
+          "level": 80,
+          "value": 244
+        },
+        {
+          "level": 90,
+          "value": 262
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 86
+        },
+        {
+          "level": 20,
+          "value": 276
+        },
+        {
+          "level": 40,
+          "value": 473
+        },
+        {
+          "level": 50,
+          "value": 600
+        },
+        {
+          "level": 60,
+          "value": 727
+        },
+        {
+          "level": 70,
+          "value": 853
+        },
+        {
+          "level": 80,
+          "value": 980
+        },
+        {
+          "level": 90,
+          "value": 1051
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.you-hu.basic",
+      "name": "霜坠",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:you-hu"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.2383
+              },
+              {
+                "level": 2,
+                "value": 0.2579
+              },
+              {
+                "level": 3,
+                "value": 0.2774
+              },
+              {
+                "level": 4,
+                "value": 0.3048
+              },
+              {
+                "level": 5,
+                "value": 0.3243
+              },
+              {
+                "level": 6,
+                "value": 0.3468
+              },
+              {
+                "level": 7,
+                "value": 0.378
+              },
+              {
+                "level": 8,
+                "value": 0.4093
+              },
+              {
+                "level": 9,
+                "value": 0.4405
+              },
+              {
+                "level": 10,
+                "value": 0.4738
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4586
+              },
+              {
+                "level": 2,
+                "value": 0.4962
+              },
+              {
+                "level": 3,
+                "value": 0.5339
+              },
+              {
+                "level": 4,
+                "value": 0.5865
+              },
+              {
+                "level": 5,
+                "value": 0.624
+              },
+              {
+                "level": 6,
+                "value": 0.6673
+              },
+              {
+                "level": 7,
+                "value": 0.7274
+              },
+              {
+                "level": 8,
+                "value": 0.7876
+              },
+              {
+                "level": 9,
+                "value": 0.8477
+              },
+              {
+                "level": 10,
+                "value": 0.9117
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4255
+              },
+              {
+                "level": 2,
+                "value": 0.4604
+              },
+              {
+                "level": 3,
+                "value": 0.4953
+              },
+              {
+                "level": 4,
+                "value": 0.5442
+              },
+              {
+                "level": 5,
+                "value": 0.579
+              },
+              {
+                "level": 6,
+                "value": 0.6191
+              },
+              {
+                "level": 7,
+                "value": 0.6749
+              },
+              {
+                "level": 8,
+                "value": 0.7307
+              },
+              {
+                "level": 9,
+                "value": 0.7866
+              },
+              {
+                "level": 10,
+                "value": 0.8458
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.5853
+              },
+              {
+                "level": 2,
+                "value": 0.6333
+              },
+              {
+                "level": 3,
+                "value": 0.6813
+              },
+              {
+                "level": 4,
+                "value": 0.7484
+              },
+              {
+                "level": 5,
+                "value": 0.7964
+              },
+              {
+                "level": 6,
+                "value": 0.8516
+              },
+              {
+                "level": 7,
+                "value": 0.9284
+              },
+              {
+                "level": 8,
+                "value": 1.0052
+              },
+              {
+                "level": 9,
+                "value": 1.082
+              },
+              {
+                "level": 10,
+                "value": 1.1635
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4362
+              },
+              {
+                "level": 2,
+                "value": 0.4722
+              },
+              {
+                "level": 3,
+                "value": 0.5076
+              },
+              {
+                "level": 4,
+                "value": 0.5574
+              },
+              {
+                "level": 5,
+                "value": 0.5934
+              },
+              {
+                "level": 6,
+                "value": 0.6348
+              },
+              {
+                "level": 7,
+                "value": 0.6918
+              },
+              {
+                "level": 8,
+                "value": 0.7488
+              },
+              {
+                "level": 9,
+                "value": 0.8058
+              },
+              {
+                "level": 10,
+                "value": 0.867
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.62
+              },
+              {
+                "level": 2,
+                "value": 0.6709
+              },
+              {
+                "level": 3,
+                "value": 0.7217
+              },
+              {
+                "level": 4,
+                "value": 0.7929
+              },
+              {
+                "level": 5,
+                "value": 0.8437
+              },
+              {
+                "level": 6,
+                "value": 0.9022
+              },
+              {
+                "level": 7,
+                "value": 0.9836
+              },
+              {
+                "level": 8,
+                "value": 1.0649
+              },
+              {
+                "level": 9,
+                "value": 1.1462
+              },
+              {
+                "level": 10,
+                "value": 1.2327
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8718
+              },
+              {
+                "level": 2,
+                "value": 0.9438
+              },
+              {
+                "level": 3,
+                "value": 1.0152
+              },
+              {
+                "level": 4,
+                "value": 1.1148
+              },
+              {
+                "level": 5,
+                "value": 1.1868
+              },
+              {
+                "level": 6,
+                "value": 1.269
+              },
+              {
+                "level": 7,
+                "value": 1.383
+              },
+              {
+                "level": 8,
+                "value": 1.4976
+              },
+              {
+                "level": 9,
+                "value": 1.6116
+              },
+              {
+                "level": 10,
+                "value": 1.7334
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.skill",
+      "name": "匣中问祯",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:you-hu"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.787
+              },
+              {
+                "level": 2,
+                "value": 0.8516
+              },
+              {
+                "level": 3,
+                "value": 0.9161
+              },
+              {
+                "level": 4,
+                "value": 1.0064
+              },
+              {
+                "level": 5,
+                "value": 1.071
+              },
+              {
+                "level": 6,
+                "value": 1.1452
+              },
+              {
+                "level": 7,
+                "value": 1.2484
+              },
+              {
+                "level": 8,
+                "value": 1.3517
+              },
+              {
+                "level": 9,
+                "value": 1.4549
+              },
+              {
+                "level": 10,
+                "value": 1.5646
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4748
+              },
+              {
+                "level": 2,
+                "value": 1.5958
+              },
+              {
+                "level": 3,
+                "value": 1.7169
+              },
+              {
+                "level": 4,
+                "value": 1.886
+              },
+              {
+                "level": 5,
+                "value": 2.007
+              },
+              {
+                "level": 6,
+                "value": 2.146
+              },
+              {
+                "level": 7,
+                "value": 2.3395
+              },
+              {
+                "level": 8,
+                "value": 2.5329
+              },
+              {
+                "level": 9,
+                "value": 2.7264
+              },
+              {
+                "level": 10,
+                "value": 2.9322
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.5314
+              },
+              {
+                "level": 2,
+                "value": 1.6569
+              },
+              {
+                "level": 3,
+                "value": 1.7825
+              },
+              {
+                "level": 4,
+                "value": 1.9584
+              },
+              {
+                "level": 5,
+                "value": 2.0839
+              },
+              {
+                "level": 6,
+                "value": 2.2283
+              },
+              {
+                "level": 7,
+                "value": 2.4292
+              },
+              {
+                "level": 8,
+                "value": 2.6302
+              },
+              {
+                "level": 9,
+                "value": 2.8311
+              },
+              {
+                "level": 10,
+                "value": 3.0445
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.4377
+              },
+              {
+                "level": 2,
+                "value": 1.555
+              },
+              {
+                "level": 3,
+                "value": 1.6729
+              },
+              {
+                "level": 4,
+                "value": 1.8379
+              },
+              {
+                "level": 5,
+                "value": 1.9559
+              },
+              {
+                "level": 6,
+                "value": 2.0917
+              },
+              {
+                "level": 7,
+                "value": 2.2799
+              },
+              {
+                "level": 8,
+                "value": 2.4687
+              },
+              {
+                "level": 9,
+                "value": 2.6569
+              },
+              {
+                "level": 10,
+                "value": 2.857
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.7416
+              },
+              {
+                "level": 2,
+                "value": 0.8022
+              },
+              {
+                "level": 3,
+                "value": 0.8627
+              },
+              {
+                "level": 4,
+                "value": 0.9476
+              },
+              {
+                "level": 5,
+                "value": 1.009
+              },
+              {
+                "level": 6,
+                "value": 1.0786
+              },
+              {
+                "level": 7,
+                "value": 1.1762
+              },
+              {
+                "level": 8,
+                "value": 1.2728
+              },
+              {
+                "level": 9,
+                "value": 1.3704
+              },
+              {
+                "level": 10,
+                "value": 1.4734
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.liberation",
+      "name": "如意卜",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:you-hu"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.6458
+              },
+              {
+                "level": 2,
+                "value": 1.7807
+              },
+              {
+                "level": 3,
+                "value": 1.9157
+              },
+              {
+                "level": 4,
+                "value": 2.1046
+              },
+              {
+                "level": 5,
+                "value": 2.2395
+              },
+              {
+                "level": 6,
+                "value": 2.3947
+              },
+              {
+                "level": 7,
+                "value": 2.6106
+              },
+              {
+                "level": 8,
+                "value": 2.8266
+              },
+              {
+                "level": 9,
+                "value": 3.0425
+              },
+              {
+                "level": 10,
+                "value": 3.2719
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.intro",
+      "name": "遂心匣",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:you-hu"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1
+              },
+              {
+                "level": 2,
+                "value": 1.082
+              },
+              {
+                "level": 3,
+                "value": 1.164
+              },
+              {
+                "level": 4,
+                "value": 1.2789
+              },
+              {
+                "level": 5,
+                "value": 1.3609
+              },
+              {
+                "level": 6,
+                "value": 1.4552
+              },
+              {
+                "level": 7,
+                "value": 1.5864
+              },
+              {
+                "level": 8,
+                "value": 1.7176
+              },
+              {
+                "level": 9,
+                "value": 1.8488
+              },
+              {
+                "level": 10,
+                "value": 1.9882
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [
+        {
+          "id": "char.you-hu.chain3.0-0",
+          "label": "共鸣链 3：自身攻击 +20%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：釉瑚的攻击提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [
+        {
+          "id": "char.you-hu.chain5.0-0",
+          "label": "共鸣链 5：自身暴击 +15%（施放变奏技能遂心匣时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放变奏技能遂心匣时，釉瑚的暴击提升15%，持续14秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.you-hu.chain5.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.you-hu.chain6.0-0",
+          "label": "共鸣链 6：自身暴击伤害 +15%（施放共鸣技能奇珍赏时）",
+          "target": "stat.critDmg",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能奇珍赏时，获得1层霁青效果，最多可叠加4层，持续7秒，每层霁青使釉瑚的暴击伤害提升15%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.you-hu.chain6.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.you-hu.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.passive1",
+      "label": "突破加成：暴击 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.you-hu.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1287721354505175040",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

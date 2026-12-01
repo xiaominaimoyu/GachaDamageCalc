@@ -1,0 +1,1077 @@
+{
+  "id": "char.rover-f-spectro",
+  "name": "漂泊者-女-衍射",
+  "element": "spectro",
+  "weaponType": "swiftblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 912
+        },
+        {
+          "level": 20,
+          "value": 2980
+        },
+        {
+          "level": 40,
+          "value": 5125
+        },
+        {
+          "level": 50,
+          "value": 6501
+        },
+        {
+          "level": 60,
+          "value": 7878
+        },
+        {
+          "level": 70,
+          "value": 9254
+        },
+        {
+          "level": 80,
+          "value": 10631
+        },
+        {
+          "level": 90,
+          "value": 11400
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 30
+        },
+        {
+          "level": 20,
+          "value": 100
+        },
+        {
+          "level": 40,
+          "value": 173
+        },
+        {
+          "level": 50,
+          "value": 221
+        },
+        {
+          "level": 60,
+          "value": 269
+        },
+        {
+          "level": 70,
+          "value": 309
+        },
+        {
+          "level": 80,
+          "value": 349
+        },
+        {
+          "level": 90,
+          "value": 375
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 112
+        },
+        {
+          "level": 20,
+          "value": 359
+        },
+        {
+          "level": 40,
+          "value": 287
+        },
+        {
+          "level": 50,
+          "value": 781
+        },
+        {
+          "level": 60,
+          "value": 946
+        },
+        {
+          "level": 70,
+          "value": 1111
+        },
+        {
+          "level": 80,
+          "value": 1276
+        },
+        {
+          "level": 90,
+          "value": 1368
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.rover-f-spectro.basic",
+      "name": "化声为形",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:rover-f-spectro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.2975
+              },
+              {
+                "level": 2,
+                "value": 0.3219
+              },
+              {
+                "level": 3,
+                "value": 0.3463
+              },
+              {
+                "level": 4,
+                "value": 0.3805
+              },
+              {
+                "level": 5,
+                "value": 0.4049
+              },
+              {
+                "level": 6,
+                "value": 0.4329
+              },
+              {
+                "level": 7,
+                "value": 0.472
+              },
+              {
+                "level": 8,
+                "value": 0.511
+              },
+              {
+                "level": 9,
+                "value": 0.55
+              },
+              {
+                "level": 10,
+                "value": 0.5915
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3825
+              },
+              {
+                "level": 2,
+                "value": 0.4139
+              },
+              {
+                "level": 3,
+                "value": 0.4453
+              },
+              {
+                "level": 4,
+                "value": 0.4892
+              },
+              {
+                "level": 5,
+                "value": 0.5206
+              },
+              {
+                "level": 6,
+                "value": 0.5566
+              },
+              {
+                "level": 7,
+                "value": 0.6068
+              },
+              {
+                "level": 8,
+                "value": 0.657
+              },
+              {
+                "level": 9,
+                "value": 0.7072
+              },
+              {
+                "level": 10,
+                "value": 0.7605
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3825
+              },
+              {
+                "level": 2,
+                "value": 0.414
+              },
+              {
+                "level": 3,
+                "value": 0.4455
+              },
+              {
+                "level": 4,
+                "value": 0.4895
+              },
+              {
+                "level": 5,
+                "value": 0.521
+              },
+              {
+                "level": 6,
+                "value": 0.557
+              },
+              {
+                "level": 7,
+                "value": 0.607
+              },
+              {
+                "level": 8,
+                "value": 0.657
+              },
+              {
+                "level": 9,
+                "value": 0.7075
+              },
+              {
+                "level": 10,
+                "value": 0.7605
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6545
+              },
+              {
+                "level": 2,
+                "value": 0.7082
+              },
+              {
+                "level": 3,
+                "value": 0.7619
+              },
+              {
+                "level": 4,
+                "value": 0.837
+              },
+              {
+                "level": 5,
+                "value": 0.8907
+              },
+              {
+                "level": 6,
+                "value": 0.9524
+              },
+              {
+                "level": 7,
+                "value": 1.0383
+              },
+              {
+                "level": 8,
+                "value": 1.1242
+              },
+              {
+                "level": 9,
+                "value": 1.21
+              },
+              {
+                "level": 10,
+                "value": 1.3013
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.9825
+              },
+              {
+                "level": 2,
+                "value": 1.0631
+              },
+              {
+                "level": 3,
+                "value": 1.1437
+              },
+              {
+                "level": 4,
+                "value": 1.2565
+              },
+              {
+                "level": 5,
+                "value": 1.337
+              },
+              {
+                "level": 6,
+                "value": 1.4297
+              },
+              {
+                "level": 7,
+                "value": 1.5586
+              },
+              {
+                "level": 8,
+                "value": 1.6875
+              },
+              {
+                "level": 9,
+                "value": 1.8164
+              },
+              {
+                "level": 10,
+                "value": 1.9534
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.4845
+              },
+              {
+                "level": 2,
+                "value": 0.5245
+              },
+              {
+                "level": 3,
+                "value": 0.564
+              },
+              {
+                "level": 4,
+                "value": 0.62
+              },
+              {
+                "level": 5,
+                "value": 0.6595
+              },
+              {
+                "level": 6,
+                "value": 0.705
+              },
+              {
+                "level": 7,
+                "value": 0.769
+              },
+              {
+                "level": 8,
+                "value": 0.8325
+              },
+              {
+                "level": 9,
+                "value": 0.896
+              },
+              {
+                "level": 10,
+                "value": 0.9635
+              }
+            ]
+          }
+        },
+        {
+          "label": "h7",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.3825
+              },
+              {
+                "level": 2,
+                "value": 0.4139
+              },
+              {
+                "level": 3,
+                "value": 0.4453
+              },
+              {
+                "level": 4,
+                "value": 0.4892
+              },
+              {
+                "level": 5,
+                "value": 0.5206
+              },
+              {
+                "level": 6,
+                "value": 0.5566
+              },
+              {
+                "level": 7,
+                "value": 0.6068
+              },
+              {
+                "level": 8,
+                "value": 0.657
+              },
+              {
+                "level": 9,
+                "value": 0.7072
+              },
+              {
+                "level": 10,
+                "value": 0.7605
+              }
+            ]
+          }
+        },
+        {
+          "label": "h8",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.6375
+              },
+              {
+                "level": 2,
+                "value": 0.6898
+              },
+              {
+                "level": 3,
+                "value": 0.7421
+              },
+              {
+                "level": 4,
+                "value": 0.8153
+              },
+              {
+                "level": 5,
+                "value": 0.8676
+              },
+              {
+                "level": 6,
+                "value": 0.9277
+              },
+              {
+                "level": 7,
+                "value": 1.0113
+              },
+              {
+                "level": 8,
+                "value": 1.095
+              },
+              {
+                "level": 9,
+                "value": 1.1786
+              },
+              {
+                "level": 10,
+                "value": 1.2675
+              }
+            ]
+          }
+        },
+        {
+          "label": "h9",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.527
+              },
+              {
+                "level": 2,
+                "value": 0.5703
+              },
+              {
+                "level": 3,
+                "value": 0.6135
+              },
+              {
+                "level": 4,
+                "value": 0.674
+              },
+              {
+                "level": 5,
+                "value": 0.7172
+              },
+              {
+                "level": 6,
+                "value": 0.7669
+              },
+              {
+                "level": 7,
+                "value": 0.836
+              },
+              {
+                "level": 8,
+                "value": 0.9052
+              },
+              {
+                "level": 9,
+                "value": 0.9743
+              },
+              {
+                "level": 10,
+                "value": 1.0478
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-spectro.skill",
+      "name": "浮声千斩",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:rover-f-spectro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.188
+              },
+              {
+                "level": 2,
+                "value": 1.2855
+              },
+              {
+                "level": 3,
+                "value": 1.3829
+              },
+              {
+                "level": 4,
+                "value": 1.5193
+              },
+              {
+                "level": 5,
+                "value": 1.6167
+              },
+              {
+                "level": 6,
+                "value": 1.7287
+              },
+              {
+                "level": 7,
+                "value": 1.8846
+              },
+              {
+                "level": 8,
+                "value": 2.0404
+              },
+              {
+                "level": 9,
+                "value": 2.1963
+              },
+              {
+                "level": 10,
+                "value": 2.3619
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-spectro.liberation",
+      "name": "回响奏鸣",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:rover-f-spectro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 4.4
+              },
+              {
+                "level": 2,
+                "value": 4.7608
+              },
+              {
+                "level": 3,
+                "value": 5.1216
+              },
+              {
+                "level": 4,
+                "value": 5.6268
+              },
+              {
+                "level": 5,
+                "value": 5.9876
+              },
+              {
+                "level": 6,
+                "value": 6.4025
+              },
+              {
+                "level": 7,
+                "value": 6.9798
+              },
+              {
+                "level": 8,
+                "value": 7.557
+              },
+              {
+                "level": 9,
+                "value": 8.1343
+              },
+              {
+                "level": 10,
+                "value": 8.7477
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.rover-f-spectro.intro",
+      "name": "震声",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:rover-f-spectro"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.85
+              },
+              {
+                "level": 2,
+                "value": 0.9197
+              },
+              {
+                "level": 3,
+                "value": 0.9894
+              },
+              {
+                "level": 4,
+                "value": 1.087
+              },
+              {
+                "level": 5,
+                "value": 1.1567
+              },
+              {
+                "level": 6,
+                "value": 1.2369
+              },
+              {
+                "level": 7,
+                "value": 1.3484
+              },
+              {
+                "level": 8,
+                "value": 1.4599
+              },
+              {
+                "level": 9,
+                "value": 1.5714
+              },
+              {
+                "level": 10,
+                "value": 1.6899
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [
+        {
+          "id": "char.rover-f-spectro.chain1.0-0",
+          "label": "共鸣链 1：自身暴击 +15%（施放共鸣技能浮声千斩或共鸣技能浮声千斩·旋音时）",
+          "target": "stat.critRate",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣技能浮声千斩或共鸣技能浮声千斩·旋音时，漂泊者的暴击提升15%，持续7秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.rover-f-spectro.chain1.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [
+        {
+          "id": "char.rover-f-spectro.chain2.0-0",
+          "label": "共鸣链 2：自身衍射伤害 +20%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": {
+            "any": [
+              "element:spectro"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：漂泊者的衍射伤害加成提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [
+        {
+          "id": "char.rover-f-spectro.chain3.0-0",
+          "label": "共鸣链 3：自身共鸣效率 +20%",
+          "target": "stat.energyRegen",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：漂泊者的共鸣效率提升20%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [
+        {
+          "id": "char.rover-f-spectro.chain5.0-0",
+          "label": "共鸣链 5：自身共鸣解放伤害 +40%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.4,
+          "appliesTo": {
+            "any": [
+              "liberation"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放伤害加成提升40%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.rover-f-spectro.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1242294789908504576",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

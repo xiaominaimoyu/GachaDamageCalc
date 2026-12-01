@@ -1,0 +1,1030 @@
+{
+  "id": "char.deng-deng",
+  "name": "灯灯",
+  "element": "electro",
+  "weaponType": "broadblade",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 680
+        },
+        {
+          "level": 20,
+          "value": 2222
+        },
+        {
+          "level": 40,
+          "value": 3821
+        },
+        {
+          "level": 50,
+          "value": 4847
+        },
+        {
+          "level": 60,
+          "value": 5874
+        },
+        {
+          "level": 70,
+          "value": 6900
+        },
+        {
+          "level": 80,
+          "value": 7926
+        },
+        {
+          "level": 90,
+          "value": 8500
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 27
+        },
+        {
+          "level": 20,
+          "value": 90
+        },
+        {
+          "level": 40,
+          "value": 156
+        },
+        {
+          "level": 50,
+          "value": 199
+        },
+        {
+          "level": 60,
+          "value": 242
+        },
+        {
+          "level": 70,
+          "value": 278
+        },
+        {
+          "level": 80,
+          "value": 314
+        },
+        {
+          "level": 90,
+          "value": 337
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 72
+        },
+        {
+          "level": 20,
+          "value": 231
+        },
+        {
+          "level": 40,
+          "value": 396
+        },
+        {
+          "level": 50,
+          "value": 502
+        },
+        {
+          "level": 60,
+          "value": 608
+        },
+        {
+          "level": 70,
+          "value": 714
+        },
+        {
+          "level": 80,
+          "value": 820
+        },
+        {
+          "level": 90,
+          "value": 879
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "char.deng-deng.basic",
+      "name": "前路领航",
+      "nameType": "basic",
+      "dmgType": "basic",
+      "tags": [
+        "char:deng-deng"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.456
+              },
+              {
+                "level": 2,
+                "value": 0.4934
+              },
+              {
+                "level": 3,
+                "value": 0.5308
+              },
+              {
+                "level": 4,
+                "value": 0.5832
+              },
+              {
+                "level": 5,
+                "value": 0.6206
+              },
+              {
+                "level": 6,
+                "value": 0.6636
+              },
+              {
+                "level": 7,
+                "value": 0.7234
+              },
+              {
+                "level": 8,
+                "value": 0.7832
+              },
+              {
+                "level": 9,
+                "value": 0.8431
+              },
+              {
+                "level": 10,
+                "value": 0.9066
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.083
+              },
+              {
+                "level": 2,
+                "value": 1.172
+              },
+              {
+                "level": 3,
+                "value": 1.2609
+              },
+              {
+                "level": 4,
+                "value": 1.385
+              },
+              {
+                "level": 5,
+                "value": 1.4739
+              },
+              {
+                "level": 6,
+                "value": 1.576
+              },
+              {
+                "level": 7,
+                "value": 1.718
+              },
+              {
+                "level": 8,
+                "value": 1.8606
+              },
+              {
+                "level": 9,
+                "value": 2.0026
+              },
+              {
+                "level": 10,
+                "value": 2.1536
+              }
+            ]
+          }
+        },
+        {
+          "label": "h3",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.083
+              },
+              {
+                "level": 2,
+                "value": 1.1719
+              },
+              {
+                "level": 3,
+                "value": 1.2607
+              },
+              {
+                "level": 4,
+                "value": 1.385
+              },
+              {
+                "level": 5,
+                "value": 1.4739
+              },
+              {
+                "level": 6,
+                "value": 1.576
+              },
+              {
+                "level": 7,
+                "value": 1.718
+              },
+              {
+                "level": 8,
+                "value": 1.8602
+              },
+              {
+                "level": 9,
+                "value": 2.0022
+              },
+              {
+                "level": 10,
+                "value": 2.1532
+              }
+            ]
+          }
+        },
+        {
+          "label": "h4",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.665
+              },
+              {
+                "level": 2,
+                "value": 0.7196
+              },
+              {
+                "level": 3,
+                "value": 0.7742
+              },
+              {
+                "level": 4,
+                "value": 0.8506
+              },
+              {
+                "level": 5,
+                "value": 0.905
+              },
+              {
+                "level": 6,
+                "value": 0.9678
+              },
+              {
+                "level": 7,
+                "value": 1.055
+              },
+              {
+                "level": 8,
+                "value": 1.1422
+              },
+              {
+                "level": 9,
+                "value": 1.2294
+              },
+              {
+                "level": 10,
+                "value": 1.3222
+              }
+            ]
+          }
+        },
+        {
+          "label": "h5",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.57
+              },
+              {
+                "level": 2,
+                "value": 0.6168
+              },
+              {
+                "level": 3,
+                "value": 0.6635
+              },
+              {
+                "level": 4,
+                "value": 0.729
+              },
+              {
+                "level": 5,
+                "value": 0.7757
+              },
+              {
+                "level": 6,
+                "value": 0.8295
+              },
+              {
+                "level": 7,
+                "value": 0.9042
+              },
+              {
+                "level": 8,
+                "value": 0.979
+              },
+              {
+                "level": 9,
+                "value": 1.0538
+              },
+              {
+                "level": 10,
+                "value": 1.1333
+              }
+            ]
+          }
+        },
+        {
+          "label": "h6",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 1.683
+              },
+              {
+                "level": 2,
+                "value": 1.8216
+              },
+              {
+                "level": 3,
+                "value": 1.9596
+              },
+              {
+                "level": 4,
+                "value": 2.1527
+              },
+              {
+                "level": 5,
+                "value": 2.2907
+              },
+              {
+                "level": 6,
+                "value": 2.449
+              },
+              {
+                "level": 7,
+                "value": 2.6699
+              },
+              {
+                "level": 8,
+                "value": 2.8908
+              },
+              {
+                "level": 9,
+                "value": 3.1117
+              },
+              {
+                "level": 10,
+                "value": 3.346
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.skill",
+      "name": "灯光探照",
+      "nameType": "skill",
+      "dmgType": "skill",
+      "tags": [
+        "char:deng-deng"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.912
+              },
+              {
+                "level": 2,
+                "value": 0.9868
+              },
+              {
+                "level": 3,
+                "value": 1.0616
+              },
+              {
+                "level": 4,
+                "value": 1.1663
+              },
+              {
+                "level": 5,
+                "value": 1.2411
+              },
+              {
+                "level": 6,
+                "value": 1.3271
+              },
+              {
+                "level": 7,
+                "value": 1.4468
+              },
+              {
+                "level": 8,
+                "value": 1.5664
+              },
+              {
+                "level": 9,
+                "value": 1.6861
+              },
+              {
+                "level": 10,
+                "value": 1.8132
+              }
+            ]
+          }
+        },
+        {
+          "label": "h2",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.874
+              },
+              {
+                "level": 2,
+                "value": 0.9457
+              },
+              {
+                "level": 3,
+                "value": 1.0174
+              },
+              {
+                "level": 4,
+                "value": 1.1177
+              },
+              {
+                "level": 5,
+                "value": 1.1894
+              },
+              {
+                "level": 6,
+                "value": 1.2718
+              },
+              {
+                "level": 7,
+                "value": 1.3865
+              },
+              {
+                "level": 8,
+                "value": 1.5011
+              },
+              {
+                "level": 9,
+                "value": 1.6158
+              },
+              {
+                "level": 10,
+                "value": 1.7376
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.liberation",
+      "name": "啾啾专送",
+      "nameType": "liberation",
+      "dmgType": "liberation",
+      "tags": [
+        "char:deng-deng"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 4.8
+              },
+              {
+                "level": 2,
+                "value": 5.1936
+              },
+              {
+                "level": 3,
+                "value": 5.5872
+              },
+              {
+                "level": 4,
+                "value": 6.1383
+              },
+              {
+                "level": 5,
+                "value": 6.5319
+              },
+              {
+                "level": 6,
+                "value": 6.9845
+              },
+              {
+                "level": 7,
+                "value": 7.6143
+              },
+              {
+                "level": 8,
+                "value": 8.244
+              },
+              {
+                "level": 9,
+                "value": 8.8738
+              },
+              {
+                "level": 10,
+                "value": 9.5429
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.intro",
+      "name": "专项派送",
+      "nameType": "intro",
+      "dmgType": "intro",
+      "tags": [
+        "char:deng-deng"
+      ],
+      "scalesWith": "atk",
+      "hits": [
+        {
+          "label": "h1",
+          "mv": {
+            "points": [
+              {
+                "level": 1,
+                "value": 0.8502
+              },
+              {
+                "level": 2,
+                "value": 0.9198
+              },
+              {
+                "level": 3,
+                "value": 0.9894
+              },
+              {
+                "level": 4,
+                "value": 1.0872
+              },
+              {
+                "level": 5,
+                "value": 1.1568
+              },
+              {
+                "level": 6,
+                "value": 1.2369
+              },
+              {
+                "level": 7,
+                "value": 1.3485
+              },
+              {
+                "level": 8,
+                "value": 1.4601
+              },
+              {
+                "level": 9,
+                "value": 1.5714
+              },
+              {
+                "level": 10,
+                "value": 1.6899
+              }
+            ]
+          }
+        }
+      ],
+      "flatDamage": 0,
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "倍率为表内复合表达式按行合计；倍率基准 atk（无 HP/DEF 基准表述时按 ATK）；只提取数值，技能说明为自撰"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [
+        {
+          "id": "char.deng-deng.chain3.0-0",
+          "label": "共鸣链 3：自身共鸣解放伤害 +30%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "liberation"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：共鸣解放伤害提升30%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.deng-deng.chain4.0-0",
+          "label": "共鸣链 4：自身普攻伤害 +30%",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：灯灯普攻伤害加成提升30%"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [
+        {
+          "id": "char.deng-deng.chain6.0-0",
+          "label": "共鸣链 6：全队攻击 +20%（施放共鸣解放啾啾专送时）",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+                "accessedAt": "2026-12-01",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：施放共鸣解放啾啾专送时，队伍中的角色的攻击提升20%，持续20秒"
+              }
+            ],
+            "gameVersion": "wiki 未标注",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-01",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.char.deng-deng.chain6.0-0"
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.deng-deng.passive0",
+      "label": "突破加成：攻击 +12.00%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.12,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.passive1",
+      "label": "突破加成：暴击 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.passive2",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.deng-deng.passive3",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+            "accessedAt": "2026-12-01",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "wiki 未标注",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-01",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1312376371368607744",
+        "accessedAt": "2026-12-01",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 8 个突破点，其间等级由引擎线性插值估计"
+      }
+    ],
+    "gameVersion": "wiki 未标注",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-01",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}
