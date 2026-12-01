@@ -96,6 +96,10 @@
       "sha256": "2284a970170f6e56f5137927b9edb94f361427022228d4cfe3f4b1dc407a5548"
     },
     {
+      "path": "characters/ka-ti-xi-ya.json",
+      "sha256": "e526b8b70bb1cd2e0383bf88a093e663fd24f64f444a4c4e56bd7bd39555d0d9"
+    },
+    {
       "path": "characters/kan-te-lei-la.json",
       "sha256": "44b7815a61620f94cb30c116196e61b16f5dc73f3b978936c4305527721a8c59"
     },
@@ -106,6 +110,10 @@
     {
       "path": "characters/li-bei-ka.json",
       "sha256": "8812126505e51e6bb87797f70b60468b4a5d8cd27bdbc10d9a87a45d1b8e4497"
+    },
+    {
+      "path": "characters/li-li.json",
+      "sha256": "e3a7288652268037a3bc8faa6609db7413e9a49ef9e41f7cc8ca382b4a5ada47"
     },
     {
       "path": "characters/lin-nai.json",
@@ -142,6 +150,10 @@
     {
       "path": "characters/mo-te-fei.json",
       "sha256": "dc86ffed3cb9d0d0f724dc1df41ffb1ba87430f3388f9e1a410aaf13a97e11fa"
+    },
+    {
+      "path": "characters/qian-xiao.json",
+      "sha256": "522ea5cf86a078a034b518ee1cd369d90356f228f395ce0052cc7990947dd68c"
     },
     {
       "path": "characters/qing-xiao.json",

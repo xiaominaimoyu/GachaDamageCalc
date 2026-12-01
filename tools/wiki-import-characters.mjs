@@ -78,8 +78,13 @@ const BATCH = {
   锁暝: 'suo-ming',
   露希尔: 'lu-xi-er',
   安娜: 'an-na',
+  千咲: 'qian-xiao',
+  莉莉: 'li-li',
+  卡提希娅: 'ka-ti-xi-ya',
 };
 const ELEMENTS = { 衍射: 'spectro', 导电: 'electro', 冷凝: 'glacio', 热熔: 'fusion', 气动: 'aero', 湮灭: 'havoc' };
+// Basis confirmed by user-supplied in-game skill screenshots (2026-12-01); wiki omits the suffix.
+const BASIS_OVERRIDE = { 千咲: 'atk', 莉莉: 'hp', 卡提希娅: 'hp' };
 const TYPES = { 长刃: 'broadblade', 迅刀: 'swiftblade', 佩枪: 'pistols', 臂铠: 'gauntlets', 音感仪: 'rectifier' };
 const SKILL_TABS = {
   常态攻击: ['basic', 'basic'],
@@ -174,8 +179,14 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
   // A scaling suffix sits at a motion-cell boundary ("12.00%防御"); prose such as
   // "忽视目标15%防御" or "基于莉莉10%生命上限" must not trigger it.
   const cellSuffix = (stat) => new RegExp(`(?:^|[>+\\s|])[\\d.]+%\\s*${stat}`).test(rawSkill);
+  const override = BASIS_OVERRIDE[name];
   const suffixEvidence = cellSuffix('防御') || cellSuffix('生命');
-  const scalesWith = cellSuffix('防御') ? 'def' : cellSuffix('生命') ? 'hp' : 'atk';
+  const scalesWith = override ?? (cellSuffix('防御') ? 'def' : cellSuffix('生命') ? 'hp' : 'atk');
+  const basisNote = override
+    ? '由使用者游戏内截图确证'
+    : suffixEvidence
+      ? '按倍率单元格后缀'
+      : 'wiki 未标后缀，按 ATK 假设（推断）';
   const skills = [];
   const skillNames = {};
   const CIRCUIT_DMG = { 共鸣解放: 'liberation', 共鸣技能: 'skill', 普攻: 'basic', 重击: 'heavy', 变奏技能: 'intro', 延奏技能: 'outro' };
@@ -214,6 +225,25 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
     const nameType = isCircuit ? 'circuit' : kind[0];
     const dmgType = isCircuit ? (wording ? CIRCUIT_DMG[wording[1]] : 'skill') : kind[1];
     skillNames[skillName] = `${id}.${suffix}`;
+    const skillProv = prov(
+      entryId,
+      LOCATOR,
+      `倍率为表内复合表达式按行合计；倍率基准 ${scalesWith}（${basisNote}）；${
+        isCircuit
+          ? wording
+            ? `回路结算类型按表述「伤害为${wording[1]}伤害」`
+            : '回路结算类型未标明，按共鸣技能计（推断）'
+          : '只提取数值，技能说明为自撰'
+      }`,
+    );
+    if (override) {
+      skillProv.sources.push({
+        kind: 'ingame',
+        accessedAt: '2026-12-01',
+        locator: '使用者提供游戏内技能详情截图（本机留存，不进仓库）',
+        note: `倍率基准 ${override} 由截图确证（wiki 未标后缀）${name === '千咲' ? '；治疗/护盾亦基于攻击' : ''}`,
+      });
+    }
     skills.push({
       id: `${id}.${suffix}`,
       name: skillName,
@@ -223,17 +253,7 @@ for (const file of readdirSync(cacheDir).filter((f) => f !== 'list.json')) {
       scalesWith,
       hits,
       flatDamage: 0,
-      provenance: prov(
-        entryId,
-        LOCATOR,
-        `倍率为表内复合表达式按行合计；倍率基准 ${scalesWith}（${suffixEvidence ? '按倍率单元格后缀' : 'wiki 未标后缀，按 ATK 假设（推断）'}）；${
-          isCircuit
-            ? wording
-              ? `回路结算类型按表述「伤害为${wording[1]}伤害」`
-              : '回路结算类型未标明，按共鸣技能计（推断）'
-            : '只提取数值，技能说明为自撰'
-        }`,
-      ),
+      provenance: skillProv,
     });
   }
 

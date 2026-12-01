@@ -56,7 +56,7 @@ describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
-    expect(Object.keys(data.characters)).toHaveLength(62);
+    expect(Object.keys(data.characters)).toHaveLength(65);
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }
@@ -83,8 +83,9 @@ describe('M2 data (game version 3.8)', () => {
       for (const p of provenances(JSON.parse(text) as unknown)) {
         expect(p.placeholder, rel).toBeUndefined();
         expect((p.sources as { kind: string }[]).some((s) => s.kind === 'placeholder'), rel).toBe(false);
-        // The 3.8 pin applies to in-game-entered M2 records; wiki-derived rows state their own version.
-        if ((p.sources as { kind: string }[]).some((s) => s.kind === 'ingame')) expect(p.gameVersion, rel).toBe('3.8');
+        // The 3.8 pin applies to wholly in-game-entered M2 records; wiki-derived rows
+        // (even with an in-game screenshot source for the scaling basis) state their own version.
+        if ((p.sources as { kind: string }[]).every((s) => s.kind === 'ingame')) expect(p.gameVersion, rel).toBe('3.8');
         expect(p.status, rel).toBe('draft');
       }
     }

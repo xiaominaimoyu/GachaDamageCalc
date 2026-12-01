@@ -13,9 +13,9 @@ async function load() {
 }
 
 describe('wiki character layer (batches 1-6)', () => {
-  it('keeps the three in-game baseline characters and adds fifty-nine wiki characters', async () => {
+  it('keeps the three in-game baseline characters and adds sixty-two wiki characters', async () => {
     const d = await load();
-    expect(Object.keys(d.characters)).toHaveLength(62);
+    expect(Object.keys(d.characters)).toHaveLength(65);
     for (const id of BASELINE) {
       expect(d.characters[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }
@@ -57,6 +57,9 @@ describe('wiki character layer (batches 1-6)', () => {
       'char.dan-jin': 'atk',
       'char.chang-li': 'atk',
       'char.sui-sui': 'hp',
+      'char.qian-xiao': 'atk',
+      'char.li-li': 'hp',
+      'char.ka-ti-xi-ya': 'hp',
     };
     for (const [id, basis] of Object.entries(expectBasis)) {
       const c = d.characters[id];

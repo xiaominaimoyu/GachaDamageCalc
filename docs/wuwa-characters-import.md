@@ -1,12 +1,11 @@
-# 角色导入台账（wiki 数值层 · 第 1–6 批，2026-12-01）
+# 角色导入台账（wiki 数值层 · 第 1–6 批 + 基准确证补录，2026-12-01）
 
-来源：库街区 WIKI 共鸣者目录（catalogueId 1105，67 条）。已导入 59 个（含 8 漂泊者变体）。倍率基准按**倍率单元格边界后缀**判定（`N%防御`→def、`N%生命`→hp；散文如「忽视目标15%防御」「基于…生命上限的护盾」不算）；无后缀者按 ATK **假设（推断）**并标注。基础数值取角色统计 8 突破点（≥20 级取突破后列、去千分位逗号；wiki 留空单元格不臆造），其间等级由引擎线性插值**估计**；技能倍率取 Lv1–10 表（兼容 Lv 1 / Lv.1 / LV1），复合表达式按行合计；共鸣链只建模无歧义子句。
+来源：库街区 WIKI 共鸣者目录（catalogueId 1105，67 条）。已导入 62 个（含 8 漂泊者变体）。倍率基准优先按**倍率单元格边界后缀**（`N%防御`→def、`N%生命`→hp）；无后缀者若有使用者游戏内截图确证则按截图（千咲=atk、莉莉=hp、卡提希娅=hp，技能 provenance 加 `ingame` 来源、截图本机留存不进仓库）；其余无后缀者按 ATK **假设（推断）**并标注。基础数值取角色统计 8 突破点（≥20 级取突破后列、去千分位逗号；wiki 留空单元格不臆造），其间等级由引擎线性插值**估计**；技能倍率取 Lv1–10 表（兼容 Lv 1 / Lv.1 / LV1），复合表达式按行合计；共鸣链只建模无歧义子句。
 
 共鸣回路含伤害表时建为技能记录（id 后缀 circuit，nameType=circuit）；结算类型按「伤害为X伤害」表述映射，无表述按共鸣技能计并标注**推断**。突破加成含攻击/暴击/生命/防御/治疗提升。
 
-## 未导入（5）
+## 未导入（2）
 
-- **千咲 / 莉莉 / 卡提希娅**：wiki 无倍率后缀也无基准表述，且已知非 ATK；基准无法确证，待游戏内核实。
 - **露希尔 / 安娜**：wiki 页为空壳（仅角色组件+纯文本，无角色统计/技能介绍/共鸣链），无数值可提取；待 wiki 填充后重跑。
 
 | 角色 | id | 属性 | 武器 | 基准 | 突破点 | 技能 | 链 | 被动 |
@@ -31,9 +30,11 @@
 | 鉴心 | char.jian-xin | aero | gauntlets | atk | 8 | 5 | 6 | 4 |
 | 景燃 | char.jing-ran | fusion | broadblade | atk | 8 | 5 | 6 | 4 |
 | 卡卡罗 | char.ka-ka-luo | electro | broadblade | atk | 8 | 5 | 6 | 1 |
+| 卡提希娅 | char.ka-ti-xi-ya | aero | swiftblade | hp | 8 | 5 | 6 | 4 |
 | 坎特蕾拉 | char.kan-te-lei-la | havoc | rectifier | atk | 8 | 5 | 6 | 4 |
 | 珂莱塔 | char.ke-lai-ta | glacio | pistols | atk | 8 | 5 | 6 | 4 |
 | 丽贝卡 | char.li-bei-ka | electro | pistols | atk | 8 | 5 | 6 | 4 |
+| 莉莉 | char.li-li | spectro | pistols | hp | 8 | 5 | 6 | 2 |
 | 琳奈 | char.lin-nai | spectro | pistols | atk | 8 | 5 | 6 | 4 |
 | 凌阳 | char.ling-yang | glacio | gauntlets | atk | 8 | 5 | 6 | 1 |
 | 陆·赫斯 | char.lu-he-si | spectro | gauntlets | atk | 8 | 5 | 6 | 4 |
@@ -43,6 +44,7 @@
 | 洛瑟菈 | char.luo-se-la | glacio | rectifier | atk | 8 | 5 | 6 | 4 |
 | 莫宁 | char.mo-ning | fusion | broadblade | atk | 8 | 5 | 6 | 2 |
 | 莫特斐 | char.mo-te-fei | fusion | pistols | atk | 8 | 5 | 6 | 1 |
+| 千咲 | char.qian-xiao | havoc | broadblade | atk | 8 | 5 | 6 | 4 |
 | 清宵 | char.qing-xiao | aero | swiftblade | atk | 8 | 5 | 6 | 1 |
 | 秋水 | char.qiu-shui | aero | pistols | atk | 8 | 5 | 6 | 1 |
 | 仇远 | char.qiu-yuan | aero | swiftblade | atk | 8 | 5 | 6 | 4 |
@@ -79,6 +81,6 @@
 - HP/DEF 基准角色的面板公式形式沿用 F03（UNVERIFIED），与 ATK 同形假设未经实测。
 - 角色统计个别突破点单元格 wiki 留空（如桃祈 基础防御@40），不臆造，由插值覆盖。
 
-共 584 条 defer，明细见 `.wiki-cache/characters-deferred.json`（gitignore）。
+共 627 条 defer，明细见 `.wiki-cache/characters-deferred.json`（gitignore）。
 
-wiki 可证角色已全部导入；剩余 5 个见上。复跑 `node tools/wiki-fetch.mjs --catalogue 1105` 后编辑 BATCH 表再 `--write`，最后 `npm run data:manifest`。
+剩余 2 个见上。复跑 `node tools/wiki-fetch.mjs --catalogue 1105` 后编辑 BATCH 表再 `--write`，最后 `npm run data:manifest`。
