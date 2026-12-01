@@ -210,7 +210,8 @@ describe('M2 data (game version 3.8)', () => {
       for (const name of readdirSync(join(dataDir, dir))) {
         const rel = `${dir}/${name}`;
         onDisk.push(rel);
-        const hash = createHash('sha256').update(readFileSync(join(dataDir, rel))).digest('hex');
+        const bytes = readFileSync(join(dataDir, rel));
+        const hash = createHash('sha256').update(Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')).digest('hex');
         expect(listed.get(rel), rel).toBe(hash);
       }
     }
