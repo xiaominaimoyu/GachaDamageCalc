@@ -50,6 +50,8 @@ export const wuwaPlugin: GamePlugin = {
   },
   zones: wuwaZones,
   zonesFor: (action) => chainFor(action.mechanism),
+  mechanismLabels: { direct: '直伤', effect: '异常效应', resonance: '偏谐' },
+  critZoneKey: 'crit',
   loadData: loadWuwaData,
   collectModifiers: collectWuwaModifiers,
   resolveBaseStat: resolveWuwaBaseStat,

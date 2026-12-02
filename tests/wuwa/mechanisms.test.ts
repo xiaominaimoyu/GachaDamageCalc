@@ -21,6 +21,7 @@ const mechInput = (id: string, extra: Partial<CalcInput> = {}): CalcInput =>
 describe('mechanism zone chains', () => {
   it('effect drops crit / bonus / amplify and keeps its own deepen zone', () => {
     const r = calc(mechInput('fx.effect'), data());
+    expect(r.steps[0]!.mechanism).toBe('effect');
     expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(['base', 'mv', 'effectAmplify', 'def', 'res', 'final']);
     expect(r.steps[0]!.single.noCrit).toBeCloseTo(r.steps[0]!.single.crit, 9);
     expect(r.steps[0]!.single.crit).toBeCloseTo(r.steps[0]!.single.expected, 9);

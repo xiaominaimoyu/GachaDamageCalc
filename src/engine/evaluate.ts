@@ -229,6 +229,7 @@ export function evaluate(
       zonesByMode,
       warnings: [...warnings],
       inactive,
+      mechanism: action.mechanism,
     });
     totalNoCrit += single.noCrit * count;
     totalCrit += single.crit * count;

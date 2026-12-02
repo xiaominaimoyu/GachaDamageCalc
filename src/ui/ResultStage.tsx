@@ -1,7 +1,7 @@
 // The result stage: headline readout, the three damage modes, the zone pipeline
 // and the full per-step breakdown table.
 
-import type { CalcMode, CalcResult, ZoneResult } from '../engine';
+import type { CalcMode, CalcResult, GamePlugin, ZoneResult } from '../engine';
 import type { CalcInput } from '../schema/types';
 import { Icon, Segmented } from './controls';
 import { fmtInt, fmtNum, useAnimatedNumber, ZONE_COLOR_SLOTS } from './lib';
@@ -70,6 +70,7 @@ function ZoneCard({
 }
 
 export function ResultStage({
+  plugin,
   input,
   result,
   mode,
@@ -78,6 +79,7 @@ export function ResultStage({
   openZone,
   onOpenZone,
 }: {
+  plugin: GamePlugin;
   input: CalcInput;
   result: CalcResult;
   mode: CalcMode;
@@ -113,6 +115,14 @@ export function ResultStage({
           ]}
           onChange={onMode}
         />
+        {step?.mechanism && step.mechanism !== 'direct' && (
+          <span className="chip" data-tone="violet">
+            {plugin.mechanismLabels?.[step.mechanism] ?? step.mechanism}
+          </span>
+        )}
+        {step && !step.zones.some((z) => z.key === (plugin.critZoneKey ?? 'crit')) && (
+          <span className="chip" data-tone="warn">本步不含暴击区，三列数值相同</span>
+        )}
       </div>
       <div className="stage-grid">
         <div>

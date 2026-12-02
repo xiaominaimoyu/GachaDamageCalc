@@ -121,6 +121,10 @@ export interface GamePlugin {
   readonly policyChoices?: PolicyChoice[];
   /** Optional stat keys a user may type on an echo, with display text. */
   readonly statOptions?: { value: string; label: string }[];
+  /** Display text for mechanism ids; UI falls back to the raw id. */
+  readonly mechanismLabels?: Record<string, string>;
+  /** Zone key implementing crit, so the UI can tell a non-crit chain apart. */
+  readonly critZoneKey?: string;
 }
 
 export interface ZoneResult {
@@ -157,6 +161,8 @@ export interface StepResult extends DamageTriple {
   warnings: string[];
   /** Modifiers dropped by an unmet `condition`, with the reason, for the UI. */
   inactive: { modifierId: Id; reason: string }[];
+  /** Damage mechanism of the step's skill; absent = direct. */
+  mechanism?: string;
 }
 
 export interface CalcResult {

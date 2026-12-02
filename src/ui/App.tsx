@@ -489,6 +489,7 @@ function Workspace({
 
           <div className="col col-center">
             <ResultStage
+              plugin={plugin}
               input={input}
               result={result}
               mode={mode}
