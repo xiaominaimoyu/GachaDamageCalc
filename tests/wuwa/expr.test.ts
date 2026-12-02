@@ -53,6 +53,34 @@ describe('zone expression text is re-computable', () => {
     }
   });
 
+  it('set replaces the add sum and mul multiplies it, both re-computable', () => {
+    const r = calc(
+      input({
+        customModifiers: [
+          mod('zone.bonus', 0.5),
+          mod('zone.bonus', 0.2, { op: 'set' }),
+          mod('zone.bonus', 1.1, { op: 'mul' }),
+        ],
+      }),
+    );
+    const z = r.steps[0]!.zones.find((x) => x.key === 'bonus')!;
+    // onePlusSum: set replaces the sum (0.2); mul value is the factor itself (1.1).
+    expect(z.value).toBeCloseTo(0.2 * 1.1, 12);
+    expect(evalArithmetic(factorParts(z.expr!).expr)).toBeCloseTo(z.value, 9);
+  });
+
+  it('negative adds and ungrouped product entries re-compute', () => {
+    const r = calc(
+      input({
+        customModifiers: [mod('zone.amplify', -0.1), mod('zone.other.solo', 0.2)],
+      }),
+    );
+    for (const key of ['amplify', 'other']) {
+      const z = r.steps[0]!.zones.find((x) => x.key === key)!;
+      expect(evalArithmetic(factorParts(z.expr!).expr)).toBeCloseTo(z.value, 9);
+    }
+  });
+
   it('a messy modifier label still parses', () => {
     const m = mod('zone.bonus', 0.3);
     m.label = '共鸣链 3：自身暴击伤害 +60%（队伍中的角色附加【聚爆效应】时）';
