@@ -36,6 +36,7 @@ const BAND_TEXT: Record<string, string> = {
 
 export function CalibrationPanel({
   result,
+  altResult,
   mode,
   stepCount,
   records,
@@ -45,6 +46,7 @@ export function CalibrationPanel({
   onSeed,
 }: {
   result: CalcResult;
+  altResult: CalcResult;
   mode: CalcMode;
   stepCount: number;
   records: CalibRecord[];
@@ -56,6 +58,11 @@ export function CalibrationPanel({
   const estimateFor = (index: number): number | null => {
     if (!result.ok) return null;
     const s = result.steps[Math.min(Math.max(index, 0), result.steps.length - 1)];
+    return s ? s.single[mode] : null;
+  };
+  const altEstimateFor = (index: number): number | null => {
+    if (!altResult.ok) return null;
+    const s = altResult.steps[Math.min(Math.max(index, 0), altResult.steps.length - 1)];
     return s ? s.single[mode] : null;
   };
 
@@ -86,6 +93,9 @@ export function CalibrationPanel({
             const estimate = estimateFor(r.stepIndex);
             const error = estimate !== null && r.observed !== null && r.observed !== 0 ? (estimate - r.observed) / r.observed : null;
             const b = band(error);
+            const altEstimate = altEstimateFor(r.stepIndex);
+            const altError =
+              altEstimate !== null && r.observed !== null && r.observed !== 0 ? (altEstimate - r.observed) / r.observed : null;
             return (
               <article className="calib-card" key={r.id} data-slot={r.stepIndex % 8}>
                 <header className="calib-head">
@@ -118,6 +128,12 @@ export function CalibrationPanel({
                   <span>估算 {estimate === null ? '—' : fmtInt(estimate)}</span>
                   <span>实测 {r.observed === null ? '—' : fmtInt(r.observed)}</span>
                 </div>
+                <p className="tiny muted calib-alt">
+                  另一 S6 口径误差{' '}
+                  <span className="num" data-band={band(altError)}>
+                    {altError === null ? '—' : fmtSignedPct(altError)}
+                  </span>
+                </p>
                 <Field label="实测数字">
                   <input
                     className="input num"

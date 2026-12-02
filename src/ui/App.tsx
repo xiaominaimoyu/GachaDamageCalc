@@ -168,6 +168,18 @@ function Workspace({
     [plugin, data, input, matchNameType, mode],
   );
 
+  // The other S6 reading, so calibration records show both errors side by side.
+  const altResult = useMemo(
+    () =>
+      evaluate(
+        plugin,
+        data,
+        { ...input, policies: { ...(input.policies ?? {}), s6Double: input.policies?.s6Double === 'single' ? 'double' : 'single' } },
+        { matchNameType, contributionMode: mode },
+      ),
+    [plugin, data, input, matchNameType, mode],
+  );
+
   // In-memory only: refreshing clears the snapshots, nothing is written to storage.
   const captureSnapshot = useCallback(() => {
     snapSeq.current += 1;
@@ -520,6 +532,7 @@ function Workspace({
             />
             <CalibrationPanel
               result={result}
+              altResult={altResult}
               mode={mode}
               stepCount={stepCount}
               records={records}

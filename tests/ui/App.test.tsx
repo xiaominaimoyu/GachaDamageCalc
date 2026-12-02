@@ -192,6 +192,16 @@ describe('calibration, views and build files', () => {
     expect(within(panel).getByText(/不构成验收判定/)).toBeInTheDocument();
   });
 
+  it('shows the other S6 reading error beside the current one', async () => {
+    render(<App />);
+    await ready();
+    const panel = document.getElementById('calibration')!;
+    expect(within(panel).getAllByText(/另一 S6 口径误差/).length).toBeGreaterThan(0);
+    const primary = within(panel).getAllByText(/^[+-]\d+\.\d+%$/)[0]!.textContent;
+    const alt = panel.querySelector('.calib-alt .num')!.textContent;
+    expect(alt).not.toBe(primary);
+  });
+
   it('saves, loads and deletes a local view', async () => {
     render(<App />);
     await ready();
