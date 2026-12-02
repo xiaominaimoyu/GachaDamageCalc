@@ -322,7 +322,7 @@ function MemberCard({
           {counts.map((c) => (
             <div className="row" key={c.setId}>
               <span className="echo-set">{c.name}</span>
-              <span className="set-count" aria-label={`${c.name} ${c.count} 件`}>
+              <span className="set-count" role="img" aria-label={`${c.name} ${c.count} 件`}>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <span className="set-pip" key={n} data-on={n <= c.count} />
                 ))}

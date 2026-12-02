@@ -117,3 +117,12 @@
 三遍仍未收敛时按最后一遍面板计算并发 `engine.condition` 告警，不静默。审查要点沿用插值那次：
 不改动 `lookupSparse`、不新增 `// UNVERIFIED:Fnn` 编号（条件求值是逻辑不是公式）、不外推。
 条件判定本身不做数值估算，故不引入新的未核实公式。
+
+## 抓取与索引口径（2026-12-02，Lighthouse 审计后）
+
+v0.1「最多 50 人、不推广」要求站点不被索引：保留 `index.html` 的 `noindex,nofollow`，
+并新增 `public/robots.txt`（`User-agent: * / Disallow: /`）使 SPA fallback 不再返回 HTML 充当 robots。
+Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `ai-catalog.json`
+（agentic-browsing 项）同样不提供：它们面向自主抓取/训练，与不推广口径冲突。
+无障碍项已全部修复（见该次提交）：main landmark、switch/zone 按钮名称取自可见内容、
+套装件数 pip 用 `role="img"`、toast 容器 `role="region"`、`--cool-dim` 提亮到 #7585b3（≥4.5:1）。

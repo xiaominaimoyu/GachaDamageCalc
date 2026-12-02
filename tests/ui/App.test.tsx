@@ -159,7 +159,7 @@ describe('zone drawer', () => {
   it('opens a zone, lists contributions and closes on Escape', async () => {
     render(<App />);
     await ready();
-    fireEvent.click(screen.getByRole('button', { name: '加成区 明细' }));
+    fireEvent.click(screen.getByRole('button', { name: /加成区/ }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('增益贡献 ·', { exact: false })).toBeInTheDocument();
     expect(within(dialog).getAllByText(/char\.jinhsi|weapon\.|echoset\./).length).toBeGreaterThan(0);
@@ -170,7 +170,7 @@ describe('zone drawer', () => {
   it('shows the base value decomposition instead of empty contributions', async () => {
     render(<App />);
     await ready();
-    fireEvent.click(screen.getByRole('button', { name: '基础数值 明细' }));
+    fireEvent.click(screen.getByRole('button', { name: /基础数值/ }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('角色白值')).toBeInTheDocument();
     expect(within(dialog).getByText('武器白值')).toBeInTheDocument();

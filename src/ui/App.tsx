@@ -473,7 +473,7 @@ function Workspace({
           </div>
         </section>
 
-        <div className="columns">
+        <main className="columns">
           <div className="col col-left">
             <BuildPanel
               data={data}
@@ -574,7 +574,7 @@ function Workspace({
               onDeleteView={deleteView}
             />
           </div>
-        </div>
+        </main>
 
         <footer className="footer">
           <span>
@@ -615,7 +615,7 @@ function Workspace({
         />
       )}
 
-      <div className="toast-host" aria-live="polite" aria-label="提示与撤销">
+      <div className="toast-host" role="region" aria-live="polite" aria-label="提示与撤销">
         {toasts.map((t) => (
           <div className="toast" key={t.id} data-tone={t.tone} role="status">
             <Icon name={t.tone === 'bad' ? 'warn' : t.tone === 'ok' ? 'check' : 'info'} />

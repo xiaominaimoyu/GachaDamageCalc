@@ -105,10 +105,10 @@ export function TopBar({
         <button type="button" className="btn btn-ghost btn-icon" aria-label="重做" disabled={!canRedo} onClick={onRedo}>
           <Icon name="redo" />
         </button>
-        <button type="button" className="btn btn-ghost" onClick={onImport}>
+        <button type="button" className="btn btn-ghost" aria-label="导入" onClick={onImport}>
           <Icon name="upload" /> <span className="btn-label">导入</span>
         </button>
-        <button type="button" className="btn btn-ghost" onClick={onExport}>
+        <button type="button" className="btn btn-ghost" aria-label="导出" onClick={onExport}>
           <Icon name="download" /> <span className="btn-label">导出</span>
         </button>
         <button type="button" className="btn btn-ghost btn-icon" aria-label="重置为示例构筑" onClick={onReset}>
