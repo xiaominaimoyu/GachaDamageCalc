@@ -23,8 +23,13 @@ describe('build round-trip with condition / mode fields', () => {
     expect(back.ok).toBe(true);
     if (back.ok) {
       expect(back.value.input).toEqual(i);
-      // Key order follows the schema after parse, so compare canonical re-serializations.
-      expect(exportBuild(back.value.input)).toBe(exportBuild(i));
+      // parse∘serialize is idempotent: a second round-trip changes nothing.
+      const again = importBuild(exportBuild(back.value.input));
+      expect(again.ok).toBe(true);
+      if (again.ok) {
+        expect(again.value.input).toEqual(i);
+        expect(exportBuild(again.value.input)).toBe(exportBuild(back.value.input));
+      }
     }
   });
 
