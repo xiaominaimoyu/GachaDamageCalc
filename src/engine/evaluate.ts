@@ -62,6 +62,7 @@ function resolveAction(
     dmgType: skill.dmgType,
     nameType: skill.nameType,
     skillLevel: step.action.skillLevel,
+    mechanism: skill.mechanism,
     tags: [...tags],
   };
 }
@@ -205,8 +206,11 @@ export function evaluate(
           key: zone.key,
           label: zone.label,
           value,
+          order: zone.order,
           contributions,
           expr,
+          sourceRefs: zone.sourceRefs,
+          format: zone.format,
           ...(parts === undefined ? {} : { parts }),
         });
       }

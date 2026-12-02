@@ -5,6 +5,7 @@ import { wuwaSampleInput } from './sample';
 import { hsinInput, hsinStep5Defaults, jinhsiInput, jinhsiStep2Defaults, jinhsiStep4Rotation } from './scenario';
 import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, resolveWuwaStatParts, validateWuwaInput, wuwaPanelSnapshot } from './stats';
 import { wuwaZones } from './zones';
+import { chainFor } from './mechanisms';
 
 export const wuwaPlugin: GamePlugin = {
   id: 'wuwa',
@@ -48,6 +49,7 @@ export const wuwaPlugin: GamePlugin = {
     h6: '第 6 段',
   },
   zones: wuwaZones,
+  zonesFor: (action) => chainFor(action.mechanism),
   loadData: loadWuwaData,
   collectModifiers: collectWuwaModifiers,
   resolveBaseStat: resolveWuwaBaseStat,

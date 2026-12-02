@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from 'react';
 import { addValue } from '../engine';
-import type { ZoneDef, ZoneResult } from '../engine';
+import type { ZoneResult } from '../engine';
 import type { Modifier } from '../schema/types';
 import { Icon } from './controls';
 import { fmtNum, fmtPct, ZONE_COLOR_SLOTS } from './lib';
@@ -19,7 +19,6 @@ const KIND_LABEL: Record<string, string> = {
 
 export function ZoneDrawer({
   zone,
-  def,
   slot,
   stepIndex,
   modifiers,
@@ -27,7 +26,6 @@ export function ZoneDrawer({
   onClose,
 }: {
   zone: ZoneResult;
-  def: ZoneDef | undefined;
   slot: number;
   stepIndex: number;
   modifiers: Map<string, Modifier>;
@@ -49,7 +47,7 @@ export function ZoneDrawer({
   const peak = Math.max(...sorted.map((c) => Math.abs(c.delta)), 1e-9);
   const parts = zone.parts ?? [];
   const partPeak = Math.max(...parts.map((p) => Math.abs(p.value)), 1e-9);
-  const isNumber = def?.format === 'number';
+  const isNumber = zone.format === 'number';
   // A pre-resolved zone (base value) has no marginal deltas: show the effective
   // input entries instead of a column of zeros.
   const showEntries = parts.length > 0 && sorted.every((c) => Math.abs(c.delta) < 1e-9);
@@ -74,7 +72,7 @@ export function ZoneDrawer({
           <div>
             <span className="eyebrow">
               第 {stepIndex + 1} 步 · 乘区 {String(slot + 1).padStart(2, '0')}
-              {def ? ` · ${def.sourceRefs.join(' / ')}` : ''}
+              {zone.sourceRefs?.length ? ` · ${zone.sourceRefs.join(' / ')}` : ''}
             </span>
             <h2 className="drawer-title" id="drawer-title">{zone.label}</h2>
             <p className="drawer-value num">{isNumber ? fmtNum(zone.value, 2) : `×${fmtNum(zone.value, 6)}`}</p>

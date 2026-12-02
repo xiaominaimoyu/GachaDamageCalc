@@ -186,11 +186,17 @@ export function wuwaBaseComponents(
 
 /** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
 export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
+  const found = findSkill(input, data, step);
+  if (found?.s.fixedBase) {
+    // UNVERIFIED:F30 -- mechanism base is a level-keyed fixed value, not the panel.
+    return lookupInterpolated(found.s.fixedBase, input.main.level)?.value ?? Number.NaN;
+  }
   return wuwaBaseComponents(input, data, mods, step)?.total ?? Number.NaN;
 }
 
 /** Extra scalars for the base zone's decomposition in the UI. */
 export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number> {
+  if (findSkill(input, data, step)?.s.fixedBase) return {};
   const c = wuwaBaseComponents(input, data, mods, step);
   if (!c) return {};
   return { white: c.white, weaponBase: c.weaponBase, pctSum: c.pct, flatSum: c.flat };

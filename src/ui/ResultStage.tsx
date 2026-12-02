@@ -1,7 +1,7 @@
 // The result stage: headline readout, the three damage modes, the zone pipeline
 // and the full per-step breakdown table.
 
-import type { CalcMode, CalcResult, GamePlugin, ZoneResult } from '../engine';
+import type { CalcMode, CalcResult, ZoneResult } from '../engine';
 import type { CalcInput } from '../schema/types';
 import { Icon, Segmented } from './controls';
 import { fmtInt, fmtNum, useAnimatedNumber, ZONE_COLOR_SLOTS } from './lib';
@@ -70,7 +70,6 @@ function ZoneCard({
 }
 
 export function ResultStage({
-  plugin,
   input,
   result,
   mode,
@@ -79,7 +78,6 @@ export function ResultStage({
   openZone,
   onOpenZone,
 }: {
-  plugin: GamePlugin;
   input: CalcInput;
   result: CalcResult;
   mode: CalcMode;
@@ -92,8 +90,14 @@ export function ResultStage({
   const animated = useAnimatedNumber(result.ok ? total : 0);
   const step = result.steps[focus];
   const zones = step?.zonesByMode[mode] ?? [];
-  const formatOf = (key: string) => plugin.zones.find((z) => z.key === key)?.format;
-  const ordered = [...plugin.zones].sort((a, b) => a.order - b.order);
+  // Columns are the union of every step's chain: a rotation may mix mechanisms.
+  const colMap = new Map<string, { key: string; label: string; order: number; format?: 'number' | 'multiplier' }>();
+  for (const s of result.steps) {
+    for (const z of s.zonesByMode[mode]) {
+      if (!colMap.has(z.key)) colMap.set(z.key, { key: z.key, label: z.label, order: z.order, format: z.format });
+    }
+  }
+  const columns = [...colMap.values()].sort((a, b) => a.order - b.order);
 
   return (
     <section className="stage reveal reveal-1" id="result" aria-labelledby="result-title">
@@ -153,7 +157,7 @@ export function ResultStage({
               key={z.key}
               zone={z}
               slot={i}
-              format={formatOf(z.key)}
+              format={z.format}
               open={openZone === z.key}
               onOpen={() => onOpenZone(openZone === z.key ? null : z.key)}
             />
@@ -168,7 +172,7 @@ export function ResultStage({
               <tr>
                 <th>步骤</th>
                 <th className="num">次数</th>
-                {ordered.map((z) => (
+                {columns.map((z) => (
                   <th className="num" key={z.key}>{z.label}</th>
                 ))}
                 <th className="num">单段</th>
@@ -180,11 +184,14 @@ export function ResultStage({
                 <tr key={s.stepIndex} data-focus={s.stepIndex === focus}>
                   <td className="num">{String(s.stepIndex + 1).padStart(2, '0')}</td>
                   <td className="num">{s.count}</td>
-                  {s.zonesByMode[mode].map((z) => (
-                    <td className="num" key={z.key}>
-                      {formatOf(z.key) === 'number' ? fmtInt(z.value) : fmtNum(z.value, 3)}
-                    </td>
-                  ))}
+                  {columns.map((c) => {
+                    const z = s.zonesByMode[mode].find((x) => x.key === c.key);
+                    return (
+                      <td className="num" key={c.key}>
+                        {z === undefined ? '—' : c.format === 'number' ? fmtInt(z.value) : fmtNum(z.value, 3)}
+                      </td>
+                    );
+                  })}
                   <td className="num">{fmtInt(s.single[mode])}</td>
                   <td className="num">{fmtInt(s[mode])}</td>
                 </tr>

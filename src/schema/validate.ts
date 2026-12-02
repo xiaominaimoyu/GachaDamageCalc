@@ -94,6 +94,8 @@ const skillRecord = z.strictObject({
   dmgType: str,
   tags: z.array(str).max(32),
   scalesWith: z.enum(['atk', 'hp', 'def']),
+  mechanism: str.optional(),
+  fixedBase: sparseTable.optional(),
   hits: z.array(z.strictObject({ label: str, mv: sparseTable })).min(1).max(64),
   flatDamage: num.default(0),
   provenance: provenanceSchema,

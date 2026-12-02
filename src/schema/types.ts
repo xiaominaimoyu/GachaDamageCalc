@@ -78,6 +78,10 @@ export interface SkillRecord {
   dmgType: string; // settlement type; matched by default (F19)
   tags: string[];
   scalesWith: 'atk' | 'hp' | 'def';
+  /** Damage mechanism id; absent = direct. The plugin maps it to a zone chain. */
+  mechanism?: string;
+  /** Level-keyed fixed base for mechanisms that do not scale with the panel. */
+  fixedBase?: SparseTable;
   hits: { label: string; mv: SparseTable }[];
   // F05: kept in data, default 0, never enters a zone in this version.
   flatDamage: number;

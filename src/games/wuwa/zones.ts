@@ -75,7 +75,8 @@ function resistanceZoneFn(ctx: ZoneCtx): number {
 }
 
 function baseParts(ctx: ZoneCtx): ZonePart[] {
-  const white = ctx.stats.white ?? 0;
+  const white = ctx.stats.white;
+  if (white === undefined) return []; // mechanism base has no panel decomposition
   const weaponBase = ctx.stats.weaponBase ?? 0;
   const pct = ctx.stats.pctSum ?? 0;
   const flat = ctx.stats.flatSum ?? 0;

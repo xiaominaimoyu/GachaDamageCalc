@@ -410,7 +410,7 @@ function Workspace({
   };
 
   const drawerZone = openZone === null ? undefined : result.steps[safeFocus]?.zonesByMode[mode].find((z) => z.key === openZone);
-  const drawerSlot = openZone === null ? 0 : [...plugin.zones].sort((a, b) => a.order - b.order).findIndex((z) => z.key === openZone);
+  const drawerSlot = openZone === null ? 0 : (result.steps[safeFocus]?.zones.findIndex((z) => z.key === openZone) ?? 0);
   const hasPlaceholder = [...Object.values(data.characters), ...Object.values(data.weapons), ...Object.values(data.echoSets)].some(
     (r) => r.provenance.placeholder === true,
   );
@@ -489,7 +489,6 @@ function Workspace({
 
           <div className="col col-center">
             <ResultStage
-              plugin={plugin}
               input={input}
               result={result}
               mode={mode}
@@ -607,7 +606,6 @@ function Workspace({
       {drawerZone && (
         <ZoneDrawer
           zone={drawerZone}
-          def={plugin.zones.find((z) => z.key === drawerZone.key)}
           slot={Math.max(drawerSlot, 0)}
           stepIndex={safeFocus}
           modifiers={modifiers}

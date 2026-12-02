@@ -27,6 +27,8 @@ export interface ResolvedAction {
   dmgType: string;
   nameType: string;
   skillLevel: number;
+  /** Damage mechanism id from the skill; absent = direct. */
+  mechanism?: string;
   /** Tags used for modifier matching (see tags.ts). */
   tags: string[];
 }
@@ -125,10 +127,16 @@ export interface ZoneResult {
   key: string;
   label: string;
   value: number;
+  /** Position in the chain, so the UI can order columns across steps. */
+  order: number;
   contributions: { modifierId: Id; delta: number }[];
   parts?: ZonePart[];
   /** Readable expression whose evaluation reproduces `value`. */
   expr?: string;
+  /** Formula ids behind the zone, so the UI need not re-resolve the chain. */
+  sourceRefs?: string[];
+  /** How the UI should print the value; copied from the zone definition. */
+  format?: 'number' | 'multiplier';
 }
 
 export interface DamageTriple {
