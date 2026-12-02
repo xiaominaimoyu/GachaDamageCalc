@@ -253,3 +253,29 @@ describe('calibration, views and build files', () => {
     await waitFor(() => expect(screen.getByText(/导入失败/)).toBeInTheDocument());
   });
 });
+
+describe('result comparison snapshots', () => {
+  it('captures two snapshots, diffs them to zero, and writes nothing to storage', async () => {
+    render(<App />);
+    await ready();
+    const capture = screen.getByRole('button', { name: '存为对照' });
+    fireEvent.click(capture);
+    fireEvent.click(capture);
+    fireEvent.click(screen.getByRole('button', { name: '设为前 对照 1' }));
+    fireEvent.click(screen.getByRole('button', { name: '设为后 对照 2' }));
+    const table = await screen.findByRole('table', { name: '对照差值' });
+    expect(within(table).getAllByText('＝ 0').length).toBeGreaterThan(0);
+    expect(Object.keys(window.localStorage).some((k) => k.includes('snap'))).toBe(false);
+  });
+
+  it('caps the snapshot list at ten', async () => {
+    render(<App />);
+    await ready();
+    const capture = screen.getByRole('button', { name: '存为对照' });
+    for (let i = 0; i < 12; i++) fireEvent.click(capture);
+    const list = document.querySelector<HTMLElement>('.diff-list')!;
+    expect(list.querySelectorAll('li')).toHaveLength(10);
+    expect(within(list).queryByText('对照 1')).toBeNull();
+    expect(within(list).getByText('对照 12')).toBeInTheDocument();
+  });
+});

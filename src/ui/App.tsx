@@ -14,6 +14,8 @@ import { ControlDeck } from './ControlDeck';
 import type { SavedView } from './ControlDeck';
 import { DataLedger, PLACEHOLDER_NOTICE } from './DataLedger';
 import { ResultStage } from './ResultStage';
+import { DiffStage } from './DiffStage';
+import type { Snapshot } from './diff';
 import { RotationEditor } from './RotationEditor';
 import type { RotationActions } from './RotationEditor';
 import { BrandMark, TopBar } from './TopBar';
@@ -155,6 +157,8 @@ function Workspace({
     return isCalibArray(stored) ? stored : SEED_RECORDS;
   });
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
+  const snapSeq = useRef(0);
   const [active, setActive] = useState('result');
   const fileRef = useRef<HTMLInputElement>(null);
   const toastId = useRef(0);
@@ -163,6 +167,14 @@ function Workspace({
     () => evaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
     [plugin, data, input, matchNameType, mode],
   );
+
+  // In-memory only: refreshing clears the snapshots, nothing is written to storage.
+  const captureSnapshot = useCallback(() => {
+    snapSeq.current += 1;
+    const n = snapSeq.current;
+    const snap: Snapshot = { id: `snap-${n}`, at: new Date().toISOString(), label: `对照 ${n}`, result };
+    setSnapshots((prev) => [...prev, snap].slice(-10));
+  }, [result]);
 
   const modifiers = useMemo(() => {
     const map = new Map<string, Modifier>();
@@ -491,6 +503,11 @@ function Workspace({
                 输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
               </Notice>
             )}
+            <DiffStage
+              snapshots={snapshots}
+              onCapture={captureSnapshot}
+              onDelete={(id) => setSnapshots((prev) => prev.filter((s) => s.id !== id))}
+            />
             <RotationEditor
               data={data}
               plugin={plugin}
