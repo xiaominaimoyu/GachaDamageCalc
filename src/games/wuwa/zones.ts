@@ -2,6 +2,7 @@
 // F26 / F27 are ids introduced here for zones absent from plan v1.2 section 5.
 
 import { addValue } from '../../engine/modifiers';
+import { exprNumber } from '../../engine/expr';
 import type { ZoneCtx, ZoneDef, ZonePart } from '../../engine/types';
 import type { Modifier } from '../../schema/types';
 import {
@@ -40,6 +41,17 @@ function critZoneFn(ctx: ZoneCtx): number {
   );
   if (rateClamped) ctx.warn('F08', '暴击率超出 0–100%，已截断');
   return critZone(ctx.mode, rate, dmg);
+}
+
+function critExpr(ctx: ZoneCtx): string {
+  const { rate, dmg } = critStats(
+    sumTarget(ctx.mods, 'stat.critRate'),
+    sumTarget(ctx.mods, 'stat.critDmg'),
+  );
+  const bonus = exprNumber(dmg - 1);
+  if (ctx.mode === 'noCrit') return '1:暴击区';
+  if (ctx.mode === 'crit') return `(1 + ${bonus}:暴击伤害加成):暴击区`;
+  return `(1 + ${exprNumber(rate)}:暴击率 * ${bonus}:暴击伤害加成):暴击区`;
 }
 
 function defenseZoneFn(ctx: ZoneCtx): number {
@@ -121,6 +133,7 @@ export const wuwaZones: ZoneDef[] = [
     order: 50,
     collect: ['stat.critRate', 'stat.critDmg'],
     combine: { kind: 'custom', fn: critZoneFn },
+    expr: critExpr,
     sourceRefs: ['F08'],
   },
   {

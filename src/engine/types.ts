@@ -43,6 +43,8 @@ export interface ZoneCtx {
   policies: Record<string, PolicyValue>;
   /** Record a warning shown next to the result (de-duplicated by the engine). */
   warn: (code: string, message: string) => void;
+  /** Warning codes already emitted for this step; readable after combine. */
+  warned?: ReadonlySet<string>;
 }
 
 export type ZoneCombine =
@@ -69,6 +71,8 @@ export interface ZoneDef {
   parts?: (ctx: ZoneCtx) => ZonePart[];
   /** How the UI should print the value: an absolute number or a multiplier. Default multiplier. */
   format?: 'number' | 'multiplier';
+  /** Readable, re-computable expression for this zone; falls back to defaultZoneExpr. */
+  expr?: (ctx: ZoneCtx, value: number) => string;
 }
 
 /** An enum-valued policy the UI can render as a select. The plugin interprets the key. */
@@ -121,6 +125,8 @@ export interface ZoneResult {
   value: number;
   contributions: { modifierId: Id; delta: number }[];
   parts?: ZonePart[];
+  /** Readable expression whose evaluation reproduces `value`. */
+  expr?: string;
 }
 
 export interface DamageTriple {

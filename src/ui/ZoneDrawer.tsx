@@ -84,6 +84,12 @@ export function ZoneDrawer({
         </header>
 
         <div className="drawer-body">
+          {zone.expr !== undefined && (
+            <section aria-label="算式">
+              <span className="deck-group-title"><span className="deck-dot" /> 算式</span>
+              <p className="drawer-expr num">{zone.expr}</p>
+            </section>
+          )}
           {parts.length > 0 && (
             <section aria-label="数值构成">
               <span className="deck-group-title"><span className="deck-dot" /> 数值构成</span>

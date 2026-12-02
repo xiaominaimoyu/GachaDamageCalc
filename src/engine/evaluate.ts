@@ -1,5 +1,6 @@
 import type { CalcInput, GameData, Modifier, RotationStep } from '../schema/types';
 import { matchTags, matchTarget } from './tags';
+import { defaultZoneExpr } from './expr';
 import { combineZone } from './zones';
 import type {
   CalcMode,
@@ -127,7 +128,11 @@ export function evaluate(
     };
 
     const warnings = new Set<string>();
-    const warn = (code: string, message: string) => warnings.add(`${code}: ${message}`);
+    const warnCodes = new Set<string>();
+    const warn = (code: string, message: string) => {
+      warnings.add(`${code}: ${message}`);
+      warnCodes.add(code);
+    };
     const noWarn = () => {};
 
     const makeCtx = (zone: ZoneDef, mode: CalcMode, w: ZoneCtx['warn']): ZoneCtx => ({
@@ -139,6 +144,7 @@ export function evaluate(
       action,
       policies,
       warn: w,
+      warned: warnCodes,
     });
 
     const damage: Record<CalcMode, number> = { noCrit: 1, crit: 1, expected: 1 };
@@ -167,11 +173,15 @@ export function evaluate(
               })
             : [];
         const parts = zone.parts?.(ctx);
-        zonesByMode[mode].push(
-          parts === undefined
-            ? { key: zone.key, label: zone.label, value, contributions }
-            : { key: zone.key, label: zone.label, value, contributions, parts },
-        );
+        const expr = zone.expr ? zone.expr(ctx, value) : defaultZoneExpr(ctx, value, zone);
+        zonesByMode[mode].push({
+          key: zone.key,
+          label: zone.label,
+          value,
+          contributions,
+          expr,
+          ...(parts === undefined ? {} : { parts }),
+        });
       }
     }
 
