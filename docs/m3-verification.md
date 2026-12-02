@@ -16,6 +16,11 @@
 | `npm run data:check` | ok `data/wuwa/manifest.json`（231 文件） |
 | `npm run build` | 通过；产物 index 145kB / vendor 309kB / data 1638kB（gzip 38.7/93.5/149） |
 | `npm run preview` + 浏览器 | 见第 2 节 |
+| 干净克隆 `pub/m3-engine` + `npm ci` + 六项 | 29 文件 / 337 通过 / data:check ok / build ok（2026-12-02，exit 0） |
+
+公开分支自包含性另核：README/HANDOFF/docs 的全部本地链接均可解析；
+脱敏版机制文档已补入 `pub/m3-engine`（此前只在 `docs/wuwa-mechanisms` 分支，
+导致公开 README 悬空链接），公开版不含爆料链接。
 
 ## 2. 浏览器 golden path（生产产物）
 
