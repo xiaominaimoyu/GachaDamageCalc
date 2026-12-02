@@ -130,3 +130,45 @@ describe('pipeline', () => {
     expect(b.single.expected).toBe(a.single.expected);
   });
 });
+
+describe('per-action zone chain (zonesFor)', () => {
+  const flatChain: GamePlugin = {
+    ...toyPlugin,
+    zonesFor: (action) =>
+      action.tags.includes('mechanism:flat') ? toyPlugin.zones.filter((z) => z.key !== 'up') : undefined,
+  };
+  const fullKeys = ['power', 'rate', 'up', 'final', 'armor'];
+
+  it('falls back to `zones` when zonesFor returns undefined', () => {
+    const r = evaluate(flatChain, toyData(), baseInput());
+    expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(fullKeys);
+  });
+
+  it('a dropped zone no longer contributes to damage', () => {
+    const input = baseInput();
+    input.customModifiers = [mod('toy.up', 0.5)];
+    input.rotation.steps[0]!.action.extraTags = ['mechanism:flat'];
+    const r = evaluate(flatChain, toyData(), input);
+    expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(['power', 'rate', 'final', 'armor']);
+    const full = evaluate(toyPlugin, toyData(), input);
+    expect(r.steps[0]!.single.expected).toBeCloseTo(full.steps[0]!.single.expected / 1.5, 12);
+  });
+
+  it('each step gets its own chain', () => {
+    const input = baseInput();
+    const step = input.rotation.steps[0]!;
+    input.rotation.steps = [
+      { ...step, action: { ...step.action, extraTags: ['mechanism:flat'] } },
+      { ...step },
+    ];
+    const r = evaluate(flatChain, toyData(), input);
+    expect(r.steps[0]!.zones.some((z) => z.key === 'up')).toBe(false);
+    expect(r.steps[1]!.zones.some((z) => z.key === 'up')).toBe(true);
+  });
+
+  it('the returned chain is still sorted by `order`', () => {
+    const shuffled: GamePlugin = { ...toyPlugin, zonesFor: () => [...toyPlugin.zones].reverse() };
+    const r = evaluate(shuffled, toyData(), baseInput());
+    expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(fullKeys);
+  });
+});

@@ -61,6 +61,8 @@
 | `CalcResult` | 新增 `ok`、`issues`；`StepResult` 新增 `count`、`single` | 校验失败时不给出数字；单次伤害与整步伤害分开 |
 | `SkillRecord.flatDamage` | 必填，默认 0 | F05：数据里保留，不进乘区 |
 | `evaluate(..., options)` | 第 4 个可选参数 `matchNameType` | F19 开关，默认关闭 |
+| `GamePlugin.zonesFor` | 新增可选方法（2026-12-01） | 按动作选择乘区链，为多伤害机制（震谐/集谐/效应/骇破/恒谐）预留；返回 undefined 或缺省时回退 `zones`，旧行为不变 |
+| `wuwaZones` 新增 `vulnerable`、`final` | 新增 F26 / F27 两个乘区（2026-12-01） | 易伤（目标所受伤害提升）与最终伤害提升此前无对应乘区，属结算覆盖缺口而非展示顺序差异。两区均标 `UNVERIFIED`，区内叠加暂按加算；当前无数据喂入时恒为 1，不改变任何现有伤害数值。`tests/repo/rules.test.ts` 的 UNVERIFIED 白名单同步登记 F26 / F27 |
 
 ## 开发工具链（用户选择卡亲选，2026-11-28）
 

@@ -1,7 +1,7 @@
 /* ==========================================================================
    GachaDamageCalc — 深空观测台
-   美术方向：把一段伤害拆成八个乘区的信号管线。深墨蓝底、衍射金主色、导电紫辅色，
-   八个乘区各占一个色相。切角面板、等宽数字、极光与颗粒层。
+   美术方向：把一段伤害拆成逐个乘区的信号管线。深墨蓝底、衍射金主色、导电紫辅色，
+   每个乘区各占一个色相。切角面板、等宽数字、极光与颗粒层。
    CSP 为 style-src 'self'：所有动态外观都走类名、data 属性与 SVG 几何属性，
    不使用任何内联 style。
    ========================================================================== */
@@ -56,6 +56,8 @@
   --z5: #9fe870;
   --z6: #6d7cf0;
   --z7: #a06bf5;
+  --z8: #ff9f45;
+  --z9: #f0abfc;
 
   --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-num: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
@@ -816,6 +818,8 @@ a:hover { color: var(--spectro-lit); border-bottom-color: var(--spectro); }
 .zone[data-slot="5"] { --zone: var(--z5); }
 .zone[data-slot="6"] { --zone: var(--z6); }
 .zone[data-slot="7"] { --zone: var(--z7); }
+.zone[data-slot="8"] { --zone: var(--z8); }
+.zone[data-slot="9"] { --zone: var(--z9); }
 
 /* 乘区明细表 */
 .table-wrap { overflow-x: auto; }

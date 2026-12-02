@@ -74,9 +74,10 @@ function zoneMods(zone: ZoneDef, mods: readonly Modifier[]): Modifier[] {
 }
 
 /**
- * Evaluate a rotation. Pipeline per step: collect modifiers -> filter by toggle
- * and tags -> resolve base value and motion value (plugin) -> combine every zone
- * in `order` -> multiply. Rotation damage = sum(single use x count).
+ * Evaluate a rotation. Pipeline per step: pick the zone chain for the action
+ * (`zonesFor`, else `zones`) -> collect modifiers -> filter by toggle and tags ->
+ * resolve base value and motion value (plugin) -> combine every zone in `order`
+ * -> multiply. Rotation damage = sum(single use x count).
  */
 export function evaluate(
   plugin: GamePlugin,
@@ -87,7 +88,7 @@ export function evaluate(
   const issues: Issue[] = [...plugin.validate(input, data)];
   if (hasError(issues)) return emptyResult(issues);
 
-  const zones = [...plugin.zones].sort((a, b) => a.order - b.order);
+  const defaultZones = [...plugin.zones].sort((a, b) => a.order - b.order);
   const policies = input.policies ?? {};
   const candidates: Modifier[] = [
     ...plugin.collectModifiers(input, data),
@@ -110,6 +111,10 @@ export function evaluate(
       });
       return emptyResult(issues);
     }
+
+    const zones = plugin.zonesFor
+      ? [...(plugin.zonesFor(action, input) ?? plugin.zones)].sort((a, b) => a.order - b.order)
+      : defaultZones;
 
     const tagSet = new Set(action.tags);
     const active = [...candidates, ...(step.tempModifiers ?? [])].filter((m) =>

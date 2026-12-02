@@ -1,4 +1,5 @@
 // Zone declaration of the plugin (plan 5.3). The engine multiplies the zones in `order`.
+// F26 / F27 are ids introduced here for zones absent from plan v1.2 section 5.
 
 import { addValue } from '../../engine/modifiers';
 import type { ZoneCtx, ZoneDef, ZonePart } from '../../engine/types';
@@ -106,6 +107,15 @@ export const wuwaZones: ZoneDef[] = [
   { key: 'amplify', label: '加深区', order: 30, collect: ['zone.amplify'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F07', 'F25'] },
   { key: 'bonus', label: '加成区', order: 40, collect: ['zone.bonus'], combine: { kind: 'onePlusSum' }, sourceRefs: ['F06'] },
   {
+    key: 'vulnerable',
+    label: '易伤区',
+    order: 45,
+    collect: ['zone.vulnerable'],
+    // UNVERIFIED:F26 -- target damage-taken increase; stacking within the zone is assumed additive.
+    combine: { kind: 'onePlusSum' },
+    sourceRefs: ['F26'],
+  },
+  {
     key: 'crit',
     label: '暴击区',
     order: 50,
@@ -137,5 +147,14 @@ export const wuwaZones: ZoneDef[] = [
     collect: ['enemy.res.*'],
     combine: { kind: 'custom', fn: resistanceZoneFn },
     sourceRefs: ['F14', 'F15', 'F16'],
+  },
+  {
+    key: 'final',
+    label: '最终伤害区',
+    order: 90,
+    collect: ['zone.final'],
+    // UNVERIFIED:F27 -- final damage increase, applied after every other zone; stacking assumed additive.
+    combine: { kind: 'onePlusSum' },
+    sourceRefs: ['F27'],
   },
 ];

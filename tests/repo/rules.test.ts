@@ -53,7 +53,7 @@ describe('architecture rules (plan 2.1)', () => {
 });
 
 describe('M1(5): UNVERIFIED markers', () => {
-  it('the set of "// UNVERIFIED:Fnn" comments is exactly F03, F04, F09, F11, F13, F16, F19', () => {
+  it('the set of "// UNVERIFIED:Fnn" comments is exactly F03, F04, F09, F11, F13, F16, F19, F26, F27', () => {
     const found = new Set<string>();
     for (const f of files('src')) {
       for (const l of lines(read(f))) {
@@ -61,13 +61,13 @@ describe('M1(5): UNVERIFIED markers', () => {
         if (m) found.add(m[1]!);
       }
     }
-    expect([...found].sort()).toEqual(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19']);
+    expect([...found].sort()).toEqual(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19', 'F26', 'F27']);
   });
 
   it('no other UNVERIFIED spelling exists outside the fixed list', () => {
     for (const f of files('src')) {
       for (const m of read(f).matchAll(/UNVERIFIED:?\s*(F\d\d)/g)) {
-        expect(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19']).toContain(m[1]);
+        expect(['F03', 'F04', 'F09', 'F11', 'F13', 'F16', 'F19', 'F26', 'F27']).toContain(m[1]);
       }
     }
   });

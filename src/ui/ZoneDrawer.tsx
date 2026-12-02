@@ -6,7 +6,7 @@ import { addValue } from '../engine';
 import type { ZoneDef, ZoneResult } from '../engine';
 import type { Modifier } from '../schema/types';
 import { Icon } from './controls';
-import { fmtNum, fmtPct } from './lib';
+import { fmtNum, fmtPct, ZONE_COLOR_SLOTS } from './lib';
 
 const KIND_LABEL: Record<string, string> = {
   ingame: '游戏内读数',
@@ -63,7 +63,7 @@ export function ZoneDrawer({
       <div className="drawer-scrim" onClick={onClose} aria-hidden="true" />
       <aside
         className="drawer"
-        data-slot={slot % 8}
+        data-slot={slot % ZONE_COLOR_SLOTS}
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"

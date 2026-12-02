@@ -436,7 +436,7 @@ function Workspace({
         <section className="hero">
           <div>
             <span className="eyebrow">DAMAGE PIPELINE · {data.manifest.dataVersion}</span>
-            <h1 className="hero-title">把一段伤害，拆成八个乘区。</h1>
+            <h1 className="hero-title">把一段伤害，拆成 {plugin.zones.length} 个乘区。</h1>
             <p className="hero-lede">
               录入构筑与轮次，逐项打开增益，实时看到每个乘区怎么把基础数值推到最终数字。
               所有结果为估算，未经实测对照。

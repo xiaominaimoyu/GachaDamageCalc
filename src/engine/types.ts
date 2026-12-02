@@ -89,6 +89,12 @@ export interface GamePlugin {
   /** Display text for skill hit labels; UI falls back to the raw label. */
   readonly hitLabels?: Record<string, string>;
   readonly zones: ZoneDef[];
+  /**
+   * Per-action zone chain, for games whose damage mechanisms settle differently
+   * (a mechanism that neither crits nor scales with the panel needs other zones).
+   * Returning undefined falls back to `zones`.
+   */
+  zonesFor?(action: ResolvedAction, input: CalcInput): ZoneDef[] | undefined;
   loadData(): Promise<GameData>;
   /** All candidate modifiers coming from characters, weapons, echo sets, chain and teammates. */
   collectModifiers(input: CalcInput, data: GameData): Modifier[];

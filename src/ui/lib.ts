@@ -9,6 +9,9 @@ import type { CalcInput, GameData, Modifier, PartyMember } from '../schema/types
 
 export const STORAGE_PREFIX = 'gdc.v1.';
 
+/** Must match the number of `.zone[data-slot]` colour rules (--z0..) in styles.css. */
+export const ZONE_COLOR_SLOTS = 10;
+
 export function fmtInt(n: number): string {
   if (!Number.isFinite(n)) return '—';
   return Math.round(n).toLocaleString('zh-CN');

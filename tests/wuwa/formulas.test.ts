@@ -14,7 +14,7 @@ import { calc, zoneValue } from '../helpers/calc';
 const close = (a: number, b: number, digits = 9) => expect(a).toBeCloseTo(b, digits);
 
 describe('F01 total formula: zones multiply', () => {
-  it('F01 damage equals base x mv x amplify x bonus x crit x other x def x res', () => {
+  it('F01 damage equals base x mv x amplify x bonus x vulnerable x crit x other x def x res x final', () => {
     const r = calc(
       input({
         customModifiers: [
@@ -28,14 +28,12 @@ describe('F01 total formula: zones multiply', () => {
     );
     const zones = r.steps[0]!.zones;
     const byKey = Object.fromEntries(zones.map((z) => [z.key, z.value]));
-    const product = ['base', 'mv', 'amplify', 'bonus', 'crit', 'other', 'def', 'res'].reduce(
-      (acc, k) => acc * byKey[k]!,
-      1,
-    );
+    const keys = ['base', 'mv', 'amplify', 'bonus', 'vulnerable', 'crit', 'other', 'def', 'res', 'final'];
+    const product = keys.reduce((acc, k) => acc * byKey[k]!, 1);
     close(r.steps[0]!.single.expected, product, 6);
     // noCrit has crit zone 1
     close(r.steps[0]!.single.noCrit, product / byKey.crit!, 6);
-    expect(zones.map((z) => z.key)).toEqual(['base', 'mv', 'amplify', 'bonus', 'crit', 'other', 'def', 'res']);
+    expect(zones.map((z) => z.key)).toEqual(keys);
   });
 
   it('F01 rotation total = sum(single use x count)', () => {
@@ -385,5 +383,41 @@ describe('teammates', () => {
     close(zoneValue(off, 'amplify'), 1);
     const on = calc(input({ teammates: [member({ characterId: 'fx.mate' })] }, { toggles: ['mate.buff'] }), data);
     close(zoneValue(on, 'amplify'), 1.25);
+  });
+});
+
+describe('F26 vulnerable zone (target damage-taken increase)', () => {
+  it('F26 default is 1', () => {
+    close(zoneValue(calc(), 'vulnerable'), 1);
+  });
+
+  it('F26 entries add inside the zone', () => {
+    const r = calc(input({ customModifiers: [mod('zone.vulnerable', 0.2), mod('zone.vulnerable', 0.1)] }));
+    close(zoneValue(r, 'vulnerable'), 1.3);
+  });
+
+  it('F26 multiplies into damage and stays separate from the bonus zone', () => {
+    const r = calc(input({ customModifiers: [mod('zone.vulnerable', 0.25)] }));
+    close(r.steps[0]!.single.expected, calc().steps[0]!.single.expected * 1.25, 6);
+    close(zoneValue(r, 'bonus'), 1);
+  });
+});
+
+describe('F27 final damage zone', () => {
+  it('F27 default is 1', () => {
+    close(zoneValue(calc(), 'final'), 1);
+  });
+
+  it('F27 entries add inside the zone', () => {
+    const r = calc(input({ customModifiers: [mod('zone.final', 0.12), mod('zone.final', 0.08)] }));
+    close(zoneValue(r, 'final'), 1.2);
+  });
+
+  it('F27 sits after the crit zone, so it scales all three modes alike', () => {
+    const r = calc(input({ customModifiers: [mod('zone.final', 0.5)] }));
+    const plain = calc();
+    for (const mode of ['noCrit', 'crit', 'expected'] as const) {
+      close(r.steps[0]!.single[mode], plain.steps[0]!.single[mode] * 1.5, 6);
+    }
   });
 });

@@ -4,7 +4,7 @@
 import type { CalcMode, CalcResult, GamePlugin, ZoneResult } from '../engine';
 import type { CalcInput } from '../schema/types';
 import { Icon, Segmented } from './controls';
-import { fmtInt, fmtNum, useAnimatedNumber } from './lib';
+import { fmtInt, fmtNum, useAnimatedNumber, ZONE_COLOR_SLOTS } from './lib';
 
 const MODE_LABEL: Record<CalcMode, string> = { noCrit: '未暴击', crit: '暴击', expected: '期望' };
 
@@ -40,7 +40,7 @@ function ZoneCard({
   const partTop = parts.length > 0 ? [...parts].sort((a, b) => Math.abs(b.value) - Math.abs(a.value))[0] : undefined;
   const hasRealDeltas = zone.contributions.some((c) => Math.abs(c.delta) > 1e-9);
   return (
-    <button type="button" className="zone" data-slot={slot % 8} data-open={open} onClick={onOpen} aria-label={`${zone.label} 明细`}>
+    <button type="button" className="zone" data-slot={slot % ZONE_COLOR_SLOTS} data-open={open} onClick={onOpen} aria-label={`${zone.label} 明细`}>
       <span className="zone-head">
         <span className="zone-order">{String(slot + 1).padStart(2, '0')}</span>
         <span className="zone-label">{zone.label}</span>
