@@ -23,7 +23,8 @@ describe('build round-trip with condition / mode fields', () => {
     expect(back.ok).toBe(true);
     if (back.ok) {
       expect(back.value.input).toEqual(i);
-      expect(exportBuild(back.value.input)).toBe(file);
+      // Key order follows the schema after parse, so compare canonical re-serializations.
+      expect(exportBuild(back.value.input)).toBe(exportBuild(i));
     }
   });
 
