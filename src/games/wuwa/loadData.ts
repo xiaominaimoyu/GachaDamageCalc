@@ -27,11 +27,19 @@ function parseAll<S extends z.ZodType<{ id: string }>>(
 ): Record<string, z.infer<S>> {
   const out: Record<string, z.infer<S>> = {};
   for (const [path, raw] of Object.entries(files)) {
-    const parsed = schema.safeParse(raw);
-    if (!parsed.success) {
-      throw new Error(`invalid data file ${path}: ${parsed.error.issues[0]?.message ?? 'schema error'}`);
+    // Bundled data is zod-validated in CI (tests call loadData) and SHA-checked by
+    // data:check; re-validating every file at runtime dominates first paint.
+    if (import.meta.env.DEV) {
+      const parsed = schema.safeParse(raw);
+      if (!parsed.success) {
+        throw new Error(`invalid data file ${path}: ${parsed.error.issues[0]?.message ?? 'schema error'}`);
+      }
+      out[parsed.data.id] = parsed.data;
+    } else {
+      const rec = raw as z.infer<S>;
+      if (typeof rec?.id !== 'string') throw new Error(`invalid data file ${path}: missing id`);
+      out[rec.id] = rec;
     }
-    out[parsed.data.id] = parsed.data;
   }
   return out;
 }

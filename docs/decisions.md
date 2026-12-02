@@ -126,3 +126,12 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 （agentic-browsing 项）同样不提供：它们面向自主抓取/训练，与不推广口径冲突。
 无障碍项已全部修复（见该次提交）：main landmark、switch/zone 按钮名称取自可见内容、
 套装件数 pip 用 `role="img"`、toast 容器 `role="region"`、`--cool-dim` 提亮到 #7585b3（≥4.5:1）。
+
+## 首屏性能口径（2026-12-02，performance trace 后）
+
+冷加载 trace：dev LCP 1006ms（render delay 1000ms），生产 LCP 468ms、CLS 0。
+瓶颈是运行时对 231 个 bundled 数据文件逐份 zod 校验。口径调整为：
+**bundled 数据只在 DEV 做 zod 校验**；生产走轻量 invariant（id 为字符串）。
+依据：CI 已全量校验（`tests/wuwa/data.test.ts`、`charactersImport.test.ts`、`schema/jitless.test.ts`
+都经 `wuwaPlugin.loadData()` 跑 zod），且 `npm run data:check` 做 SHA 核对；
+用户导入文件仍走 `safeImport` 的完整 zod（不受影响）。生产复测功能正常（10 乘区、65 角色、零报错）。
