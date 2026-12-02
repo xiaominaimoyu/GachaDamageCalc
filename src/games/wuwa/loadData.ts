@@ -8,12 +8,18 @@ import {
 import type { GameData } from '../../schema/types';
 import type { z } from 'zod';
 
-// Data files live in the data layer, one directory per game. They are bundled at build time.
-const characterFiles = import.meta.glob('../../../data/wuwa/characters/*.json', { eager: true, import: 'default' });
-const weaponFiles = import.meta.glob('../../../data/wuwa/weapons/*.json', { eager: true, import: 'default' });
-const echoSetFiles = import.meta.glob('../../../data/wuwa/echo-sets/*.json', { eager: true, import: 'default' });
-const manifestFiles = import.meta.glob('../../../data/wuwa/manifest.json', { eager: true, import: 'default' });
-const substatFiles = import.meta.glob('../../../data/wuwa/substats.json', { eager: true, import: 'default' });
+// Data files live in the data layer, one directory per game. Lazy glob keeps them
+// in separate chunks loaded on demand, out of the initial application bundle.
+const characterFiles = import.meta.glob('../../../data/wuwa/characters/*.json', { import: 'default' });
+const weaponFiles = import.meta.glob('../../../data/wuwa/weapons/*.json', { import: 'default' });
+const echoSetFiles = import.meta.glob('../../../data/wuwa/echo-sets/*.json', { import: 'default' });
+const manifestFiles = import.meta.glob('../../../data/wuwa/manifest.json', { import: 'default' });
+const substatFiles = import.meta.glob('../../../data/wuwa/substats.json', { import: 'default' });
+
+async function loadAll(glob: Record<string, () => Promise<unknown>>): Promise<Record<string, unknown>> {
+  const entries = await Promise.all(Object.entries(glob).map(async ([path, load]) => [path, await load()] as const));
+  return Object.fromEntries(entries);
+}
 
 function parseAll<S extends z.ZodType<{ id: string }>>(
   files: Record<string, unknown>,
@@ -31,13 +37,18 @@ function parseAll<S extends z.ZodType<{ id: string }>>(
 }
 
 export async function loadWuwaData(): Promise<GameData> {
-  const manifestRaw = Object.values(manifestFiles)[0];
+  const [manifestRaw, substatsRaw, characters, weapons, echoSets] = await Promise.all([
+    Object.values(manifestFiles)[0]!(),
+    Object.values(substatFiles)[0]?.(),
+    loadAll(characterFiles),
+    loadAll(weaponFiles),
+    loadAll(echoSetFiles),
+  ]);
   const manifest = manifestSchema.parse(manifestRaw);
-  const substatsRaw = Object.values(substatFiles)[0];
   return {
-    characters: parseAll(characterFiles, characterRecordSchema),
-    weapons: parseAll(weaponFiles, weaponRecordSchema),
-    echoSets: parseAll(echoSetFiles, echoSetRecordSchema),
+    characters: parseAll(characters, characterRecordSchema),
+    weapons: parseAll(weapons, weaponRecordSchema),
+    echoSets: parseAll(echoSets, echoSetRecordSchema),
     substats: substatsRaw === undefined ? undefined : substatTableSchema.parse(substatsRaw),
     manifest,
   };
