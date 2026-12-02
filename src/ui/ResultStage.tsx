@@ -147,6 +147,11 @@ export function ResultStage({
               '输入未通过校验，未给出数字。'
             )}
           </p>
+          {input.teammates.length > 0 && (
+            <p className="readout-sub">
+              总计仅含主角色动作伤害；队友只贡献面板与常驻 BUFF，不计算其动作伤害。
+            </p>
+          )}
         </div>
         <div className="triple">
           {(['noCrit', 'crit', 'expected'] as CalcMode[]).map((m) => (

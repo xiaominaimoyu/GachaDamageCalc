@@ -44,4 +44,12 @@ describe('ResultStage mechanism visibility', () => {
     expect(screen.queryByText('异常效应')).toBeNull();
     expect(screen.queryByText(/本步不含暴击区/)).toBeNull();
   });
+
+  it('discloses that teammate action damage is excluded when a party exists', () => {
+    stage(input({ teammates: [member()] }), gameData());
+    expect(screen.getByText(/总计仅含主角色动作伤害/)).toBeInTheDocument();
+    cleanup();
+    stage(input({ teammates: [] }), gameData());
+    expect(screen.queryByText(/总计仅含主角色动作伤害/)).toBeNull();
+  });
 });

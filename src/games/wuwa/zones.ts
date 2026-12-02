@@ -74,6 +74,13 @@ function resistanceZoneFn(ctx: ZoneCtx): number {
   return resistanceZone(res);
 }
 
+function baseZoneFn(ctx: ZoneCtx): number {
+  if (ctx.action.mechanism && ctx.action.mechanism !== 'direct') {
+    ctx.warn('F30', '机制固定基数来源未核实，按已录等级表估算');
+  }
+  return ctx.stats.base ?? Number.NaN;
+}
+
 function baseParts(ctx: ZoneCtx): ZonePart[] {
   const white = ctx.stats.white;
   if (white === undefined) return []; // mechanism base has no panel decomposition
@@ -111,7 +118,7 @@ export const wuwaZones: ZoneDef[] = [
     order: 10,
     collect: ['stat.*'],
     // F02 / F03: the plugin pre-computes the panel value (resolveBaseStat).
-    combine: { kind: 'custom', fn: (ctx) => ctx.stats.base ?? Number.NaN },
+    combine: { kind: 'custom', fn: baseZoneFn },
     parts: baseParts,
     format: 'number',
     sourceRefs: ['F02', 'F03'],

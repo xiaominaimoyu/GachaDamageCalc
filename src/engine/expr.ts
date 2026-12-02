@@ -49,6 +49,7 @@ function productBody(mods: readonly Modifier[]): string {
 // Only the zone that owns the warning gets the suffix; F08 / F12 are truncation
 // notices, not uncertainty, so they never add one.
 const UNCERTAIN: Record<string, string[]> = {
+  base: ['F30'],
   mv: ['F04'],
   def: ['F11', 'F13'],
   res: ['F16'],

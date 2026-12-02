@@ -30,6 +30,8 @@ describe('mechanism zone chains', () => {
 
   it('effect base is the fixed table, immune to panel and generic bonus mods', () => {
     const plain = calc(mechInput('fx.effect'), data());
+    expect(plain.warnings.some((w) => w.startsWith('F30'))).toBe(true);
+    expect(plain.steps[0]!.zones.find((z) => z.key === 'base')!.expr!.endsWith('（未核实）')).toBe(true);
     const boosted = calc(
       mechInput('fx.effect', { customModifiers: [mod('stat.atkPct', 0.5), mod('zone.bonus', 0.5), mod('stat.critDmg', 1)] }),
       data(),
