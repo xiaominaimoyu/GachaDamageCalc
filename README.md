@@ -1,11 +1,25 @@
 # GachaDamageCalc
 热门二游伤害计算器（首发鸣潮）
 
-纯前端静态站：引擎、游戏插件、数据三层分离。目前处于本地开发阶段（里程碑 M2）。
+纯前端静态站：引擎、游戏插件、数据三层分离。M3 界面与表达层功能已实现（待所有者验收）；
+M4 代码侧就绪（构建/许可声明/页脚/无障碍/性能），实际部署待所有者完成 Cloudflare 认证与站名选定；
+M5 校准待所有者游戏内实测。任何里程碑不宣称验收通过。
+
+## 功能
+
+- 乘区拆解：每个伤害段按乘区链列出明细、贡献与**可复算算式**（`expr` 协议）
+- 结果对照：会话内快照 before/after diff（仅内存，刷新即清空）
+- BUFF 条件：面板阈值 / 队伍构成 / 指定角色 / 模态；未生效增益带原因显示
+- 伤害机制：注册表驱动乘区链（直伤 / 异常效应 / 偏谐）；非直伤不吃暴击与面板，
+  界面有机制徽章与「不含暴击区」提示。**非直伤真实基数尚缺来源，未入库真实角色**
+- 数据台账：来源 / 置信度 / 状态 / 版本逐条可见；示例占位数据显式标记
 
 ## 数据状态
 
-鸣潮第一批数据（今汐、守岸人、心，游戏版本 3.8）已按使用者本人的游戏内面板录入，状态为 `draft`。尚未完成 C01–C10 实测对照，计算结果只是估计。来源、推算方法与面板自检见 `docs/wuwa-m2-data.md`。
+鸣潮 65/67 角色（游戏版本 3.8）已入库，状态 `draft`；露希尔 / 安娜属 4.0 未上线，
+wiki 为空壳，只做文档占位。今汐 / 守岸人 / 心为游戏内面板录入的校准基线。
+尚未完成 C01–C10 实测对照，计算结果只是估计。来源与面板自检见 `docs/wuwa-m2-data.md`；
+机制清单与数据缺口见 `docs/wuwa-damage-mechanisms.md`。
 
 ## 结构
 
@@ -13,11 +27,11 @@
 |---|---|
 | `src/engine/` | 公式引擎：纯 TypeScript，不含游戏名、不 import 游戏插件或数据 |
 | `src/schema/` | 数据类型、运行时校验（zod）、导入 JSON 的安全处理 |
-| `src/games/<id>/` | 游戏插件（乘区声明、修饰器收集、基础数值解算）。目前只有 `wuwa/` |
+| `src/games/<id>/` | 游戏插件（乘区声明、机制注册表、修饰器收集、基础数值解算）。目前只有 `wuwa/` |
 | `data/<id>/` | 数据 JSON 与 `manifest.json`（SHA-256） |
 | `src/ui/` | 界面，只通过插件与数据访问游戏 |
-| `tests/` | 单测，含一个结构与鸣潮不同的玩具游戏插件 |
-| `docs/` | 决定记录、代码来源台账 |
+| `tests/` | 单测，含一个结构与鸣潮不同的玩具游戏插件，以及仓库规则测试 |
+| `docs/` | 决定记录、代码来源台账、机制清单、M2 数据与校准、M4 runbook |
 
 ## 开发
 
@@ -26,20 +40,33 @@ npm ci
 npm test          # Vitest
 npm run typecheck # tsc --noEmit
 npm run lint      # ESLint
-npm run build     # tsc + vite build -> dist/
+npm run build     # tsc + vite build -> dist/（含第三方许可声明）
 npm run dev       # 本地开发服务器
+npm run preview   # 预览构建产物
 npm run data:manifest   # 重新生成 data/<id>/manifest.json
 npm run data:check      # 校验 manifest 与数据文件一致
 ```
 
 ## 公式状态
 
-公式取自项目方案的整理，**没有经过游戏内实测**。代码中凡取默认值或来源未核实之处，都有 `// UNVERIFIED:<编号>` 注释，当前为 F03、F04、F09、F11、F13（仅低等级段）、F16、F19。
+公式取自项目方案的整理，**没有经过游戏内实测**。代码中凡取默认值或来源未核实之处，
+都有 `// UNVERIFIED:<编号>` 注释，当前为 F03、F04、F09、F11、F13（仅低等级段）、F16、F19、
+F26–F30（易伤/最终伤害/效应加深/谐度增幅/机制固定基数）。受审清单由 `tests/repo/rules.test.ts` 守护。
 
 ## 部署
 
-Cloudflare Workers 静态资源，配置见 `wrangler.jsonc`（无 Worker 脚本，只有 `assets`）。其中的站名是占位值，由站点所有者之后自定。仓库中不放令牌或账号信息。
+Cloudflare Workers 静态资源，配置见 `wrangler.jsonc`（无 Worker 脚本，只有 `assets`）。
+站名是占位值，由站点所有者自定（不得含游戏名）。仓库中不放令牌或账号信息。
+认证后的执行步骤与上线前检查单见 `docs/m4-deploy-runbook.md`。
+站点保持 `noindex` 与 `robots.txt Disallow: /`（v0.1 最多 50 人、不推广、不收费）。
+
+## 分支
+
+工作分支 `feat/m3-ui`（含仅本地的逆向报告与机制清单完整版）；
+公开子集 `pub/m3-engine`（纯代码，不含逆向报告与爆料链接）；
+机制清单脱敏公开版 `docs/wuwa-mechanisms`。合并回 `main` 由所有者判定。
 
 ## 许可
 
-代码使用 MIT 许可，见 `LICENSE`。数据文件的许可暂不确定。数据由个人整理，部分用 wiki 核对，来源见各记录的 `sources`，仅供参考。
+代码使用 MIT 许可，见 `LICENSE`。数据文件的许可暂不确定。数据由个人整理，部分用 wiki 核对，
+来源见各记录的 `sources`，仅供参考。运行时依赖许可随站点发布：`public/third-party-notices.txt`。
