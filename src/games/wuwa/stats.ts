@@ -149,7 +149,11 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   for (const [i, t] of input.teammates.entries()) {
     out.push(...collectMember(t, `mate${i}`, data).filter((m) => m.toggle !== undefined));
   }
-  return applyStackPolicies(out, input.policies);
+  const mods = applyStackPolicies(out, input.policies);
+  // S6 韶光口径开关：single = 韶光只吃一次 1.45，去掉额外 mv.add 项。默认 double 不变。
+  return input.policies?.s6Double === 'single'
+    ? mods.filter((m) => m.id !== 'char.jinhsi.s6.shaoguang')
+    : mods;
 }
 
 function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: CharacterRecord; s: SkillRecord } | undefined {

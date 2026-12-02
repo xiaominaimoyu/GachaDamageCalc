@@ -75,6 +75,14 @@ export const wuwaPlugin: GamePlugin = {
         { value: 'additive', label: '加算 · 1 − 无视 − 减防' },
       ],
     },
+    {
+      key: 's6Double',
+      label: 'S6 韶光口径',
+      options: [
+        { value: 'double', label: '韶光吃两次 1.45（当前默认）' },
+        { value: 'single', label: '韶光只吃一次 1.45' },
+      ],
+    },
   ],
   statOptions: [
     { value: 'atkPct', label: '攻击 %' },
