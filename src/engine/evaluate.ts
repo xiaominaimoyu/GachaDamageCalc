@@ -1,5 +1,6 @@
-import type { CalcInput, GameData, Modifier, RotationStep } from '../schema/types';
+import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
 import { matchTags, matchTarget } from './tags';
+import { conditionReason, matchConditions } from './conditions';
 import { defaultZoneExpr } from './expr';
 import { combineZone } from './zones';
 import type {
@@ -118,14 +119,9 @@ export function evaluate(
       : defaultZones;
 
     const tagSet = new Set(action.tags);
-    const active = [...candidates, ...(step.tempModifiers ?? [])].filter((m) =>
+    const byTags = [...candidates, ...(step.tempModifiers ?? [])].filter((m) =>
       isActive(m, step, tagSet),
     );
-    const stats: Record<string, number> = {
-      base: plugin.resolveBaseStat(input, data, active, step),
-      mv: plugin.resolveMotionValue(input, data, active, step),
-      ...(plugin.resolveStatParts?.(input, data, active, step) ?? {}),
-    };
 
     const warnings = new Set<string>();
     const warnCodes = new Set<string>();
@@ -134,6 +130,37 @@ export function evaluate(
       warnCodes.add(code);
     };
     const noWarn = () => {};
+
+    // Conditions read a panel that the modifiers themselves change, so iterate:
+    // snapshot -> gate -> snapshot, at most three passes.
+    const party = [input.main, ...input.teammates].map((m) => ({
+      characterId: m.characterId,
+      element: data.characters[m.characterId]?.element ?? '',
+    }));
+    let active = byTags;
+    let inactive: { modifierId: Id; reason: string }[] = [];
+    let converged = false;
+    for (let pass = 0; pass < 3; pass++) {
+      const panel = plugin.panelSnapshot?.(input, data, active, step) ?? {};
+      const cctx = { panel, party, mode: input.main.mode };
+      const next = byTags.filter((m) => matchConditions(m.condition, cctx));
+      inactive = byTags
+        .filter((m) => !next.includes(m))
+        .map((m) => ({ modifierId: m.id, reason: conditionReason(m.condition!, cctx) }));
+      const same = next.length === active.length && next.every((m, i) => m === active[i]);
+      active = next;
+      if (same) {
+        converged = true;
+        break;
+      }
+    }
+    if (!converged) warn('engine.condition', '条件与面板互相影响，三遍未收敛，按最后一遍面板计算');
+
+    const stats: Record<string, number> = {
+      base: plugin.resolveBaseStat(input, data, active, step),
+      mv: plugin.resolveMotionValue(input, data, active, step),
+      ...(plugin.resolveStatParts?.(input, data, active, step) ?? {}),
+    };
 
     const makeCtx = (zone: ZoneDef, mode: CalcMode, w: ZoneCtx['warn']): ZoneCtx => ({
       mods: zoneMods(zone, active),
@@ -197,6 +224,7 @@ export function evaluate(
       zones: zonesByMode[contributionMode],
       zonesByMode,
       warnings: [...warnings],
+      inactive,
     });
     totalNoCrit += single.noCrit * count;
     totalCrit += single.crit * count;

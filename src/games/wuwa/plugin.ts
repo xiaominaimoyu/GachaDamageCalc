@@ -3,7 +3,7 @@ import type { GameData } from '../../schema/types';
 import { loadWuwaData } from './loadData';
 import { wuwaSampleInput } from './sample';
 import { hsinInput, hsinStep5Defaults, jinhsiInput, jinhsiStep2Defaults, jinhsiStep4Rotation } from './scenario';
-import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, resolveWuwaStatParts, validateWuwaInput } from './stats';
+import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, resolveWuwaStatParts, validateWuwaInput, wuwaPanelSnapshot } from './stats';
 import { wuwaZones } from './zones';
 
 export const wuwaPlugin: GamePlugin = {
@@ -53,6 +53,7 @@ export const wuwaPlugin: GamePlugin = {
   resolveBaseStat: resolveWuwaBaseStat,
   resolveMotionValue: resolveWuwaMotionValue,
   resolveStatParts: resolveWuwaStatParts,
+  panelSnapshot: wuwaPanelSnapshot,
   policyChoices: [
     {
       key: 'mvStructure',

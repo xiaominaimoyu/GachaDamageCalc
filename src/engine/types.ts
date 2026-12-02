@@ -113,6 +113,8 @@ export interface GamePlugin {
   presets?(data: GameData): { id: string; label: string; input: CalcInput }[];
   /** Optional extra scalars for `ZoneCtx.stats`, e.g. the components of the base value. */
   resolveStatParts?(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number>;
+  /** Panel snapshot for condition evaluation; keys are stat keys, values decimals. */
+  panelSnapshot?(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number>;
   /** Optional enum policies exposed to the UI. */
   readonly policyChoices?: PolicyChoice[];
   /** Optional stat keys a user may type on an echo, with display text. */
@@ -145,6 +147,8 @@ export interface StepResult extends DamageTriple {
   /** Zone values for every mode; contributions are only filled for the selected mode. */
   zonesByMode: Record<CalcMode, ZoneResult[]>;
   warnings: string[];
+  /** Modifiers dropped by an unmet `condition`, with the reason, for the UI. */
+  inactive: { modifierId: Id; reason: string }[];
 }
 
 export interface CalcResult {

@@ -611,6 +611,7 @@ function Workspace({
           slot={Math.max(drawerSlot, 0)}
           stepIndex={safeFocus}
           modifiers={modifiers}
+          inactive={result.steps[safeFocus]?.inactive ?? []}
           onClose={() => setOpenZone(null)}
         />
       )}

@@ -23,6 +23,7 @@ export function ZoneDrawer({
   slot,
   stepIndex,
   modifiers,
+  inactive,
   onClose,
 }: {
   zone: ZoneResult;
@@ -30,6 +31,7 @@ export function ZoneDrawer({
   slot: number;
   stepIndex: number;
   modifiers: Map<string, Modifier>;
+  inactive: { modifierId: string; reason: string }[];
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -88,6 +90,19 @@ export function ZoneDrawer({
             <section aria-label="算式">
               <span className="deck-group-title"><span className="deck-dot" /> 算式</span>
               <p className="drawer-expr num">{zone.expr}</p>
+            </section>
+          )}
+          {inactive.length > 0 && (
+            <section aria-label="未生效增益">
+              <span className="deck-group-title"><span className="deck-dot" /> 未生效增益 · {inactive.length} 项</span>
+              <ul className="inactive-list">
+                {inactive.map((u) => (
+                  <li key={u.modifierId}>
+                    <span>{modifiers.get(u.modifierId)?.label ?? u.modifierId}</span>
+                    <span className="inactive-reason">条件未满足：{u.reason}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
           {parts.length > 0 && (

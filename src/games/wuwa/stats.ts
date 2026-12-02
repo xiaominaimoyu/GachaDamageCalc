@@ -15,7 +15,7 @@ import type {
   SkillRecord,
   TagExpr,
 } from '../../schema/types';
-import { panelStat } from './formulas';
+import { panelStat, critStats } from './formulas';
 
 /** Stat keys users may type for echo and weapon stats. */
 const FIXED_STAT_TARGETS: Record<string, string> = {
@@ -304,4 +304,22 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     }
   }
   return issues;
+}
+
+/** Panel snapshot for condition gates: the three base stats plus effective crit. */
+export function wuwaPanelSnapshot(input: CalcInput, data: GameData, mods: Modifier[]): Record<string, number> {
+  const ch = data.characters[input.main.characterId];
+  const out: Record<string, number> = {};
+  if (!ch) return out;
+  const weapon = data.weapons[input.main.weaponId];
+  for (const stat of ['hp', 'atk', 'def'] as const) {
+    const white = lookupInterpolated(ch.baseStats[stat], input.main.level)?.value ?? 0;
+    const wb = stat === 'atk' && weapon ? (lookupInterpolated(weapon.baseAtk, input.main.weaponLevel)?.value ?? 0) : 0;
+    const pct = sumAdd(mods.filter((m) => m.target === `stat.${stat}Pct`));
+    const flat = sumAdd(mods.filter((m) => m.target === `stat.${stat}Flat`));
+    out[stat] = panelStat(white + wb, pct, flat);
+  }
+  out.critRate = critStats(sumAdd(mods.filter((m) => m.target === 'stat.critRate')), 0).rate;
+  out.critDmg = critStats(0, sumAdd(mods.filter((m) => m.target === 'stat.critDmg'))).dmg;
+  return out;
 }

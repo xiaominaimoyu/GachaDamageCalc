@@ -32,6 +32,13 @@ export type TagExpr =
   | { not: TagExpr }
   | 'always';
 
+/** Optional extra gate on a modifier; absent means unconditional. Array = AND. */
+export type Condition =
+  | { kind: 'statAtLeast'; stat: string; value: number }
+  | { kind: 'partyAttributeAtLeast'; attribute: string; count: number }
+  | { kind: 'partyHas'; characterId: Id }
+  | { kind: 'mode'; mode: string };
+
 export interface Modifier {
   id: Id;
   label: string;
@@ -42,6 +49,7 @@ export interface Modifier {
   toggle?: Id;
   stacks?: { max: number; default: number };
   group?: string;
+  condition?: Condition | Condition[];
   provenance: Provenance;
 }
 
@@ -177,6 +185,8 @@ export interface PartyMember {
   weaponLevel: number;
   refine: number;
   echoes: EchoInstance[];
+  /** Character form / mode, for `mode` conditions; absent = default form. */
+  mode?: string;
 }
 
 export type PolicyValue = string | number | boolean;

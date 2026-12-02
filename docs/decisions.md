@@ -99,3 +99,21 @@
 3. **首批范围：先通用层，再分批扩角色。** 第一批为副词条概率表 + 37 合鸣套装 + 125 武器；角色按每批 8–12 个后续扩充。现有今汐 / 守岸人 / 心及其武器、套装为校准基线（`kind: ingame`、`confidence: primary`），**不被 wiki 数据覆盖**。
 
 随决定 1 新增来源种类 `official-disclosure`（官方概率公示），用于韩服副词条公示；该公示未标注游戏版本，故 `substats.json` 的 `gameVersion` 记为「公示未标注」，M2 的 3.8 版本钉只约束 `characters/`、`weapons/`、`echo-sets/` 三个目录。概率按公示的四位小数百分比原样折算，各表合计 99.9998%–100.0000%，单测以 1e-4 容差校验，不强行归一。
+
+## BUFF 条件 DSL 的 schema 审查（2026-12-02，所有者授权自主推进）
+
+背景：`Modifier.appliesTo` 只能回答「这一招是不是某类型」，回答不了「面板暴击够不够」「队伍里有几名某属性」。
+逆向对照（`docs/reverse-wuwa-miniapp.gap.md` 差距二）确认这是鸣潮增益的主要形态。本次新增可选条件：
+
+| 位置 | 增补 | 审查结论 |
+|---|---|---|
+| `Condition` 联合 | `statAtLeast` / `partyAttributeAtLeast` / `partyHas` / `mode` 四种 | 采用可选字段而非对方的 13 字段定长 schema，缺省即不限制，JSON 无噪音 |
+| `Modifier.condition` | 可选，单条或数组（数组 = AND） | 缺省无条件，**现有 65 角色数据与全部旧数值不变**，有测试守护 |
+| `PartyMember.mode` | 可选字符串 | 供 `mode` 条件读取角色形态；缺省 = 默认形态 |
+| `GamePlugin.panelSnapshot` | 可选方法 | 条件只读面板快照，引擎不自行重算面板；鸣潮实现复用 `panelStat` 与 `critStats`（含截断） |
+| `StepResult.inactive` | 新增数组 | 未满足条件的修饰器**不静默丢弃**，带原因上报，抽屉显示「未生效增益」 |
+
+引擎语义变化（原「一遍过」失效）：条件与面板互相影响，改为「快照 →  gating → 快照」迭代，**最多三遍**；
+三遍仍未收敛时按最后一遍面板计算并发 `engine.condition` 告警，不静默。审查要点沿用插值那次：
+不改动 `lookupSparse`、不新增 `// UNVERIFIED:Fnn` 编号（条件求值是逻辑不是公式）、不外推。
+条件判定本身不做数值估算，故不引入新的未核实公式。

@@ -60,6 +60,13 @@ export const tagExprSchema: z.ZodType<TagExpr> = z.lazy(() =>
   ]),
 );
 
+const conditionSchema = z.union([
+  z.strictObject({ kind: z.literal('statAtLeast'), stat: str, value: num }),
+  z.strictObject({ kind: z.literal('partyAttributeAtLeast'), attribute: str, count: z.number().int().min(0).max(9) }),
+  z.strictObject({ kind: z.literal('partyHas'), characterId: str }),
+  z.strictObject({ kind: z.literal('mode'), mode: str }),
+]);
+
 export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
   id: str,
   label: text,
@@ -70,6 +77,7 @@ export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
   toggle: str.optional(),
   stacks: z.strictObject({ max: z.number().int().min(0).max(99), default: z.number().int().min(0).max(99) }).optional(),
   group: str.optional(),
+  condition: z.union([conditionSchema, z.array(conditionSchema).max(8)]).optional(),
   provenance: provenanceSchema,
 });
 
@@ -197,6 +205,7 @@ const partyMember = z.strictObject({
   weaponLevel: level,
   refine: z.number().int().min(1).max(5),
   echoes: z.array(echoInstance).max(5),
+  mode: str.optional(),
 });
 
 const action = z.strictObject({
