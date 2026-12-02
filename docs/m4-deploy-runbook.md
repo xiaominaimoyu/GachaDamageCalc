@@ -11,6 +11,8 @@
    当前占位 `gacha-dmg-calc` 本身合规，可直接沿用。
 3. 确认发布范围口径：v0.1 最多 50 人、不推广、不收费；站点保持 `noindex,nofollow`
    与 `public/robots.txt` 的 `Disallow: /`。**不要**为 SEO 分数去掉它们。
+4. GitHub 账号账单：当前账号因 billing 被锁，Actions 不启动（run 46823411020）。
+   解锁后 `ci.yml` 会自动跑六项门禁；在此之前以本地门禁为准。
 
 ## 1. 上线前检查单（全部须绿）
 

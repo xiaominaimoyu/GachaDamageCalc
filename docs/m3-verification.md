@@ -56,6 +56,10 @@
 
 ## 5. 仍未验证 / 所有者门槛
 
+- **GitHub Actions 无法运行**：`.github/workflows/ci.yml` 已推送，但 run 46823411020 注解为
+  「The job was not started because your account is locked due to a billing issue」。
+  属账号账单门槛，非流水线缺陷；解锁后该流水线即执行六项门禁。
+  在此之前以本地六项门禁全绿（第 1 节）作为替代证据。
 - C01–C10 游戏内实测对照（M5）；P44/P54、F04、S6、同奏放法、系统性高估定案
 - 非直伤机制真实基数（效应/震谐/骇破）；恒谐/露希尔/安娜 4.0 数据
 - Cloudflare 认证与站名（M4 实际部署），步骤见 `docs/m4-deploy-runbook.md`
