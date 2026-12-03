@@ -7,7 +7,7 @@ import type { CalcResult, GamePlugin, HarmonyInputSpec, StackGateCopy } from '..
 import type { CalcInput, Condition, GameData, Modifier, PolicyValue } from '../schema/types';
 import { INPUT_CONFIG } from './inputConfig';
 import type { InputConfig } from './inputConfig';
-import { zoneForTarget } from './lib';
+import { ownRecord, zoneForTarget } from './lib';
 
 export function fill(template: string, vars: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (whole, key: string) => (Object.hasOwn(vars, key) ? String(vars[key]) : whole));
@@ -30,7 +30,7 @@ export interface TierModel {
 }
 
 export function tierModel(data: GameData, input: CalcInput): TierModel | undefined {
-  const character = data.characters[input.main.characterId];
+  const character = ownRecord(data.characters, input.main.characterId);
   const steps: TierModel['steps'] = [];
   const bases = new Map<number, number>();
   for (const [index, step] of input.rotation.steps.entries()) {
@@ -105,10 +105,14 @@ export function harmonyState(
   return { ...base, kind: 'ok', preview: spec.preview(amp, responders) };
 }
 
-/** Parse what the person typed. '' is "nothing"; anything else must be a finite number. */
+/** Decimal or scientific notation only. Hex, binary and octal prefixes are rejected. */
+const DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+/** Parse what the person typed. '' is "nothing"; anything else must be a finite decimal number. */
 export function parseTyped(text: string): { kind: 'empty' } | { kind: 'number'; value: number } | { kind: 'invalid' } {
   const t = text.trim();
   if (t === '') return { kind: 'empty' };
+  if (!DECIMAL.test(t)) return { kind: 'invalid' };
   const n = Number(t);
   return Number.isFinite(n) ? { kind: 'number', value: n } : { kind: 'invalid' };
 }
@@ -236,12 +240,30 @@ export interface ConvertReport {
   /** `inactive`: a condition or toggle dropped it. `unavailable`: no result for the step. */
   state: 'active' | 'inactive' | 'unavailable';
   status?: ConvertStatus;
+  /**
+   * More than one collected modifier shares an id. The deck rebuilds the pre-convert
+   * panel from a Map that keeps the first record, so the source value can disagree
+   * with the engine and the cap judgment is withheld.
+   */
+  ambiguousPanel: boolean;
+}
+
+function duplicateIds(mods: readonly Modifier[]): Set<string> {
+  const seen = new Set<string>();
+  const dups = new Set<string>();
+  for (const m of mods) {
+    if (seen.has(m.id)) dups.add(m.id);
+    else seen.add(m.id);
+  }
+  return dups;
 }
 
 /**
  * Convert modifiers of the focused step. The pre-convert panel is rebuilt from the
- * modifiers that appear in the step's zone contributions (every active one lands in a zone),
- * which is the same set the engine used for its source panel.
+ * modifiers that appear in the step's zone contributions (every active one lands in a
+ * zone). That set matches the engine when every id is unique. When two records share
+ * an id, the engine still adds both, but this rebuild keeps only the first, so the
+ * source value can come out low; the row is then marked `ambiguousPanel`.
  */
 export function convertReports(
   plugin: GamePlugin,
@@ -255,6 +277,13 @@ export function convertReports(
   if (converts.length === 0) return [];
   const step = input.rotation.steps[focus];
   const stepResult = result.steps[focus];
+  const collected = [
+    ...plugin.collectModifiers(input, data),
+    ...input.customModifiers,
+    ...(input.enemy.extra ?? []),
+    ...(step?.tempModifiers ?? []),
+  ];
+  const ambiguousPanel = duplicateIds(collected).size > 0;
   const lookup = new Map(modifiers);
   for (const t of step?.tempModifiers ?? []) if (!lookup.has(t.id)) lookup.set(t.id, t);
   const activeIds = new Set(stepResult?.zones.flatMap((z) => z.contributions.map((c) => c.modifierId)) ?? []);
@@ -266,7 +295,14 @@ export function convertReports(
     const spec = m.convert!;
     const carrying = stepResult?.zones.find((z) => z.contributions.some((c) => c.modifierId === m.id));
     const zoneKey = carrying?.key ?? zoneForTarget(plugin.zones, m.target)?.zone.key;
-    const base = { modifierId: m.id, label: m.label, target: m.target, spec, ...(zoneKey === undefined ? {} : { zoneKey }) };
+    const base = {
+      modifierId: m.id,
+      label: m.label,
+      target: m.target,
+      spec,
+      ambiguousPanel,
+      ...(zoneKey === undefined ? {} : { zoneKey }),
+    };
     if (!stepResult) return { ...base, state: 'unavailable' };
     if (!activeIds.has(m.id)) return { ...base, state: 'inactive' };
     return { ...base, state: 'active', status: convertStatus(spec, panel) };

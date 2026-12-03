@@ -9,6 +9,12 @@ import type { CalcInput, GameData, Modifier, PartyMember } from '../schema/types
 
 export const STORAGE_PREFIX = 'gdc.v1.';
 
+/** Read a catalogue entry only when the id is an own key. Prototype names therefore stay missing. */
+export function ownRecord<T>(record: Record<string, T>, id: string): T | undefined {
+  return Object.hasOwn(record, id) ? record[id] : undefined;
+}
+
+
 /** Must match the number of `.zone[data-slot]` colour rules (--z0..) in styles.css. */
 export const ZONE_COLOR_SLOTS = 10;
 

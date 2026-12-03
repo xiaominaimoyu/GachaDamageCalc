@@ -65,7 +65,8 @@ export function ZoneDrawer({
   const convertById = new Map(zoneConverts.map((c) => [c.modifierId, c]));
   const cappedChip = (id: string) => {
     const c = convertById.get(id);
-    return c?.status?.kind === 'capped' && convertCopy ? convertCopy.chipCapped : undefined;
+    if (!c || c.ambiguousPanel || c.status?.kind !== 'capped' || !convertCopy) return undefined;
+    return convertCopy.chipCapped;
   };
   const ariaForRow = (id: string): string | undefined => {
     const c = convertById.get(id);
@@ -159,8 +160,9 @@ export function ZoneDrawer({
                   const v = convertValues(data, convertCopy, c);
                   const chip = convertChip(convertCopy, c);
                   const kind = c.status?.kind;
-                  const detail =
-                    kind === 'capped'
+                  const detail = c.ambiguousPanel
+                    ? convertCopy.helpDuplicate
+                    : kind === 'capped'
                       ? c.status && c.status.raw > c.spec.cap
                         ? fill(convertCopy.drawerCappedOver, { raw: v.raw, cap: v.cap })
                         : fill(convertCopy.drawerCapped, { value: v.value, cap: v.cap })

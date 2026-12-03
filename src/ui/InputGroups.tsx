@@ -224,6 +224,7 @@ export function fmtTargetValue(data: GameData, target: string, value: number): s
 
 export function convertChip(copy: ConvertCopy, report: ConvertReport): { text: string; tone?: 'info' | 'warn' } | undefined {
   if (report.state === 'inactive') return { text: copy.chipInactive, tone: 'warn' };
+  if (report.ambiguousPanel) return { text: copy.chipDuplicate, tone: 'info' };
   const kind = report.status?.kind;
   if (kind === 'capped') return { text: copy.chipCapped, tone: 'info' };
   if (kind === 'open') return { text: copy.chipOpen };
@@ -273,7 +274,7 @@ export function ConvertGroup({
           const fill100 = st && r.spec.cap > 0 ? Math.min(1, Math.max(0, st.raw / r.spec.cap)) * 100 : 0;
           const meterText = fill(copy.meter, { label: r.label, value: v.value, cap: v.cap });
           return (
-            <li className="convert-row" key={r.modifierId} data-kind={r.state === 'active' ? st?.kind : r.state}>
+            <li className="convert-row" key={r.modifierId} data-kind={r.ambiguousPanel ? 'ambiguous' : r.state === 'active' ? st?.kind : r.state}>
               <span className="convert-head">
                 <button
                   type="button"
@@ -297,15 +298,17 @@ export function ConvertGroup({
                     <rect className="convert-meter-fill" x="0" y="0" width={`${fill100}%`} height="8" />
                   </svg>
                   <span className="tiny muted">
-                    {fill(copy.formula, {
-                      statLabel: v.statLabel,
-                      source: v.source,
-                      per: v.per,
-                      gain: v.gain,
-                      cap: v.cap,
-                      steps: v.steps,
-                      value: v.value,
-                    })}
+                    {r.ambiguousPanel
+                      ? copy.helpDuplicate
+                      : fill(copy.formula, {
+                          statLabel: v.statLabel,
+                          source: v.source,
+                          per: v.per,
+                          gain: v.gain,
+                          cap: v.cap,
+                          steps: v.steps,
+                          value: v.value,
+                        })}
                   </span>
                 </>
               )}

@@ -6,7 +6,9 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { exportBuild, importBuild } from '../../src/schema/safeImport';
 import type { CalcInput, GameData, Modifier } from '../../src/schema/types';
+import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { App } from '../../src/ui/App';
+import { ControlDeck } from '../../src/ui/ControlDeck';
 import { fmtInt, readStore, writeStore } from '../../src/ui/lib';
 import { gameData, hero, input, member, mod, skill } from '../helpers/builders';
 import { calc } from '../helpers/calc';
@@ -181,7 +183,7 @@ describe('harmony pair', () => {
     await ready();
     fireEvent.change(amp(), { target: { value: '100' } });
     fireEvent.change(resp(), { target: { value: '1.5' } });
-    await waitFor(() => expect(screen.getByText('响应人数按 1 计入（向下取整）。')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('计算时按整数 1 计入（向下取整）。')).toBeInTheDocument());
     await expectCrit(withPolicies({ harmonyAmp: 100, harmonyResponders: 1.5 }).totalCrit);
     await waitFor(() => expect(storedInput().policies?.harmonyResponders).toBe(1.5));
   });
@@ -191,13 +193,26 @@ describe('harmony pair', () => {
     await ready();
     fireEvent.change(amp(), { target: { value: 'abc' } });
     expect(amp()).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByText('这里需要一个有限的数字，输入的内容没有写入。')).toBeInTheDocument();
+    expect(screen.getByText('这里只接受有限数字，刚才的内容没有写入。')).toBeInTheDocument();
     await expectCrit(withPolicies({ harmonyAmp: 100, harmonyResponders: 2 }).totalCrit);
     fireEvent.change(amp(), { target: { value: '1e999' } });
     expect(amp()).toHaveAttribute('aria-invalid', 'true');
     fireEvent.change(amp(), { target: { value: '50' } });
     expect(amp()).not.toHaveAttribute('aria-invalid');
     await expectCrit(withPolicies({ harmonyAmp: 50, harmonyResponders: 2 }).totalCrit);
+  });
+
+  it('rejects hexadecimal and binary input without writing it', async () => {
+    boot(gameData(), input({ policies: { harmonyAmp: 100, harmonyResponders: 2 } }));
+    await ready();
+    fireEvent.change(amp(), { target: { value: '0x10' } });
+    expect(amp()).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByText('这里只接受有限数字，刚才的内容没有写入。')).toBeInTheDocument();
+    await expectCrit(withPolicies({ harmonyAmp: 100, harmonyResponders: 2 }).totalCrit);
+    await waitFor(() => expect(storedInput().policies?.harmonyAmp).toBe(100));
+    fireEvent.change(amp(), { target: { value: '0b11' } });
+    expect(amp()).toHaveAttribute('aria-invalid', 'true');
+    await waitFor(() => expect(storedInput().policies?.harmonyAmp).toBe(100));
   });
 
   it('steps with the buttons, starts an empty box at 0, and never rewrites a value past the button range', async () => {
@@ -354,6 +369,37 @@ describe('capped convert', () => {
     expect(within(group()).getByText('来源不在面板快照中，按 0 计算')).toHaveAttribute('data-tone', 'warn');
     expect(screen.getAllByText(/转化来源 mystery 不在面板快照中，按 0 计算/).length).toBeGreaterThan(0);
   });
+
+  it('marks a convert as inactive when its toggle is off', async () => {
+    const gated = withMod(conv('energyRegen'), {
+      toggle: 'toggle.fx-conv',
+    });
+    const dataOff = gameData([hero({ passives: [regen, gated] })]);
+    boot(dataOff, input());
+    await screen.findByRole('slider', { name: /^转化来源示例/ });
+    expect(within(group()).getByText('本步未生效')).toHaveAttribute('data-tone', 'warn');
+    expect(within(group()).queryByText('未满额')).toBeNull();
+    expect(within(group()).queryByText('已封顶')).toBeNull();
+    expect(within(group()).queryByText('未产生转化')).toBeNull();
+  });
+
+  it('withholds the cap judgment when two modifiers share an id', async () => {
+    const first = withMod(mod('stat.critRate', 0.3), { id: 'fx.dup', label: '重复编号甲' });
+    const second = withMod(mod('stat.critRate', 0.2), { id: 'fx.dup', label: '重复编号乙' });
+    const convCrit = withMod(mod('stat.atkPct', 0), {
+      id: 'fx.conv',
+      label: '转化示例',
+      op: 'convert',
+      convert: { stat: 'critRate', per: 0.1, gain: 0.01, cap: 0.05 },
+    });
+    const dataDup = gameData([hero({ passives: [first, convCrit] })]);
+    boot(dataDup, input({ customModifiers: [second] }));
+    await screen.findByText('转化示例');
+    expect(within(group()).getByText('编号重复')).toHaveAttribute('data-tone', 'info');
+    expect(within(group()).getByText('有多条修饰器共用同一个编号，转化来源可能和计算结果不一致，因此不判断是否满额或封顶。')).toBeInTheDocument();
+    expect(within(group()).queryByText('未满额')).toBeNull();
+    expect(within(group()).queryByText('已封顶')).toBeNull();
+  });
 });
 
 /* ---------------- shared guarantees ---------------- */
@@ -380,4 +426,47 @@ describe('shared guarantees', () => {
     await waitFor(() => expect(screen.getByRole('textbox', { name: '谐度破坏增幅' })).toHaveValue(''));
     expect(screen.getByRole('textbox', { name: '响应人数' })).toHaveValue('');
   });
+});
+
+describe('prototype character ids', () => {
+  const noop = {
+    onPolicy: () => {},
+    onPolicyNumber: () => {},
+    onStack: () => {},
+    onToggle: () => {},
+    onEnemyLevel: () => {},
+    onEnemyTier: () => {},
+    onEnemyRes: () => {},
+    onOpenConvert: () => {},
+    onMatchNameType: () => {},
+    onClearStep: () => {},
+    onApplyAll: () => {},
+    onRandomize: () => {},
+    onLoadPreset: () => {},
+    onLoadView: () => {},
+    onSaveView: () => {},
+    onDeleteView: () => {},
+  };
+
+  it.each(['__proto__', 'constructor', 'toString', 'hasOwnProperty'] as const)(
+    'renders the control deck when the main character id is %s',
+    (id) => {
+      const plugin = { ...wuwaPlugin, collectModifiers: () => [] };
+      const start = input({ main: member({ characterId: id }) });
+      const { container } = render(
+        <ControlDeck
+          plugin={plugin}
+          data={gameData()}
+          input={start}
+          focus={0}
+          matchNameType={false}
+          views={[]}
+          {...noop}
+        />,
+      );
+      expect(container.querySelector('#deck')).not.toBeNull();
+      expect(container.innerHTML.length).toBeGreaterThan(0);
+      expect(screen.getByRole('heading', { name: '控制台' })).toBeInTheDocument();
+    },
+  );
 });

@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { wuwaInputs } from '../../src/games/wuwa/inputCopy';
 import { INPUT_CONFIG } from '../../src/ui/inputConfig';
 import type { InputConfig } from '../../src/ui/inputConfig';
+import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import {
   collectGates,
+  convertReports,
   convertStatus,
   fill,
   gateLines,
@@ -18,6 +20,7 @@ import {
 import { withEnemyTier, unsetPolicy } from '../../src/ui/state';
 import type { Modifier } from '../../src/schema/types';
 import { gameData, hero, input, member, mod, skill } from '../helpers/builders';
+import { calc } from '../helpers/calc';
 
 const harmony = wuwaInputs.harmony!;
 const gate = wuwaInputs.stackGate!;
@@ -47,6 +50,15 @@ describe('fill and stepList', () => {
 });
 
 describe('tier model and state', () => {
+  it.each(['__proto__', 'constructor', 'toString', 'hasOwnProperty'] as const)(
+    'returns undefined and does not throw when the main character id is %s',
+    (id) => {
+      const start = input({ main: member({ characterId: id }) });
+      expect(() => tierModel(gameData(), start)).not.toThrow();
+      expect(tierModel(gameData(), start)).toBeUndefined();
+    },
+  );
+
   it('is absent when no step uses a tier table', () => {
     expect(tierModel(tierData(), tierInput(['fx.t.s2']))).toBeUndefined();
   });
@@ -134,6 +146,10 @@ describe('harmony state', () => {
     expect(parseTyped('abc').kind).toBe('invalid');
     expect(parseTyped('1e999').kind).toBe('invalid');
     expect(parseTyped('NaN').kind).toBe('invalid');
+    expect(parseTyped('0x10').kind).toBe('invalid');
+    expect(parseTyped('0b11').kind).toBe('invalid');
+    expect(parseTyped('0o17').kind).toBe('invalid');
+    expect(parseTyped('1.5e2')).toEqual({ kind: 'number', value: 150 });
   });
 });
 
@@ -203,5 +219,50 @@ describe('convertStatus', () => {
     const exact = convertStatus({ ...spec, cap: 0.002 }, { x: 0.02 });
     expect(exact).toMatchObject({ kind: 'capped', raw: exact.value });
     expect(convertStatus({ stat: 'x', per: 0.01, gain: -0.001, cap: 0.025 }, { x: 0.05 })).toMatchObject({ kind: 'open' });
+  });
+});
+
+describe('convertReports', () => {
+  function withMod(base: Modifier, extra: Partial<Modifier>): Modifier {
+    return { ...base, ...extra };
+  }
+
+  it('marks a row inactive when a toggle keeps the convert off', () => {
+    const conv = withMod(mod('stat.atkPct', 0), {
+      id: 'fx.conv',
+      label: '转化示例',
+      op: 'convert',
+      toggle: 'toggle.conv',
+      convert: { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0.025 },
+    });
+    const data = gameData([hero({ passives: [conv] })]);
+    const start = input();
+    const result = calc(start, data);
+    const modifiers = new Map<string, Modifier>([[conv.id, conv]]);
+    const reports = convertReports(wuwaPlugin, data, start, 0, result, modifiers);
+    expect(reports).toHaveLength(1);
+    expect(reports[0]).toMatchObject({ state: 'inactive', ambiguousPanel: false });
+    expect(reports[0]!.status).toBeUndefined();
+  });
+
+  it('flags an ambiguous panel when two modifiers share an id', () => {
+    const first = withMod(mod('stat.critRate', 0.3), { id: 'fx.dup', label: '重复编号甲' });
+    const second = withMod(mod('stat.critRate', 0.2), { id: 'fx.dup', label: '重复编号乙' });
+    const conv = withMod(mod('stat.atkPct', 0), {
+      id: 'fx.conv',
+      label: '转化示例',
+      op: 'convert',
+      convert: { stat: 'critRate', per: 0.1, gain: 0.01, cap: 0.05 },
+    });
+    const data = gameData([hero({ passives: [first, conv] })]);
+    const start = input({ customModifiers: [second] });
+    const result = calc(start, data);
+    const modifiers = new Map<string, Modifier>();
+    for (const m of [...wuwaPlugin.collectModifiers(start, data), ...start.customModifiers]) {
+      if (!modifiers.has(m.id)) modifiers.set(m.id, m);
+    }
+    const reports = convertReports(wuwaPlugin, data, start, 0, result, modifiers);
+    expect(reports[0]).toMatchObject({ state: 'active', ambiguousPanel: true });
+    expect(reports[0]!.status?.kind).toBe('open');
   });
 });

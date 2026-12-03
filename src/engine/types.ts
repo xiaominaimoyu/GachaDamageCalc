@@ -216,6 +216,10 @@ export interface ConvertCopy {
   chipZero: string;
   chipUnknown: string;
   chipInactive: string;
+  /** Shown instead of the cap judgment when more than one modifier shares an id. */
+  chipDuplicate: string;
+  /** Explains why the cap judgment is withheld. */
+  helpDuplicate: string;
   drawerSection: string;
   /** raw equals cap. `{value}`, `{cap}` */
   drawerCapped: string;

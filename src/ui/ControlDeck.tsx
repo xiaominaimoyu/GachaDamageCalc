@@ -8,7 +8,7 @@ import { ConvertGroup, EnemyTierField, HarmonyGroup } from './InputGroups';
 import { INPUT_CONFIG } from './inputConfig';
 import { collectGates, fill, gateLines, tierModel } from './inputModel';
 import type { ConvertReport } from './inputModel';
-import { deriveStacks, deriveToggleGroups, elementTags, fmtPct } from './lib';
+import { deriveStacks, deriveToggleGroups, elementTags, fmtPct, ownRecord } from './lib';
 
 export interface SavedView {
   id: string;
@@ -72,7 +72,7 @@ export function ControlDeck({
   const stacks = deriveStacks(plugin, data, input);
   const groups = deriveToggleGroups(plugin, data, input);
   const elements = elementTags(plugin);
-  const character = data.characters[input.main.characterId];
+  const character = ownRecord(data.characters, input.main.characterId);
   const presets = plugin.presets?.(data) ?? [];
   const policies = input.policies ?? {};
   const activeCount = groups.reduce((a, g) => a + g.items.filter((i) => togglesOn.has(i.id)).length, 0);

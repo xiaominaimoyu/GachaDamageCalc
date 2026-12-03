@@ -1220,7 +1220,17 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
 .field-label label { cursor: default; }
 .field-hint[data-tone="warn"] { color: var(--warn); }
 .field-hint[data-tone="bad"] { color: var(--bad); }
-.field-clear { margin-left: auto; padding: 0.125rem; color: var(--cool); }
+.field-clear {
+  margin-left: auto;
+  padding: 0.125rem;
+  color: var(--cool);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
 .field-clear svg { width: 0.875rem; height: 0.875rem; }
 .stepper[data-state="warn"] { border-color: var(--warn); }
 .stepper[data-state="error"] { border-color: var(--bad); }
