@@ -1,6 +1,6 @@
 // Modifier collection and base-value resolution for the Wuthering Waves plugin.
 
-import { sumAdd } from '../../engine/modifiers';
+import { applyConvert, sumAdd } from '../../engine/modifiers';
 import type { Issue } from '../../engine/types';
 import { lookupInterpolated, lookupSparse } from '../../schema/sparse';
 import type {
@@ -316,8 +316,16 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
   return issues;
 }
 
-/** Panel snapshot for condition gates: the three base stats plus effective crit. */
+/** Panel snapshot for condition gates: base stats, crit, and energy regen. */
 export function wuwaPanelSnapshot(input: CalcInput, data: GameData, mods: Modifier[]): Record<string, number> {
+  const plain = mods.filter((m) => m.op !== 'convert');
+  const base = panelNumbers(input, data, plain);
+  if (!mods.some((m) => m.op === 'convert')) return base;
+  const derived = mods.filter((m) => m.op === 'convert').map((m) => applyConvert(m, base));
+  return panelNumbers(input, data, [...plain, ...derived]);
+}
+
+function panelNumbers(input: CalcInput, data: GameData, mods: Modifier[]): Record<string, number> {
   const ch = data.characters[input.main.characterId];
   const out: Record<string, number> = {};
   if (!ch) return out;
@@ -331,5 +339,6 @@ export function wuwaPanelSnapshot(input: CalcInput, data: GameData, mods: Modifi
   }
   out.critRate = critStats(sumAdd(mods.filter((m) => m.target === 'stat.critRate')), 0).rate;
   out.critDmg = critStats(0, sumAdd(mods.filter((m) => m.target === 'stat.critDmg'))).dmg;
+  out.energyRegen = sumAdd(mods.filter((m) => m.target === 'stat.energyRegen'));
   return out;
 }

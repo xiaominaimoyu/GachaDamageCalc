@@ -135,3 +135,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 依据：CI 已全量校验（`tests/wuwa/data.test.ts`、`charactersImport.test.ts`、`schema/jitless.test.ts`
 都经 `wuwaPlugin.loadData()` 跑 zod），且 `npm run data:check` 做 SHA 核对；
 用户导入文件仍走 `safeImport` 的完整 zod（不受影响）。生产复测功能正常（10 乘区、65 角色、零报错）。
+
+## 带上限的属性转化（2026-12-03）
+
+动机：已公布的套装和武器里有「每 1% 某属性使另一属性提升一段，并有上限」。修饰器只有 `add` / `mul` / `set`，表达不了按来源属性换算再封顶，导入清单因此整段缓写。本次只加运算，不把那些缓写子句写入 `data/`。
+
+形状：`Modifier.op` 增加 `convert`。配套可选块 `{ stat, per, gain, cap }`：`stat` 是面板快照的键（`hp` / `atk` / `def` / `critRate` / `critDmg` / `energyRegen`），不是 `stat.*` 目标名；每满 `per` 一点来源（向下取整）给 `target` 加上 `gain`，结果不超过 `cap`。`per` 必须为正，`cap` 不小于 0。`convert` 时 `value` 不参与计算。其他运算带上 `convert` 块，或 `convert` 运算缺少该块，schema 都拒绝。求值先用转化前的面板算出加算值，再进入原有乘区；条件快照会把这笔加算算进攻击、生命、防御和双暴，所以面板阈值能看见转化后的数值。
+
+向后兼容：旧修饰器没有 `convert` 块，`op` 仍是 `add` / `mul` / `set`，65 份角色数据与既有 `add` / `mul` / `set` 结果不变。没有 `convert` 修饰器时不改求值路径。
+
+未核实点：来源读的是同一次快照里转化前的面板，转化结果不会再喂给同一批转化的来源。快照以外的词条（谐度破坏增幅、偏谐值累积效率）读出来是 0。负的来源按 0。这不是新的伤害乘区公式，不新增 `UNVERIFIED` 编号。

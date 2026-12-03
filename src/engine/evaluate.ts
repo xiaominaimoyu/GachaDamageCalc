@@ -1,4 +1,5 @@
 import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
+import { applyConvert } from './modifiers';
 import { matchTags, matchTarget } from './tags';
 import { conditionReason, matchConditions } from './conditions';
 import { defaultZoneExpr } from './expr';
@@ -156,6 +157,12 @@ export function evaluate(
       }
     }
     if (!converged) warn('engine.condition', '条件与面板互相影响，三遍未收敛，按最后一遍面板计算');
+
+    if (active.some((m) => m.op === 'convert')) {
+      const sourceMods = active.filter((m) => m.op !== 'convert');
+      const sourcePanel = plugin.panelSnapshot?.(input, data, sourceMods, step) ?? {};
+      active = active.map((m) => applyConvert(m, sourcePanel));
+    }
 
     const stats: Record<string, number> = {
       base: plugin.resolveBaseStat(input, data, active, step),
