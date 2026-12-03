@@ -161,6 +161,11 @@ export function evaluate(
     if (active.some((m) => m.op === 'convert')) {
       const sourceMods = active.filter((m) => m.op !== 'convert');
       const sourcePanel = plugin.panelSnapshot?.(input, data, sourceMods, step) ?? {};
+      for (const m of active) {
+        if (m.op === 'convert' && m.convert && !Object.hasOwn(sourcePanel, m.convert.stat)) {
+          warn('convert.stat-unknown', `转化来源 ${m.convert.stat} 不在面板快照中，按 0 计算`);
+        }
+      }
       active = active.map((m) => applyConvert(m, sourcePanel));
     }
 

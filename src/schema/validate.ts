@@ -92,6 +92,9 @@ export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
   if (m.op !== 'convert' && m.convert !== undefined) {
     ctx.addIssue({ code: 'custom', message: 'convert 块只属于 convert 运算', path: ['convert'] });
   }
+  if (m.op === 'convert' && m.stacks !== undefined) {
+    ctx.addIssue({ code: 'custom', message: 'convert 不能带层数', path: ['stacks'] });
+  }
 });
 
 const modifiers = z.array(modifierSchema).max(200);

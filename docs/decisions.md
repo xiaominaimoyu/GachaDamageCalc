@@ -140,7 +140,7 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 动机：已公布的套装和武器里有「每 1% 某属性使另一属性提升一段，并有上限」。修饰器只有 `add` / `mul` / `set`，表达不了按来源属性换算再封顶，导入清单因此整段缓写。本次只加运算，不把那些缓写子句写入 `data/`。
 
-形状：`Modifier.op` 增加 `convert`。配套可选块 `{ stat, per, gain, cap }`：`stat` 是面板快照的键（`hp` / `atk` / `def` / `critRate` / `critDmg` / `energyRegen`），不是 `stat.*` 目标名；每满 `per` 一点来源（向下取整）给 `target` 加上 `gain`，结果不超过 `cap`。`per` 必须为正，`cap` 不小于 0。`convert` 时 `value` 不参与计算。其他运算带上 `convert` 块，或 `convert` 运算缺少该块，schema 都拒绝。求值先用转化前的面板算出加算值，再进入原有乘区；条件快照会把这笔加算算进攻击、生命、防御和双暴，所以面板阈值能看见转化后的数值。
+形状：`Modifier.op` 增加 `convert`。配套可选块 `{ stat, per, gain, cap }`：`stat` 是面板快照的键，不是 `stat.*` 目标名。鸣潮快照实际提供 `hp` / `atk` / `def` / `critRate` / `critDmg` / `energyRegen`。不把这六键写进共享 schema 的枚举，因为修饰器 schema 不绑定某一个游戏；快照里没有的键在求值时发 `convert.stat-unknown`，并按 0 计算。每满 `per` 一点来源（先除，再在距整数 1e-8 以内对齐，否则向下取整）给 `target` 加上 `gain`，结果不超过 `cap`。步数或结果不是有限数时按 0，避免极小的 `per` 溢出成 Infinity 后再被 `min` 收成上限。`per` 必须为正，`cap` 不小于 0。`convert` 时 `value` 不参与计算。`gain` 可以为负，负的增益会低于上限，调用方需要自己保证方向。`convert` 不能带 `stacks`：层数会把已经封顶的加算再乘一遍。schema 拒绝这种组合；写回加算时也丢掉 `stacks`，避免未经过 schema 的自定义修饰器绕过上限。其他运算带上 `convert` 块，或 `convert` 运算缺少该块，schema 都拒绝。求值先用转化前的面板算出加算值，再进入原有乘区；条件快照会把这笔加算算进攻击、生命、防御和双暴，所以面板阈值能看见转化后的数值。同一批转化互相看不见，包括读取自己刚写回的属性。
 
 向后兼容：旧修饰器没有 `convert` 块，`op` 仍是 `add` / `mul` / `set`，65 份角色数据与既有 `add` / `mul` / `set` 结果不变。没有 `convert` 修饰器时不改求值路径。
 

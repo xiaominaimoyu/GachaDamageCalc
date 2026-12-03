@@ -73,4 +73,49 @@ describe('capped convert', () => {
     expect(zoneValue(on, 'base')).toBeCloseTo(2600 * 1.05, 6);
     expect(zoneValue(on, 'bonus')).toBeCloseTo(1.5, 12);
   });
+
+  it('does not let stacks multiply a capped convert', () => {
+    const stacked = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0.25 });
+    stacked.stacks = { max: 3, default: 3 };
+    expect(modifierSchema.safeParse(stacked).success).toBe(false);
+    const r = calc(input({ customModifiers: [mod('stat.energyRegen', 10), stacked] }));
+    expect(zoneValue(r, 'base')).toBeCloseTo(2600 * 1.25, 6);
+  });
+
+  it('rounds a binary ratio that lands on a whole step', () => {
+    expect(cappedConvert(0.29, 0.01, 1, 100)).toBe(29);
+    expect(cappedConvert(0.3, 0.1, 0.01, 1)).toBeCloseTo(0.03, 12);
+    expect(cappedConvert(0.285, 0.01, 1, 100)).toBe(28);
+  });
+
+  it('returns 0 when the step count is not finite, and a zero cap stays zero', () => {
+    expect(cappedConvert(1, 1e-320, 1, 1)).toBe(0);
+    expect(cappedConvert(1, 1e-320, 0, 1)).toBe(0);
+    expect(cappedConvert(1, 0.01, 1, 0)).toBe(0);
+    const r = calc(input({
+      customModifiers: [mod('stat.energyRegen', 1), convertMod('stat.atkPct', { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0 })],
+    }));
+    expect(zoneValue(r, 'base')).toBeCloseTo(2600, 6);
+  });
+
+  it('reads the pre-convert panel, including a convert that targets its own source stat', () => {
+    const fromRegen = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0.5 });
+    const fromAtk = convertMod('zone.bonus', { stat: 'atk', per: 2700, gain: 0.2, cap: 1 });
+    const chained = calc(input({ customModifiers: [mod('stat.energyRegen', 0.5), fromRegen, fromAtk] }));
+    expect(zoneValue(chained, 'base')).toBeCloseTo(2600 * 1.05, 6);
+    expect(zoneValue(chained, 'bonus')).toBeCloseTo(1, 12);
+    const self = calc(input({
+      customModifiers: [convertMod('stat.atkPct', { stat: 'atk', per: 2600, gain: 0.1, cap: 1 })],
+    }));
+    expect(zoneValue(self, 'base')).toBeCloseTo(2600 * 1.1, 6);
+  });
+
+  it('warns when the source stat is not on the panel, and keeps a negative gain', () => {
+    const unknown = calc(input({
+      customModifiers: [convertMod('stat.atkPct', { stat: 'notAStat', per: 1, gain: 0.5, cap: 1 })],
+    }));
+    expect(zoneValue(unknown, 'base')).toBeCloseTo(2600, 6);
+    expect(unknown.warnings.some((w) => w.startsWith('convert.stat-unknown'))).toBe(true);
+    expect(cappedConvert(0.02, 0.01, -0.1, 1)).toBeCloseTo(-0.2, 12);
+  });
 });
