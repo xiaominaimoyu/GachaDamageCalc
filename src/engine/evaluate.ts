@@ -1,4 +1,5 @@
 import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
+import { stackCount } from './modifiers';
 import { matchTags, matchTarget } from './tags';
 import { conditionReason, matchConditions } from './conditions';
 import { defaultZoneExpr } from './expr';
@@ -138,18 +139,24 @@ export function evaluate(
       characterId: m.characterId,
       element: data.characters[m.characterId]?.element ?? '',
     }));
+    const stacks: Record<string, number> = Object.create(null);
+    for (const m of byTags) stacks[m.id] = stackCount(m);
     let active = byTags;
     let inactive: { modifierId: Id; reason: string }[] = [];
     let converged = false;
     for (let pass = 0; pass < 3; pass++) {
       const panel = plugin.panelSnapshot?.(input, data, active, step) ?? {};
-      const cctx = { panel, party, mode: input.main.mode };
+      const cctx = { panel, party, mode: input.main.mode, stacks };
       const next = byTags.filter((m) => matchConditions(m.condition, cctx));
       inactive = byTags
         .filter((m) => !next.includes(m))
         .map((m) => ({ modifierId: m.id, reason: conditionReason(m.condition!, cctx) }));
+      const nextStacks: Record<string, number> = Object.create(null);
+      for (const m of next) nextStacks[m.id] = stackCount(m);
       const same = next.length === active.length && next.every((m, i) => m === active[i]);
       active = next;
+      for (const key of Object.keys(stacks)) delete stacks[key];
+      Object.assign(stacks, nextStacks);
       if (same) {
         converged = true;
         break;

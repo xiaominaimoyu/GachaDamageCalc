@@ -37,7 +37,8 @@ export type Condition =
   | { kind: 'statAtLeast'; stat: string; value: number }
   | { kind: 'partyAttributeAtLeast'; attribute: string; count: number }
   | { kind: 'partyHas'; characterId: Id }
-  | { kind: 'mode'; mode: string };
+  | { kind: 'mode'; mode: string }
+  | { kind: 'stacksAtLeast'; modifierId: Id; count: number };
 
 export interface Modifier {
   id: Id;

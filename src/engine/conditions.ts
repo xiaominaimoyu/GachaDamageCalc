@@ -8,6 +8,17 @@ export interface ConditionCtx {
   panel: Record<string, number>;
   party: { characterId: string; element: string }[];
   mode?: string;
+  /**
+   * Effective stack count by modifier id. A modifier with no `stacks` field
+   * counts as 1, matching `stackCount`. An id that is absent counts as 0.
+   */
+  stacks?: Record<string, number>;
+}
+
+function stackOf(stacks: Record<string, number> | undefined, id: string): number {
+  if (!stacks || !Object.hasOwn(stacks, id)) return 0;
+  const n = stacks[id];
+  return typeof n === 'number' && Number.isFinite(n) ? n : 0;
 }
 
 export function matchCondition(c: Condition, ctx: ConditionCtx): boolean {
@@ -20,6 +31,8 @@ export function matchCondition(c: Condition, ctx: ConditionCtx): boolean {
       return ctx.party.some((p) => p.characterId === c.characterId);
     case 'mode':
       return ctx.mode === c.mode;
+    case 'stacksAtLeast':
+      return stackOf(ctx.stacks, c.modifierId) >= c.count;
   }
 }
 
@@ -43,6 +56,8 @@ export function conditionReason(cond: Condition | Condition[], ctx: ConditionCtx
         return `队伍缺少 ${c.characterId}`;
       case 'mode':
         return `模态不为 ${c.mode}`;
+      case 'stacksAtLeast':
+        return `层数 ${c.modifierId} ${stackOf(ctx.stacks, c.modifierId)} < ${c.count}`;
     }
   }
   return '条件未满足';
