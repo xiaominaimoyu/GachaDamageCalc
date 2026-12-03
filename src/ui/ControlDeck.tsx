@@ -4,6 +4,10 @@
 import type { GamePlugin } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 import { Field, Icon, Select, Slider, Stepper, Switch } from './controls';
+import { ConvertGroup, EnemyTierField, HarmonyGroup } from './InputGroups';
+import { INPUT_CONFIG } from './inputConfig';
+import { collectGates, fill, gateLines, tierModel } from './inputModel';
+import type { ConvertReport } from './inputModel';
 import { deriveStacks, deriveToggleGroups, elementTags, fmtPct } from './lib';
 
 export interface SavedView {
@@ -19,11 +23,15 @@ export function ControlDeck({
   focus,
   matchNameType,
   views,
+  converts = [],
   onPolicy,
+  onPolicyNumber,
   onStack,
   onToggle,
   onEnemyLevel,
+  onEnemyTier,
   onEnemyRes,
+  onOpenConvert,
   onMatchNameType,
   onClearStep,
   onApplyAll,
@@ -39,10 +47,16 @@ export function ControlDeck({
   focus: number;
   matchNameType: boolean;
   views: SavedView[];
+  /** Read-only convert status of the focused step; empty when the build has none. */
+  converts?: ConvertReport[];
   onPolicy: (key: string, value: string, tag: string) => void;
+  /** A numeric policy; `undefined` removes the key. */
+  onPolicyNumber: (key: string, value: number | undefined, tag: string) => void;
   onStack: (id: string, count: number, tag: string) => void;
   onToggle: (toggleId: string, tag: string) => void;
   onEnemyLevel: (v: number) => void;
+  onEnemyTier: (v: number | undefined) => void;
+  onOpenConvert: (zoneKey: string, modifierId: string) => void;
   onEnemyRes: (element: string, v: number) => void;
   onMatchNameType: (v: boolean) => void;
   onClearStep: () => void;
@@ -63,6 +77,27 @@ export function ControlDeck({
   const policies = input.policies ?? {};
   const activeCount = groups.reduce((a, g) => a + g.items.filter((i) => togglesOn.has(i.id)).length, 0);
   const totalToggles = groups.reduce((a, g) => a + g.items.length, 0);
+
+  const inputs = plugin.inputs;
+  const candidates = [...plugin.collectModifiers(input, data), ...input.customModifiers, ...(input.enemy.extra ?? [])];
+  const gates = inputs?.stackGate ? collectGates(candidates) : [];
+  const tiers = inputs?.enemyTier ? tierModel(data, input) : undefined;
+  const harmony = inputs?.harmony;
+  const showHarmony =
+    harmony !== undefined &&
+    (INPUT_CONFIG.harmonyAlwaysShown ||
+      policies[harmony.ampKey] !== undefined ||
+      policies[harmony.respondersKey] !== undefined);
+  // A gate on a source that has no slider (counted as present = 1) is explained on its switch.
+  const gateNotes = new Map<string, string>();
+  if (inputs?.stackGate) {
+    for (const source of candidates) {
+      if (source.stacks || source.toggle === undefined) continue;
+      const counts = [...new Set(gates.filter((g) => g.sourceId === source.id).map((g) => g.count))].sort((a, b) => a - b);
+      if (counts.length === 0) continue;
+      gateNotes.set(source.toggle, counts.map((count) => fill(inputs.stackGate!.noSlider, { count })).join(' '));
+    }
+  }
 
   return (
     <section className="panel reveal reveal-3" id="deck" aria-labelledby="deck-title">
@@ -103,29 +138,66 @@ export function ControlDeck({
         </div>
       </div>
 
+      {showHarmony && harmony && (
+        <HarmonyGroup
+          spec={harmony}
+          policies={input.policies}
+          onValue={(key, value) => onPolicyNumber(key, value, `policy.${key}`)}
+        />
+      )}
+
       <div className="deck-group">
         <span className="deck-group-title"><span className="deck-dot" /> 层数</span>
         <div className="stack">
           {stacks.length === 0 && <span className="tiny muted">当前构筑没有可叠层的增益。</span>}
-          {stacks.map((s) => (
-            <Field key={s.id} label={s.label} value={`${s.value} / ${s.max}`}>
-              <Slider
-                label={s.label}
-                min={0}
-                max={s.max}
-                step={1}
-                value={s.value}
-                accentSlot={s.slot}
-                onChange={(v) => onStack(s.id, v, `stacks.${s.id}`)}
-              />
-            </Field>
-          ))}
+          {stacks.map((s) => {
+            const own = gates.filter((g) => g.sourceId === s.id);
+            const lines = inputs?.stackGate ? gateLines(own, s.value, inputs.stackGate) : [];
+            const counts = [...new Set(own.map((g) => g.count))].sort((a, b) => a - b);
+            const hintId = `hint-stack-${s.id}`;
+            return (
+              <div className="field" key={s.id} data-state={lines.some((l) => l.tone === 'warn') ? 'warn' : undefined}>
+                <span className="field-label">
+                  <span>{s.label}</span>
+                  <span className="field-value num">{`${s.value} / ${s.max}`}</span>
+                </span>
+                <Slider
+                  label={s.label}
+                  min={0}
+                  max={s.max}
+                  step={1}
+                  value={s.value}
+                  accentSlot={s.slot}
+                  gates={counts}
+                  valueText={counts.length > 0 ? `${s.value} / ${s.max}，门槛 ${counts.join('、')}` : undefined}
+                  describedBy={lines.length > 0 ? hintId : undefined}
+                  onChange={(v) => onStack(s.id, v, `stacks.${s.id}`)}
+                />
+                {lines.length > 0 && (
+                  <span className="gate-lines" id={hintId} role="status" aria-live="polite">
+                    {lines.map((l) => (
+                      <span className="field-hint" key={`${l.tone}-${l.depId ?? l.text}`} data-tone={l.tone === 'warn' ? 'warn' : undefined} data-gate={l.tone}>
+                        {l.text}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
+
+      {inputs?.convert && (
+        <ConvertGroup copy={inputs.convert} data={data} reports={converts} onOpen={onOpenConvert} />
+      )}
 
       <div className="deck-group">
         <span className="deck-group-title"><span className="deck-dot" /> 敌方</span>
         <div className="stack">
+          {inputs?.enemyTier && tiers && (
+            <EnemyTierField copy={inputs.enemyTier} model={tiers} tier={input.enemy.tier} onTier={onEnemyTier} />
+          )}
           <Field label="敌人等级" value={`${input.enemy.level}`}>
             <Stepper label="敌人等级" min={1} max={200} value={input.enemy.level} onChange={onEnemyLevel} />
           </Field>
@@ -170,7 +242,7 @@ export function ControlDeck({
                 <Switch
                   key={item.id}
                   label={item.label}
-                  meta={item.shared > 1 ? `${item.shared} 条记录共用此开关` : item.target}
+                  meta={[item.shared > 1 ? `${item.shared} 条记录共用此开关` : item.target, gateNotes.get(item.id)].filter(Boolean).join(' · ')}
                   checked={togglesOn.has(item.id)}
                   onChange={() => onToggle(item.id, `toggle.${item.id}`)}
                 />

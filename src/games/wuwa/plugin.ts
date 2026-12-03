@@ -4,6 +4,7 @@ import { loadWuwaData } from './loadData';
 import { wuwaSampleInput } from './sample';
 import { hsinInput, hsinStep5Defaults, jinhsiInput, jinhsiStep2Defaults, jinhsiStep4Rotation } from './scenario';
 import { collectWuwaModifiers, resolveWuwaBaseStat, resolveWuwaMotionValue, resolveWuwaStatParts, validateWuwaInput, wuwaPanelSnapshot } from './stats';
+import { wuwaInputs } from './inputCopy';
 import { wuwaZones } from './zones';
 import { chainFor } from './mechanisms';
 
@@ -52,6 +53,7 @@ export const wuwaPlugin: GamePlugin = {
   zonesFor: (action) => chainFor(action.mechanism),
   mechanismLabels: { direct: '直伤', effect: '异常效应', resonance: '偏谐' },
   critZoneKey: 'crit',
+  inputs: wuwaInputs,
   loadData: loadWuwaData,
   collectModifiers: collectWuwaModifiers,
   resolveBaseStat: resolveWuwaBaseStat,

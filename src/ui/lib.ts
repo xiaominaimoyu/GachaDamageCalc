@@ -111,7 +111,7 @@ export interface ToggleGroup {
   items: ToggleItem[];
 }
 
-function zoneForTarget(zones: readonly ZoneDef[], target: string): { zone: ZoneDef; slot: number } | undefined {
+export function zoneForTarget(zones: readonly ZoneDef[], target: string): { zone: ZoneDef; slot: number } | undefined {
   const sorted = [...zones].sort((a, b) => a.order - b.order);
   for (const [slot, zone] of sorted.entries()) {
     if (zone.collect.some((p) => matchTarget(p, target))) return { zone, slot };
