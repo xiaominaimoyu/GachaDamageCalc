@@ -52,9 +52,12 @@ function StepEditor({
       <Field label="技能">
         <Select
           label={`第 ${index + 1} 步技能`}
-          value={step.action.skillId}
-          options={character.skills.map((s) => ({ value: s.id, label: s.name }))}
+          value={skill ? step.action.skillId : ''}
+          options={skill
+            ? character.skills.map((s) => ({ value: s.id, label: s.name }))
+            : [{ value: '', label: '选择已入库技能' }, ...character.skills.map((s) => ({ value: s.id, label: s.name }))]}
           onChange={(v) => {
+            if (v === '') return;
             const next = character.skills.find((s) => s.id === v);
             actions.patchAction(index, { skillId: v, hitLabel: next?.hits[0]?.label }, `step${index}.skill`);
           }}
@@ -117,7 +120,7 @@ export function RotationEditor({
 
   const character = getCatalogued(data.characters, input.main.characterId);
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? (character ? s.action.skillId : UNPUBLISHED_STATUS);
+  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? UNPUBLISHED_STATUS;
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;
   const types = [...new Set((character?.skills ?? []).map((s) => s.dmgType))];

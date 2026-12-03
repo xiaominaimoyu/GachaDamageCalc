@@ -22,7 +22,7 @@ import type { RotationActions } from './RotationEditor';
 import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { ZoneDrawer } from './ZoneDrawer';
-import { UNPUBLISHED_TOAST, partyHasUnpublished } from './unpublished';
+import { UNPUBLISHED_TOAST, inputHasUnpublished } from './unpublished';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
   docReducer,
@@ -59,7 +59,8 @@ const EMPTY_RESULT: CalcResult = {
 function safeEvaluate(...args: Parameters<typeof evaluate>): { result: CalcResult; failed: boolean } {
   try {
     return { result: evaluate(...args), failed: false };
-  } catch {
+  } catch (err) {
+    console.error(err);
     return { result: EMPTY_RESULT, failed: true };
   }
 }
@@ -223,22 +224,25 @@ function Workspace({
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 6500);
   }, []);
 
-  const unpublishedParty = partyHasUnpublished(
-    data,
-    [input.main.characterId, ...input.teammates.map((m) => m.characterId)],
-  );
-  const unpublished = unpublishedParty || evaluation.failed || altEvaluation.failed;
+  const unpublished = inputHasUnpublished(data, input);
+  const calcFailed = (evaluation.failed || altEvaluation.failed) && !unpublished;
   const unpublishedToastFor = useRef<string | null>(null);
   useEffect(() => {
-    if (!unpublishedParty) {
+    if (!unpublished) {
       unpublishedToastFor.current = null;
       return;
     }
-    const key = [input.main.characterId, ...input.teammates.map((m) => m.characterId)].join('\0');
+    const key = [
+      input.main.characterId,
+      input.main.weaponId,
+      ...input.main.echoes.map((e) => e.setId),
+      ...input.teammates.flatMap((m) => [m.characterId, m.weaponId, ...m.echoes.map((e) => e.setId)]),
+      ...input.rotation.steps.map((s) => s.action.skillId),
+    ].join('\0');
     if (unpublishedToastFor.current === key) return;
     unpublishedToastFor.current = key;
     pushToast(UNPUBLISHED_TOAST, 'info');
-  }, [unpublishedParty, input.main.characterId, input.teammates, pushToast]);
+  }, [unpublished, input, pushToast]);
 
   const edit = useCallback((tag: string, produce: (i: CalcInput) => CalcInput) => {
     dispatch({ type: 'edit', tag, produce });
@@ -549,8 +553,9 @@ function Workspace({
               openZone={openZone}
               onOpenZone={setOpenZone}
               unpublished={unpublished}
+              calcError={calcFailed}
             />
-            {!result.ok && !unpublished && (
+            {!result.ok && !unpublished && !calcFailed && (
               <Notice tone="bad">
                 输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
               </Notice>

@@ -257,7 +257,7 @@ export function setCounts(data: GameData, member: PartyMember): { setId: string;
     const record = getCatalogued(data.echoSets, setId);
     out.push({
       setId,
-      name: record?.name ?? setId,
+      name: record?.name ?? '',
       count: set.size,
       thresholds: record ? Object.keys(record.pieces).map(Number).sort((a, b) => a - b) : [],
     });

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as engine from '../../src/engine';
 import { evaluate } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { App } from '../../src/ui/App';
@@ -8,6 +9,7 @@ import { BuildPanel } from '../../src/ui/BuildPanel';
 import { DataLedger } from '../../src/ui/DataLedger';
 import { ResultStage } from '../../src/ui/ResultStage';
 import {
+  CALC_ERROR_NOTICE,
   UNPUBLISHED_EMPTY,
   UNPUBLISHED_LEDGER_NOTE,
   UNPUBLISHED_ROW_NOTE,
@@ -15,6 +17,7 @@ import {
   UNPUBLISHED_TOAST,
   UnpublishedBadge,
   UnpublishedEmpty,
+  inputHasUnpublished,
   isCataloguedCharacter,
   partyHasUnpublished,
 } from '../../src/ui/unpublished';
@@ -22,6 +25,7 @@ import { gameData, hero, input, member } from '../helpers/builders';
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
 });
 
 beforeEach(() => {
@@ -31,12 +35,24 @@ beforeEach(() => {
 const missingId = 'fx.missing';
 const missingMateId = 'fx.missing-mate';
 
-async function reopenWithPatchedBuild(patch: (file: { input: { main: Record<string, unknown>; teammates: unknown[] } }) => void) {
+type StoredBuildInput = {
+  main: {
+    characterId: string;
+    weaponId: string;
+    echoes: { setId: string; cost: 1 | 3 | 4; echoName: string; mainStats: unknown[]; subStats: unknown[] }[];
+    [key: string]: unknown;
+  };
+  teammates: Record<string, unknown>[];
+  rotation: { steps: { action: { skillId: string; [key: string]: unknown }; [key: string]: unknown }[] };
+  [key: string]: unknown;
+};
+
+async function reopenWithPatchedBuild(patch: (file: { input: StoredBuildInput }) => void) {
   render(<App />);
   await screen.findByRole('table', { name: '乘区明细' });
   await waitFor(() => expect(window.localStorage.getItem('gdc.v1.doc')).not.toBeNull());
   const stored = JSON.parse(window.localStorage.getItem('gdc.v1.doc')!) as { gameId: string; file: string };
-  const file = JSON.parse(stored.file) as { input: { main: Record<string, unknown>; teammates: unknown[] } };
+  const file = JSON.parse(stored.file) as { input: StoredBuildInput };
   patch(file);
   cleanup();
   window.localStorage.setItem('gdc.v1.doc', JSON.stringify({ gameId: stored.gameId, file: JSON.stringify(file) }));
@@ -49,7 +65,7 @@ async function expectUnpublishedEmptyWithout(id: string) {
   expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
   expect(screen.getByRole('table', { name: '角色列表' })).toBeInTheDocument();
   expect(document.body.textContent ?? '').not.toContain(id);
-  expect(screen.queryByText(/未知角色/)).toBeNull();
+  expect(screen.queryByText(/未知角色|未知武器|未知声骸|未知技能|not found/)).toBeNull();
 }
 
 describe('unpublished copy and helpers', () => {
@@ -58,6 +74,7 @@ describe('unpublished copy and helpers', () => {
     expect(UNPUBLISHED_ROW_NOTE).toBe('官方数值尚未公布');
     expect(UNPUBLISHED_TOAST).toBe('官方数值尚未公布，无法加入计算。');
     expect(UNPUBLISHED_EMPTY).toBe('官方数值尚未公布，这里没有可展示的数字。');
+    expect(CALC_ERROR_NOTICE).toBe('计算失败，没有可展示的结果。请查看控制台日志。');
   });
 
   it('treats only loaded catalog ids as usable', () => {
@@ -67,6 +84,17 @@ describe('unpublished copy and helpers', () => {
     expect(isCataloguedCharacter(data, '')).toBe(false);
     expect(partyHasUnpublished(data, ['fx.hero'])).toBe(false);
     expect(partyHasUnpublished(data, ['fx.hero', missingId])).toBe(true);
+    expect(inputHasUnpublished(data, input())).toBe(false);
+    expect(inputHasUnpublished(data, input({ main: member({ weaponId: 'fx.missing-weapon' }) }))).toBe(true);
+    expect(inputHasUnpublished(data, input({ main: member({ echoes: [{ setId: 'fx.missing-set', cost: 1, echoName: 'Fixture Echo', mainStats: [], subStats: [] }] }) }))).toBe(true);
+    expect(
+      inputHasUnpublished(
+        data,
+        input({
+          rotation: { name: 'r', steps: [{ action: { id: 'a', skillId: 'fx.missing-skill', skillLevel: 10 }, count: 1, toggles: [] }] },
+        }),
+      ),
+    ).toBe(true);
   });
 });
 
@@ -195,5 +223,44 @@ describe('App shell with a stored build that points at a missing record', () => 
     expect(within(table).getAllByText('draft')).toHaveLength(65);
     expect(within(table).queryByText(UNPUBLISHED_STATUS)).toBeNull();
     expect(screen.queryByText(UNPUBLISHED_LEDGER_NOTE)).toBeNull();
+  });
+
+  it('shows the empty detail when the weapon id is absent from the catalog, and does not print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      file.input.main.weaponId = 'fx.missing-weapon';
+    });
+    await expectUnpublishedEmptyWithout('fx.missing-weapon');
+  });
+
+  it('shows the empty detail when an echo set id is absent from the catalog, and does not print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      const echoes = Array.isArray(file.input.main.echoes) ? file.input.main.echoes : [];
+      const template = echoes[0] ?? { cost: 1, echoName: 'Fixture Echo', mainStats: [], subStats: [] };
+      file.input.main.echoes = [{ ...template, setId: 'fx.missing-set', echoName: 'Fixture Echo' }];
+    });
+    await expectUnpublishedEmptyWithout('fx.missing-set');
+  });
+
+  it('shows the empty detail when a skill id is absent from the catalog, and does not print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      const step = file.input.rotation.steps[0];
+      if (!step) throw new Error('expected a rotation step in the stored build');
+      step.action.skillId = 'fx.missing-skill';
+    });
+    await expectUnpublishedEmptyWithout('fx.missing-skill');
+  });
+
+  it('shows a generic error when evaluate throws on a catalogued party, and logs to the console', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.spyOn(engine, 'evaluate').mockImplementation(() => {
+      throw new Error('fixture evaluate failure');
+    });
+    render(<App />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(CALC_ERROR_NOTICE);
+    expect(screen.queryByText(UNPUBLISHED_EMPTY)).toBeNull();
+    expect(screen.queryByText(UNPUBLISHED_TOAST)).toBeNull();
+    expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
+    expect(screen.getByRole('table', { name: '角色列表' })).toBeInTheDocument();
+    expect(logged).toHaveBeenCalled();
   });
 });

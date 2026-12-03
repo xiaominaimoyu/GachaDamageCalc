@@ -6,6 +6,7 @@ import type { GamePlugin } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 import { Field, Icon, Select, Slider, Stepper, Switch } from './controls';
 import { deriveStacks, deriveToggleGroups, elementTags, fmtPct } from './lib';
+import { UNPUBLISHED_STATUS } from './unpublished';
 
 export interface SavedView {
   id: string;
@@ -76,7 +77,7 @@ export function ControlDeck({
 
       <p className="tiny muted deck-target">
         作用于第 <span className="num">{focus + 1}</span> 步
-        {step && character ? ` · ${character.skills.find((s) => s.id === step.action.skillId)?.name ?? step.action.skillId}` : ''}
+        {step && character ? ` · ${character.skills.find((s) => s.id === step.action.skillId)?.name ?? UNPUBLISHED_STATUS}` : ''}
         {' · '}
         <span className="num">{activeCount}</span>/<span className="num">{totalToggles}</span> 项增益开启
       </p>
