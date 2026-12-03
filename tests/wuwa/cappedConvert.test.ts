@@ -1,8 +1,11 @@
 // 带上限的属性转化：每满 per 点来源属性，给目标加上 gain，不超过 cap。
 // 来源读面板快照键（energyRegen 等），不是 stat.* 目标名。夹具数字。
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cappedConvert } from '../../src/engine/modifiers';
-import { modifierSchema } from '../../src/schema/validate';
+import { convertBlockSchema, modifierSchema } from '../../src/schema/validate';
+import { CONVERT_PER_FLOOR, isConvertPerAllowed } from '../../src/schema/limits';
 import type { Modifier } from '../../src/schema/types';
 import { input, mod } from '../helpers/builders';
 import { calc, zoneValue } from '../helpers/calc';
@@ -117,5 +120,80 @@ describe('capped convert', () => {
     expect(zoneValue(unknown, 'base')).toBeCloseTo(2600, 6);
     expect(unknown.warnings.some((w) => w.startsWith('convert.stat-unknown'))).toBe(true);
     expect(cappedConvert(0.02, 0.01, -0.1, 1)).toBeCloseTo(-0.2, 12);
+  });
+});
+
+// per 下限机制。生产下限是待用户 D6 拍板的占位（CONVERT_PER_FLOOR），所以这里的测试
+// 一律用测试自带的夹具下限（TEST_FLOOR），不把任何候选值当成已定。
+describe('convert per floor mechanism', () => {
+  const TEST_FLOOR = 0.25; // 夹具数字，仅用于测试机制
+
+  it('exposes a single floor that still accepts any positive per (placeholder)', () => {
+    expect(CONVERT_PER_FLOOR).toBeGreaterThan(0);
+    expect(isConvertPerAllowed(CONVERT_PER_FLOOR)).toBe(true);
+    expect(isConvertPerAllowed(0.01)).toBe(true);
+    expect(isConvertPerAllowed(1e-300)).toBe(true);
+  });
+
+  it('rejects zero, negative, NaN and infinite per whatever the floor', () => {
+    for (const per of [0, -0, -1, -1e-9, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(isConvertPerAllowed(per), String(per)).toBe(false);
+      expect(isConvertPerAllowed(per, TEST_FLOOR), String(per)).toBe(false);
+      const m = convertMod('stat.atkPct', { stat: 'atk', per, gain: 0.1, cap: 1 });
+      expect(modifierSchema.safeParse(m).success, String(per)).toBe(false);
+    }
+  });
+
+  it('applies the floor inclusively in the schema block', () => {
+    const block = convertBlockSchema(TEST_FLOOR);
+    const at = block.safeParse({ stat: 'atk', per: TEST_FLOOR, gain: 0.1, cap: 1 });
+    expect(at.success).toBe(true);
+    const below = block.safeParse({ stat: 'atk', per: TEST_FLOOR - 1e-9, gain: 0.1, cap: 1 });
+    expect(below.success).toBe(false);
+    if (!below.success) expect(below.error.issues[0]!.path).toEqual(['per']);
+    expect(block.safeParse({ stat: 'atk', per: TEST_FLOOR * 4, gain: 0.1, cap: 1 }).success).toBe(true);
+  });
+
+  it('makes the engine contribute 0 for a per below the floor', () => {
+    expect(cappedConvert(10, 0.1, 0.1, 5, TEST_FLOOR)).toBe(0);
+    expect(cappedConvert(10, TEST_FLOOR, 0.1, 5, TEST_FLOOR)).toBeCloseTo(4, 12);
+    expect(cappedConvert(10, 0.1, 0.1, 5)).toBeCloseTo(5, 12); // 默认下限不变：旧结果不变
+  });
+
+  it('warns convert.per-below-floor for a modifier that bypassed the schema', () => {
+    const bad = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0, gain: 0.001, cap: 0.25 });
+    const r = calc(input({ customModifiers: [mod('stat.energyRegen', 1), bad] }));
+    expect(zoneValue(r, 'base')).toBeCloseTo(2600, 6);
+    expect(r.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(true);
+    const good = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0.25 });
+    const ok = calc(input({ customModifiers: [mod('stat.energyRegen', 1), good] }));
+    expect(ok.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(false);
+  });
+});
+
+describe('convert per floor against shipped data', () => {
+  function jsonFiles(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? jsonFiles(join(dir, e.name)) : e.name.endsWith('.json') ? [join(dir, e.name)] : [],
+    );
+  }
+  function converts(value: unknown, out: { per: unknown }[] = []): { per: unknown }[] {
+    if (Array.isArray(value)) value.forEach((v) => converts(v, out));
+    else if (value && typeof value === 'object') {
+      const rec = value as Record<string, unknown>;
+      if (rec.op === 'convert' || rec.convert !== undefined) out.push({ per: (rec.convert as { per?: unknown } | undefined)?.per });
+      Object.values(rec).forEach((v) => converts(v, out));
+    }
+    return out;
+  }
+
+  it('lets every convert block in data/ through the floor (none exist at e3af7ce)', () => {
+    const files = jsonFiles(join(__dirname, '..', '..', 'data'));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      for (const c of converts(JSON.parse(readFileSync(f, 'utf8')))) {
+        expect(typeof c.per === 'number' && isConvertPerAllowed(c.per), `${f} per=${String(c.per)}`).toBe(true);
+      }
+    }
   });
 });

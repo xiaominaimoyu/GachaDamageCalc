@@ -13,6 +13,7 @@ import type {
   TagExpr,
   WeaponRecord,
 } from './types';
+import { CONVERT_PER_FLOOR, isConvertPerAllowed } from './limits';
 
 const str = z.string().min(1).max(200);
 const text = z.string().max(500);
@@ -72,18 +73,25 @@ const conditionSchema = z.union([
   }),
 ]);
 
+/** The `convert` block. `floor` is a parameter only so tests can exercise the mechanism with other values. */
+export function convertBlockSchema(floor: number = CONVERT_PER_FLOOR) {
+  return z.strictObject({
+    stat: str,
+    per: z.number().refine((per) => isConvertPerAllowed(per, floor), {
+      message: `convert.per 须为有限数且不小于下限 ${floor}（必须大于 0）`,
+    }),
+    gain: num,
+    cap: z.number().min(0),
+  });
+}
+
 export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
   id: str,
   label: text,
   target: str,
   op: z.enum(['add', 'mul', 'set', 'convert']),
   value: num,
-  convert: z.strictObject({
-    stat: str,
-    per: z.number().positive(),
-    gain: num,
-    cap: z.number().min(0),
-  }).optional(),
+  convert: convertBlockSchema().optional(),
   appliesTo: tagExprSchema,
   toggle: str.optional(),
   stacks: z.strictObject({ max: z.number().int().min(0).max(99), default: z.number().int().min(0).max(99) }).optional(),

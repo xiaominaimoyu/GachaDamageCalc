@@ -1,4 +1,5 @@
 import type { Modifier } from '../schema/types';
+import { CONVERT_PER_FLOOR, isConvertPerAllowed } from '../schema/limits';
 
 /** Effective stack count of a modifier (1 when it has no stacks). */
 export function stackCount(m: Modifier): number {
@@ -22,11 +23,17 @@ export function mulFactor(m: Modifier): number {
 
 /**
  * Whole steps of `stat / per`, times `gain`, never above `cap`.
- * A non-positive step or a non-finite input contributes 0.
- * Negative source stats count as 0.
+ * A `per` below the floor (see CONVERT_PER_FLOOR) or a non-finite input contributes 0.
+ * Negative source stats count as 0. `floor` is a parameter only so tests can vary it.
  */
-export function cappedConvert(stat: number, per: number, gain: number, cap: number): number {
-  if (!(per > 0) || !Number.isFinite(stat) || !Number.isFinite(gain) || !Number.isFinite(cap)) return 0;
+export function cappedConvert(
+  stat: number,
+  per: number,
+  gain: number,
+  cap: number,
+  floor: number = CONVERT_PER_FLOOR,
+): number {
+  if (!isConvertPerAllowed(per, floor) || !Number.isFinite(stat) || !Number.isFinite(gain) || !Number.isFinite(cap)) return 0;
   const ratio = Math.max(stat, 0) / per;
   if (!Number.isFinite(ratio)) return 0;
   // Binary ratios such as 0.29/0.01 land just under the integer. Snap only that close.
