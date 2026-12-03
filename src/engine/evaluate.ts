@@ -36,6 +36,11 @@ function hasError(issues: Issue[]): boolean {
   return issues.some((i) => i.level === 'error');
 }
 
+function pushNonFinite(issues: Issue[], message: string): void {
+  if (issues.some((i) => i.code === 'engine.non-finite' && i.message === message)) return;
+  issues.push({ level: 'error', code: 'engine.non-finite', message });
+}
+
 function resolveAction(
   data: GameData,
   input: CalcInput,
@@ -91,6 +96,7 @@ export function evaluate(
 ): CalcResult {
   const issues: Issue[] = [...plugin.validate(input, data)];
   if (hasError(issues)) return emptyResult(issues);
+  const flagNonFinite = (message: string) => pushNonFinite(issues, message);
 
   const defaultZones = [...plugin.zones].sort((a, b) => a.order - b.order);
   const policies = input.policies ?? {};
@@ -232,26 +238,38 @@ export function evaluate(
           ...(parts === undefined ? {} : { parts }),
         });
       }
+      if (!Number.isFinite(damage[mode])) {
+        flagNonFinite(`step ${stepIndex}: ${mode} product is not a finite number`);
+      }
     }
 
     const single: DamageTriple = { ...damage };
     const count = step.count;
+    const noCrit = single.noCrit * count;
+    const crit = single.crit * count;
+    const expected = single.expected * count;
+    if (![noCrit, crit, expected].every(Number.isFinite)) {
+      flagNonFinite(`step ${stepIndex}: count product is not a finite number`);
+    }
     steps.push({
       stepIndex,
       count,
       single,
-      noCrit: single.noCrit * count,
-      crit: single.crit * count,
-      expected: single.expected * count,
+      noCrit,
+      crit,
+      expected,
       zones: zonesByMode[contributionMode],
       zonesByMode,
       warnings: [...warnings],
       inactive,
       mechanism: action.mechanism,
     });
-    totalNoCrit += single.noCrit * count;
-    totalCrit += single.crit * count;
-    totalExpected += single.expected * count;
+    totalNoCrit += noCrit;
+    totalCrit += crit;
+    totalExpected += expected;
+    if (![totalNoCrit, totalCrit, totalExpected].every(Number.isFinite)) {
+      flagNonFinite(`step ${stepIndex}: accumulated total is not a finite number`);
+    }
   }
 
   const allWarnings = new Set<string>(
@@ -260,7 +278,7 @@ export function evaluate(
   for (const s of steps) for (const w of s.warnings) allWarnings.add(w);
 
   return {
-    ok: true,
+    ok: !hasError(issues),
     steps,
     totalNoCrit,
     totalCrit,
