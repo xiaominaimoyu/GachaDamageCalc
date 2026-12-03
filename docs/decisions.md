@@ -135,3 +135,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 依据：CI 已全量校验（`tests/wuwa/data.test.ts`、`charactersImport.test.ts`、`schema/jitless.test.ts`
 都经 `wuwaPlugin.loadData()` 跑 zod），且 `npm run data:check` 做 SHA 核对；
 用户导入文件仍走 `safeImport` 的完整 zod（不受影响）。生产复测功能正常（10 乘区、65 角色、零报错）。
+
+## 层数阈值条件（2026-12-03）
+
+动机：已公布的套装和武器里有「叠到 N 层才获得增益」。层数本身已经能经 `stacks` 与 `stacks:<id>` 政策设定，条件四种都读不到层数，这类子句只能整段缓写。
+
+形状：`Condition` 增加 `{ kind: 'stacksAtLeast'; modifierId: string; count: number }`。`count` 为 0–99 的整数。判定读的是该 id 在本步、标签过滤之后的生效层数：有 `stacks` 时用 `stackCount`（政策写入 `default` 后再夹到 `max`）；没有 `stacks` 字段按 1 层，与 `addValue` 一致；id 不在本步候选里按 0 层。未达到时修饰器进入 `inactive`，原因含该 id 与当前层数。
+
+向后兼容：新种类是可选项。缺省条件的旧修饰器与 65 份角色数据形状不变，不带该条件的计算结果不变。引擎仍最多三遍迭代；本条件不读面板，不改变已有四种条件的判定。
+
+未核实点：这是门闩，不是新的伤害公式，不新增 `UNVERIFIED` 编号。层数仍由政策或数据给出，引擎不模拟叠层的时间过程。找不到 id 时按 0 层失败，不另报错。

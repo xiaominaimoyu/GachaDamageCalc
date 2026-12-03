@@ -1,4 +1,5 @@
 import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
+import { stackCount } from './modifiers';
 import { matchTags, matchTarget } from './tags';
 import { conditionReason, matchConditions } from './conditions';
 import { defaultZoneExpr } from './expr';
@@ -138,12 +139,14 @@ export function evaluate(
       characterId: m.characterId,
       element: data.characters[m.characterId]?.element ?? '',
     }));
+    const stacks: Record<string, number> = {};
+    for (const m of byTags) stacks[m.id] = stackCount(m);
     let active = byTags;
     let inactive: { modifierId: Id; reason: string }[] = [];
     let converged = false;
     for (let pass = 0; pass < 3; pass++) {
       const panel = plugin.panelSnapshot?.(input, data, active, step) ?? {};
-      const cctx = { panel, party, mode: input.main.mode };
+      const cctx = { panel, party, mode: input.main.mode, stacks };
       const next = byTags.filter((m) => matchConditions(m.condition, cctx));
       inactive = byTags
         .filter((m) => !next.includes(m))

@@ -65,6 +65,11 @@ const conditionSchema = z.union([
   z.strictObject({ kind: z.literal('partyAttributeAtLeast'), attribute: str, count: z.number().int().min(0).max(9) }),
   z.strictObject({ kind: z.literal('partyHas'), characterId: str }),
   z.strictObject({ kind: z.literal('mode'), mode: str }),
+  z.strictObject({
+    kind: z.literal('stacksAtLeast'),
+    modifierId: str,
+    count: z.number().int().min(0).max(99),
+  }),
 ]);
 
 export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
