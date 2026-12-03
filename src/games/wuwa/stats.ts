@@ -15,6 +15,7 @@ import type {
   SkillRecord,
   TagExpr,
 } from '../../schema/types';
+import { formatHarmonyAmpWarning } from './alerts';
 import { concertoFinalBonus, panelStat, critStats } from './formulas';
 
 /** Stat keys users may type for echo and weapon stats. */
@@ -295,10 +296,13 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
   const ampPolicy = input.policies?.harmonyAmp;
   if (ampPolicy !== undefined) {
     if (typeof ampPolicy !== 'number' || !Number.isFinite(ampPolicy)) {
-      warn('policy.harmonyAmp', '谐度破坏增幅不是有限数，未生成集谐终伤加算');
+      const issue = formatHarmonyAmpWarning('nonfinite', { value: ampPolicy });
+      warn(issue.code, issue.message);
     } else if (ampPolicy < 0) {
-      warn('policy.harmonyAmp', '谐度破坏增幅为负值，文档公式没有这一支；加算仍按 0 计算');
+      const issue = formatHarmonyAmpWarning('negative', { value: ampPolicy });
+      warn(issue.code, issue.message);
     }
+    // 偏大变体（unusual）文案已收录，但阈值待定，告警未启用，这里不调用。
   }
 
   const character = data.characters[input.main.characterId];
