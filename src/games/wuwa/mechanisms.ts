@@ -80,7 +80,7 @@ export function resolveHackSwitches(policies: CalcInput['policies']): { values: 
 }
 
 // UNVERIFIED:F31 -- 骇破伤害倍率提升: its own zone right after the motion value, scoped to the hack chain.
-// UNVERIFIED:F40 -- how the generic boost (网络后门) and a skill-specific boost combine, and whether entries add or multiply, is not documented.
+// UNVERIFIED:F40 -- how the generic boost and a skill-specific boost combine, and whether entries add or multiply, is not documented.
 function hackBoostZones(sw: HackSwitches): ZoneDef[] {
   const same = sw.hackBoostCombine === 'sameZone';
   const combine = sw.hackBoostStacking === 'multiply' ? ({ kind: 'product' } as const) : ({ kind: 'onePlusSum' } as const);

@@ -16,10 +16,15 @@
 | `hackEatsRes` | `on` / `off` | `on` | F37 | 推测（类比震谐，无实测；响应伤害带属性） | `off`：去掉抗性区 |
 | `hackEatsHarmony` | `on` / `off` | `on` | F38 | 推测（倍率文本写成「基础倍率 + 偏谐系数」，是否吃增幅未写） | `off`：去掉谐度增幅区，`zone.harmony` 不再生效 |
 | `offsetExclusivity` | `coexist` / `warn` / `keepHack` / `keepResonance` | `coexist` | F39 | 单源（一篇社区帖的观察，称两种偏移互相覆盖；官方文本未写） | `coexist`：不处理；`warn`：只在轮转同时含骇破与震谐伤害时给 `hack.offset-mixed` 警告，数值不变；`keepHack`：该轮转里震谐步骤伤害记 0；`keepResonance`：骇破步骤伤害记 0（整轮转粗略口径，无时间轴） |
-| `hackBoostStacking` | `add` / `multiply` | `add` | F40 | 未见 | `add`：区值 = 1 + 各项之和；`multiply`：每项各自 (1 + 项) 再相乘（同一 `group` 内仍相加）。例：0.10 + 0.10 + 0.05 → 1.25 对 1.1 × 1.1 × 1.05 = 1.2705 |
-| `hackBoostCombine` | `sameZone` / `separateZone` | `sameZone` | F40 | 未见 | `sameZone`：通用倍率提升 `zone.hackMvBoost` 与技能专属 `zone.hackSkillBoost` 在同一区里合并；`separateZone`：两个区相乘。例：0.10 与 0.65 → 1.75 对 1.1 × 1.65 = 1.815 |
+| `hackBoostStacking` | `add` / `multiply` | `add` | F40 | 未见 | `add`：区值 = 1 + 各项之和；`multiply`：每项各自 (1 + 项) 再相乘（同一 `group` 内仍相加）。例：0.07 + 0.07 + 0.03 → 1.17 对 1.07 × 1.07 × 1.03 = 1.179247 |
+| `hackBoostCombine` | `sameZone` / `separateZone` | `sameZone` | F40 | 未见 | `sameZone`：通用倍率提升 `zone.hackMvBoost` 与技能专属 `zone.hackSkillBoost` 在同一区里合并；`separateZone`：两个区相乘。例：0.07 与 0.41 → 1.48 对 1.07 × 1.41 = 1.5087 |
 
-另有两个不是开关的新区：`hackMvBoost`（F31，倍率提升区，位置紧接倍率之后）与 `hackVuln`（F32，骇破专属增伤区，用来表达「目标受到的骇破伤害提升 X%」一类来源）。没有来源喂入时两者恒为 1。
+另有两个不是开关的新区（没有来源喂入时两者恒为 1）：
+
+| 区 | UNVERIFIED | 证据等级 |
+|---|---|---|
+| `hackMvBoost`（倍率提升区，紧接倍率之后） | F31 | 字段名绑定「骇破伤害」标签；「不作用于直伤 / 不作用于震谐」是不存在性推断 |
+| `hackVuln`（骇破专属增伤区，用来表达「目标受到的骇破伤害提升」一类来源） | F32 | 已上线角色的骇破专属增伤字段是反向线索，不是证明 |
 
 `易伤`（`zone.vulnerable`）跟 `hackEatsAmplify` 一起开关，没有单独的开关；`其他乘区`（`zone.other.*`）不在骇破链上，没有开关。
 
@@ -27,9 +32,9 @@
 
 | 来源类型 | 目标 | 说明 |
 |---|---|---|
-| 骇破伤害倍率提升（通用，如叠层的「网络后门」） | `zone.hackMvBoost` | 叠层用已有的 `stacks`；满层额外加成用 `stacksAtLeast` 条件 |
+| 骇破伤害倍率提升（通用，如叠层的通用倍率提升） | `zone.hackMvBoost` | 叠层用已有的 `stacks`；满层额外加成用 `stacksAtLeast` 条件 |
 | 某个骇破技能专属的倍率提升 | `zone.hackSkillBoost` | `appliesTo` 用 `skill:<技能 id>` 标签 |
-| 骇破伤害提升（目标受到的，如六链一类） | `zone.hackVuln` | 只对骇破机制生效 |
+| 骇破伤害提升（目标受到的，如已上线角色的骇破专属增伤字段） | `zone.hackVuln` | 只对骇破机制生效 |
 | 无视防御、减抗等 | `enemy.def.*`、`enemy.res.*` | 沿用现有目标，受 `hackEatsDef`、`hackEatsRes` 控制 |
 
 这些都是角色数据，本次不录入；测试只用虚构夹具。

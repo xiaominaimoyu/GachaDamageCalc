@@ -13,7 +13,7 @@ const fxHero = hero({
   id: 'fx.hk',
   skills: [
     skill({ id: 'fx.hk.hack', mechanism: 'hack', fixedBase }),
-    // a second hack-labelled skill of another damage type (the 运动失能-like case)
+    // a second hack-labelled skill of another damage type
     skill({ id: 'fx.hk.disable', mechanism: 'hack', dmgType: 'skill', nameType: 'skill', fixedBase }),
     skill({ id: 'fx.hk.res', mechanism: 'resonance', fixedBase }),
     skill({ id: 'fx.hk.direct' }),
@@ -88,25 +88,25 @@ describe('hack chain defaults', () => {
 });
 
 describe('hack damage 倍率提升 (zone.hackMvBoost)', () => {
-  // network-backdoor-like: two layers of +10%, and +5% extra at full layers (fixture values)
-  const backdoor = [mod('zone.hackMvBoost', 0.1), mod('zone.hackMvBoost', 0.1), mod('zone.hackMvBoost', 0.05)];
+  // stacked generic boost plus an extra increment at full stacks (fixture values)
+  const stackedBoost = [mod('zone.hackMvBoost', 0.07), mod('zone.hackMvBoost', 0.07), mod('zone.hackMvBoost', 0.03)];
 
   it('adds inside the zone by default', () => {
-    const r = calc(run(['fx.hk.hack'], { customModifiers: backdoor }), data());
-    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.25, 12);
+    const r = calc(run(['fx.hk.hack'], { customModifiers: stackedBoost }), data());
+    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.17, 12);
     const plain = calc(run(['fx.hk.hack']), data());
-    expect(r.steps[0]!.single.expected / plain.steps[0]!.single.expected).toBeCloseTo(1.25, 9);
+    expect(r.steps[0]!.single.expected / plain.steps[0]!.single.expected).toBeCloseTo(1.17, 9);
   });
 
   it('multiplies when hackBoostStacking=multiply', () => {
-    const r = calc(run(['fx.hk.hack'], { customModifiers: backdoor, ...pol({ hackBoostStacking: 'multiply' }) }), data());
-    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.1 * 1.1 * 1.05, 12);
+    const r = calc(run(['fx.hk.hack'], { customModifiers: stackedBoost, ...pol({ hackBoostStacking: 'multiply' }) }), data());
+    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.07 * 1.07 * 1.03, 12);
   });
 
   it('a stackable entry counts its layers like any other modifier', () => {
-    const layered = { ...mod('zone.hackMvBoost', 0.1), id: 'fx.layer', stacks: { max: 2, default: 2 } };
+    const layered = { ...mod('zone.hackMvBoost', 0.07), id: 'fx.layer', stacks: { max: 2, default: 2 } };
     const r = calc(run(['fx.hk.hack'], { customModifiers: [layered] }), data());
-    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.2, 12);
+    expect(zoneValue(r, 'hackMvBoost')).toBeCloseTo(1.14, 12);
   });
 
   it('never reaches 偏谐 or direct damage', () => {
@@ -118,33 +118,33 @@ describe('hack damage 倍率提升 (zone.hackMvBoost)', () => {
   });
 
   it('a skill-specific boost shares the zone by default and gets its own zone with separateZone', () => {
-    const feed = [mod('zone.hackMvBoost', 0.1), mod('zone.hackSkillBoost', 0.65)];
+    const feed = [mod('zone.hackMvBoost', 0.07), mod('zone.hackSkillBoost', 0.41)];
     const same = calc(run(['fx.hk.hack'], { customModifiers: feed }), data());
-    expect(zoneValue(same, 'hackMvBoost')).toBeCloseTo(1.75, 12);
+    expect(zoneValue(same, 'hackMvBoost')).toBeCloseTo(1.48, 12);
     expect(keys(same)).not.toContain('hackSkillBoost');
     const sep = calc(run(['fx.hk.hack'], { customModifiers: feed, ...pol({ hackBoostCombine: 'separateZone' }) }), data());
-    expect(zoneValue(sep, 'hackMvBoost')).toBeCloseTo(1.1, 12);
-    expect(zoneValue(sep, 'hackSkillBoost')).toBeCloseTo(1.65, 12);
+    expect(zoneValue(sep, 'hackMvBoost')).toBeCloseTo(1.07, 12);
+    expect(zoneValue(sep, 'hackSkillBoost')).toBeCloseTo(1.41, 12);
   });
 });
 
 describe('hack-only 增伤 (zone.hackVuln)', () => {
   it('can express a "骇破伤害提升 X%" source, and only for hack damage', () => {
-    const feed = [mod('zone.hackVuln', 0.6)];
+    const feed = [mod('zone.hackVuln', 0.37)];
     const r = calc(run(['fx.hk.hack', 'fx.hk.res'], { customModifiers: feed }), data());
-    expect(zoneValue(r, 'hackVuln', 0)).toBeCloseTo(1.6, 12);
+    expect(zoneValue(r, 'hackVuln', 0)).toBeCloseTo(1.37, 12);
     expect(r.steps[1]!.zones.some((z) => z.key === 'hackVuln')).toBe(false);
     const plain = calc(run(['fx.hk.hack']), data());
-    expect(r.steps[0]!.single.expected / plain.steps[0]!.single.expected).toBeCloseTo(1.6, 9);
+    expect(r.steps[0]!.single.expected / plain.steps[0]!.single.expected).toBeCloseTo(1.37, 9);
   });
 
   it('a toggle-gated source follows the rotation step toggles', () => {
-    const gated = mod('zone.hackVuln', 0.6, { toggle: 'fx.t' });
+    const gated = mod('zone.hackVuln', 0.37, { toggle: 'fx.t' });
     const off = calc(run(['fx.hk.hack'], { customModifiers: [gated] }), data());
     expect(zoneValue(off, 'hackVuln')).toBe(1);
     const i = run(['fx.hk.hack'], { customModifiers: [gated] });
     i.rotation.steps[0]!.toggles = ['fx.t'];
-    expect(zoneValue(calc(i, data()), 'hackVuln')).toBeCloseTo(1.6, 12);
+    expect(zoneValue(calc(i, data()), 'hackVuln')).toBeCloseTo(1.37, 12);
   });
 });
 
@@ -184,6 +184,34 @@ describe('hack chain switches', () => {
     expect(calc(run(['fx.hk.hack']), data()).warnings.some((w) => w.startsWith('hack.policy-invalid'))).toBe(false);
   });
 
+  const invalidSamples = [
+    ['maybe', 'maybe'],
+    ['empty string', ''],
+    ['uppercase ON', 'ON'],
+    ['number 1', 1],
+    ['boolean true', true],
+  ] as const;
+
+  it.each(
+    HACK_SWITCHES.flatMap((def) =>
+      invalidSamples.map(([label, value]) => ({ key: def.key, fallback: def.default, label, value })),
+    ),
+  )('$key with $label falls back to $fallback and warns once', ({ key, fallback, value }) => {
+    const policies = { [key]: value };
+    const resolved = resolveHackSwitches(policies);
+    expect(resolved.values[key]).toBe(fallback);
+    expect(resolved.invalid).toEqual([key]);
+
+    const r = calc(run(['fx.hk.hack'], { policies }), data());
+    const plain = calc(run(['fx.hk.hack']), data());
+    expect(keys(r)).toEqual(keys(plain));
+    expect(r.steps[0]!.single.expected).toBeCloseTo(plain.steps[0]!.single.expected, 9);
+    expect(r.warnings.filter((w) => w.startsWith('hack.policy-invalid'))).toHaveLength(1);
+    // default-on switches: a kept invalid value would be read as off and drop these zones
+    expect(keys(r)).toEqual(expect.arrayContaining(['def', 'res', 'harmony']));
+    expect(keys(r)).not.toContain('crit');
+  });
+
   it('chainFor keeps the old one-argument behaviour for the other mechanisms', () => {
     expect(chainFor('resonance').map((z) => z.key)).toEqual(['base', 'mv', 'harmony', 'def', 'res', 'final']);
     expect(chainFor(undefined)).toBe(chainFor('direct'));
@@ -191,7 +219,7 @@ describe('hack chain switches', () => {
   });
 
   it('every switch combination re-computes to the same damage from the zone expressions', () => {
-    const feed = [...generic, mod('zone.hackMvBoost', 0.15), mod('zone.hackSkillBoost', 0.2), mod('zone.hackVuln', 0.6), mod('zone.harmony', 0.3), mod('zone.final', 0.1)];
+    const feed = [...generic, mod('zone.hackMvBoost', 0.15), mod('zone.hackSkillBoost', 0.2), mod('zone.hackVuln', 0.37), mod('zone.harmony', 0.3), mod('zone.final', 0.1)];
     const combos: Record<string, string>[] = [
       {},
       { hackCanCrit: 'on', hackEatsAmplify: 'on', hackEatsBonus: 'on' },
