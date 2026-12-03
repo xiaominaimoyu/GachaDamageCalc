@@ -1,7 +1,7 @@
 # M3 验证记录（2026-12-02）
 
 本文登记本轮端到端验证的命令输出与浏览器实测证据。**验证不等于验收**：
-里程碑是否通过由所有者判定（HANDOFF 第 8 节）。
+里程碑是否通过由所有者判定（HANDOFF 文首与第 10 节）。
 
 环境：Windows，Node 24，Vite 8 / Vitest 5；浏览器经 chrome-devtools 连接，
 生产产物由 `npm run preview`（localhost:4173）提供，隔离上下文避免污染本机存储。
@@ -12,15 +12,17 @@
 |---|---|
 | `npm run typecheck` | 通过（无输出） |
 | `npm run lint` | 通过（无输出） |
-| `npm test` | 26 文件 / **325 通过** / 10 skipped |
+| `npm test` | 30 文件 / **340 通过** / 10 skipped（`pub/m3-engine` @ `bc1180b`，2026-12-03 复跑） |
 | `npm run data:check` | ok `data/wuwa/manifest.json`（231 文件） |
-| `npm run build` | 通过；产物 index 145kB / vendor 309kB / data 1638kB（gzip 38.7/93.5/149） |
-| `npm run preview` + 浏览器 | 见第 2 节 |
-| 干净克隆 `pub/m3-engine` + `npm ci` + 六项 | 29 文件 / 337 通过 / data:check ok / build ok（2026-12-02，exit 0） |
+| `npm run build` | 通过；产物 index 145kB / vendor 309kB / data 1638kB（gzip 38.7/93.5/149）；2026-12-03 在 `bc1180b` 复跑仍通过（data 块超 500kB 警告依旧） |
+| `npm run preview` + 浏览器 | 见第 2 节（2026-12-02 记录；2026-12-03 未复跑 preview） |
+| 干净克隆 `pub/m3-engine` @ `bc1180b` + `npm ci` + 五项（preview 略） | 30 文件 / 340 通过 / 10 skipped / data:check 231 / typecheck、lint、build 通过（2026-12-03，exit 0） |
+
+2026-12-02 当时记录（更早基线，测试随后有增加）：工作区 26 文件 / 325 通过；干净克隆 29 文件 / 337 通过。
 
 公开分支自包含性另核：README/HANDOFF/docs 的全部本地链接均可解析；
 脱敏版机制文档已补入 `pub/m3-engine`（此前只在 `docs/wuwa-mechanisms` 分支，
-导致公开 README 悬空链接），公开版不含爆料链接。
+导致公开 README 悬空链接），公开版不含未公开来源链接。
 
 ## 2. 浏览器 golden path（生产产物）
 
@@ -57,7 +59,7 @@
 | 生产（4173） | **468ms** | 462ms | 0 |
 
 瓶颈为运行时逐份 zod 校验 bundled 数据；已收敛到 DEV（CI 全量校验 + data:check SHA 核对），
-见 `52e7866` 与 decisions.md「首屏性能口径」。
+见 `8d9d912` 与 decisions.md「首屏性能口径」。
 
 ## 5. 仍未验证 / 所有者门槛
 
