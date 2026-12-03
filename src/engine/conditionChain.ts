@@ -22,7 +22,7 @@ export interface ConditionChainDiagnosis {
    * minus one. 0 for a cycle.
    */
   depth: number;
-  /** chain: modifier ids from the source to the end, in order of first change. */
+  /** chain: ids of the modifiers involved, in order of first change (not a traced path). */
   chainIds: string[];
   /** cycle: modifier ids that switch inside the loop, in order; the first id repeats at the end. */
   cycleIds: string[];
@@ -101,6 +101,30 @@ export function diagnoseConditionChain(
     }
     seen.set(keyOf(next), states.length);
     states.push(next);
+  }
+
+  // Budget exhausted. One read-only peek classifies the last recorded state
+  // without adding it: if it is already stable, the depth is exact.
+  const peek = advance(states[states.length - 1]!);
+  const peekHit = seen.get(keyOf(peek));
+  if (peekHit === states.length - 1) {
+    return {
+      kind: 'chain',
+      depth: Math.max(states.length - 2, 0),
+      chainIds: flippedIds(states, 0, ids),
+      cycleIds: [],
+      exceededLimit: false,
+    };
+  }
+  if (peekHit !== undefined) {
+    const loop = flippedIds(states, peekHit, ids, peekHit);
+    return {
+      kind: 'cycle',
+      depth: 0,
+      chainIds: [],
+      cycleIds: loop.length > 0 ? [...loop, loop[0]!] : [],
+      exceededLimit: false,
+    };
   }
   return {
     kind: 'chain',

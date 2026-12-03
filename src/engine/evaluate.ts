@@ -201,6 +201,7 @@ export function evaluate(
           step: stepIndex + 1,
           depth: diagnosis.depth,
           chainIds: diagnosis.chainIds,
+          exceededLimit: diagnosis.exceededLimit,
         });
         warn(w.code, w.message);
       }
