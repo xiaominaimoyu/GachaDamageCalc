@@ -76,8 +76,6 @@ const BATCH = {
   景燃: 'jing-ran',
   清宵: 'qing-xiao',
   锁暝: 'suo-ming',
-  露希尔: 'lu-xi-er',
-  安娜: 'an-na',
   千咲: 'qian-xiao',
   莉莉: 'li-li',
   卡提希娅: 'ka-ti-xi-ya',
