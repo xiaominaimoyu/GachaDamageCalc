@@ -29,6 +29,28 @@ beforeEach(() => {
 });
 
 const missingId = 'fx.missing';
+const missingMateId = 'fx.missing-mate';
+
+async function reopenWithPatchedBuild(patch: (file: { input: { main: Record<string, unknown>; teammates: unknown[] } }) => void) {
+  render(<App />);
+  await screen.findByRole('table', { name: '乘区明细' });
+  await waitFor(() => expect(window.localStorage.getItem('gdc.v1.doc')).not.toBeNull());
+  const stored = JSON.parse(window.localStorage.getItem('gdc.v1.doc')!) as { gameId: string; file: string };
+  const file = JSON.parse(stored.file) as { input: { main: Record<string, unknown>; teammates: unknown[] } };
+  patch(file);
+  cleanup();
+  window.localStorage.setItem('gdc.v1.doc', JSON.stringify({ gameId: stored.gameId, file: JSON.stringify(file) }));
+  render(<App />);
+}
+
+async function expectUnpublishedEmptyWithout(id: string) {
+  await screen.findByText(UNPUBLISHED_EMPTY);
+  expect(await screen.findByText(UNPUBLISHED_TOAST)).toBeInTheDocument();
+  expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
+  expect(screen.getByRole('table', { name: '角色列表' })).toBeInTheDocument();
+  expect(document.body.textContent ?? '').not.toContain(id);
+  expect(screen.queryByText(/未知角色/)).toBeNull();
+}
 
 describe('unpublished copy and helpers', () => {
   it('uses 未公布 as the only public status word and keeps example-placeholder copy separate', () => {
@@ -82,6 +104,27 @@ describe('DataLedger default listing policy', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(3);
     expect(within(table).queryByText(UNPUBLISHED_STATUS)).toBeNull();
     expect(screen.queryByText(UNPUBLISHED_LEDGER_NOTE)).toBeNull();
+  });
+
+  it('shows the empty detail when only a teammate is absent from the catalog, and does not print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      file.input.teammates = [{ ...file.input.main, characterId: missingMateId }];
+    });
+    await expectUnpublishedEmptyWithout(missingMateId);
+  });
+
+  it('shows the empty detail when the main id is __proto__, and does not white-screen', async () => {
+    await reopenWithPatchedBuild((file) => {
+      file.input.main.characterId = '__proto__';
+    });
+    await expectUnpublishedEmptyWithout('__proto__');
+  });
+
+  it('shows the empty detail when the main id is constructor, and does not white-screen', async () => {
+    await reopenWithPatchedBuild((file) => {
+      file.input.main.characterId = 'constructor';
+    });
+    await expectUnpublishedEmptyWithout('constructor');
   });
 });
 

@@ -4,6 +4,7 @@
 // public status word is「未公布」. Do not reuse PLACEHOLDER_NOTICE
 // (「示例数据，非游戏数值」), which means invented example values.
 
+import { getCatalogued } from '../catalog';
 import type { GameData } from '../schema/types';
 
 export const UNPUBLISHED_STATUS = '未公布';
@@ -14,7 +15,7 @@ export const UNPUBLISHED_EMPTY = '官方数值尚未公布，这里没有可展�
 export const UNPUBLISHED_LEDGER_NOTE = '官方数值尚未公布的条目不参与计算，也不展示任何估计数字。';
 
 export function isCatalogued(table: Record<string, unknown> | undefined, id: string): boolean {
-  return id !== '' && table !== undefined && Object.prototype.hasOwnProperty.call(table, id);
+  return getCatalogued(table, id) !== undefined;
 }
 
 export function isCataloguedCharacter(data: GameData, id: string): boolean {

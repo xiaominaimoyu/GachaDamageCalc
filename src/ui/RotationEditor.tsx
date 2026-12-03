@@ -2,6 +2,7 @@
 // select, search, filter and sort. Every mutation is live and undoable.
 
 import { useState } from 'react';
+import { getCatalogued } from '../catalog';
 import type { CalcMode, CalcResult, GamePlugin } from '../engine';
 import type { CalcInput, GameData, RotationStep } from '../schema/types';
 import { Field, Icon, Select, Stepper } from './controls';
@@ -37,7 +38,7 @@ function StepEditor({
   actions: RotationActions;
 }) {
   const step = input.rotation.steps[index];
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   if (!step || !character) return null;
   const skill = character.skills.find((s) => s.id === step.action.skillId);
   const hits = skill?.hits ?? [];
@@ -114,7 +115,7 @@ export function RotationEditor({
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dropTarget, setDropTarget] = useState<{ index: number; after: boolean } | null>(null);
 
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
   const nameOf = (s: RotationStep) => skillOf(s)?.name ?? (character ? s.action.skillId : UNPUBLISHED_STATUS);
   const hitOf = (s: RotationStep) =>

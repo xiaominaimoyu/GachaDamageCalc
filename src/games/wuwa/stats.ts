@@ -1,5 +1,6 @@
 // Modifier collection and base-value resolution for the Wuthering Waves plugin.
 
+import { getCatalogued } from '../../catalog';
 import { applyConvert, sumAdd } from '../../engine/modifiers';
 import type { Issue } from '../../engine/types';
 import { lookupInterpolated, lookupSparse } from '../../schema/sparse';
@@ -92,7 +93,7 @@ function echoModifiers(memberKey: string, echo: EchoInstance, index: number): Mo
 
 function collectMember(member: PartyMember, memberKey: string, data: GameData): Modifier[] {
   const out: Modifier[] = [];
-  const character = data.characters[member.characterId];
+  const character = getCatalogued(data.characters, member.characterId);
   if (character) {
     out.push(...character.passives);
     for (const node of character.chain) {
@@ -115,7 +116,7 @@ function collectMember(member: PartyMember, memberKey: string, data: GameData): 
     }
   }
 
-  const weapon = data.weapons[member.weaponId];
+  const weapon = getCatalogued(data.weapons, member.weaponId);
   if (weapon) {
     for (const p of weapon.passive) if (p.rank === member.refine) out.push(...p.effects);
     const sub = lookupInterpolated(weapon.subStat.value, member.weaponLevel);
@@ -133,7 +134,7 @@ function collectMember(member: PartyMember, memberKey: string, data: GameData): 
     namesBySet.set(e.setId, names);
   }
   for (const [setId, names] of namesBySet) {
-    const set = data.echoSets[setId];
+    const set = getCatalogued(data.echoSets, setId);
     if (!set) continue;
     for (const [threshold, effects] of Object.entries(set.pieces)) {
       if (Number(threshold) <= names.size) out.push(...effects);
@@ -178,7 +179,7 @@ function appendConcertoFinal(mods: Modifier[], policies: CalcInput['policies']):
 }
 
 function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: CharacterRecord; s: SkillRecord } | undefined {
-  const c = data.characters[input.main.characterId];
+  const c = getCatalogued(data.characters, input.main.characterId);
   const s = c?.skills.find((x) => x.id === step.action.skillId);
   return c && s ? { c, s } : undefined;
 }
@@ -198,7 +199,7 @@ export function wuwaBaseComponents(
   const white = whiteHit.value;
   let weaponBase = 0;
   if (s.scalesWith === 'atk') {
-    const w = data.weapons[input.main.weaponId];
+    const w = getCatalogued(data.weapons, input.main.weaponId);
     const v = w ? lookupInterpolated(w.baseAtk, input.main.weaponLevel) : undefined;
     if (v === undefined) return undefined;
     weaponBase = v.value;
@@ -258,15 +259,15 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
   const members = [input.main, ...input.teammates];
   if (input.teammates.length > 2) err('party.size', '最多 2 名队友');
   for (const m of members) {
-    if (!data.characters[m.characterId]) err('character.unknown', `未知角色 ${m.characterId}`);
-    if (!data.weapons[m.weaponId]) err('weapon.unknown', `未知武器 ${m.weaponId}`);
+    if (!getCatalogued(data.characters, m.characterId)) err('character.unknown', `未知角色 ${m.characterId}`);
+    if (!getCatalogued(data.weapons, m.weaponId)) err('weapon.unknown', `未知武器 ${m.weaponId}`);
     if (!Number.isInteger(m.chain) || m.chain < 0 || m.chain > 6) err('chain.range', '共鸣链应为 0–6');
     if (!Number.isInteger(m.refine) || m.refine < 1 || m.refine > 5) err('refine.range', '精炼应为 1–5');
     // F23: input check only; never enters a formula.
     const cost = m.echoes.reduce((a, e) => a + e.cost, 0);
     if (cost > 12) warn('F23', `声骸总 COST ${cost} 超过 12`);
     for (const e of m.echoes) {
-      if (!data.echoSets[e.setId]) warn('echo.set-unknown', `未知声骸套装 ${e.setId}`);
+      if (!getCatalogued(data.echoSets, e.setId)) warn('echo.set-unknown', `未知声骸套装 ${e.setId}`);
       for (const s of [...e.mainStats, ...e.subStats]) {
         if (!isKnownStat(s.stat)) warn('echo.stat-unknown', `未识别的词条 ${s.stat}，已忽略`);
       }
@@ -290,7 +291,7 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     }
   }
 
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   const elementRes = character ? input.enemy.res[character.element] : undefined;
   if (character && elementRes === undefined) {
     warn('enemy.res-missing', `未填写敌人 ${character.element} 抗性，按 0 计算`);
@@ -303,7 +304,7 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       warn('base.interpolated', `角色 ${input.main.level} 级基础数值由已录突破点线性插值估计，不是录入值`);
     }
   }
-  const mainWeapon = data.weapons[input.main.weaponId];
+  const mainWeapon = getCatalogued(data.weapons, input.main.weaponId);
   if (
     mainWeapon &&
     [mainWeapon.baseAtk, mainWeapon.subStat.value].some((t) => lookupInterpolated(t, input.main.weaponLevel)?.interpolated)
@@ -354,10 +355,10 @@ export function wuwaPanelSnapshot(input: CalcInput, data: GameData, mods: Modifi
 }
 
 function panelNumbers(input: CalcInput, data: GameData, mods: Modifier[]): Record<string, number> {
-  const ch = data.characters[input.main.characterId];
+  const ch = getCatalogued(data.characters, input.main.characterId);
   const out: Record<string, number> = {};
   if (!ch) return out;
-  const weapon = data.weapons[input.main.weaponId];
+  const weapon = getCatalogued(data.weapons, input.main.weaponId);
   for (const stat of ['hp', 'atk', 'def'] as const) {
     const white = lookupInterpolated(ch.baseStats[stat], input.main.level)?.value ?? 0;
     const wb = stat === 'atk' && weapon ? (lookupInterpolated(weapon.baseAtk, input.main.weaponLevel)?.value ?? 0) : 0;

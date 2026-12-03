@@ -2,8 +2,9 @@
 // view state, persistence, import/export and the toast layer.
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { getCatalogued } from '../catalog';
 import { evaluate } from '../engine';
-import type { CalcMode, GamePlugin } from '../engine';
+import type { CalcMode, CalcResult, GamePlugin } from '../engine';
 import { findPlugin, gamePlugins } from '../games/registry';
 import { exportBuild, importBuild, isWithinSizeLimit } from '../schema/safeImport';
 import type { CalcInput, GameData, Modifier, PartyMember, RotationStep } from '../schema/types';
@@ -21,7 +22,7 @@ import type { RotationActions } from './RotationEditor';
 import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { ZoneDrawer } from './ZoneDrawer';
-import { UNPUBLISHED_TOAST, isCataloguedCharacter, partyHasUnpublished } from './unpublished';
+import { UNPUBLISHED_TOAST, partyHasUnpublished } from './unpublished';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
   docReducer,
@@ -44,6 +45,24 @@ import type { DocState } from './state';
 
 export { PLACEHOLDER_NOTICE };
 export const ESTIMATE_NOTICE = '估算，未经实测对照';
+
+const EMPTY_RESULT: CalcResult = {
+  ok: false,
+  steps: [],
+  totalNoCrit: 0,
+  totalCrit: 0,
+  totalExpected: 0,
+  warnings: [],
+  issues: [],
+};
+
+function safeEvaluate(...args: Parameters<typeof evaluate>): { result: CalcResult; failed: boolean } {
+  try {
+    return { result: evaluate(...args), failed: false };
+  } catch {
+    return { result: EMPTY_RESULT, failed: true };
+  }
+}
 
 const SECTION_IDS = ['result', 'build', 'rotation', 'deck', 'calibration', 'ledger'];
 
@@ -164,15 +183,16 @@ function Workspace({
   const fileRef = useRef<HTMLInputElement>(null);
   const toastId = useRef(0);
 
-  const result = useMemo(
-    () => evaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
+  const evaluation = useMemo(
+    () => safeEvaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
     [plugin, data, input, matchNameType, mode],
   );
+  const result = evaluation.result;
 
   // The other S6 reading, so calibration records show both errors side by side.
-  const altResult = useMemo(
+  const altEvaluation = useMemo(
     () =>
-      evaluate(
+      safeEvaluate(
         plugin,
         data,
         { ...input, policies: { ...(input.policies ?? {}), s6Double: input.policies?.s6Double === 'single' ? 'double' : 'single' } },
@@ -180,6 +200,7 @@ function Workspace({
       ),
     [plugin, data, input, matchNameType, mode],
   );
+  const altResult = altEvaluation.result;
 
   // In-memory only: refreshing clears the snapshots, nothing is written to storage.
   const captureSnapshot = useCallback(() => {
@@ -202,11 +223,11 @@ function Workspace({
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 6500);
   }, []);
 
-  const mainUnpublished = !isCataloguedCharacter(data, input.main.characterId);
   const unpublishedParty = partyHasUnpublished(
     data,
     [input.main.characterId, ...input.teammates.map((m) => m.characterId)],
   );
+  const unpublished = unpublishedParty || evaluation.failed || altEvaluation.failed;
   const unpublishedToastFor = useRef<string | null>(null);
   useEffect(() => {
     if (!unpublishedParty) {
@@ -293,7 +314,7 @@ function Workspace({
     clearSelection: () => setSelected(new Set()),
     add: () => {
       const template = input.rotation.steps[safeFocus];
-      const character = data.characters[input.main.characterId];
+      const character = getCatalogued(data.characters, input.main.characterId);
       const skill = character?.skills[0];
       const step: RotationStep = {
         action: {
@@ -527,9 +548,9 @@ function Workspace({
               focus={safeFocus}
               openZone={openZone}
               onOpenZone={setOpenZone}
-              unpublished={mainUnpublished}
+              unpublished={unpublished}
             />
-            {!result.ok && !mainUnpublished && (
+            {!result.ok && !unpublished && (
               <Notice tone="bad">
                 输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
               </Notice>

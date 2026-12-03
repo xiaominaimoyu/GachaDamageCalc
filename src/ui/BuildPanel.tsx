@@ -2,6 +2,7 @@
 // All names and labels come from the data layer.
 
 import { useState } from 'react';
+import { getCatalogued } from '../catalog';
 import type { GamePlugin } from '../engine';
 import type { CalcInput, EchoInstance, GameData, PartyMember } from '../schema/types';
 import { Field, Icon, Select, Slider } from './controls';
@@ -221,8 +222,8 @@ function MemberCard({
   onMember: (which: 'main' | number, patch: Partial<PartyMember>, tag: string) => void;
   onPromote?: () => void;
 }) {
-  const character = data.characters[member.characterId];
-  const weapon = data.weapons[member.weaponId];
+  const character = getCatalogued(data.characters, member.characterId);
+  const weapon = getCatalogued(data.weapons, member.weaponId);
   const isMain = which === 'main';
   const chainMax = maxChain(data, member);
   const counts = setCounts(data, member);
