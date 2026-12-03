@@ -105,6 +105,27 @@ export interface SkillRecord {
   provenance: Provenance;
 }
 
+/** Discrete stack rows. `stacks` is not a character level and is not a cap. */
+export interface StackTable {
+  points: { stacks: number; value: number }[];
+}
+
+/**
+ * Game-scoped effect base values, not attached to any character.
+ * `fixedBase` is character level → 1-stack pre-mitigation base (no extrapolation).
+ * `stackBase` is an exact stack-count match: no interpolation, no extrapolation,
+ * and no maximum-stack field. A missing stack is an error, not a cap.
+ */
+export interface EffectRecord {
+  id: Id;
+  name: string;
+  element: string;
+  mechanism: 'effect';
+  fixedBase: SparseTable;
+  stackBase: StackTable;
+  provenance: Provenance;
+}
+
 export interface CharacterRecord {
   id: Id;
   name: string;
@@ -181,10 +202,15 @@ export interface EnemyInput {
 
 export interface Action {
   id: Id;
-  skillId: Id;
+  /** Required for a character skill step. Omitted when `effectId` is set. */
+  skillId?: Id;
   hitLabel?: string;
   skillLevel: number;
   extraTags?: string[];
+  /** Unbound effect id (not a character skill id). */
+  effectId?: Id;
+  /** Exact stack count for `effectId` lookup against `stackBase`. */
+  stacks?: number;
 }
 
 export interface RotationStep {
@@ -232,6 +258,8 @@ export interface GameData {
   weapons: Record<Id, WeaponRecord>;
   echoSets: Record<Id, EchoSetRecord>;
   substats?: SubstatTable;
+  /** Optional. Absent or empty keeps the previous evaluation path. */
+  effects?: Record<Id, EffectRecord>;
   manifest: {
     gameId: Id;
     dataVersion: string;

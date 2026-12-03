@@ -7,6 +7,7 @@ import type {
   CalcInput,
   CharacterRecord,
   EchoSetRecord,
+  EffectRecord,
   GameData,
   Modifier,
   SubstatTable,
@@ -184,6 +185,42 @@ export const echoSetRecordSchema = z.strictObject({
   provenance: provenanceSchema,
 });
 
+const stackTable = z.strictObject({
+  points: z.array(z.strictObject({
+    stacks: z.number().int().min(1).max(99),
+    value: num,
+  })).min(1).max(99),
+});
+
+/** Unbound effect record. `mechanism` is fixed to `effect`; no tierBase / maxStacks. */
+export const effectRecordSchema = z.strictObject({
+  id: str,
+  name: text,
+  element: str,
+  mechanism: z.literal('effect'),
+  fixedBase: sparseTable,
+  stackBase: stackTable,
+  provenance: provenanceSchema,
+}).superRefine((rec, ctx) => {
+  const seen = new Set<number>();
+  for (const [i, point] of rec.stackBase.points.entries()) {
+    if (seen.has(point.stacks)) {
+      ctx.addIssue({ code: 'custom', message: `层数 ${point.stacks} 重复`, path: ['stackBase', 'points', i, 'stacks'] });
+    }
+    seen.add(point.stacks);
+  }
+  if (rec.provenance.placeholder === true) {
+    const real = rec.provenance.sources.filter((s) => s.kind !== 'placeholder');
+    if (real.length > 0) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'placeholder:true 不能与真实来源或区间数据组合',
+        path: ['provenance', 'placeholder'],
+      });
+    }
+  }
+});
+
 export const manifestSchema = z.strictObject({
   gameId: str,
   dataVersion: str,
@@ -250,10 +287,16 @@ const partyMember = z.strictObject({
 
 const action = z.strictObject({
   id: str,
-  skillId: str,
+  skillId: str.optional(),
   hitLabel: str.optional(),
   skillLevel: z.number().int().min(1).max(99),
   extraTags: z.array(str).max(16).optional(),
+  effectId: str.optional(),
+  stacks: z.number().int().min(1).max(99).optional(),
+}).superRefine((a, ctx) => {
+  if (a.effectId === undefined && a.skillId === undefined) {
+    ctx.addIssue({ code: 'custom', message: '需要 skillId 或 effectId', path: ['skillId'] });
+  }
 });
 
 const rotationStep = z.strictObject({
@@ -288,5 +331,6 @@ export type _CheckCharacter = Assert<CharacterRecord, z.infer<typeof characterRe
 export type _CheckWeapon = Assert<WeaponRecord, z.infer<typeof weaponRecordSchema>>;
 export type _CheckEchoSet = Assert<EchoSetRecord, z.infer<typeof echoSetRecordSchema>>;
 export type _CheckSubstats = Assert<SubstatTable, z.infer<typeof substatTableSchema>>;
+export type _CheckEffect = Assert<EffectRecord, z.infer<typeof effectRecordSchema>>;
 export type _CheckManifest = Assert<GameData['manifest'], z.infer<typeof manifestSchema>>;
 export type _CheckInput = Assert<CalcInput, z.infer<typeof calcInputSchema>>;

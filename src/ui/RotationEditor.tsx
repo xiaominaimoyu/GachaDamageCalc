@@ -50,7 +50,7 @@ function StepEditor({
       <Field label="技能">
         <Select
           label={`第 ${index + 1} 步技能`}
-          value={step.action.skillId}
+          value={step.action.skillId ?? ''}
           options={character.skills.map((s) => ({ value: s.id, label: s.name }))}
           onChange={(v) => {
             const next = character.skills.find((s) => s.id === v);
@@ -115,7 +115,7 @@ export function RotationEditor({
 
   const character = data.characters[input.main.characterId];
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.skillId;
+  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.skillId ?? s.action.effectId ?? '';
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;
   const types = [...new Set((character?.skills ?? []).map((s) => s.dmgType))];

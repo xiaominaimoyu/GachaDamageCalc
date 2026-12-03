@@ -8,12 +8,16 @@ import { STACK_IDS, TOGGLES } from '../../src/games/wuwa/scenario';
 import type { GameData, Modifier } from '../../src/schema/types';
 
 const dataDir = join(__dirname, '..', '..', 'data', 'wuwa');
-const DIRS = ['characters', 'weapons', 'echo-sets'];
+const DIRS = ['characters', 'weapons', 'echo-sets', 'effects'];
 
 function dataFiles(): { rel: string; text: string }[] {
   const out: { rel: string; text: string }[] = [];
   for (const dir of DIRS) {
-    for (const name of readdirSync(join(dataDir, dir))) out.push({ rel: `${dir}/${name}`, text: readFileSync(join(dataDir, dir, name), 'utf8') });
+    const folder = join(dataDir, dir);
+    if (!readdirSync(dataDir).includes(dir)) continue;
+    for (const name of readdirSync(folder).filter((n) => n.endsWith('.json'))) {
+      out.push({ rel: `${dir}/${name}`, text: readFileSync(join(folder, name), 'utf8') });
+    }
   }
   out.push({ rel: 'manifest.json', text: readFileSync(join(dataDir, 'manifest.json'), 'utf8') });
   for (const name of readdirSync(dataDir).filter((n) => n.endsWith('.json') && n !== 'manifest.json')) {
@@ -57,6 +61,7 @@ describe('M2 data (game version 3.8)', () => {
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
     expect(Object.keys(data.characters)).toHaveLength(65);
+    expect(data.effects === undefined || Object.keys(data.effects).length === 0).toBe(true);
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }
@@ -224,7 +229,9 @@ describe('M2 data (game version 3.8)', () => {
     const listed = new Map(data.manifest.files.map((f) => [f.path, f.sha256]));
     const onDisk: string[] = [];
     for (const dir of DIRS) {
-      for (const name of readdirSync(join(dataDir, dir))) {
+      const folder = join(dataDir, dir);
+      if (!readdirSync(dataDir).includes(dir)) continue;
+      for (const name of readdirSync(folder).filter((n) => n.endsWith('.json'))) {
         const rel = `${dir}/${name}`;
         onDisk.push(rel);
         const bytes = readFileSync(join(dataDir, rel));

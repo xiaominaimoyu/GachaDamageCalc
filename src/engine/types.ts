@@ -27,8 +27,12 @@ export interface ResolvedAction {
   dmgType: string;
   nameType: string;
   skillLevel: number;
-  /** Damage mechanism id from the skill; absent = direct. */
+  /** Damage mechanism id from the skill or effect; absent = direct. */
   mechanism?: string;
+  /** Unbound effect id, when the step points at an effect rather than a skill. */
+  effectId?: Id;
+  /** Exact stack count used to look up an effect's stack base. */
+  stacks?: number;
   /** Tags used for modifier matching (see tags.ts). */
   tags: string[];
 }

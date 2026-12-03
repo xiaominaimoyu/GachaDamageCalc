@@ -1,6 +1,7 @@
 import {
   characterRecordSchema,
   echoSetRecordSchema,
+  effectRecordSchema,
   manifestSchema,
   substatTableSchema,
   weaponRecordSchema,
@@ -13,6 +14,7 @@ import type { z } from 'zod';
 const characterFiles = import.meta.glob('../../../data/wuwa/characters/*.json', { import: 'default' });
 const weaponFiles = import.meta.glob('../../../data/wuwa/weapons/*.json', { import: 'default' });
 const echoSetFiles = import.meta.glob('../../../data/wuwa/echo-sets/*.json', { import: 'default' });
+const effectFiles = import.meta.glob('../../../data/wuwa/effects/*.json', { import: 'default' });
 const manifestFiles = import.meta.glob('../../../data/wuwa/manifest.json', { import: 'default' });
 const substatFiles = import.meta.glob('../../../data/wuwa/substats.json', { import: 'default' });
 
@@ -45,19 +47,23 @@ function parseAll<S extends z.ZodType<{ id: string }>>(
 }
 
 export async function loadWuwaData(): Promise<GameData> {
-  const [manifestRaw, substatsRaw, characters, weapons, echoSets] = await Promise.all([
+  const [manifestRaw, substatsRaw, characters, weapons, echoSets, effectRaw] = await Promise.all([
     Object.values(manifestFiles)[0]!(),
     Object.values(substatFiles)[0]?.(),
     loadAll(characterFiles),
     loadAll(weaponFiles),
     loadAll(echoSetFiles),
+    loadAll(effectFiles),
   ]);
   const manifest = manifestSchema.parse(manifestRaw);
+  const effects = parseAll(effectRaw, effectRecordSchema);
   return {
     characters: parseAll(characters, characterRecordSchema),
     weapons: parseAll(weapons, weaponRecordSchema),
     echoSets: parseAll(echoSets, echoSetRecordSchema),
     substats: substatsRaw === undefined ? undefined : substatTableSchema.parse(substatsRaw),
+    // Omit the key when empty so loaded GameData matches the previous shape.
+    ...(Object.keys(effects).length > 0 ? { effects } : {}),
     manifest,
   };
 }

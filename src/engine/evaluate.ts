@@ -36,12 +36,38 @@ function hasError(issues: Issue[]): boolean {
   return issues.some((i) => i.level === 'error');
 }
 
+function resolveEffectAction(data: GameData, step: RotationStep): ResolvedAction | undefined {
+  const effectId = step.action.effectId;
+  if (effectId === undefined) return undefined;
+  const effect = data.effects && Object.hasOwn(data.effects, effectId) ? data.effects[effectId] : undefined;
+  if (!effect || effect.mechanism !== 'effect') return undefined;
+  const tags = new Set<string>();
+  tags.add(`element:${effect.element}`);
+  tags.add(`effect:${effect.id}`);
+  if (step.action.hitLabel !== undefined) tags.add(`hit:${step.action.hitLabel}`);
+  for (const t of step.action.extraTags ?? []) tags.add(t);
+  return {
+    skillId: step.action.skillId ?? effect.id,
+    hitLabel: step.action.hitLabel,
+    element: effect.element,
+    dmgType: 'effect',
+    nameType: 'effect',
+    skillLevel: step.action.skillLevel,
+    mechanism: 'effect',
+    effectId: effect.id,
+    stacks: step.action.stacks,
+    tags: [...tags],
+  };
+}
+
 function resolveAction(
   data: GameData,
   input: CalcInput,
   step: RotationStep,
   options: EvaluateOptions,
 ): ResolvedAction | undefined {
+  if (step.action.effectId !== undefined) return resolveEffectAction(data, step);
+
   const character = data.characters[input.main.characterId];
   const skill = character?.skills.find((s) => s.id === step.action.skillId);
   if (!character || !skill) return undefined;
@@ -108,11 +134,19 @@ export function evaluate(
   for (const [stepIndex, step] of input.rotation.steps.entries()) {
     const action = resolveAction(data, input, step, options);
     if (!action) {
-      issues.push({
-        level: 'error',
-        code: 'engine.skill-not-found',
-        message: `step ${stepIndex}: skill "${step.action.skillId}" not found for the main character`,
-      });
+      if (step.action.effectId !== undefined) {
+        issues.push({
+          level: 'error',
+          code: 'engine.effect-not-found',
+          message: `step ${stepIndex}: effect "${step.action.effectId}" not found`,
+        });
+      } else {
+        issues.push({
+          level: 'error',
+          code: 'engine.skill-not-found',
+          message: `step ${stepIndex}: skill "${step.action.skillId}" not found for the main character`,
+        });
+      }
       return emptyResult(issues);
     }
 

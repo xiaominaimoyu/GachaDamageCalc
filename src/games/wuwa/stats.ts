@@ -7,6 +7,7 @@ import type {
   CalcInput,
   CharacterRecord,
   EchoInstance,
+  EffectRecord,
   GameData,
   Modifier,
   PartyMember,
@@ -183,6 +184,22 @@ function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: C
   return c && s ? { c, s } : undefined;
 }
 
+function findEffect(data: GameData, step: RotationStep): EffectRecord | undefined {
+  const id = step.action.effectId;
+  if (id === undefined || !data.effects || !Object.hasOwn(data.effects, id)) return undefined;
+  return data.effects[id];
+}
+
+/** Level-keyed 1-stack base, then exact stack-count row. Missing either is NaN (no cap, no fill). */
+function resolveEffectBase(input: CalcInput, data: GameData, step: RotationStep): number {
+  const effect = findEffect(data, step);
+  if (!effect || effect.mechanism !== 'effect') return Number.NaN;
+  if (lookupInterpolated(effect.fixedBase, input.main.level) === undefined) return Number.NaN;
+  const stacks = step.action.stacks;
+  if (stacks === undefined) return Number.NaN;
+  return effect.stackBase.points.find((p) => p.stacks === stacks)?.value ?? Number.NaN;
+}
+
 /** F02 (and F03 for HP / DEF scaling): the pieces the panel value is built from. */
 export function wuwaBaseComponents(
   input: CalcInput,
@@ -211,6 +228,7 @@ export function wuwaBaseComponents(
 
 /** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
 export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
+  if (step.action.effectId !== undefined) return resolveEffectBase(input, data, step);
   const found = findSkill(input, data, step);
   if (found?.s.tierBase) {
     const tier = input.enemy.tier;
@@ -226,6 +244,7 @@ export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modi
 
 /** Extra scalars for the base zone's decomposition in the UI. */
 export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number> {
+  if (step.action.effectId !== undefined) return {};
   const skill = findSkill(input, data, step)?.s;
   if (skill?.fixedBase || skill?.tierBase) return {};
   const c = wuwaBaseComponents(input, data, mods, step);
@@ -235,6 +254,10 @@ export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Mod
 
 /** Raw motion value: the chosen hit, or the sum of all hits when no hit label is given. */
 export function resolveWuwaMotionValue(input: CalcInput, data: GameData, _mods: Modifier[], step: RotationStep): number {
+  if (step.action.effectId !== undefined) {
+    const effect = findEffect(data, step);
+    return effect && effect.mechanism === 'effect' ? 1 : Number.NaN;
+  }
   const found = findSkill(input, data, step);
   if (!found) return Number.NaN;
   const hits = step.action.hitLabel === undefined
@@ -325,6 +348,22 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       );
     }
     if (!Number.isInteger(step.count) || step.count < 0) err('step.count', `第 ${i + 1} 步次数应为非负整数`);
+    if (step.action.effectId !== undefined) {
+      const effect = findEffect(data, step);
+      if (!effect || effect.mechanism !== 'effect') {
+        err('effect.unknown', `第 ${i + 1} 步：未知效应 ${step.action.effectId}`);
+        continue;
+      }
+      if (lookupInterpolated(effect.fixedBase, input.main.level) === undefined) {
+        err('base.level-missing', `第 ${i + 1} 步：角色该等级超出已录突破点范围（不外推）`);
+      }
+      const stacks = step.action.stacks;
+      const stackRow = stacks === undefined ? undefined : effect.stackBase.points.find((p) => p.stacks === stacks);
+      if (stackRow === undefined) {
+        err('base.stacks-missing', `第 ${i + 1} 步：该效应此层数未录入（不插值、不外推、不按已有层封顶）`);
+      }
+      continue;
+    }
     const skill = character?.skills.find((s) => s.id === step.action.skillId);
     if (!skill) {
       err('skill.unknown', `第 ${i + 1} 步：未知技能 ${step.action.skillId}`);

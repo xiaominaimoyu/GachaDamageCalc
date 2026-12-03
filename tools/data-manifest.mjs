@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = join(root, 'data');
 const write = process.argv.includes('--write');
-const SUBDIRS = ['characters', 'weapons', 'echo-sets'];
+const SUBDIRS = ['characters', 'weapons', 'echo-sets', 'effects'];
 
 // A Windows checkout with core.autocrlf rewrites LF as CRLF. Digests and the manifest
 // text are compared on LF-normalised content so the check is platform-independent.

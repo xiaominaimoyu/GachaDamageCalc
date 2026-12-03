@@ -2,6 +2,7 @@
 import type {
   CalcInput,
   CharacterRecord,
+  EffectRecord,
   GameData,
   Modifier,
   PartyMember,
@@ -92,11 +93,28 @@ export function weapon(extra: Partial<WeaponRecord> = {}): WeaponRecord {
   };
 }
 
-export function gameData(characters: CharacterRecord[] = [hero()], weapons: WeaponRecord[] = [weapon()]): GameData {
+export function effectRecord(partial: Partial<EffectRecord> & { id: string }): EffectRecord {
+  return {
+    name: partial.id,
+    element: 'fxfire',
+    mechanism: 'effect',
+    fixedBase: table([90, 100]),
+    stackBase: { points: [{ stacks: 1, value: 100 }, { stacks: 2, value: 180 }, { stacks: 6, value: 400 }] },
+    provenance: prov,
+    ...partial,
+  };
+}
+
+export function gameData(
+  characters: CharacterRecord[] = [hero()],
+  weapons: WeaponRecord[] = [weapon()],
+  effects: EffectRecord[] = [],
+): GameData {
   return {
     characters: Object.fromEntries(characters.map((c) => [c.id, c])),
     weapons: Object.fromEntries(weapons.map((w) => [w.id, w])),
     echoSets: {},
+    ...(effects.length > 0 ? { effects: Object.fromEntries(effects.map((e) => [e.id, e])) } : {}),
     manifest: { gameId: 'wuwa', dataVersion: 'test', schemaVersion: 1, files: [] },
   };
 }
