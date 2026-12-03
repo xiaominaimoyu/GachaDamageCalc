@@ -101,9 +101,26 @@ const skillRecord = z.strictObject({
   scalesWith: z.enum(['atk', 'hp', 'def']),
   mechanism: str.optional(),
   fixedBase: sparseTable.optional(),
+  tierBase: z.strictObject({
+    points: z.array(z.strictObject({
+      tier: z.number().int().min(1).max(99),
+      value: num,
+    })).min(1).max(20),
+  }).optional(),
   hits: z.array(z.strictObject({ label: str, mv: sparseTable })).min(1).max(64),
   flatDamage: num.default(0),
   provenance: provenanceSchema,
+}).superRefine((skill, ctx) => {
+  if (skill.tierBase && skill.fixedBase) {
+    ctx.addIssue({ code: 'custom', message: 'tierBase 与 fixedBase 互斥', path: ['tierBase'] });
+  }
+  const seen = new Set<number>();
+  for (const [i, point] of skill.tierBase?.points.entries() ?? []) {
+    if (seen.has(point.tier)) {
+      ctx.addIssue({ code: 'custom', message: `档位 ${point.tier} 重复`, path: ['tierBase', 'points', i, 'tier'] });
+    }
+    seen.add(point.tier);
+  }
 });
 
 const mvChange = z.strictObject({
@@ -238,6 +255,7 @@ export const calcInputSchema = z.strictObject({
   enemy: z.strictObject({
     level,
     res: z.record(str, num),
+    tier: z.number().int().min(1).max(99).optional(),
     extra: modifiers.optional(),
   }),
   rotation: z.strictObject({

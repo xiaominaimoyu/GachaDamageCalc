@@ -212,6 +212,11 @@ export function wuwaBaseComponents(
 /** F02 (and F03 for HP / DEF scaling): panel value of the stat the skill scales with. */
 export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
   const found = findSkill(input, data, step);
+  if (found?.s.tierBase) {
+    const tier = input.enemy.tier;
+    if (tier === undefined) return Number.NaN;
+    return found.s.tierBase.points.find((p) => p.tier === tier)?.value ?? Number.NaN;
+  }
   if (found?.s.fixedBase) {
     // UNVERIFIED:F30 -- mechanism base is a level-keyed fixed value, not the panel.
     return lookupInterpolated(found.s.fixedBase, input.main.level)?.value ?? Number.NaN;
@@ -221,7 +226,8 @@ export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modi
 
 /** Extra scalars for the base zone's decomposition in the UI. */
 export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number> {
-  if (findSkill(input, data, step)?.s.fixedBase) return {};
+  const skill = findSkill(input, data, step)?.s;
+  if (skill?.fixedBase || skill?.tierBase) return {};
   const c = wuwaBaseComponents(input, data, mods, step);
   if (!c) return {};
   return { white: c.white, weaponBase: c.weaponBase, pctSum: c.pct, flatSum: c.flat };
@@ -328,7 +334,8 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       err('mv.level-missing', `第 ${i + 1} 步：该技能等级的倍率未录入（不插值）`);
     }
     if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
-      err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级超出已录突破点范围（不外推）`);
+      if (skill.tierBase) err('base.tier-missing', `第 ${i + 1} 步：敌人档位未给出或不在技能档位表中`);
+      else err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级超出已录突破点范围（不外推）`);
     }
     if (skill.nameType !== skill.dmgType) {
       warn('F19', `技能「${skill.name}」按另一类型结算；默认只匹配结算类型 + 属性的增益`);
