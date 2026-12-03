@@ -1,0 +1,88 @@
+{
+  "id": "effect.spectro-frazzle",
+  "name": "光噪",
+  "element": "spectro",
+  "mechanism": "effect",
+  "fixedBase": {
+    "points": [
+      {
+        "level": 90,
+        "value": 1103.754
+      }
+    ]
+  },
+  "stackBase": {
+    "points": [
+      {
+        "stacks": 1,
+        "value": 1103.754
+      },
+      {
+        "stacks": 2,
+        "value": 1998.898494
+      },
+      {
+        "stacks": 3,
+        "value": 2896.250496
+      },
+      {
+        "stacks": 4,
+        "value": 3792.498744
+      },
+      {
+        "stacks": 5,
+        "value": 4689.850746
+      },
+      {
+        "stacks": 6,
+        "value": 5584.99524
+      },
+      {
+        "stacks": 7,
+        "value": 6482.347242
+      },
+      {
+        "stacks": 8,
+        "value": 7378.59549
+      },
+      {
+        "stacks": 9,
+        "value": 8273.739984
+      },
+      {
+        "stacks": 10,
+        "value": 9171.091986
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://forum.gamer.com.tw/C.php?bsn=74934&snA=10860",
+        "accessedAt": "2026-12-03",
+        "locator": "巴哈姆特 10860（棒槌），页标 2025-07-28",
+        "note": "闭式整数公式为 (208+896×层数)。1 层常数 1104（=208+896×1）。社区来源，非官方；2.x 口径，3.8 未核实。Lv90 1 层：wikiwiki 区间 1103.621～1103.887；巴哈闭式为 1104，落在该区间之外，按取整处理。计算用值取区间中点 1103.754。不得将 1104 视为已确认值。各层对照（巴哈隐含倍率与预减伤基础 / wikiwiki 倍率）：1 1（1104）/1；2 1.811594（2000）/1.811；3 2.623188（2896）/2.624；4 3.434783（3792）/3.436；5 4.246377（4688）/4.249；6 5.057971（5584）/5.060；7 5.869565（6480）/5.873；8 6.681159（7376）/6.685；9 7.492754（8272）/7.496；10 8.304348（9168）/8.309。数据各层 value 为 1103.754×wikiwiki 倍率，不用巴哈整数列冒充唯一真值。"
+      },
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://wikiwiki.jp/w-w/ダメージ計算式",
+        "accessedAt": "2026-12-03",
+        "locator": "wikiwiki ダメージ計算式，Last-modified 2026-11-18",
+        "note": "粉丝 wiki，不是库街区正式 wiki。页面自标「推測」「要検証」。Last-modified 2026-11-18。Lv90 等级常数区间 1103.621～1103.887。计算用值取中点 1103.754。电磁与光噪在同一张倍率表，本记录不含电磁。"
+      },
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://game8.co/games/Wuthering-Waves/archives/549799",
+        "accessedAt": "2026-12-03",
+        "locator": "Game8 Spectro Frazzle Explained，更新 2025-10-14",
+        "note": "英文攻略页，称样例伤害取自游戏内 Guidebook 的衍射漂泊者技能训练，更新 2025-10-14。仅作光噪旁证。SN-04 反推时假设敌人为 Lv90、抗性 10%；该假设未经页面证实，不能写成已证实条件。在该假设下，显示读数反推多数落在 1102.7–1103.7，部分与 wikiwiki 下端重叠；推断 Lv90 真值大概在 1103.4–1103.9，巴哈 1104 是取整。这只是与假设绑定的旁证，不是定论。"
+      }
+    ],
+    "gameVersion": "community-2.x; 3.8-unverified",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-03",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

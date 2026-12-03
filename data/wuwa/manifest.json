@@ -926,6 +926,14 @@
     {
       "path": "echo-sets/yuan-dai-rong-guang-zhi-lv.json",
       "sha256": "f84bb879e0ea9d407ec6896f5f007995921d22a3dc6170e2f3d9caf10508d7ae"
+    },
+    {
+      "path": "effects/aero-erosion.json",
+      "sha256": "71fef0879af9c3cbe913f52954d16645668f4da4e888ea22e5f684cf5b2bc26e"
+    },
+    {
+      "path": "effects/spectro-frazzle.json",
+      "sha256": "694536e305b5a16aaba952a899520ed72a8662e69e5f03ce7b055a6a882c9548"
     }
   ]
 }

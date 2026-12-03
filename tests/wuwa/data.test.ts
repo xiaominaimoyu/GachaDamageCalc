@@ -61,7 +61,9 @@ describe('M2 data (game version 3.8)', () => {
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
     expect(Object.keys(data.characters)).toHaveLength(65);
-    expect(data.effects === undefined || Object.keys(data.effects).length === 0).toBe(true);
+    expect(Object.keys(data.effects ?? {}).sort()).toEqual(['effect.aero-erosion', 'effect.spectro-frazzle']);
+    expect(data.effects!['effect.spectro-frazzle']?.name).toBe('光噪');
+    expect(data.effects!['effect.aero-erosion']?.name).toBe('风蚀');
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }
@@ -219,9 +221,14 @@ describe('M2 data (game version 3.8)', () => {
     expect(`${verbal?.locator ?? ''} ${verbal?.note ?? ''}`).toMatch(/非截图/);
   });
 
-  it('no data file uses forum-crosscheck', () => {
+  it('forum-crosscheck appears only on unbound effect records', () => {
     for (const { rel, text } of dataFiles()) {
-      expect(text, rel).not.toMatch(/forum-crosscheck/);
+      if (rel.startsWith('effects/')) {
+        expect(text, rel).toMatch(/forum-crosscheck/);
+        expect(text, rel).not.toMatch(/wiki-crosscheck/);
+      } else {
+        expect(text, rel).not.toMatch(/forum-crosscheck/);
+      }
     }
   });
 
