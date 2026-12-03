@@ -22,6 +22,8 @@ function sourceSummary(kinds: string[]): string {
 
 export function DataLedger({ data, plugin }: { data: GameData; plugin: GamePlugin }) {
   const label = (tag: string) => plugin.tagLabels[tag] ?? tag;
+  // Only records already loaded in GameData appear here. Entries without
+  // official values are not added, named, or given invented numbers.
   const characters = Object.values(data.characters);
   const weapons = Object.values(data.weapons);
   const sets = Object.values(data.echoSets);

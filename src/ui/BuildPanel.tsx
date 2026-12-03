@@ -6,6 +6,7 @@ import type { GamePlugin } from '../engine';
 import type { CalcInput, EchoInstance, GameData, PartyMember } from '../schema/types';
 import { Field, Icon, Select, Slider } from './controls';
 import { characterLevels, characterLevelHint, fmtInt, fmtPct, fmtStat, maxChain, refineRanks, setCounts, statUnit, substatRolls, weaponLevels, weaponLevelHint } from './lib';
+import { UNPUBLISHED_ROW_NOTE, UnpublishedBadge } from './unpublished';
 
 const COSTS = [1, 3, 4] as const;
 
@@ -228,7 +229,10 @@ function MemberCard({
   const label = (tag: string) => plugin.tagLabels[tag] ?? tag;
   const who = isMain ? 'main' : `mate${which}`;
 
-  const characters = Object.values(data.characters).map((c) => ({ value: c.id, label: c.name }));
+  const cataloguedCharacters = Object.values(data.characters).map((c) => ({ value: c.id, label: c.name }));
+  const characters = character
+    ? cataloguedCharacters
+    : [{ value: '', label: '选择已入库角色' }, ...cataloguedCharacters];
   const weapons = Object.values(data.weapons)
     .filter((w) => !character || w.type === character.weaponType)
     .map((w) => ({ value: w.id, label: w.name }));
@@ -239,7 +243,9 @@ function MemberCard({
   return (
     <article className="member" data-main={isMain}>
       <header className="member-head">
-        <span className="member-name">{character?.name ?? member.characterId}</span>
+        <span className="member-name">
+          {character ? character.name : <UnpublishedBadge />}
+        </span>
         <span className="member-role">{isMain ? '主输出' : '队友'}</span>
         {onPromote && (
           <button type="button" className="btn btn-ghost btn-sm member-swap" onClick={onPromote}>
@@ -252,15 +258,21 @@ function MemberCard({
         {character && <span className="chip" data-tone="gold">{label(character.element)}</span>}
         {character && <span className="chip">{label(character.weaponType)}</span>}
         {weapon && <span className="chip" data-tone="violet">{weapon.name}</span>}
+        {!character && (
+          <span className="chip" data-tone="cyan">{UNPUBLISHED_ROW_NOTE}</span>
+        )}
       </div>
 
       <div className="grid-2">
         <Field label="角色">
           <Select
             label={`${isMain ? '主输出' : '队友'} 角色`}
-            value={member.characterId}
+            value={character ? member.characterId : ''}
             options={characters}
-            onChange={(v) => onMember(which, { characterId: v }, `${who}.character`)}
+            onChange={(v) => {
+              if (v === '') return;
+              onMember(which, { characterId: v }, `${who}.character`);
+            }}
           />
         </Field>
         <Field label="武器">

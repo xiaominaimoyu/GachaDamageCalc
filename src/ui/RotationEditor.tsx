@@ -6,6 +6,7 @@ import type { CalcMode, CalcResult, GamePlugin } from '../engine';
 import type { CalcInput, GameData, RotationStep } from '../schema/types';
 import { Field, Icon, Select, Stepper } from './controls';
 import { fmtInt, uniqueLevels } from './lib';
+import { UNPUBLISHED_STATUS } from './unpublished';
 
 export type SortKey = 'order' | 'damage' | 'name';
 
@@ -115,7 +116,7 @@ export function RotationEditor({
 
   const character = data.characters[input.main.characterId];
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.skillId;
+  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? (character ? s.action.skillId : UNPUBLISHED_STATUS);
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;
   const types = [...new Set((character?.skills ?? []).map((s) => s.dmgType))];
@@ -293,12 +294,14 @@ export function RotationEditor({
                     {skill && <span>{plugin.tagLabels[skill.dmgType] ?? skill.dmgType}</span>}
                   </span>
                 </span>
-                <span className="step-damage">
-                  <span className="step-damage-value">{sr ? fmtInt(sr.single[mode]) : '—'}</span>
-                  <span className="step-damage-sub">
-                    {sr && step.count !== 1 ? `合计 ${fmtInt(sr[mode])}` : '单段'}
+                {character ? (
+                  <span className="step-damage">
+                    <span className="step-damage-value">{sr ? fmtInt(sr.single[mode]) : '—'}</span>
+                    <span className="step-damage-sub">
+                      {sr && step.count !== 1 ? `合计 ${fmtInt(sr[mode])}` : '单段'}
+                    </span>
                   </span>
-                </span>
+                ) : null}
                 <span className="step-tools" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"

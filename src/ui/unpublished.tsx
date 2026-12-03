@@ -1,0 +1,44 @@
+// Unpublished-status copy and controls (MS-03).
+// Default policy: entries without official values are absent from the ledger
+// and from selectors, and the UI never invents numbers for them. The only
+// public status word is「未公布」. Do not reuse PLACEHOLDER_NOTICE
+// (「示例数据，非游戏数值」), which means invented example values.
+
+import type { GameData } from '../schema/types';
+
+export const UNPUBLISHED_STATUS = '未公布';
+export const UNPUBLISHED_ROW_NOTE = '官方数值尚未公布';
+export const UNPUBLISHED_TOAST = '官方数值尚未公布，无法加入计算。';
+export const UNPUBLISHED_EMPTY = '官方数值尚未公布，这里没有可展示的数字。';
+/** Reserved for a later policy change; the current ledger does not show this. */
+export const UNPUBLISHED_LEDGER_NOTE = '官方数值尚未公布的条目不参与计算，也不展示任何估计数字。';
+
+export function isCatalogued(table: Record<string, unknown> | undefined, id: string): boolean {
+  return id !== '' && table !== undefined && Object.prototype.hasOwnProperty.call(table, id);
+}
+
+export function isCataloguedCharacter(data: GameData, id: string): boolean {
+  return isCatalogued(data.characters, id);
+}
+
+export function partyHasUnpublished(data: GameData, ids: string[]): boolean {
+  return ids.some((id) => !isCataloguedCharacter(data, id));
+}
+
+export function UnpublishedBadge({ name }: { name?: string }) {
+  const label = name ? `${name}，${UNPUBLISHED_STATUS}，不参与计算` : `${UNPUBLISHED_STATUS}，不参与计算`;
+  return (
+    <span className="badge badge-info" data-tone="info" aria-label={label}>
+      {UNPUBLISHED_STATUS}
+    </span>
+  );
+}
+
+export function UnpublishedEmpty() {
+  return (
+    <div className="unpublished-empty" role="status">
+      <UnpublishedBadge />
+      <p>{UNPUBLISHED_EMPTY}</p>
+    </div>
+  );
+}

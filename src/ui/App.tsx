@@ -21,6 +21,7 @@ import type { RotationActions } from './RotationEditor';
 import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { ZoneDrawer } from './ZoneDrawer';
+import { UNPUBLISHED_TOAST, isCataloguedCharacter, partyHasUnpublished } from './unpublished';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
   docReducer,
@@ -200,6 +201,23 @@ function Workspace({
     setToasts((t) => [...t.slice(-2), { id, message, tone, action }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 6500);
   }, []);
+
+  const mainUnpublished = !isCataloguedCharacter(data, input.main.characterId);
+  const unpublishedParty = partyHasUnpublished(
+    data,
+    [input.main.characterId, ...input.teammates.map((m) => m.characterId)],
+  );
+  const unpublishedToastFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!unpublishedParty) {
+      unpublishedToastFor.current = null;
+      return;
+    }
+    const key = [input.main.characterId, ...input.teammates.map((m) => m.characterId)].join('\0');
+    if (unpublishedToastFor.current === key) return;
+    unpublishedToastFor.current = key;
+    pushToast(UNPUBLISHED_TOAST, 'info');
+  }, [unpublishedParty, input.main.characterId, input.teammates, pushToast]);
 
   const edit = useCallback((tag: string, produce: (i: CalcInput) => CalcInput) => {
     dispatch({ type: 'edit', tag, produce });
@@ -509,8 +527,9 @@ function Workspace({
               focus={safeFocus}
               openZone={openZone}
               onOpenZone={setOpenZone}
+              unpublished={mainUnpublished}
             />
-            {!result.ok && (
+            {!result.ok && !mainUnpublished && (
               <Notice tone="bad">
                 输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
               </Notice>

@@ -5,6 +5,7 @@ import type { CalcMode, CalcResult, GamePlugin, ZoneResult } from '../engine';
 import type { CalcInput } from '../schema/types';
 import { Icon, Segmented } from './controls';
 import { fmtInt, fmtNum, useAnimatedNumber, ZONE_COLOR_SLOTS } from './lib';
+import { UnpublishedEmpty } from './unpublished';
 
 const MODE_LABEL: Record<CalcMode, string> = { noCrit: '未暴击', crit: '暴击', expected: '期望' };
 
@@ -78,6 +79,7 @@ export function ResultStage({
   focus,
   openZone,
   onOpenZone,
+  unpublished = false,
 }: {
   plugin: GamePlugin;
   input: CalcInput;
@@ -87,9 +89,10 @@ export function ResultStage({
   focus: number;
   openZone: string | null;
   onOpenZone: (key: string | null) => void;
+  unpublished?: boolean;
 }) {
   const total = mode === 'noCrit' ? result.totalNoCrit : mode === 'crit' ? result.totalCrit : result.totalExpected;
-  const animated = useAnimatedNumber(result.ok ? total : 0);
+  const animated = useAnimatedNumber(unpublished || !result.ok ? 0 : total);
   const step = result.steps[focus];
   const zones = step?.zonesByMode[mode] ?? [];
   // Columns are the union of every step's chain: a rotation may mix mechanisms.
@@ -100,6 +103,16 @@ export function ResultStage({
     }
   }
   const columns = [...colMap.values()].sort((a, b) => a.order - b.order);
+
+  if (unpublished) {
+    return (
+      <section className="stage reveal reveal-1" id="result" aria-labelledby="result-title">
+        <span className="stage-scan" aria-hidden="true" />
+        <span className="readout-label" id="result-title">整轮总计</span>
+        <UnpublishedEmpty />
+      </section>
+    );
+  }
 
   return (
     <section className="stage reveal reveal-1" id="result" aria-labelledby="result-title">
