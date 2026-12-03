@@ -105,6 +105,17 @@ const skillRecord = z.strictObject({
   hits: z.array(z.strictObject({ label: str, mv: sparseTable })).min(1).max(64),
   flatDamage: num.default(0),
   provenance: provenanceSchema,
+}).superRefine((skill, ctx) => {
+  if (skill.tierBase && skill.fixedBase) {
+    ctx.addIssue({ code: 'custom', message: 'tierBase 与 fixedBase 互斥', path: ['tierBase'] });
+  }
+  const seen = new Set<number>();
+  for (const [i, point] of skill.tierBase?.points.entries() ?? []) {
+    if (seen.has(point.tier)) {
+      ctx.addIssue({ code: 'custom', message: `档位 ${point.tier} 重复`, path: ['tierBase', 'points', i, 'tier'] });
+    }
+    seen.add(point.tier);
+  }
 });
 
 const mvChange = z.strictObject({

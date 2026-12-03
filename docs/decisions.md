@@ -140,7 +140,7 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 动机：机制固定基数有的按角色等级，有的按敌人档位。现有 `fixedBase` 只按攻击者等级插值，`EnemyInput` 没有档位，档位表无法表达。已上线数据都不使用这条路径。
 
-形状：`EnemyInput.tier` 为可选整数 1–99。`SkillRecord.tierBase` 为可选 `{ points: { tier, value }[] }`，至少 1 行、至多 20 行。解析按档位精确匹配，不插值、不外推。档位缺省或不在表里时报 `base.tier-missing`，不回退到面板。没有 `tierBase` 的技能忽略 `tier`，仍走面板或原有 `fixedBase`。
+形状：`EnemyInput.tier` 为可选整数 1–99（0 与 100 拒绝）。`SkillRecord.tierBase` 为可选 `{ points: { tier, value }[] }`，至少 1 行、至多 20 行，同一 `tier` 不得重复。`tierBase` 与 `fixedBase` 互斥，避免缺档位时等级表被静默跳过。解析按档位精确匹配，不插值、不外推。档位缺省或不在表里时报 `base.tier-missing`，不回退到面板。没有 `tierBase` 的技能忽略 `tier`，仍走面板或原有 `fixedBase`。`enemy.tier` 随构筑导入导出保留。
 
 向后兼容：两个字段都可选。旧敌人输入、旧技能和 `data/` 里的 231 个文件都不含它们，直伤与按等级的 `fixedBase` 结果不变。
 
