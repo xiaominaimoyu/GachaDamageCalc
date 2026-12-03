@@ -57,6 +57,11 @@ export interface SparseTable {
   points: { level: number; value: number }[];
 }
 
+/** Discrete enemy-tier rows. `tier` is not a character level. */
+export interface TierTable {
+  points: { tier: number; value: number }[];
+}
+
 export interface MvChange {
   skillId: Id;
   hitLabel?: string;
@@ -82,6 +87,12 @@ export interface SkillRecord {
   mechanism?: string;
   /** Level-keyed fixed base for mechanisms that do not scale with the panel. */
   fixedBase?: SparseTable;
+  /**
+   * Enemy-tier fixed base. Looked up by exact `EnemyInput.tier`, with no
+   * interpolation. Absent on every shipped skill; fixture-only until a
+   * sourced table exists.
+   */
+  tierBase?: TierTable;
   hits: { label: string; mv: SparseTable }[];
   // F05: kept in data, default 0, never enters a zone in this version.
   flatDamage: number;
@@ -157,6 +168,8 @@ export interface EchoInstance {
 export interface EnemyInput {
   level: number;
   res: Record<string, number>;
+  /** Optional enemy tier for skills that carry `tierBase`. Ignored otherwise. */
+  tier?: number;
   extra?: Modifier[];
 }
 

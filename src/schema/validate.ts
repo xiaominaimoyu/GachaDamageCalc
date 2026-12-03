@@ -96,6 +96,12 @@ const skillRecord = z.strictObject({
   scalesWith: z.enum(['atk', 'hp', 'def']),
   mechanism: str.optional(),
   fixedBase: sparseTable.optional(),
+  tierBase: z.strictObject({
+    points: z.array(z.strictObject({
+      tier: z.number().int().min(1).max(99),
+      value: num,
+    })).min(1).max(20),
+  }).optional(),
   hits: z.array(z.strictObject({ label: str, mv: sparseTable })).min(1).max(64),
   flatDamage: num.default(0),
   provenance: provenanceSchema,
@@ -233,6 +239,7 @@ export const calcInputSchema = z.strictObject({
   enemy: z.strictObject({
     level,
     res: z.record(str, num),
+    tier: z.number().int().min(1).max(99).optional(),
     extra: modifiers.optional(),
   }),
   rotation: z.strictObject({

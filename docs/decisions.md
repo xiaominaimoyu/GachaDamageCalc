@@ -135,3 +135,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 依据：CI 已全量校验（`tests/wuwa/data.test.ts`、`charactersImport.test.ts`、`schema/jitless.test.ts`
 都经 `wuwaPlugin.loadData()` 跑 zod），且 `npm run data:check` 做 SHA 核对；
 用户导入文件仍走 `safeImport` 的完整 zod（不受影响）。生产复测功能正常（10 乘区、65 角色、零报错）。
+
+## 敌人档位查表（2026-12-03）
+
+动机：机制固定基数有的按角色等级，有的按敌人档位。现有 `fixedBase` 只按攻击者等级插值，`EnemyInput` 没有档位，档位表无法表达。已上线数据都不使用这条路径。
+
+形状：`EnemyInput.tier` 为可选整数 1–99。`SkillRecord.tierBase` 为可选 `{ points: { tier, value }[] }`，至少 1 行、至多 20 行。解析按档位精确匹配，不插值、不外推。档位缺省或不在表里时报 `base.tier-missing`，不回退到面板。没有 `tierBase` 的技能忽略 `tier`，仍走面板或原有 `fixedBase`。
+
+向后兼容：两个字段都可选。旧敌人输入、旧技能和 `data/` 里的 231 个文件都不含它们，直伤与按等级的 `fixedBase` 结果不变。
+
+未核实点：档位行属于机制固定基数，沿用既有 F30 警告（非直伤链上已有），不新增 `UNVERIFIED` 编号。真实档位数字不入库，测试只用夹具。单源实测的敌人档位常数仍待所有者的游戏内读数或官方公示。
