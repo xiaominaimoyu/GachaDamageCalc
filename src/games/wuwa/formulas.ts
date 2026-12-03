@@ -92,3 +92,13 @@ export function resistanceZone(res: number): number {
   if (res < HIGH_RES_FROM) return 1 - res;
   return 1 / (1 + 5 * res);
 }
+
+/**
+ * 集谐终伤加算：每点谐度破坏增幅、每一层 +0.12% 最终伤害。
+ * 层数 = 1 + 响应角色数（负层数按 0，小数层数向下取整）。
+ * 这是最终伤害区的加算项，不进入谐度增幅区。
+ */
+export function concertoFinalBonus(amp: number, responders: number): number {
+  const stacks = 1 + Math.max(0, Math.floor(responders));
+  return (0.12 / 100) * amp * stacks;
+}
