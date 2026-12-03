@@ -2,14 +2,13 @@ import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/
 import { applyConvert, stackCount } from './modifiers';
 import { matchTags, matchTarget } from './tags';
 import { conditionReason, matchConditions } from './conditions';
-import { diagnoseConditionChain } from './conditionChain';
-import type { ActiveState } from './conditionChain';
 import {
-  COND_CHAIN_TOO_DEEP_CODE,
-  COND_CYCLE_CODE,
-  TODO_COPY_COND_CHAIN_TOO_DEEP,
-  TODO_COPY_COND_CYCLE,
-} from './conditionChainCopy';
+  CONDITION_DEPTH_WARN_AT,
+  CONDITION_MAX_PASSES,
+  diagnoseConditionChain,
+} from './conditionChain';
+import type { ActiveState } from './conditionChain';
+import { formatConditionCycleWarning, formatConditionDepthWarning } from './conditionChainCopy';
 import { defaultZoneExpr } from './expr';
 import { combineZone } from './zones';
 import type {
@@ -27,9 +26,6 @@ import type {
 } from './types';
 
 const MODES: CalcMode[] = ['noCrit', 'crit', 'expected'];
-
-/** Condition/panel passes per step. Changing it changes numbers; it is not a tuning knob. */
-const CONDITION_PASSES = 3;
 
 function emptyResult(issues: Issue[]): CalcResult {
   return {
@@ -145,7 +141,7 @@ export function evaluate(
     const noWarn = () => {};
 
     // Conditions read a panel that the modifiers themselves change, so iterate:
-    // snapshot -> gate -> snapshot, at most CONDITION_PASSES passes.
+    // snapshot -> gate -> snapshot, at most CONDITION_MAX_PASSES passes.
     const party = [input.main, ...input.teammates].map((m) => ({
       characterId: m.characterId,
       element: data.characters[m.characterId]?.element ?? '',
@@ -161,7 +157,7 @@ export function evaluate(
     };
     // Active set after each pass, kept only to tell a too-deep chain from a loop.
     const history: ActiveState[] = [indexOf(byTags)];
-    for (let pass = 0; pass < CONDITION_PASSES; pass++) {
+    for (let pass = 0; pass < CONDITION_MAX_PASSES; pass++) {
       const panel = plugin.panelSnapshot?.(input, data, active, step) ?? {};
       const cctx = { panel, party, mode: input.main.mode, stacks };
       const next = byTags.filter((m) => matchConditions(m.condition, cctx));
@@ -194,10 +190,20 @@ export function evaluate(
         history,
         advance,
         byTags.map((m) => m.id),
-        CONDITION_PASSES,
       );
-      if (diagnosis.kind === 'cycle') warn(COND_CYCLE_CODE, TODO_COPY_COND_CYCLE(diagnosis));
-      else warn(COND_CHAIN_TOO_DEEP_CODE, TODO_COPY_COND_CHAIN_TOO_DEEP(diagnosis));
+      // A loop always warns; a chain only from CONDITION_DEPTH_WARN_AT edges on, so a chain of
+      // three modifiers that the third pass already settled stays silent.
+      if (diagnosis.kind === 'cycle') {
+        const w = formatConditionCycleWarning({ step: stepIndex + 1, cycleIds: diagnosis.cycleIds });
+        warn(w.code, w.message);
+      } else if (diagnosis.depth >= CONDITION_DEPTH_WARN_AT) {
+        const w = formatConditionDepthWarning({
+          step: stepIndex + 1,
+          depth: diagnosis.depth,
+          chainIds: diagnosis.chainIds,
+        });
+        warn(w.code, w.message);
+      }
     }
 
     if (active.some((m) => m.op === 'convert')) {

@@ -1,32 +1,37 @@
 // Diagnosis for the condition/panel iteration in `evaluate`. The iteration is capped at
-// three passes. When it has not settled, the cause is either a chain of conditions that
-// is simply deeper than the cap ("chain-too-deep": a stable state exists further on) or
-// a loop that never settles ("cycle"). This module only classifies; it never changes
-// which modifiers apply, so the numbers stay those of the third pass.
+// CONDITION_MAX_PASSES passes. When it has not shown a stable state by then, the cause is
+// either a chain of conditions that needs more passes ("chain": a stable state exists
+// further on) or a loop that never settles ("cycle"). This module only classifies; it
+// never changes which modifiers apply, so the numbers stay those of the last pass.
+
+/** Condition/panel passes per step. Changing it changes numbers; it is not a tuning knob. */
+export const CONDITION_MAX_PASSES = 3;
+
+/** A chain warns from this depth on. Depth counts dependency edges, see `ConditionChainDiagnosis`. */
+export const CONDITION_DEPTH_WARN_AT = 3;
 
 /** An active set, as ascending indices into the candidate list. */
 export type ActiveState = readonly number[];
 
-export type ConditionChainKind = 'chain-too-deep' | 'cycle';
-
 export interface ConditionChainDiagnosis {
-  kind: ConditionChainKind;
-  /** Stable id of the chain: the modifier ids that changed, in order of first change. */
-  chainId: string;
-  /** chain-too-deep: number of passes that changed the active set before it settled. */
+  kind: 'chain' | 'cycle';
+  /**
+   * chain: depth in dependency edges. The first change of the active set (the modifiers whose
+   * own condition fails on the seed panel) is the root, not an edge, so A -> B -> C is depth 2
+   * and A -> B -> C -> D is depth 3. It is the number of passes that changed the active set,
+   * minus one. 0 for a cycle.
+   */
   depth: number;
-  /** cycle: number of passes in one turn of the loop; 0 for chain-too-deep. */
-  period: number;
-  /** chain-too-deep: the third pass is not the stable state (numbers differ from it). */
-  truncated: boolean;
-  /** chain-too-deep: the diagnosis hit its own pass limit, `depth` is a lower bound. */
+  /** chain: modifier ids from the source to the end, in order of first change. */
+  chainIds: string[];
+  /** cycle: modifier ids that switch inside the loop, in order; the first id repeats at the end. */
+  cycleIds: string[];
+  /** The diagnosis hit its own pass limit, so `depth` is a lower bound. */
   exceededLimit: boolean;
 }
 
 /** Extra passes the diagnosis may run past the evaluation cap. */
 export const DIAGNOSIS_EXTRA_PASSES = 32;
-
-export const CHAIN_ID_PREFIX = 'cond-chain:';
 
 const keyOf = (s: ActiveState): string => s.join(',');
 
@@ -36,62 +41,72 @@ function symmetricDiff(a: ActiveState, b: ActiveState): number[] {
   return [...a.filter((i) => !sb.has(i)), ...b.filter((i) => !sa.has(i))].sort((x, y) => x - y);
 }
 
+function flippedIds(
+  states: readonly ActiveState[],
+  from: number,
+  ids: readonly string[],
+  wrapTo?: number,
+): string[] {
+  const out: string[] = [];
+  const add = (a: ActiveState, b: ActiveState) => {
+    for (const idx of symmetricDiff(a, b)) {
+      const id = ids[idx];
+      if (id !== undefined && !out.includes(id)) out.push(id);
+    }
+  };
+  for (let i = from + 1; i < states.length; i++) add(states[i - 1]!, states[i]!);
+  if (wrapTo !== undefined) add(states[states.length - 1]!, states[wrapTo]!);
+  return out;
+}
+
 /**
- * Classify an iteration that did not settle within the cap.
+ * Classify an iteration that did not show a stable state within the cap.
  *
  * @param history  active sets seen so far: the seed, then the result of each pass. Neighbours
  *                 must differ (otherwise the iteration would have settled).
  * @param advance  one more pass from an active set; must be free of side effects.
- * @param ids      modifier id per candidate index, for the chain id.
- * @param cap      passes the evaluation itself ran (the third pass is `history[cap]`).
+ * @param ids      modifier id per candidate index.
  */
 export function diagnoseConditionChain(
   history: readonly ActiveState[],
   advance: (state: ActiveState) => ActiveState,
   ids: readonly string[],
-  cap: number,
 ): ConditionChainDiagnosis {
   const states: ActiveState[] = [...history];
   const seen = new Map<string, number>();
   states.forEach((s, i) => seen.set(keyOf(s), i));
 
-  let kind: ConditionChainKind = 'chain-too-deep';
-  let period = 0;
-  let exceededLimit = true;
-  let depth = states.length - 1;
-
   for (let n = 0; n < DIAGNOSIS_EXTRA_PASSES; n++) {
     const next = advance(states[states.length - 1]!);
     const hit = seen.get(keyOf(next));
     if (hit !== undefined) {
-      exceededLimit = false;
       if (hit === states.length - 1) {
-        depth = states.length - 1; // `next` repeats the last state: it is stable
-      } else {
-        kind = 'cycle';
-        period = states.length - hit;
+        // `next` repeats the last state: stable. The changing passes are states[1..last].
+        return {
+          kind: 'chain',
+          depth: Math.max(states.length - 2, 0),
+          chainIds: flippedIds(states, 0, ids),
+          cycleIds: [],
+          exceededLimit: false,
+        };
       }
-      break;
+      const loop = flippedIds(states, hit, ids, hit);
+      return {
+        kind: 'cycle',
+        depth: 0,
+        chainIds: [],
+        cycleIds: loop.length > 0 ? [...loop, loop[0]!] : [],
+        exceededLimit: false,
+      };
     }
     seen.set(keyOf(next), states.length);
     states.push(next);
-    depth = states.length - 1;
   }
-
-  const changed: string[] = [];
-  for (let i = 1; i < states.length; i++) {
-    for (const idx of symmetricDiff(states[i - 1]!, states[i]!)) {
-      const id = ids[idx];
-      if (id !== undefined && !changed.includes(id)) changed.push(id);
-    }
-  }
-
   return {
-    kind,
-    chainId: `${CHAIN_ID_PREFIX}${changed.join('>')}`,
-    depth: kind === 'cycle' ? 0 : depth,
-    period,
-    truncated: kind === 'chain-too-deep' && (exceededLimit || depth > cap),
-    exceededLimit: kind === 'chain-too-deep' && exceededLimit,
+    kind: 'chain',
+    depth: Math.max(states.length - 2, 0),
+    chainIds: flippedIds(states, 0, ids),
+    cycleIds: [],
+    exceededLimit: true,
   };
 }

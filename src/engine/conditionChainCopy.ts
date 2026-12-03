@@ -1,30 +1,42 @@
-// Placeholder wording for the condition-iteration warnings. Every user-visible string of
-// FG-01 lives in this file so the final copy can replace it in one place. Each string
-// starts with its TODO_COPY_* marker so a leftover placeholder is easy to grep for.
-// The structured fields (code, chain id, depth) are not copy and must stay as they are.
+// User-visible wording of the condition-iteration warnings (copy by Muse, FG-01,
+// 2026-12-03). Every string of these two warnings lives in this file, so a wording change
+// touches only this file. Codes are not copy: callers and tests match on them.
 
-import type { ConditionChainDiagnosis } from './conditionChain';
+import { CONDITION_MAX_PASSES } from './conditionChain';
 
-/** Warning codes. Not copy: callers and tests match on these. */
-export const COND_CHAIN_TOO_DEEP_CODE = 'engine.condition-chain-depth';
-export const COND_CYCLE_CODE = 'engine.condition-cycle';
+export const ALERT_CODES = {
+  conditionDepth: 'engine.condition-depth',
+  conditionCycle: 'engine.condition-cycle',
+} as const;
 
-const DEPTH_LIMIT_NOTE = '（超过诊断上限，实际深度更大）';
+export const ALERT_TITLES = {
+  conditionDepth: '依赖链过深',
+  conditionCycle: '循环不收敛',
+} as const;
 
-// TODO_COPY_COND_CHAIN_TOO_DEEP: placeholder, final wording pending (Muse).
-export const TODO_COPY_COND_CHAIN_TOO_DEEP = (d: ConditionChainDiagnosis): string =>
-  `[TODO_COPY_COND_CHAIN_TOO_DEEP] 条件依赖链过深，链路 ${d.chainId}，深度 ${d.depth}${
-    d.exceededLimit ? DEPTH_LIMIT_NOTE : ''
-  }；${d.truncated ? TODO_COPY_COND_CHAIN_TRUNCATED : TODO_COPY_COND_CHAIN_EXACT}`;
+export function formatConditionDepthWarning(p: {
+  step: number;
+  depth: number;
+  maxPasses?: number;
+  chainIds: readonly string[];
+}): { level: 'warn'; code: string; message: string } {
+  const maxPasses = p.maxPasses ?? CONDITION_MAX_PASSES;
+  return {
+    level: 'warn',
+    code: ALERT_CODES.conditionDepth,
+    message: `第 ${p.step} 步的条件依赖链过深（深度 ${p.depth}，最多迭代 ${maxPasses} 遍）。已按最后一遍面板计算，链后段可能尚未稳定。链路：${p.chainIds.join(' → ')}。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
+  };
+}
 
-// TODO_COPY_COND_CHAIN_TRUNCATED: placeholder.
-export const TODO_COPY_COND_CHAIN_TRUNCATED =
-  '[TODO_COPY_COND_CHAIN_TRUNCATED] 只迭代了三遍，结果与稳定结果不一致，按第三遍面板计算';
-
-// TODO_COPY_COND_CHAIN_EXACT: placeholder.
-export const TODO_COPY_COND_CHAIN_EXACT =
-  '[TODO_COPY_COND_CHAIN_EXACT] 第三遍结果与稳定结果一致，数值不受影响';
-
-// TODO_COPY_COND_CYCLE: placeholder, final wording pending (Muse).
-export const TODO_COPY_COND_CYCLE = (d: ConditionChainDiagnosis): string =>
-  `[TODO_COPY_COND_CYCLE] 条件与面板循环不收敛，链路 ${d.chainId}，循环周期 ${d.period}，按第三遍面板计算`;
+export function formatConditionCycleWarning(p: {
+  step: number;
+  maxPasses?: number;
+  cycleIds: readonly string[];
+}): { level: 'warn'; code: string; message: string } {
+  const maxPasses = p.maxPasses ?? CONDITION_MAX_PASSES;
+  return {
+    level: 'warn',
+    code: ALERT_CODES.conditionCycle,
+    message: `第 ${p.step} 步的条件互相引用，迭代 ${maxPasses} 遍仍未稳定。已按最后一遍面板计算，相关修饰器的生效状态可能停在某一次切换。循环：${p.cycleIds.join(' → ')}。请拆开互为条件的引用。`,
+  };
+}

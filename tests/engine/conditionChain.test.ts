@@ -5,12 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/engine';
 import type { CalcResult, GamePlugin } from '../../src/engine';
 import { diagnoseConditionChain } from '../../src/engine/conditionChain';
-import {
-  COND_CHAIN_TOO_DEEP_CODE,
-  COND_CYCLE_CODE,
-  TODO_COPY_COND_CHAIN_EXACT,
-  TODO_COPY_COND_CHAIN_TRUNCATED,
-} from '../../src/engine/conditionChainCopy';
+import { ALERT_CODES } from '../../src/engine/conditionChainCopy';
 import { mod } from '../helpers/builders';
 import { toyData, toyPlugin } from '../toy/toyPlugin';
 import type { CalcInput, Modifier } from '../../src/schema/types';
@@ -59,51 +54,66 @@ function run(plugin: GamePlugin, mods: Modifier[]): CalcResult {
 }
 
 describe('condition chain depth warning', () => {
-  it.each([0, 1, 2])('depth %i settles within the pass cap and does not warn', (n) => {
+  // Depth counts dependency edges: c0 -> c1 -> c2 is depth 2 (silent), a fourth link makes 3.
+  it.each([0, 1, 2, 3])('a chain of %i modifiers (depth <= 2) does not warn', (n) => {
     const r = run(flat, chain(n));
+    expect(up(r)).toBeCloseTo(1, 12);
     expect(r.steps[0]!.warnings).toEqual([]);
-    expect(up(r)).toBeCloseTo(1, 12);
+    expect(r.warnings).toEqual([]);
   });
 
-  it('depth 3 warns "chain too deep" with the chain id; the numbers are the settled ones', () => {
-    const r = run(flat, chain(3));
-    // The third pass already is the settled state: every link has dropped out.
-    expect(up(r)).toBeCloseTo(1, 12);
-    const [w] = r.steps[0]!.warnings;
-    expect(codes(r)).toEqual([COND_CHAIN_TOO_DEEP_CODE]);
-    expect(w).toContain('cond-chain:c0>c1>c2');
-    expect(w).toContain('深度 3');
-    expect(w).toContain(TODO_COPY_COND_CHAIN_EXACT);
-    expect(r.warnings).toContain(w);
-  });
-
-  it('depth 4 warns, reports the real depth, and keeps the third-pass number', () => {
+  it('depth 3 (four modifiers) warns with the chain ids; the number is still the third pass', () => {
     const r = run(flat, chain(4));
-    // Truncated by design (third pass, as before this change): c3 is still counted.
+    // Third pass, as before this change: c3 has not dropped out yet.
     expect(up(r)).toBeCloseTo(1.5, 12);
-    const [w] = r.steps[0]!.warnings;
-    expect(codes(r)).toEqual([COND_CHAIN_TOO_DEEP_CODE]);
-    expect(w).toContain('cond-chain:c0>c1>c2>c3');
-    expect(w).toContain('深度 4');
-    expect(w).toContain(TODO_COPY_COND_CHAIN_TRUNCATED);
+    expect(r.steps[0]!.warnings).toEqual([
+      `${ALERT_CODES.conditionDepth}: 第 1 步的条件依赖链过深（深度 3，最多迭代 3 遍）。已按最后一遍面板计算，链后段可能尚未稳定。链路：c0 → c1 → c2 → c3。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
+    ]);
+    expect(r.warnings).toEqual(r.steps[0]!.warnings);
   });
 
-  it('a loop that never settles warns "cycle" with the chain id, not "chain too deep"', () => {
+  it('a deeper chain reports its real depth and the whole chain', () => {
+    const r = run(flat, chain(6));
+    expect(up(r)).toBeCloseTo(1 + 3 * 0.5, 12);
+    const [w] = r.steps[0]!.warnings;
+    expect(codes(r)).toEqual([ALERT_CODES.conditionDepth]);
+    expect(w).toContain('深度 5');
+    expect(w).toContain('链路：c0 → c1 → c2 → c3 → c4 → c5。');
+  });
+
+  const boosterLoop = (): { booster: Modifier; plugin: GamePlugin } => {
     // power is 0 while the booster is active and 100 otherwise; the booster needs power >= 50.
     const booster = mod('toy.up', 0.5);
     booster.id = 'fx.boost';
     booster.condition = { kind: 'statAtLeast', stat: 'power', value: 50 };
-    const loop: GamePlugin = {
+    const plugin: GamePlugin = {
       ...toyPlugin,
-      panelSnapshot: (_i, _d, active) => ({ power: active.some((m) => m.id === 'fx.boost') ? 0 : 100 }),
+      panelSnapshot: (_i, _d, active) => ({
+        power: active.some((m) => m.id === 'fx.boost') ? 0 : 100,
+        gate: 0,
+      }),
     };
-    const r = run(loop, [booster]);
+    return { booster, plugin };
+  };
+
+  it('a loop that never settles warns "cycle" with the loop ids, not "depth"', () => {
+    const { booster, plugin } = boosterLoop();
+    const r = run(plugin, [booster]);
     // Three passes from "active": off, on, off.
     expect(up(r)).toBeCloseTo(1, 12);
-    const [w] = r.steps[0]!.warnings;
-    expect(codes(r)).toEqual([COND_CYCLE_CODE]);
-    expect(w).toContain('cond-chain:fx.boost');
-    expect(w).toContain('周期 2');
+    expect(r.steps[0]!.warnings).toEqual([
+      `${ALERT_CODES.conditionCycle}: 第 1 步的条件互相引用，迭代 3 遍仍未稳定。已按最后一遍面板计算，相关修饰器的生效状态可能停在某一次切换。循环：fx.boost → fx.boost。请拆开互为条件的引用。`,
+    ]);
+  });
+
+  it('a loop and a long chain in the same unstable set: only the cycle warning is sent', () => {
+    const { booster, plugin } = boosterLoop();
+    const heads = chain(6);
+    // chain() gates c0 on `power`, which the loop flips; use the constant `gate` instead.
+    heads[0]!.condition = { kind: 'statAtLeast', stat: 'gate', value: 1 };
+    const r = run(plugin, [booster, ...heads]);
+    expect(codes(r)).toEqual([ALERT_CODES.conditionCycle]);
+    expect(r.steps[0]!.warnings[0]).toContain('循环：fx.boost');
   });
 
   it('is deterministic and does not touch the inputs', () => {
@@ -116,35 +126,46 @@ describe('condition chain depth warning', () => {
     expect(up(a)).toBe(up(b));
   });
 
-  it('reports every step separately but only one entry per distinct warning in the total', () => {
+  it('numbers the steps from 1 and keeps one entry per distinct step in the total', () => {
     const input = toyInput();
-    input.customModifiers = chain(3);
+    input.customModifiers = chain(4);
     input.rotation.steps.push({ ...input.rotation.steps[0]!, count: 2 });
     const r = evaluate(flat, toyData(), input);
-    expect(r.steps.map((s) => s.warnings.length)).toEqual([1, 1]);
-    expect(r.warnings.filter((w) => w.startsWith(COND_CHAIN_TOO_DEEP_CODE))).toHaveLength(1);
+    expect(r.steps[0]!.warnings[0]).toContain('第 1 步');
+    expect(r.steps[1]!.warnings[0]).toContain('第 2 步');
+    expect(r.warnings).toHaveLength(2);
+  });
+
+  it('never emits the retired code engine.condition', () => {
+    for (const n of [3, 4, 6]) expect(run(flat, chain(n)).warnings.join('\n')).not.toMatch(/engine\.condition:/);
   });
 });
 
 describe('diagnoseConditionChain', () => {
-  const ids = ['a', 'b', 'c'];
-  it('marks a stable state past the cap as chain-too-deep and truncated', () => {
+  const ids = ['a', 'b', 'c', 'd'];
+  it('counts edges: a stable state after three changing passes is depth 2', () => {
     const states = [[0, 1, 2], [1, 2], [2], []];
-    const next = (s: readonly number[]) => s.slice(1);
-    const d = diagnoseConditionChain(states, next, ids, 3);
-    expect(d).toMatchObject({ kind: 'chain-too-deep', depth: 3, truncated: false, exceededLimit: false });
+    const d = diagnoseConditionChain(states, (s) => s.slice(1), ids);
+    expect(d).toMatchObject({ kind: 'chain', depth: 2, exceededLimit: false, chainIds: ['a', 'b', 'c'] });
+  });
+
+  it('a stable state after four changing passes is depth 3', () => {
+    const states = [[0, 1, 2, 3], [1, 2, 3], [2, 3], [3]];
+    const d = diagnoseConditionChain(states, (s) => s.slice(1), ids);
+    expect(d).toMatchObject({ kind: 'chain', depth: 3, chainIds: ['a', 'b', 'c', 'd'] });
   });
 
   it('stops at its own limit for a chain that keeps changing without repeating', () => {
     let n = 0;
-    const d = diagnoseConditionChain([[0], [1], [2], [3]], () => [4 + n++], ['a', 'b', 'c', 'd'], 3);
-    expect(d.kind).toBe('chain-too-deep');
+    const d = diagnoseConditionChain([[0], [1], [2], [3]], () => [4 + n++], ['a', 'b', 'c', 'd']);
+    expect(d.kind).toBe('chain');
     expect(d.exceededLimit).toBe(true);
-    expect(d.truncated).toBe(true);
+    expect(d.depth).toBeGreaterThanOrEqual(3);
   });
 
   it('detects a loop that returns to an earlier, non-adjacent state', () => {
-    const d = diagnoseConditionChain([[0], [1], [0], [1]], (s) => (s[0] === 0 ? [1] : [0]), ids, 3);
-    expect(d).toMatchObject({ kind: 'cycle', period: 2 });
+    const d = diagnoseConditionChain([[0], [1], [0], [1]], (s) => (s[0] === 0 ? [1] : [0]), ids);
+    expect(d.kind).toBe('cycle');
+    expect(d.cycleIds).toEqual(['a', 'b', 'a']);
   });
 });
