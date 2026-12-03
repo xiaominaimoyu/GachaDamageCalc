@@ -8,6 +8,9 @@ import { calc, zoneValue } from '../helpers/calc';
 const fixedBase = { points: [{ level: 90, value: 1000 }] };
 
 describe('concerto final bonus', () => {
+  const hasAmpWarn = (r: { warnings: string[] }) =>
+    r.warnings.some((w) => w.startsWith('policy.harmonyAmp'));
+
   it('adds 0.12% of the amp per point, once per stack', () => {
     expect(concertoFinalBonus(100, 0)).toBeCloseTo(0.12, 12);
     expect(concertoFinalBonus(100, 2)).toBeCloseTo(0.36, 12);
@@ -25,6 +28,8 @@ describe('concerto final bonus', () => {
     const neg = calc(input({ policies: { harmonyAmp: -50, harmonyResponders: 2 } }));
     expect(zoneValue(neg, 'final')).toBeCloseTo(1, 12);
     expect(neg.totalExpected).toBeCloseTo(plain.totalExpected, 9);
+    expect(hasAmpWarn(neg)).toBe(true);
+    expect(hasAmpWarn(plain)).toBe(false);
   });
 
   it('leaves the default fixture damage unchanged when the policies are absent', () => {
@@ -62,5 +67,33 @@ describe('concerto final bonus', () => {
     );
     expect(zoneValue(r, 'harmony')).toBeCloseTo(1, 12);
     expect(zoneValue(r, 'final')).toBeCloseTo(1.12, 12);
+    expect(hasAmpWarn(r)).toBe(false);
+  });
+
+  it('warns on a non-finite amp and does not emit the bonus', () => {
+    const plain = calc();
+    for (const amp of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      const r = calc(input({ policies: { harmonyAmp: amp, harmonyResponders: 2 } }));
+      expect(zoneValue(r, 'final')).toBeCloseTo(1, 12);
+      expect(r.totalExpected).toBeCloseTo(plain.totalExpected, 9);
+      expect(hasAmpWarn(r)).toBe(true);
+      expect(r.ok).toBe(true);
+    }
+    const badType = calc(input({ policies: { harmonyAmp: '100', harmonyResponders: 2 } }));
+    expect(zoneValue(badType, 'final')).toBeCloseTo(1, 12);
+    expect(badType.totalExpected).toBeCloseTo(plain.totalExpected, 9);
+    expect(hasAmpWarn(badType)).toBe(true);
+  });
+
+  it('does not invent an upper cap: a large finite amp is used as-is and does not warn', () => {
+    const plain = calc();
+    const huge = calc(input({ policies: { harmonyAmp: 1_000_000, harmonyResponders: 0 } }));
+    expect(concertoFinalBonus(1_000_000, 0)).toBeCloseTo(1200, 12);
+    expect(zoneValue(huge, 'final')).toBeCloseTo(1201, 6);
+    expect(huge.totalExpected).toBeCloseTo(plain.totalExpected * 1201, 4);
+    expect(hasAmpWarn(huge)).toBe(false);
+    expect(hasAmpWarn(calc(input({ policies: { harmonyAmp: 100, harmonyResponders: 2 } })))).toBe(false);
+    expect(hasAmpWarn(calc(input({ policies: { harmonyAmp: 0, harmonyResponders: 5 } })))).toBe(false);
+    expect(hasAmpWarn(calc(input({ policies: { harmonyAmp: 100 } })))).toBe(false);
   });
 });

@@ -157,7 +157,9 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   return appendConcertoFinal(filtered, input.policies);
 }
 
-/** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。 */
+/** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。
+ * 越界告警在 validateWuwaInput（D5：上限不夹、不编阈值；负值与非有限数只告警）。
+ */
 function appendConcertoFinal(mods: Modifier[], policies: CalcInput['policies']): Modifier[] {
   const amp = policies?.harmonyAmp;
   const responders = policies?.harmonyResponders;
@@ -287,6 +289,15 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       } else if (value > target.stacks.max) {
         warn('policy.stacks-max', `层数设定 ${id} 超过上限 ${target.stacks.max}，按上限计算`);
       }
+    }
+  }
+
+  const ampPolicy = input.policies?.harmonyAmp;
+  if (ampPolicy !== undefined) {
+    if (typeof ampPolicy !== 'number' || !Number.isFinite(ampPolicy)) {
+      warn('policy.harmonyAmp', '谐度破坏增幅不是有限数，未生成集谐终伤加算');
+    } else if (ampPolicy < 0) {
+      warn('policy.harmonyAmp', '谐度破坏增幅为负值，文档公式没有这一支；加算仍按 0 计算');
     }
   }
 
