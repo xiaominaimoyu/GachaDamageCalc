@@ -119,6 +119,8 @@
 | 熔触 / 数据崩解 / 网络后门 技能 | **未入库**（全库搜不到） |
 | `dmgType` 取值 | 只有 `basic` / `intro` / `liberation` / `skill` —— **数据层完全没有机制维度** |
 
+2026-12-03 更新：骇破的伤害链算法已在 `src/games/wuwa/mechanisms.ts`（`mechanism: 'hack'`）实现，未核实口径做成开关，见 `docs/haipo-chain.md`；技能与基础值仍未入库。
+
 也就是说骇破是「条件已建模、伤害未建模」的半成品状态。它是**已上线内容且有 wiki 数值**，
 比恒谐更适合先做。
 

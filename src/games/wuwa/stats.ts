@@ -16,6 +16,7 @@ import type {
   TagExpr,
 } from '../../schema/types';
 import { concertoFinalBonus, panelStat, critStats } from './formulas';
+import { hackPolicyIssues, offsetVoidModifiers } from './mechanisms';
 
 /** Stat keys users may type for echo and weapon stats. */
 const FIXED_STAT_TARGETS: Record<string, string> = {
@@ -154,7 +155,7 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   const filtered = input.policies?.s6Double === 'single'
     ? mods.filter((m) => m.id !== 'char.jinhsi.s6.shaoguang')
     : mods;
-  return appendConcertoFinal(filtered, input.policies);
+  return [...appendConcertoFinal(filtered, input.policies), ...offsetVoidModifiers(input, data, DERIVED_PROVENANCE)];
 }
 
 /** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。 */
@@ -341,6 +342,7 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       warn('F19', `技能「${skill.name}」按另一类型结算；默认只匹配结算类型 + 属性的增益`);
     }
   }
+  issues.push(...hackPolicyIssues(input, data));
   return issues;
 }
 
