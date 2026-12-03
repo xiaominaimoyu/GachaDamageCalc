@@ -139,7 +139,7 @@ export function evaluate(
       characterId: m.characterId,
       element: data.characters[m.characterId]?.element ?? '',
     }));
-    const stacks: Record<string, number> = {};
+    const stacks: Record<string, number> = Object.create(null);
     for (const m of byTags) stacks[m.id] = stackCount(m);
     let active = byTags;
     let inactive: { modifierId: Id; reason: string }[] = [];
@@ -151,8 +151,12 @@ export function evaluate(
       inactive = byTags
         .filter((m) => !next.includes(m))
         .map((m) => ({ modifierId: m.id, reason: conditionReason(m.condition!, cctx) }));
+      const nextStacks: Record<string, number> = Object.create(null);
+      for (const m of next) nextStacks[m.id] = stackCount(m);
       const same = next.length === active.length && next.every((m, i) => m === active[i]);
       active = next;
+      for (const key of Object.keys(stacks)) delete stacks[key];
+      Object.assign(stacks, nextStacks);
       if (same) {
         converged = true;
         break;

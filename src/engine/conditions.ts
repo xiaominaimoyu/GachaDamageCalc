@@ -15,6 +15,12 @@ export interface ConditionCtx {
   stacks?: Record<string, number>;
 }
 
+function stackOf(stacks: Record<string, number> | undefined, id: string): number {
+  if (!stacks || !Object.hasOwn(stacks, id)) return 0;
+  const n = stacks[id];
+  return typeof n === 'number' && Number.isFinite(n) ? n : 0;
+}
+
 export function matchCondition(c: Condition, ctx: ConditionCtx): boolean {
   switch (c.kind) {
     case 'statAtLeast':
@@ -26,7 +32,7 @@ export function matchCondition(c: Condition, ctx: ConditionCtx): boolean {
     case 'mode':
       return ctx.mode === c.mode;
     case 'stacksAtLeast':
-      return (ctx.stacks?.[c.modifierId] ?? 0) >= c.count;
+      return stackOf(ctx.stacks, c.modifierId) >= c.count;
   }
 }
 
@@ -51,7 +57,7 @@ export function conditionReason(cond: Condition | Condition[], ctx: ConditionCtx
       case 'mode':
         return `模态不为 ${c.mode}`;
       case 'stacksAtLeast':
-        return `层数 ${c.modifierId} ${ctx.stacks?.[c.modifierId] ?? 0} < ${c.count}`;
+        return `层数 ${c.modifierId} ${stackOf(ctx.stacks, c.modifierId)} < ${c.count}`;
     }
   }
   return '条件未满足';
