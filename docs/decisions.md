@@ -135,3 +135,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 依据：CI 已全量校验（`tests/wuwa/data.test.ts`、`charactersImport.test.ts`、`schema/jitless.test.ts`
 都经 `wuwaPlugin.loadData()` 跑 zod），且 `npm run data:check` 做 SHA 核对；
 用户导入文件仍走 `safeImport` 的完整 zod（不受影响）。生产复测功能正常（10 乘区、65 角色、零报错）。
+
+## 集谐终伤加算（2026-12-03）
+
+动机：集谐是增益，不是独立伤害段。`docs/wuwa-damage-mechanisms.md` 第 48 行把公式记为已确证：最终伤害 +0.12% × 谐度破坏增幅 × 层数，层数基础 1，每名响应角色再 +1。最终伤害区此前只会把写好的修饰器相加，没有这条派生。不改 schema，用已有 `policies` 传入。
+
+形状：`harmonyAmp` 是谐度破坏增幅的点数，`harmonyResponders` 是响应角色数。两个都是有限数才生成一条 `zone.final` 加算，数值为 `0.12% × max(0, 增幅) × (1 + max(0, floor(响应人数)))`。只缺其中一个时不生成修饰器。这条加算不进入谐度增幅区。负增幅夹到 0，避免一条负政策把最终伤害乘区拉低；文档里的公式没有负增幅这一支。
+
+向后兼容：不改 `src/schema/`。缺省政策时不生成修饰器，直伤默认口径和现有计算结果不变。没有控制台开关。
+
+未核实点：0.12% 与层数规则引用机制文档第 48 行的「确证」记载，不是本分支新做的实测。点数单位按该文档别处「点」来读。不把这条公式套到震谐的谐度增幅区，也不宣称里程碑通过。

@@ -15,7 +15,7 @@ import type {
   SkillRecord,
   TagExpr,
 } from '../../schema/types';
-import { panelStat, critStats } from './formulas';
+import { concertoFinalBonus, panelStat, critStats } from './formulas';
 
 /** Stat keys users may type for echo and weapon stats. */
 const FIXED_STAT_TARGETS: Record<string, string> = {
@@ -151,9 +151,30 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   }
   const mods = applyStackPolicies(out, input.policies);
   // S6 韶光口径开关：single = 韶光只吃一次 1.45，去掉额外 mv.add 项。默认 double 不变。
-  return input.policies?.s6Double === 'single'
+  const filtered = input.policies?.s6Double === 'single'
     ? mods.filter((m) => m.id !== 'char.jinhsi.s6.shaoguang')
     : mods;
+  return appendConcertoFinal(filtered, input.policies);
+}
+
+/** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。 */
+function appendConcertoFinal(mods: Modifier[], policies: CalcInput['policies']): Modifier[] {
+  const amp = policies?.harmonyAmp;
+  const responders = policies?.harmonyResponders;
+  if (typeof amp !== 'number' || !Number.isFinite(amp)) return mods;
+  if (typeof responders !== 'number' || !Number.isFinite(responders)) return mods;
+  return [
+    ...mods,
+    {
+      id: 'policy.harmony.final',
+      label: '集谐终伤',
+      target: 'zone.final',
+      op: 'add',
+      value: concertoFinalBonus(amp, responders),
+      appliesTo: 'always',
+      provenance: DERIVED_PROVENANCE,
+    },
+  ];
 }
 
 function findSkill(input: CalcInput, data: GameData, step: RotationStep): { c: CharacterRecord; s: SkillRecord } | undefined {
