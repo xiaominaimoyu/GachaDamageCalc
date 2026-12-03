@@ -177,3 +177,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 向后兼容：旧修饰器没有 `convert` 块，`op` 仍是 `add` / `mul` / `set`，65 份角色数据与既有 `add` / `mul` / `set` 结果不变。没有 `convert` 修饰器时不改求值路径。
 
 未核实点：来源读的是同一次快照里转化前的面板，转化结果不会再喂给同一批转化的来源。快照以外的词条（谐度破坏增幅、偏谐值累积效率）读出来是 0。负的来源按 0。这不是新的伤害乘区公式，不新增 `UNVERIFIED` 编号。
+
+## 用 overrides 将 ws 升到 8.23.1（2026-12-03）
+
+动机：`wrangler@4.170.0` 经 `miniflare` 把 `ws` 锁死在 8.21.0。该版本落在受影响范围 8.0.0–8.22.2（无界自动 pong 可导致内存耗尽）。`ws` 只出现在开发依赖树中，不进入构建产物。用户决定用 npm `overrides` 将其升到 8.23.1，而不降 wrangler 的主版本。
+
+形状：在 `package.json` 增加 `"overrides": { "ws": "8.23.1" }`，并用 `npm install` 重写 `package-lock.json` 中已解析的 `ws`。wrangler 仍精确固定为 4.170.0。
+
+向后兼容：这一行只影响 devDependency。运行时依赖与构建产物不变。
+
+未核实点：以后升级 wrangler 时需要再确认这条 override 是否仍有必要。
