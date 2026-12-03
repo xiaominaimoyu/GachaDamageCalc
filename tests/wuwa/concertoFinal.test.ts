@@ -19,6 +19,14 @@ describe('concerto final bonus', () => {
     expect(concertoFinalBonus(100, -3)).toBeCloseTo(concertoFinalBonus(100, 0), 12);
   });
 
+  it('clamps a negative amp so it cannot reduce final damage', () => {
+    expect(concertoFinalBonus(-50, 2)).toBe(0);
+    const plain = calc();
+    const neg = calc(input({ policies: { harmonyAmp: -50, harmonyResponders: 2 } }));
+    expect(zoneValue(neg, 'final')).toBeCloseTo(1, 12);
+    expect(neg.totalExpected).toBeCloseTo(plain.totalExpected, 9);
+  });
+
   it('leaves the default fixture damage unchanged when the policies are absent', () => {
     const plain = calc();
     const partial = calc(input({ policies: { harmonyAmp: 100 } }));

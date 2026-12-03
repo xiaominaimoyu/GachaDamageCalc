@@ -96,9 +96,10 @@ export function resistanceZone(res: number): number {
 /**
  * 集谐终伤加算：每点谐度破坏增幅、每一层 +0.12% 最终伤害。
  * 层数 = 1 + 响应角色数（负层数按 0，小数层数向下取整）。
+ * 增幅为负时夹到 0，不做成负的最终伤害。
  * 这是最终伤害区的加算项，不进入谐度增幅区。
  */
 export function concertoFinalBonus(amp: number, responders: number): number {
   const stacks = 1 + Math.max(0, Math.floor(responders));
-  return (0.12 / 100) * amp * stacks;
+  return (0.12 / 100) * Math.max(0, amp) * stacks;
 }
