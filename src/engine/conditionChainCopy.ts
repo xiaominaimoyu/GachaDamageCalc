@@ -31,7 +31,7 @@ export function formatConditionDepthWarning(p: {
   return {
     level: 'warn',
     code: ALERT_CODES.conditionDepth,
-    message: `第 ${p.step} 步的条件依赖链过深（${depthText}，最多迭代 ${maxPasses} 遍）。已按最后一遍面板计算，链后段可能尚未稳定。涉及的修饰器：${p.chainIds.join(' → ')}。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
+    message: `第 ${p.step} 步的条件依赖链过深（${depthText}，最多迭代 ${maxPasses} 遍）。已按最后一遍面板计算，链后段可能尚未稳定。涉及的修饰器：${p.chainIds.join('、')}。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
   };
 }
 

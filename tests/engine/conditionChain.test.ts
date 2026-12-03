@@ -67,7 +67,7 @@ describe('condition chain depth warning', () => {
     // Third pass, as before this change: c3 has not dropped out yet.
     expect(up(r)).toBeCloseTo(1.5, 12);
     expect(r.steps[0]!.warnings).toEqual([
-      `${ALERT_CODES.conditionDepth}: 第 1 步的条件依赖链过深（深度 3，最多迭代 3 遍）。已按最后一遍面板计算，链后段可能尚未稳定。涉及的修饰器：c0 → c1 → c2 → c3。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
+      `${ALERT_CODES.conditionDepth}: 第 1 步的条件依赖链过深（深度 3，最多迭代 3 遍）。已按最后一遍面板计算，链后段可能尚未稳定。涉及的修饰器：c0、c1、c2、c3。请缩短这条依赖，或核对这些修饰器是否都该生效。`,
     ]);
     expect(r.warnings).toEqual(r.steps[0]!.warnings);
   });
@@ -78,7 +78,7 @@ describe('condition chain depth warning', () => {
     const [w] = r.steps[0]!.warnings;
     expect(codes(r)).toEqual([ALERT_CODES.conditionDepth]);
     expect(w).toContain('深度 5');
-    expect(w).toContain('涉及的修饰器：c0 → c1 → c2 → c3 → c4 → c5。');
+    expect(w).toContain('涉及的修饰器：c0、c1、c2、c3、c4、c5。');
   });
 
   const boosterLoop = (): { booster: Modifier; plugin: GamePlugin } => {
