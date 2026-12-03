@@ -20,6 +20,31 @@ export function mulFactor(m: Modifier): number {
   return Math.pow(m.value, stackCount(m));
 }
 
+/**
+ * Whole steps of `stat / per`, times `gain`, never above `cap`.
+ * A non-positive step or a non-finite input contributes 0.
+ * Negative source stats count as 0.
+ */
+export function cappedConvert(stat: number, per: number, gain: number, cap: number): number {
+  if (!(per > 0) || !Number.isFinite(stat) || !Number.isFinite(gain) || !Number.isFinite(cap)) return 0;
+  const ratio = Math.max(stat, 0) / per;
+  if (!Number.isFinite(ratio)) return 0;
+  // Binary ratios such as 0.29/0.01 land just under the integer. Snap only that close.
+  const nearest = Math.round(ratio);
+  const steps = Math.abs(ratio - nearest) <= 1e-8 ? nearest : Math.floor(ratio);
+  const raw = steps * gain;
+  if (!Number.isFinite(raw)) return 0;
+  return Math.min(cap, raw);
+}
+
+/** Turn a `convert` modifier into an `add` using a pre-convert panel. Other ops pass through. */
+export function applyConvert(m: Modifier, panel: Record<string, number>): Modifier {
+  if (m.op !== 'convert') return m;
+  const spec = m.convert;
+  const value = spec ? cappedConvert(panel[spec.stat] ?? 0, spec.per, spec.gain, spec.cap) : 0;
+  return { ...m, op: 'add', value, stacks: undefined };
+}
+
 /** Sum of the additive values of every `add` modifier in the list. */
 export function sumAdd(mods: readonly Modifier[]): number {
   let s = 0;

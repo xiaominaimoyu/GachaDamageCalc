@@ -44,8 +44,13 @@ export interface Modifier {
   id: Id;
   label: string;
   target: string; // stat key or zone key, e.g. "stat.atkPct", "zone.bonus"
-  op: 'add' | 'mul' | 'set';
-  value: number; // decimal, 0.2 = 20%
+  op: 'add' | 'mul' | 'set' | 'convert';
+  value: number; // decimal, 0.2 = 20%. Ignored when op is `convert`.
+  /**
+   * For `convert`: each whole `per` of panel[`stat`] adds `gain` to `target`,
+   * capped at `cap`. `stat` is a panel-snapshot key, not a modifier target.
+   */
+  convert?: { stat: string; per: number; gain: number; cap: number };
   appliesTo: TagExpr;
   toggle?: Id;
   stacks?: { max: number; default: number };

@@ -76,14 +76,30 @@ export const modifierSchema: z.ZodType<Modifier> = z.strictObject({
   id: str,
   label: text,
   target: str,
-  op: z.enum(['add', 'mul', 'set']),
+  op: z.enum(['add', 'mul', 'set', 'convert']),
   value: num,
+  convert: z.strictObject({
+    stat: str,
+    per: z.number().positive(),
+    gain: num,
+    cap: z.number().min(0),
+  }).optional(),
   appliesTo: tagExprSchema,
   toggle: str.optional(),
   stacks: z.strictObject({ max: z.number().int().min(0).max(99), default: z.number().int().min(0).max(99) }).optional(),
   group: str.optional(),
   condition: z.union([conditionSchema, z.array(conditionSchema).max(8)]).optional(),
   provenance: provenanceSchema,
+}).superRefine((m, ctx) => {
+  if (m.op === 'convert' && m.convert === undefined) {
+    ctx.addIssue({ code: 'custom', message: 'convert 运算需要 convert 块', path: ['convert'] });
+  }
+  if (m.op !== 'convert' && m.convert !== undefined) {
+    ctx.addIssue({ code: 'custom', message: 'convert 块只属于 convert 运算', path: ['convert'] });
+  }
+  if (m.op === 'convert' && m.stacks !== undefined) {
+    ctx.addIssue({ code: 'custom', message: 'convert 不能带层数', path: ['stacks'] });
+  }
 });
 
 const modifiers = z.array(modifierSchema).max(200);
