@@ -18,7 +18,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "data:manifest": "node tools/data-manifest.mjs --write",
-    "data:check": "node tools/data-manifest.mjs"
+    "data:check": "node tools/data-manifest.mjs",
+    "gate": "node tools/gate.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
