@@ -529,7 +529,7 @@ function Workspace({
               所有结果为估算，未经实测对照。
             </p>
             <div className="hero-tags">
-              <span className="chip" data-tone="gold">{plugin.displayName}</span>
+              <span className="chip" data-tone="gold">当前游戏</span>
               <span className="chip" data-tone="cyan">{stepCount} 步轮次</span>
               <span className="chip" data-tone="violet">{plugin.zones.length} 个乘区</span>
               <span className="chip">{input.teammates.length + 1} 人队伍</span>
@@ -673,6 +673,7 @@ function Workspace({
               第三方许可
             </a>
           </span>
+          <span>首发针对《鸣潮》。</span>
           <span>本站为非官方粉丝工具，与游戏发行方无关。v0.1 范围：最多 50 人，不推广、不收费。</span>
           <span>
             <button

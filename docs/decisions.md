@@ -306,6 +306,10 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 用户裁定（2026-12-05 20:50 UTC+8）：站名、页面标题、meta 不用游戏名；README 与站内说明各留一处说明性提及，并附非官方声明。
 
-本次已做：`index.html` 的 title 与 meta（含 description、`robots`）不含游戏名，原先也没有 Open Graph 标签与 web manifest，未新增；`public/` 下 `robots.txt` 等同样不含游戏名。README 只在开头保留一处说明性提及（「首发针对《鸣潮》」），并附「本站为非官方粉丝工具，与游戏发行方无关。计算结果只是估计。v0.1 范围：最多 50 人，不推广、不收费。」声明。不改 `plugin.displayName`、代码目录名、数据 id（如 `wuwa/`）与内部标识。
+用户补裁定（2026-12-05 21:29 UTC+8，卡片 t74s326）：
 
-未决：面向用户的站名尚未选定。现有页面标题、顶栏与页脚仍使用仓库名 `GachaDamageCalc` 作为占位，不是新起的品牌名。`plugin.displayName` 会在界面顶栏的游戏选择器和首页标签中显示游戏名，与 D24 冲突，本分支未改，待另行裁定。站内说明里那一处说明性提及因此尚未写入，以免与该回显叠加。页脚里已有非官方声明，但不含游戏名。
+1. 面向用户的站名统一为 `GachaDamageCalc`，范围是页面标题、顶栏与载入页。
+2. 顶栏的游戏选择器和首页的金色标签改用中性文字「当前游戏」。`plugin.displayName` 字段本身不改，也不在这两处回显。
+3. 游戏名在站内只在页脚声明旁边提一次，写法沿用 README 的口径「首发针对《鸣潮》」，并附非官方声明。该说明放在页脚声明元素旁的独立元素里，不改声明元素本身。
+
+本次已做：`index.html` 的 title 为 `GachaDamageCalc`，meta（含 description、`robots`）不含游戏名，原先也没有 Open Graph 标签与 web manifest，未新增。顶栏品牌名、载入页标题与页脚站名均为 `GachaDamageCalc`。选择器选项与首页标签为「当前游戏」，`src/ui` 不再读取 `displayName`。README 与页脚声明旁各保留一处「首发针对《鸣潮》」；页脚那一处紧挨着原有非官方声明。不改 `plugin.displayName`、代码目录名、数据 id（如 `wuwa/`）与内部标识。

@@ -40,11 +40,22 @@ describe('architecture rules (plan 2.1)', () => {
   });
 
   it('the UI contains no game-specific strings and never injects HTML', () => {
+    const allowedNote = '首发针对《鸣潮》。';
     for (const f of walk(join(root, 'src', 'ui'))) {
-      const text = read(f);
+      let text = read(f);
+      if (rel(f) === 'src/ui/App.tsx') {
+        expect(text.split(allowedNote).length - 1).toBe(1);
+        text = text.replace(allowedNote, '');
+      }
       expect(text, rel(f)).not.toMatch(/鸣潮|wuwa|wuthering|今汐|守岸人|jinhsi/i);
     }
     for (const f of files('src')) expect(read(f), rel(f)).not.toMatch(/dangerouslySetInnerHTML|innerHTML|insertAdjacentHTML/);
+  });
+
+  it('the UI source never reads plugin.displayName', () => {
+    for (const f of walk(join(root, 'src', 'ui'))) {
+      expect(read(f), rel(f)).not.toMatch(/displayName/);
+    }
   });
 
   it('no deep-merge helper exists in the source', () => {
@@ -137,7 +148,7 @@ describe('deployment config (plan 3.2, Q3)', () => {
   it('page title and meta stay neutral and the page is not indexable', () => {
     const html = read(join(root, 'index.html'));
     expect(html).not.toMatch(/鸣潮|wuthering|wuwa/i);
-    expect(html).toContain('<title>');
+    expect(html).toContain('<title>GachaDamageCalc</title>');
     expect(html).toMatch(/<meta\s+name="description"/);
     expect(html).toContain('<meta name="robots" content="noindex,nofollow" />');
     const gameName = /鸣潮|Wuthering\s+Waves|\bWuWa\b/;
