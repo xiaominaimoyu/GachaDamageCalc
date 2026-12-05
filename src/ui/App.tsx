@@ -242,6 +242,7 @@ function Workspace({
       ...input.main.echoes.map((e) => e.setId),
       ...input.teammates.flatMap((m) => [m.characterId, m.weaponId, ...m.echoes.map((e) => e.setId)]),
       ...input.rotation.steps.map((s) => s.action.skillId),
+      ...input.rotation.steps.map((s) => s.action.effectId),
     ].join('\0');
     if (unpublishedToastFor.current === key) return;
     unpublishedToastFor.current = key;

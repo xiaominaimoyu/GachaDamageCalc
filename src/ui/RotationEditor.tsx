@@ -120,7 +120,9 @@ export function RotationEditor({
 
   const character = getCatalogued(data.characters, input.main.characterId);
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.effectId ?? UNPUBLISHED_STATUS;
+  const effectOf = (s: RotationStep) =>
+    s.action.effectId === undefined ? undefined : getCatalogued(data.effects, s.action.effectId);
+  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? effectOf(s)?.name ?? UNPUBLISHED_STATUS;
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;
   const types = [...new Set((character?.skills ?? []).map((s) => s.dmgType))];
@@ -130,7 +132,7 @@ export function RotationEditor({
   let visible = all.filter(({ step }) => {
     if (typeFilter !== 'all' && skillOf(step)?.dmgType !== typeFilter) return false;
     if (q === '') return true;
-    return `${nameOf(step)} ${hitOf(step)} ${step.action.hitLabel ?? ''} ${step.action.skillId}`.toLowerCase().includes(q);
+    return `${nameOf(step)} ${hitOf(step)} ${step.action.hitLabel ?? ''} ${step.action.skillId ?? ''}`.toLowerCase().includes(q);
   });
   if (sort === 'damage') {
     visible = [...visible].sort(

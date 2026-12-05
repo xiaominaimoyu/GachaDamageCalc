@@ -28,7 +28,7 @@ export function partyHasUnpublished(data: GameData, ids: string[]): boolean {
   return ids.some((id) => !isCataloguedCharacter(data, id));
 }
 
-/** True when any referenced character, weapon, echo set, or skill is absent from the loaded catalog. */
+/** True when any referenced character, weapon, echo set, skill, or effect is absent from the loaded catalog. */
 export function inputHasUnpublished(data: GameData, input: CalcInput): boolean {
   const members = [input.main, ...input.teammates];
   for (const m of members) {
@@ -41,6 +41,11 @@ export function inputHasUnpublished(data: GameData, input: CalcInput): boolean {
   const main = getCatalogued(data.characters, input.main.characterId);
   if (main) {
     for (const step of input.rotation.steps) {
+      const effectId = step.action.effectId;
+      if (effectId !== undefined) {
+        if (getCatalogued(data.effects, effectId)?.mechanism !== 'effect') return true;
+        continue;
+      }
       if (step.action.skillId !== '' && !main.skills.some((s) => s.id === step.action.skillId)) return true;
     }
   }

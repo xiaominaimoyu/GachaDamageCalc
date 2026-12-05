@@ -2,7 +2,7 @@
 // fixture, not a game number (decision D3: no real hack base values are stored).
 import { describe, expect, it } from 'vitest';
 import { evalArithmetic, factorParts, splitFactors } from '../../src/engine';
-import { HACK_SWITCHES, chainFor, resolveHackSwitches } from '../../src/games/wuwa/mechanisms';
+import { HACK_SWITCHES, chainFor, hackPolicyIssues, resolveHackSwitches, rotationOffsetSkills } from '../../src/games/wuwa/mechanisms';
 import { gameData, hero, input, member, mod, skill } from '../helpers/builders';
 import { calc, zoneValue } from '../helpers/calc';
 import type { CalcInput, GameData } from '../../src/schema/types';
@@ -32,6 +32,21 @@ const run = (skillIds: string[], extra: Partial<CalcInput> = {}): CalcInput =>
   });
 const pol = (p: Record<string, string>) => ({ policies: p });
 const keys = (r: ReturnType<typeof calc>, step = 0) => r.steps[step]!.zones.map((z) => z.key);
+
+
+describe('rotationOffsetSkills with effect steps', () => {
+  it('skips steps that have no skillId (effect-only actions) when grouping offset types', () => {
+    const i = run(['fx.hk.hack', 'fx.hk.res']);
+    i.rotation.steps.splice(1, 0, {
+      action: { id: 'fx', effectId: 'fx.effect', skillLevel: 10, stacks: 1 },
+      count: 1,
+      toggles: [],
+    });
+    expect(rotationOffsetSkills(i, data())).toEqual({ hack: ['fx.hk.hack'], resonance: ['fx.hk.res'] });
+    const warned = hackPolicyIssues({ ...i, ...pol({ offsetExclusivity: 'warn' }) }, data());
+    expect(warned.some((issue) => issue.code === 'hack.offset-mixed')).toBe(true);
+  });
+});
 
 describe('hack chain defaults', () => {
   it('a hack skill gets its own chain: 偏谐 zones plus the boost and hack-only zones', () => {

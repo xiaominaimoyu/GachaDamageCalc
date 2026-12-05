@@ -43,7 +43,7 @@ type StoredBuildInput = {
     [key: string]: unknown;
   };
   teammates: Record<string, unknown>[];
-  rotation: { steps: { action: { skillId: string; [key: string]: unknown }; [key: string]: unknown }[] };
+  rotation: { steps: { action: { skillId?: string; [key: string]: unknown }; [key: string]: unknown }[] };
   [key: string]: unknown;
 };
 
@@ -66,6 +66,15 @@ async function expectUnpublishedEmptyWithout(id: string) {
   expect(screen.getByRole('table', { name: '角色列表' })).toBeInTheDocument();
   expect(document.body.textContent ?? '').not.toContain(id);
   expect(screen.queryByText(/未知角色|未知武器|未知声骸|未知技能|not found/)).toBeNull();
+}
+
+
+function patchFirstStepAsEffect(file: { input: StoredBuildInput }, effectId: string, stacks = 5) {
+  const step = file.input.rotation.steps[0];
+  if (!step) throw new Error('expected a rotation step in the stored build');
+  file.input.rotation.steps = [
+    { ...step, action: { id: step.action.id, effectId, skillLevel: 10, stacks } },
+  ];
 }
 
 describe('unpublished copy and helpers', () => {
@@ -262,5 +271,34 @@ describe('App shell with a stored build that points at a missing record', () => 
     expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
     expect(screen.getByRole('table', { name: '角色列表' })).toBeInTheDocument();
     expect(logged).toHaveBeenCalled();
+  });
+});
+
+describe('App shell with an effect step', () => {
+  it('shows zone details and the Chinese name for a catalogued effect, and does not toast unpublished copy', async () => {
+    await reopenWithPatchedBuild((file) => {
+      patchFirstStepAsEffect(file, 'effect.spectro-frazzle', 5);
+    });
+    await screen.findByRole('table', { name: '乘区明细' });
+    expect(screen.queryByText(UNPUBLISHED_EMPTY)).toBeNull();
+    expect(screen.queryByText(UNPUBLISHED_TOAST)).toBeNull();
+    expect(screen.queryByText('官方数值尚未公布')).toBeNull();
+    expect(document.querySelector('.step-name')).toHaveTextContent('光噪');
+  });
+
+  it('shows the empty detail when the effect id is absent from the catalog, and does not print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      patchFirstStepAsEffect(file, 'fx.secret-unreleased-effect');
+    });
+    await expectUnpublishedEmptyWithout('fx.secret-unreleased-effect');
+    expect(document.querySelector('.step-name')).toHaveTextContent(UNPUBLISHED_STATUS);
+  });
+
+  it('shows the empty detail when the effect id is __proto__, and does not white-screen or print that id', async () => {
+    await reopenWithPatchedBuild((file) => {
+      patchFirstStepAsEffect(file, '__proto__');
+    });
+    await expectUnpublishedEmptyWithout('__proto__');
+    expect(document.querySelector('.step-name')).toHaveTextContent(UNPUBLISHED_STATUS);
   });
 });
