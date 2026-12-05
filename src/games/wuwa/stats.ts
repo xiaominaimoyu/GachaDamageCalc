@@ -16,6 +16,7 @@ import type {
   SkillRecord,
   TagExpr,
 } from '../../schema/types';
+import { formatHarmonyAmpWarning } from './alerts';
 import { concertoFinalBonus, panelStat, critStats } from './formulas';
 
 /** Stat keys users may type for echo and weapon stats. */
@@ -158,7 +159,9 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   return appendConcertoFinal(filtered, input.policies);
 }
 
-/** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。 */
+/** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。
+ * 越界告警在 validateWuwaInput（D5：上限不夹、不编阈值；负值与非有限数只告警）。
+ */
 function appendConcertoFinal(mods: Modifier[], policies: CalcInput['policies']): Modifier[] {
   const amp = policies?.harmonyAmp;
   const responders = policies?.harmonyResponders;
@@ -311,6 +314,18 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
         warn('policy.stacks-max', `层数设定 ${id} 超过上限 ${target.stacks.max}，按上限计算`);
       }
     }
+  }
+
+  const ampPolicy = input.policies?.harmonyAmp;
+  if (ampPolicy !== undefined) {
+    if (typeof ampPolicy !== 'number' || !Number.isFinite(ampPolicy)) {
+      const issue = formatHarmonyAmpWarning('nonfinite', { value: ampPolicy });
+      warn(issue.code, issue.message);
+    } else if (ampPolicy < 0) {
+      const issue = formatHarmonyAmpWarning('negative', { value: ampPolicy });
+      warn(issue.code, issue.message);
+    }
+    // 偏大变体（unusual）文案已收录，但阈值待定，告警未启用，这里不调用。
   }
 
   const character = data.characters[input.main.characterId];
