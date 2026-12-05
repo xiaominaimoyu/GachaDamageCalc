@@ -1,7 +1,9 @@
 // Control primitives. Every dynamic visual is a class, a data attribute or an SVG
 // geometry attribute: the CSP is style-src 'self', so inline styles are never used.
 
+import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { parseTyped } from './inputModel';
 import { clamp } from './lib';
 
 export type IconName =
@@ -58,25 +60,44 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
+export type FieldState = 'empty' | 'ok' | 'warn' | 'error';
+
 export function Field({
   label,
   value,
   hint,
+  htmlFor,
+  state,
+  hintId,
+  hintTone,
+  action,
   children,
 }: {
   label: string;
   value?: string;
   hint?: string;
+  /** Id of the control: the label becomes a real <label for>. */
+  htmlFor?: string;
+  state?: FieldState;
+  hintId?: string;
+  hintTone?: 'warn' | 'bad';
+  /** Small control on the label row, e.g. a clear button. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="field">
+    <div className="field" data-state={state}>
       <span className="field-label">
-        <span>{label}</span>
+        {htmlFor === undefined ? <span>{label}</span> : <label htmlFor={htmlFor}>{label}</label>}
         {value !== undefined && <span className="field-value num">{value}</span>}
+        {action}
       </span>
       {children}
-      {hint !== undefined && <span className="field-hint">{hint}</span>}
+      {hint !== undefined && (
+        <span className="field-hint" id={hintId} data-tone={hintTone}>
+          {hint}
+        </span>
+      )}
     </div>
   );
 }
@@ -91,6 +112,9 @@ export function Slider({
   format,
   disabled,
   accentSlot,
+  gates,
+  valueText,
+  describedBy,
 }: {
   label: string;
   min: number;
@@ -101,15 +125,30 @@ export function Slider({
   format?: (v: number) => string;
   disabled?: boolean;
   accentSlot?: number;
+  /** Threshold marks on the rail (stack-count gates). Decoration only; the text carries the meaning. */
+  gates?: number[];
+  /** Replaces the spoken value text. */
+  valueText?: string;
+  describedBy?: string;
 }) {
   const span = max - min;
   const pct = span === 0 ? 0 : clamp(((value - min) / span) * 100, 0, 100);
-  const text = format ? format(value) : String(value);
+  const text = valueText ?? (format ? format(value) : String(value));
   return (
     <span className="slider" data-disabled={disabled === true} data-slot={accentSlot}>
       <svg className="slider-svg" aria-hidden="true">
         <rect className="slider-rail" x="0" y="10" width="100%" height="4" rx="2" />
         <rect className="slider-fill" x="0" y="10" width={`${pct}%`} height="4" rx="2" />
+        {(gates ?? []).map((g) => (
+          <rect
+            key={g}
+            className="slider-gate"
+            x={`${span === 0 ? 0 : clamp(((g - min) / span) * 100, 0, 100)}%`}
+            y="5"
+            width="2"
+            height="14"
+          />
+        ))}
         <circle className="slider-thumb" cx={`${pct}%`} cy="12" r="6" />
       </svg>
       <input
@@ -123,6 +162,7 @@ export function Slider({
         disabled={disabled}
         aria-label={label}
         aria-valuetext={text}
+        aria-describedby={describedBy}
         onChange={(e) => onChange(Number(e.target.value))}
       />
     </span>
@@ -183,6 +223,116 @@ export function Stepper({
         +
       </button>
     </span>
+  );
+}
+
+/**
+ * A number that may be absent. Empty is "no value" (the caller removes the key), never 0.
+ * Valid numbers are written as they are typed; empty is written on blur or by the clear
+ * button; anything that is not a finite number is not written and the box shows an error.
+ * The +/- buttons only move the value inside [min, max]: a stored value outside that range
+ * is shown and kept, and only disables the button that would push further out.
+ */
+export function OptionalNumber({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  placeholder,
+  describedBy,
+  warn,
+  invalidText,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: number | undefined;
+  min: number;
+  max: number;
+  step?: number;
+  placeholder?: string;
+  describedBy?: string;
+  warn?: boolean;
+  /** Shown under the box while it holds text that is not a finite number. */
+  invalidText: string;
+  onChange: (v: number | undefined) => void;
+}) {
+  const show = (v: number | undefined) => (v === undefined ? '' : String(v));
+  const [draft, setDraft] = useState(show(value));
+  const [seen, setSeen] = useState(value);
+  const [bad, setBad] = useState(false);
+  // Adopt a value that changed from outside (undo, import, clear) without an effect.
+  if (seen !== value) {
+    setSeen(value);
+    setDraft(show(value));
+    if (bad) setBad(false);
+  }
+  const move = (dir: 1 | -1) => {
+    const from = value ?? 0;
+    const next = value === undefined ? 0 : clamp(from + dir * step, Math.min(min, from), Math.max(max, from));
+    onChange(next);
+  };
+  const state: FieldState | undefined = bad ? 'error' : warn === true ? 'warn' : undefined;
+  const invalidId = `${id}-invalid`;
+  return (
+    <>
+      <span className="stepper" data-state={state}>
+        <button
+          type="button"
+          className="stepper-btn"
+          aria-label={`减少${label}`}
+          disabled={value !== undefined && value <= min}
+          onClick={() => move(-1)}
+        >
+          −
+        </button>
+        <input
+          id={id}
+          className="stepper-input"
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          name={label}
+          value={draft}
+          placeholder={placeholder}
+          aria-label={label}
+          aria-invalid={bad ? true : undefined}
+          aria-describedby={bad ? `${invalidId} ${describedBy ?? ''}`.trim() : describedBy}
+          onChange={(e) => {
+            const text = e.target.value;
+            setDraft(text);
+            const parsed = parseTyped(text);
+            setBad(parsed.kind === 'invalid');
+            if (parsed.kind === 'number') onChange(parsed.value);
+          }}
+          onBlur={() => {
+            if (parseTyped(draft).kind === 'empty' && value !== undefined) onChange(undefined);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              move(e.key === 'ArrowUp' ? 1 : -1);
+            }
+          }}
+        />
+        <button
+          type="button"
+          className="stepper-btn"
+          aria-label={`增加${label}`}
+          disabled={value !== undefined && value >= max}
+          onClick={() => move(1)}
+        >
+          +
+        </button>
+      </span>
+      {bad && (
+        <span className="field-hint" id={invalidId} data-tone="bad" role="status">
+          {invalidText}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -255,6 +405,8 @@ export function Select({
   onChange,
   disabled,
   id,
+  invalid,
+  describedBy,
 }: {
   label: string;
   value: string;
@@ -262,6 +414,8 @@ export function Select({
   onChange: (v: string) => void;
   disabled?: boolean;
   id?: string;
+  invalid?: boolean;
+  describedBy?: string;
 }) {
   return (
     <select
@@ -269,6 +423,9 @@ export function Select({
       className="select"
       name={label}
       aria-label={label}
+      aria-invalid={invalid === true ? true : undefined}
+      aria-describedby={describedBy}
+      data-state={invalid === true ? 'error' : undefined}
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}

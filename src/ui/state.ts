@@ -89,6 +89,14 @@ export function setPolicy(input: CalcInput, key: string, value: string | number 
   return { ...input, policies: { ...(input.policies ?? {}), [key]: value } };
 }
 
+/** Remove one policy key (an empty optional input is an absent key, not a zero). */
+export function unsetPolicy(input: CalcInput, key: string): CalcInput {
+  if (input.policies === undefined || !Object.hasOwn(input.policies, key)) return input;
+  const policies = { ...input.policies };
+  delete policies[key];
+  return { ...input, policies };
+}
+
 export function setStack(input: CalcInput, modifierId: string, count: number): CalcInput {
   return setPolicy(input, `stacks:${modifierId}`, count);
 }
@@ -135,6 +143,17 @@ export function withMember(input: CalcInput, which: 'main' | number, patch: Part
 
 export function withEnemy(input: CalcInput, patch: Partial<CalcInput['enemy']>): CalcInput {
   return { ...input, enemy: { ...input.enemy, ...patch } };
+}
+
+/** Set or clear the enemy tier. Clearing removes the key, it never stores `undefined`. */
+export function withEnemyTier(input: CalcInput, tier: number | undefined): CalcInput {
+  if (tier === undefined) {
+    if (input.enemy.tier === undefined) return input;
+    const enemy = { ...input.enemy };
+    delete enemy.tier;
+    return { ...input, enemy };
+  }
+  return withEnemy(input, { tier });
 }
 
 export function withEnemyRes(input: CalcInput, element: string, value: number): CalcInput {

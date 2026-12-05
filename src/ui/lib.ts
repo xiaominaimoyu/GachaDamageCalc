@@ -9,6 +9,12 @@ import type { CalcInput, GameData, Modifier, PartyMember } from '../schema/types
 
 export const STORAGE_PREFIX = 'gdc.v1.';
 
+/** Read a catalogue entry only when the id is an own key. Prototype names therefore stay missing. */
+export function ownRecord<T>(record: Record<string, T>, id: string): T | undefined {
+  return Object.hasOwn(record, id) ? record[id] : undefined;
+}
+
+
 /** Must match the number of `.zone[data-slot]` colour rules (--z0..) in styles.css. */
 export const ZONE_COLOR_SLOTS = 10;
 
@@ -111,7 +117,7 @@ export interface ToggleGroup {
   items: ToggleItem[];
 }
 
-function zoneForTarget(zones: readonly ZoneDef[], target: string): { zone: ZoneDef; slot: number } | undefined {
+export function zoneForTarget(zones: readonly ZoneDef[], target: string): { zone: ZoneDef; slot: number } | undefined {
   const sorted = [...zones].sort((a, b) => a.order - b.order);
   for (const [slot, zone] of sorted.entries()) {
     if (zone.collect.some((p) => matchTarget(p, target))) return { zone, slot };

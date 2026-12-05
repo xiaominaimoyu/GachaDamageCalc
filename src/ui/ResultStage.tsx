@@ -19,17 +19,28 @@ function printZone(zone: ZoneResult, format: 'number' | 'multiplier' | undefined
   return format === 'number' ? fmtInt(zone.value) : `×${fmtNum(zone.value, 4)}`;
 }
 
+/** Chip text for a zone whose value includes the harmony modifier with a non-zero effect. */
+function zoneChip(plugin: GamePlugin, zone: ZoneResult): string | undefined {
+  const spec = plugin.inputs?.harmony;
+  if (!spec) return undefined;
+  const hit = zone.contributions.find((c) => c.modifierId === spec.modifierId && Math.abs(c.delta) > 1e-12);
+  return hit ? spec.copy.zoneChip : undefined;
+}
+
 function ZoneCard({
   zone,
   slot,
   format,
   open,
+  chip,
   onOpen,
 }: {
   zone: ZoneResult;
   slot: number;
   format: 'number' | 'multiplier' | undefined;
   open: boolean;
+  /** Short note on the card, e.g. that a plugin-generated modifier feeds this zone. */
+  chip?: string;
   onOpen: () => void;
 }) {
   const w = gauge(zone.value);
@@ -65,6 +76,11 @@ function ZoneCard({
           </>
         )}
       </span>
+      {chip !== undefined && (
+        <span className="chip zone-chip" data-tone="info">
+          {chip}
+        </span>
+      )}
     </button>
   );
 }
@@ -144,7 +160,7 @@ export function ResultStage({
                 )}
               </>
             ) : (
-              '输入未通过校验，未给出数字。'
+              '输入未满足校验条件，因此不给出数字。'
             )}
           </p>
           {input.teammates.length > 0 && (
@@ -174,6 +190,7 @@ export function ResultStage({
               slot={i}
               format={z.format}
               open={openZone === z.key}
+              chip={zoneChip(plugin, z)}
               onOpen={() => onOpenZone(openZone === z.key ? null : z.key)}
             />
           ))}
@@ -218,11 +235,25 @@ export function ResultStage({
 
       {result.issues.length > 0 && (
         <ul className="warnlist" aria-label="警告">
-          {result.issues.map((i, n) => (
-            <li key={`${i.code}-${n}`} data-level={i.level}>
-              <span className="num">{i.code}</span> · {i.message}
-            </li>
-          ))}
+          {result.issues.map((i, n) => {
+            const target = plugin.inputs?.issueTargets?.[i.code];
+            const text = (
+              <>
+                <span className="num">{i.code}</span> · {i.message}
+              </>
+            );
+            return (
+              <li key={`${i.code}-${n}`} data-level={i.level}>
+                {target === undefined ? (
+                  text
+                ) : (
+                  <button type="button" className="warn-jump" onClick={() => document.getElementById(target)?.focus()}>
+                    {text}
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
       {result.warnings.length > 0 && (

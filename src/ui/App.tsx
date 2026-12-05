@@ -20,6 +20,7 @@ import { RotationEditor } from './RotationEditor';
 import type { RotationActions } from './RotationEditor';
 import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
+import { activeIdsOf, convertReports, rewriteInactiveReason } from './inputModel';
 import { ZoneDrawer } from './ZoneDrawer';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
@@ -33,8 +34,10 @@ import {
   setPolicy,
   setStack,
   toggleOnStep,
+  unsetPolicy,
   withEnemy,
   withEnemyRes,
+  withEnemyTier,
   withMember,
   withStep,
   withStepAction,
@@ -142,6 +145,7 @@ function Workspace({
   const [matchNameType, setMatchNameType] = useState(false);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [openZone, setOpenZone] = useState<string | null>(null);
+  const [drawerScroll, setDrawerScroll] = useState<string | undefined>(undefined);
   const [views, setViews] = useState<SavedView[]>(() => {
     const stored = readStore<{ id: string; name: string; file: string }[]>('views');
     if (!Array.isArray(stored)) return [];
@@ -261,6 +265,15 @@ function Workspace({
     () => new Set([...selected].filter((i) => i < stepCount)),
     [selected, stepCount],
   );
+
+  const converts = useMemo(
+    () => (plugin.inputs?.convert ? convertReports(plugin, data, input, safeFocus, result, modifiers) : []),
+    [plugin, data, input, safeFocus, result, modifiers],
+  );
+  const closeDrawer = useCallback(() => {
+    setOpenZone(null);
+    setDrawerScroll(undefined);
+  }, []);
 
   const actions: RotationActions = {
     focus: setFocus,
@@ -427,6 +440,12 @@ function Workspace({
     (r) => r.provenance.placeholder === true,
   );
 
+  const activeIds = activeIdsOf(result, safeFocus);
+  const drawerInactive = (result.steps[safeFocus]?.inactive ?? []).map((u) => ({
+    ...u,
+    reason: rewriteInactiveReason(u.reason, modifiers, activeIds, plugin.inputs?.stackGate),
+  }));
+
   return (
     <div className="shell">
       <TopBar
@@ -508,11 +527,14 @@ function Workspace({
               onMode={setMode}
               focus={safeFocus}
               openZone={openZone}
-              onOpenZone={setOpenZone}
+              onOpenZone={(key) => {
+                setOpenZone(key);
+                setDrawerScroll(undefined);
+              }}
             />
             {!result.ok && (
               <Notice tone="bad">
-                输入未通过校验，因此不给出任何数字。请按上方错误提示修正后再看结果。
+                输入未满足校验条件，因此不给出数字。请按上方错误提示修正后再看结果。
               </Notice>
             )}
             <DiffStage
@@ -572,10 +594,19 @@ function Workspace({
               focus={safeFocus}
               matchNameType={matchNameType}
               views={views}
+              converts={converts}
               onPolicy={(key, value, tag) => edit(tag, (i) => setPolicy(i, key, value))}
+              onPolicyNumber={(key, value, tag) =>
+                edit(tag, (i) => (value === undefined ? unsetPolicy(i, key) : setPolicy(i, key, value)))
+              }
               onStack={(id, count, tag) => edit(tag, (i) => setStack(i, id, count))}
               onToggle={(toggleId, tag) => edit(tag, (i) => toggleOnStep(i, safeFocus, toggleId))}
               onEnemyLevel={(v) => edit('enemy.level', (i) => withEnemy(i, { level: v }))}
+              onEnemyTier={(v) => edit('enemy.tier', (i) => withEnemyTier(i, v))}
+              onOpenConvert={(zoneKey, modifierId) => {
+                setOpenZone(zoneKey);
+                setDrawerScroll(`contrib-${modifierId}`);
+              }}
               onEnemyRes={(element, v) => edit(`enemy.res.${element}`, (i) => withEnemyRes(i, element, v))}
               onMatchNameType={setMatchNameType}
               onClearStep={clearStep}
@@ -623,8 +654,12 @@ function Workspace({
           slot={Math.max(drawerSlot, 0)}
           stepIndex={safeFocus}
           modifiers={modifiers}
-          inactive={result.steps[safeFocus]?.inactive ?? []}
-          onClose={() => setOpenZone(null)}
+          inactive={drawerInactive}
+          converts={converts}
+          convertCopy={plugin.inputs?.convert}
+          data={data}
+          scrollTo={drawerScroll}
+          onClose={closeDrawer}
         />
       )}
 

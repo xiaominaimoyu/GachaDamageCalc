@@ -129,6 +129,125 @@ export interface GamePlugin {
   readonly mechanismLabels?: Record<string, string>;
   /** Zone key implementing crit, so the UI can tell a non-crit chain apart. */
   readonly critZoneKey?: string;
+  /** Optional copy and keys for the new-algorithm input controls; absent = the controls are not shown. */
+  readonly inputs?: PluginInputs;
+}
+
+/* ---------- input controls: copy and keys supplied by the plugin ---------- */
+// Templates use `{name}` placeholders that the UI fills in. The shared UI holds no game text.
+
+export interface EnemyTierCopy {
+  label: string;
+  help: string;
+  valueEmpty: string;
+  /** `{n}` = tier. */
+  optionLabel: string;
+  /** `{n}` = tier; shown for a stored tier that no skill table has. */
+  optionOutOfTable: string;
+  /** Optional: `{n}` = tier, `{value}` = base value. Used only when the UI config shows bases. */
+  optionWithBase?: string;
+  /** `{stepList}`, `{n}` */
+  hintWhenOk: string;
+  errorMissing: string;
+  /** `{stepList}`, `{n}` */
+  errorNotInTable: string;
+  clear: string;
+  groupNote: string;
+}
+
+export interface HarmonyCopy {
+  groupTitle: string;
+  ampLabel: string;
+  ampHelp: string;
+  /** `{n}` */
+  ampValueUnit: string;
+  respondersLabel: string;
+  respondersHelp: string;
+  /** `{n}`, `{layers}` */
+  respondersValueUnit: string;
+  placeholder: string;
+  /** `{pct}`, `{ampUsed}`, `{layers}` */
+  previewOk: string;
+  /** `{missing}` */
+  previewPartial: string;
+  previewEmpty: string;
+  warnNegativeAmp: string;
+  /** `{floored}` */
+  warnNonIntegerResponders: string;
+  warnAmpUnusual: string;
+  warnRespondersUnusual: string;
+  invalidNumber: string;
+  clearAmp: string;
+  clearResponders: string;
+  /** Chip on the zone card that carries the harmony modifier. */
+  zoneChip: string;
+}
+
+export interface HarmonyInputSpec {
+  /** Policy keys the engine reads. */
+  ampKey: string;
+  respondersKey: string;
+  /** Id of the modifier the plugin generates when both policies are finite numbers. */
+  modifierId: string;
+  /** Same formula the plugin uses for the modifier; the UI only displays it. */
+  preview: (amp: number, responders: number) => { bonus: number; ampUsed: number; layers: number };
+  copy: HarmonyCopy;
+}
+
+export interface StackGateCopy {
+  /** `{count}`, `{current}`, `{depLabel}` */
+  gateUnmet: string;
+  gateMet: string;
+  /** `{n}` */
+  gateManyUnmet: string;
+  /** `{count}` */
+  noSlider: string;
+  /** `{srcLabel}`, `{current}`, `{count}` */
+  drawerReasonUnmet: string;
+  /** `{srcLabel}`, `{count}` */
+  drawerReasonSourceOff: string;
+}
+
+export interface ConvertCopy {
+  groupTitle: string;
+  help: string;
+  /** `{label}`, `{value}`, `{cap}` */
+  meter: string;
+  /** `{statLabel}`, `{source}`, `{per}`, `{gain}`, `{cap}`, `{steps}`, `{value}` */
+  formula: string;
+  chipCapped: string;
+  chipOpen: string;
+  chipZero: string;
+  chipUnknown: string;
+  chipInactive: string;
+  /** Shown instead of the cap judgment when more than one modifier shares an id. */
+  chipDuplicate: string;
+  /** Explains why the cap judgment is withheld. */
+  helpDuplicate: string;
+  drawerSection: string;
+  /** raw equals cap. `{value}`, `{cap}` */
+  drawerCapped: string;
+  /** raw is above cap. `{raw}`, `{cap}` */
+  drawerCappedOver: string;
+  /** `{source}`, `{per}` */
+  drawerZero: string;
+  /** `{stat}` */
+  drawerUnknown: string;
+  /** `{label}`, `{value}`, `{cap}` */
+  rowAria: string;
+  /** Display text for panel-snapshot stat keys. */
+  statLabels: Record<string, string>;
+  /** Snapshot keys that are absolute numbers; every other key is a decimal shown as a percentage. */
+  flatStats: string[];
+}
+
+export interface PluginInputs {
+  enemyTier?: EnemyTierCopy;
+  harmony?: HarmonyInputSpec;
+  stackGate?: StackGateCopy;
+  convert?: ConvertCopy;
+  /** Issue code -> element id to focus when the issue is clicked in the result list. */
+  issueTargets?: Record<string, string>;
 }
 
 export interface ZoneResult {

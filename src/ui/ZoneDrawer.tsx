@@ -3,9 +3,12 @@
 
 import { useEffect, useRef } from 'react';
 import { addValue } from '../engine';
-import type { ZoneResult } from '../engine';
-import type { Modifier } from '../schema/types';
+import type { ConvertCopy, ZoneResult } from '../engine';
+import type { GameData, Modifier } from '../schema/types';
 import { Icon } from './controls';
+import { convertChip, convertValues, fmtTargetValue } from './InputGroups';
+import { fill } from './inputModel';
+import type { ConvertReport } from './inputModel';
 import { fmtNum, fmtPct, ZONE_COLOR_SLOTS } from './lib';
 
 const KIND_LABEL: Record<string, string> = {
@@ -23,13 +26,24 @@ export function ZoneDrawer({
   stepIndex,
   modifiers,
   inactive,
+  converts = [],
+  convertCopy,
+  data,
+  scrollTo,
   onClose,
 }: {
   zone: ZoneResult;
   slot: number;
   stepIndex: number;
   modifiers: Map<string, Modifier>;
+  /** `reason` is printed as given; the caller may already have rewritten it with labels. */
   inactive: { modifierId: string; reason: string }[];
+  /** Convert status of the focused step; only the ones feeding this zone are shown. */
+  converts?: ConvertReport[];
+  convertCopy?: ConvertCopy;
+  data?: GameData;
+  /** Element id to bring into view once the drawer is open. */
+  scrollTo?: string;
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -43,6 +57,23 @@ export function ZoneDrawer({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
+  useEffect(() => {
+    if (scrollTo !== undefined) document.getElementById(scrollTo)?.scrollIntoView?.({ block: 'nearest' });
+  }, [scrollTo]);
+
+  const zoneConverts = convertCopy && data ? converts.filter((c) => c.zoneKey === zone.key && c.state === 'active') : [];
+  const convertById = new Map(zoneConverts.map((c) => [c.modifierId, c]));
+  const cappedChip = (id: string) => {
+    const c = convertById.get(id);
+    if (!c || c.ambiguousPanel || c.status?.kind !== 'capped' || !convertCopy) return undefined;
+    return convertCopy.chipCapped;
+  };
+  const ariaForRow = (id: string): string | undefined => {
+    const c = convertById.get(id);
+    if (!c || c.status?.kind !== 'capped' || !convertCopy || !data) return undefined;
+    const v = convertValues(data, convertCopy, c);
+    return fill(convertCopy.rowAria, { label: c.label, value: v.value, cap: v.cap });
+  };
   const sorted = [...zone.contributions].sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   const peak = Math.max(...sorted.map((c) => Math.abs(c.delta)), 1e-9);
   const parts = zone.parts ?? [];
@@ -54,7 +85,7 @@ export function ZoneDrawer({
   const entries = sorted
     .map((c) => modifiers.get(c.modifierId))
     .filter((m): m is Modifier => m !== undefined)
-    .map((m) => ({ m, value: addValue(m) }))
+    .map((m) => ({ m, value: convertById.get(m.id)?.status?.value ?? addValue(m) }))
     .sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
   const entryPeak = Math.max(...entries.map((e) => Math.abs(e.value)), 1e-9);
 
@@ -95,7 +126,7 @@ export function ZoneDrawer({
               <span className="deck-group-title"><span className="deck-dot" /> 未生效增益 · {inactive.length} 项</span>
               <ul className="inactive-list">
                 {inactive.map((u) => (
-                  <li key={u.modifierId}>
+                  <li key={u.modifierId} id={`inactive-${u.modifierId}`}>
                     <span>{modifiers.get(u.modifierId)?.label ?? u.modifierId}</span>
                     <span className="inactive-reason">条件未满足：{u.reason}</span>
                   </li>
@@ -121,6 +152,39 @@ export function ZoneDrawer({
             </section>
           )}
 
+          {convertCopy && data && zoneConverts.length > 0 && (
+            <section aria-label={convertCopy.drawerSection}>
+              <span className="deck-group-title"><span className="deck-dot" /> {convertCopy.drawerSection}</span>
+              <ul className="convert-notes">
+                {zoneConverts.map((c) => {
+                  const v = convertValues(data, convertCopy, c);
+                  const chip = convertChip(convertCopy, c);
+                  const kind = c.status?.kind;
+                  const detail = c.ambiguousPanel
+                    ? convertCopy.helpDuplicate
+                    : kind === 'capped'
+                      ? c.status && c.status.raw > c.spec.cap
+                        ? fill(convertCopy.drawerCappedOver, { raw: v.raw, cap: v.cap })
+                        : fill(convertCopy.drawerCapped, { value: v.value, cap: v.cap })
+                      : kind === 'zero'
+                        ? fill(convertCopy.drawerZero, { source: v.source, per: v.per })
+                        : kind === 'unknown'
+                          ? fill(convertCopy.drawerUnknown, { stat: c.spec.stat })
+                          : fill(convertCopy.formula, { ...v });
+                  return (
+                    <li key={c.modifierId} id={`convert-note-${c.modifierId}`}>
+                      <span className="convert-note-head">
+                        <span>{c.label}</span>
+                        {chip && <span className="chip" data-tone={chip.tone}>{chip.text}</span>}
+                      </span>
+                      <span className="inactive-reason">{detail}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
           <section aria-label={showEntries ? '生效词条' : '增益贡献'}>
             <span className="deck-group-title">
               <span className="deck-dot" /> {showEntries ? '生效词条' : '增益贡献'} · {sorted.length} 项
@@ -130,9 +194,19 @@ export function ZoneDrawer({
             ) : showEntries ? (
               <div className="contrib">
                 {entries.map(({ m, value }) => (
-                  <div className="contrib-row" key={m.id} data-sign={value < 0 ? 'neg' : 'pos'}>
+                  <div
+                    className="contrib-row"
+                    key={m.id}
+                    id={`contrib-${m.id}`}
+                    data-sign={value < 0 ? 'neg' : 'pos'}
+                    role={ariaForRow(m.id) === undefined ? undefined : 'group'}
+                    aria-label={ariaForRow(m.id)}
+                  >
                     <span className="contrib-label">
-                      <span className="contrib-name">{m.label}</span>
+                      <span className="contrib-name">
+                        {m.label}
+                        {cappedChip(m.id) && <span className="chip" data-tone="info">{cappedChip(m.id)}</span>}
+                      </span>
                       <span className="contrib-id">{m.id}</span>
                     </span>
                     <span className="contrib-delta">
@@ -150,9 +224,21 @@ export function ZoneDrawer({
                   const m = modifiers.get(c.modifierId);
                   const width = (Math.abs(c.delta) / peak) * 100;
                   return (
-                    <div className="contrib-row" key={c.modifierId} data-sign={c.delta < 0 ? 'neg' : 'pos'}>
+                    <div
+                      className="contrib-row"
+                      key={c.modifierId}
+                      id={`contrib-${c.modifierId}`}
+                      data-sign={c.delta < 0 ? 'neg' : 'pos'}
+                      role={ariaForRow(c.modifierId) === undefined ? undefined : 'group'}
+                      aria-label={ariaForRow(c.modifierId)}
+                    >
                       <span className="contrib-label">
-                        <span className="contrib-name">{m?.label ?? c.modifierId}</span>
+                        <span className="contrib-name">
+                          {m?.label ?? c.modifierId}
+                          {cappedChip(c.modifierId) && (
+                            <span className="chip" data-tone="info">{cappedChip(c.modifierId)}</span>
+                          )}
+                        </span>
                         <span className="contrib-id">{c.modifierId}</span>
                       </span>
                       <span className="contrib-delta">
@@ -183,7 +269,11 @@ export function ZoneDrawer({
                     {p.sources.map((s) => KIND_LABEL[s.kind] ?? s.kind).join(' · ')} · {p.confidence} · {p.status} · 版本{' '}
                     {p.gameVersion}
                     {m.stacks ? ` · 层数 ${m.stacks.default}/${m.stacks.max}` : ''}
-                    {m.op === 'add' ? ` · 数值 ${fmtPct(m.value)}` : ` · 数值 ${m.value}`}
+                    {m.op === 'convert' && m.convert
+                      ? ` · 转化上限 ${data ? fmtTargetValue(data, m.target, m.convert.cap) : m.convert.cap}${cappedChip(m.id) ? ` · ${cappedChip(m.id)}` : ''}`
+                      : m.op === 'add'
+                        ? ` · 数值 ${fmtPct(m.value)}`
+                        : ` · 数值 ${m.value}`}
                   </p>
                 );
               })}
