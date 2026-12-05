@@ -1,5 +1,6 @@
 import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
 import { applyConvert, stackCount } from './modifiers';
+import { CONVERT_PER_FLOOR, isConvertPerAllowed } from '../schema/limits';
 import { matchTags, matchTarget } from './tags';
 import { conditionReason, matchConditions } from './conditions';
 import {
@@ -253,6 +254,9 @@ export function evaluate(
       for (const m of active) {
         if (m.op === 'convert' && m.convert && !Object.hasOwn(sourcePanel, m.convert.stat)) {
           warn('convert.stat-unknown', `转化来源 ${m.convert.stat} 不在面板快照中，按 0 计算`);
+        }
+        if (m.op === 'convert' && m.convert && !isConvertPerAllowed(m.convert.per)) {
+          warn('convert.per-below-floor', `转化 ${m.id} 的 per=${m.convert.per} 低于下限 ${CONVERT_PER_FLOOR}，按 0 计算`);
         }
       }
       active = active.map((m) => applyConvert(m, sourcePanel));
