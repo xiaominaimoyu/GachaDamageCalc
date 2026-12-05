@@ -123,16 +123,20 @@ describe('capped convert', () => {
   });
 });
 
-// per 下限机制。生产下限是待用户 D6 拍板的占位（CONVERT_PER_FLOOR），所以这里的测试
-// 一律用测试自带的夹具下限（TEST_FLOOR），不把任何候选值当成已定。
+// per 下限机制。生产下限是 D6 裁定的 1e-3（CONVERT_PER_FLOOR，含等号）。
+// TEST_FLOOR 仍只用于验证「下限可参数化」的机制，不是第二个生产值。
 describe('convert per floor mechanism', () => {
   const TEST_FLOOR = 0.25; // 夹具数字，仅用于测试机制
+  const JUST_BELOW = 9.999e-4; // 略低于 1e-3，用于边界
 
-  it('exposes a single floor that still accepts any positive per (placeholder)', () => {
-    expect(CONVERT_PER_FLOOR).toBeGreaterThan(0);
+  it('exposes the decided floor 1e-3, inclusive, and rejects anything below it', () => {
+    expect(CONVERT_PER_FLOOR).toBe(1e-3);
     expect(isConvertPerAllowed(CONVERT_PER_FLOOR)).toBe(true);
+    expect(isConvertPerAllowed(1e-3)).toBe(true);
     expect(isConvertPerAllowed(0.01)).toBe(true);
-    expect(isConvertPerAllowed(1e-300)).toBe(true);
+    expect(isConvertPerAllowed(JUST_BELOW)).toBe(false);
+    expect(isConvertPerAllowed(1e-4)).toBe(false);
+    expect(isConvertPerAllowed(1e-300)).toBe(false);
   });
 
   it('rejects zero, negative, NaN and infinite per whatever the floor', () => {
@@ -157,17 +161,37 @@ describe('convert per floor mechanism', () => {
   it('makes the engine contribute 0 for a per below the floor', () => {
     expect(cappedConvert(10, 0.1, 0.1, 5, TEST_FLOOR)).toBe(0);
     expect(cappedConvert(10, TEST_FLOOR, 0.1, 5, TEST_FLOOR)).toBeCloseTo(4, 12);
-    expect(cappedConvert(10, 0.1, 0.1, 5)).toBeCloseTo(5, 12); // 默认下限不变：旧结果不变
+    expect(cappedConvert(10, 0.1, 0.1, 5)).toBeCloseTo(5, 12); // 0.1 仍高于裁定下限 1e-3
+    expect(cappedConvert(10, 1e-3, 0.1, 5)).toBeCloseTo(5, 12); // 下限本身通过
+    expect(cappedConvert(10, JUST_BELOW, 0.1, 5)).toBe(0);
+    expect(cappedConvert(10, 1e-300, 0.1, 5)).toBe(0);
+  });
+
+  it('rejects a production per below 1e-3 in the schema, and accepts 1e-3 itself', () => {
+    const at = convertMod('stat.atkPct', { stat: 'atk', per: 1e-3, gain: 0.1, cap: 1 });
+    expect(modifierSchema.safeParse(at).success).toBe(true);
+    const below = convertMod('stat.atkPct', { stat: 'atk', per: JUST_BELOW, gain: 0.1, cap: 1 });
+    const parsed = modifierSchema.safeParse(below);
+    expect(parsed.success).toBe(false);
+    if (!parsed.success) expect(parsed.error.issues[0]!.path).toEqual(['convert', 'per']);
+    expect(modifierSchema.safeParse(convertMod('stat.atkPct', { stat: 'atk', per: 1e-300, gain: 0.1, cap: 1 })).success).toBe(false);
   });
 
   it('warns convert.per-below-floor for a modifier that bypassed the schema', () => {
-    const bad = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0, gain: 0.001, cap: 0.25 });
-    const r = calc(input({ customModifiers: [mod('stat.energyRegen', 1), bad] }));
-    expect(zoneValue(r, 'base')).toBeCloseTo(2600, 6);
-    expect(r.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(true);
+    const zero = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0, gain: 0.001, cap: 0.25 });
+    const r0 = calc(input({ customModifiers: [mod('stat.energyRegen', 1), zero] }));
+    expect(zoneValue(r0, 'base')).toBeCloseTo(2600, 6);
+    expect(r0.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(true);
+    const tiny = convertMod('stat.atkPct', { stat: 'energyRegen', per: 1e-4, gain: 0.001, cap: 0.25 });
+    const rTiny = calc(input({ customModifiers: [mod('stat.energyRegen', 1), tiny] }));
+    expect(zoneValue(rTiny, 'base')).toBeCloseTo(2600, 6);
+    expect(rTiny.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(true);
     const good = convertMod('stat.atkPct', { stat: 'energyRegen', per: 0.01, gain: 0.001, cap: 0.25 });
     const ok = calc(input({ customModifiers: [mod('stat.energyRegen', 1), good] }));
     expect(ok.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(false);
+    const atFloor = convertMod('stat.atkPct', { stat: 'energyRegen', per: 1e-3, gain: 0.001, cap: 0.25 });
+    const rFloor = calc(input({ customModifiers: [mod('stat.energyRegen', 1), atFloor] }));
+    expect(rFloor.warnings.some((w) => w.startsWith('convert.per-below-floor'))).toBe(false);
   });
 });
 
@@ -187,7 +211,7 @@ describe('convert per floor against shipped data', () => {
     return out;
   }
 
-  it('lets every convert block in data/ through the floor (none exist at e3af7ce)', () => {
+  it('lets every convert block in data/ through the 1e-3 floor', () => {
     const files = jsonFiles(join(__dirname, '..', '..', 'data'));
     expect(files.length).toBeGreaterThan(0);
     for (const f of files) {
