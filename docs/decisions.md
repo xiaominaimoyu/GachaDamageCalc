@@ -292,9 +292,9 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 形状：不改 `src/schema/`。`mechanism: 'hack'` 沿用技能记录里已有的自由字符串；开关走已有的 `policies`（字符串）；新乘区目标 `zone.hackMvBoost`、`zone.hackSkillBoost`、`zone.hackVuln`、`zone.offsetVoid` 是自由字符串，与 `zone.harmony` 同类。`chainFor(mechanism, policies)` 多一个可选参数，`plugin.zonesFor` 把 `input.policies` 传进去。链上有：基础、倍率、骇破倍率提升区（F31）、谐度增幅区、骇破增伤区（F32）、防御、抗性、最终伤害；暴击、加成、加深与易伤默认不在链上。九个开关见 `docs/haipo-chain.md`。F31、F32 是新区（倍率提升区、骇破增伤区），F33–F40 对应开关（其中 F40 对应两个开关）；这些编号已写进 `tests/repo/rules.test.ts` 白名单。
 
-**默认值全部是「待用户拍板」的待定点。** 代码里必须有默认值，选的是不影响任何现有数值的一组：已上线数据里没有技能使用 `hack` 机制，所以任何默认值都不会改动现有数字；同时让骇破链在没有任何骇破修饰器时与 `resonance` 链算出同一个数（新增两个区恒为 1）。`resonance`、`effect`、`direct` 三条链与它们的默认行为不变。
+**默认值在当时是「待用户拍板」的待定点**（已由 2026-12-05 的 D22 裁定；同日 21:40 将 `offsetExclusivity` 默认改为 `warn`，其余八项沿用既有默认，见下节）。代码里必须有默认值，选的是不影响任何现有数值的一组：已上线数据里没有技能使用 `hack` 机制，所以任何默认值都不会改动现有数字；同时让骇破链在没有任何骇破修饰器时与 `resonance` 链算出同一个数（新增两个区恒为 1）。`resonance`、`effect`、`direct` 三条链与它们的默认行为不变。
 
-向后兼容：`chainFor` 的第二个参数可选；没有开关政策时 `resonance` 链的区列表与数值不变（`offsetExclusivity` 为默认 `coexist` 时不加互斥区）；`stats.ts` 只在 `keepHack` / `keepResonance` 且轮转里两类偏移都出现时才多生成修饰器。现有 375 个通过的测试数字全部未变。
+向后兼容：`chainFor` 的第二个参数可选；没有开关政策时 `resonance` 链的区列表与数值不变（当时 `offsetExclusivity` 默认 `coexist`，不加互斥区；现默认见下节 D22）；`stats.ts` 只在 `keepHack` / `keepResonance` 且轮转里两类偏移都出现时才多生成修饰器。现有 375 个通过的测试数字全部未变。
 
 未核实点（逐条见 `docs/haipo-chain.md` 的开关表）：暴击、加成、加深、易伤、防御、抗性是否作用于骇破伤害，查证均为「未见」或类比；与震谐偏移互相覆盖仅有单一来源的观察，无官方文本；`offsetExclusivity` 的 `keep*` 是整轮转粗略口径，不含时间轴（时间轴放 v0.2），不能表达「后挂覆盖先挂」的先后；倍率提升区内加算还是乘算、通用倍率提升与技能专属倍率提升是否同区，均未见；骇破倍率的基数（攻击力或固定值）未见，骇破技能沿用已有 `fixedBase` / `tierBase` / 面板三种取法，非直伤链上的 F30 警告照常出现。已上线角色的骇破专属增伤字段是角色数据，本次不录入，只保证 `zone.hackVuln` 能表达这一类来源（测试夹具验证）。
 
@@ -309,6 +309,16 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 ```
 本站为非官方粉丝工具，与游戏发行方无关。计算结果只是估计。v0.1 范围：最多 50 人，不推广、不收费。
 ```
+
+## D22 骇破开关默认值（2026-12-05）
+
+动机：骇破链上的九个开关在 b927fa8 里已经有默认值，但一直标为待拍板。用户于 2026-12-05 20:50 裁定沿用这些现有默认值，全部标「未核实」。同日 21:40 再裁定：`offsetExclusivity` 默认改成 `warn`，并且网页上显示一行未核实提示、不加开关。此前「v0.1 只在说明中标注、本版本不加控件」的做法作废（仍不加开关控件；结果区在含骇破步骤时显示一行静态提示）。同日约 21:56（UTC+8）用户亲自选择：「有骇破技能才显示，v0.1 先不出现」。
+
+形状：`offsetExclusivity` 默认值由 `coexist` 改为 `warn`（轮转同时含骇破与震谐伤害时给出 `hack.offset-mixed` 警告，不改数值）。其余八个开关仍沿用 b927fa8 / 4448e36 的默认值：`hackCanCrit=off`、`hackEatsAmplify=off`、`hackEatsBonus=off`、`hackEatsDef=on`、`hackEatsRes=on`、`hackEatsHarmony=on`、`hackBoostStacking=add`、`hackBoostCombine=sameZone`。控制台不增加开关控件。结果区在本轮含骇破步骤时显示一行静态提示（文案在 `src/games/wuwa/inputCopy.ts`），说明骇破规则的默认取值未经核实。定义处保留 UNVERIFIED 注释。
+
+向后兼容：已上线数据没有 `mechanism: 'hack'` 技能，缺省轮转不会发出 `hack.offset-mixed`，直伤默认口径的伤害数字不变。v0.1 数据里没有骇破技能，这行提示在 v0.1 不会显示。没有改 `src/schema/`，也没有改 `data/`。
+
+未核实点：九个开关的默认值本身仍全部未核实（证据多为未见或类比推测，均未经官方确认，不把未经证实的取值升格为已证实）。`warn` 只提示、不改数值，也不能表达「后挂覆盖先挂」。骇破技能与真实基础值仍不入库（D3）。互斥仍是整轮转粗略口径。
 
 ## 面向用户的名称（D24，2026-12-05）
 
