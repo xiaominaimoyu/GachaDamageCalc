@@ -172,3 +172,54 @@ describe('per-action zone chain (zonesFor)', () => {
     expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(fullKeys);
   });
 });
+
+describe('non-finite result after multiply or accumulate', () => {
+  const nonFiniteIssue = (r: ReturnType<typeof evaluate>) => r.issues.find((i) => i.code === 'engine.non-finite');
+
+  it('zone product overflow keeps Infinity, sets ok false, and reports engine.non-finite', () => {
+    const input = baseInput();
+    input.customModifiers = [mod('toy.up', 1e308)];
+    const r = evaluate(toyPlugin, toyData(), input);
+    const up = r.steps[0]!.zones.find((z) => z.key === 'up')!;
+    expect(Number.isFinite(up.value)).toBe(true);
+    expect(r.totalExpected).toBe(Infinity);
+    expect(r.steps[0]!.single.expected).toBe(Infinity);
+    expect(r.ok).toBe(false);
+    expect(nonFiniteIssue(r)?.level).toBe('error');
+    expect(r.steps).toHaveLength(1);
+  });
+
+  it('a still-finite large zone product stays ok', () => {
+    const input = baseInput();
+    input.customModifiers = [mod('toy.up', 1e5)];
+    const r = evaluate(toyPlugin, toyData(), input);
+    expect(r.ok).toBe(true);
+    expect(Number.isFinite(r.totalExpected)).toBe(true);
+    expect(r.issues.some((i) => i.code === 'engine.non-finite')).toBe(false);
+  });
+
+  it('count overflow keeps Infinity and does not report success', () => {
+    const input = baseInput();
+    input.rotation.steps[0]!.count = 1e308;
+    const r = evaluate(toyPlugin, toyData(), input);
+    expect(Number.isFinite(r.steps[0]!.single.expected)).toBe(true);
+    expect(r.steps[0]!.expected).toBe(Infinity);
+    expect(r.totalExpected).toBe(Infinity);
+    expect(r.ok).toBe(false);
+    expect(r.issues.some((i) => i.code === 'engine.non-finite')).toBe(true);
+  });
+
+  it('each step can stay finite while the accumulated total overflows', () => {
+    const input = baseInput();
+    const step = input.rotation.steps[0]!;
+    input.customModifiers = [mod('toy.up', 9e305)];
+    input.rotation.steps = [{ ...step }, { ...step }];
+    const r = evaluate(toyPlugin, toyData(), input);
+    expect(Number.isFinite(r.steps[0]!.expected)).toBe(true);
+    expect(Number.isFinite(r.steps[1]!.expected)).toBe(true);
+    expect(r.totalExpected).toBe(Infinity);
+    expect(r.ok).toBe(false);
+    expect(r.issues.some((i) => i.code === 'engine.non-finite')).toBe(true);
+    expect(r.steps).toHaveLength(2);
+  });
+});
