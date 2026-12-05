@@ -2,10 +2,12 @@
 // select, search, filter and sort. Every mutation is live and undoable.
 
 import { useState } from 'react';
+import { getCatalogued } from '../catalog';
 import type { CalcMode, CalcResult, GamePlugin } from '../engine';
 import type { CalcInput, GameData, RotationStep } from '../schema/types';
 import { Field, Icon, Select, Stepper } from './controls';
 import { fmtInt, uniqueLevels } from './lib';
+import { UNPUBLISHED_STATUS } from './unpublished';
 
 export type SortKey = 'order' | 'damage' | 'name';
 
@@ -36,7 +38,7 @@ function StepEditor({
   actions: RotationActions;
 }) {
   const step = input.rotation.steps[index];
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   if (!step || !character) return null;
   const skill = character.skills.find((s) => s.id === step.action.skillId);
   const hits = skill?.hits ?? [];
@@ -50,9 +52,12 @@ function StepEditor({
       <Field label="技能">
         <Select
           label={`第 ${index + 1} 步技能`}
-          value={step.action.skillId ?? ''}
-          options={character.skills.map((s) => ({ value: s.id, label: s.name }))}
+          value={skill ? step.action.skillId ?? '' : ''}
+          options={skill
+            ? character.skills.map((s) => ({ value: s.id, label: s.name }))
+            : [{ value: '', label: '选择已入库技能' }, ...character.skills.map((s) => ({ value: s.id, label: s.name }))]}
           onChange={(v) => {
+            if (v === '') return;
             const next = character.skills.find((s) => s.id === v);
             actions.patchAction(index, { skillId: v, hitLabel: next?.hits[0]?.label }, `step${index}.skill`);
           }}
@@ -113,9 +118,9 @@ export function RotationEditor({
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dropTarget, setDropTarget] = useState<{ index: number; after: boolean } | null>(null);
 
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.skillId ?? s.action.effectId ?? '';
+  const nameOf = (s: RotationStep) => skillOf(s)?.name ?? s.action.effectId ?? UNPUBLISHED_STATUS;
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;
   const types = [...new Set((character?.skills ?? []).map((s) => s.dmgType))];
@@ -293,12 +298,14 @@ export function RotationEditor({
                     {skill && <span>{plugin.tagLabels[skill.dmgType] ?? skill.dmgType}</span>}
                   </span>
                 </span>
-                <span className="step-damage">
-                  <span className="step-damage-value">{sr ? fmtInt(sr.single[mode]) : '—'}</span>
-                  <span className="step-damage-sub">
-                    {sr && step.count !== 1 ? `合计 ${fmtInt(sr[mode])}` : '单段'}
+                {character ? (
+                  <span className="step-damage">
+                    <span className="step-damage-value">{sr ? fmtInt(sr.single[mode]) : '—'}</span>
+                    <span className="step-damage-sub">
+                      {sr && step.count !== 1 ? `合计 ${fmtInt(sr[mode])}` : '单段'}
+                    </span>
                   </span>
-                </span>
+                ) : null}
                 <span className="step-tools" onClick={(e) => e.stopPropagation()}>
                   <button
                     type="button"

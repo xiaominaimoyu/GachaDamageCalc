@@ -1,6 +1,7 @@
 // The permanent control deck. Every control applies to the focused rotation step
 // and recalculates immediately; nothing here is hidden behind a settings modal.
 
+import { getCatalogued } from '../catalog';
 import type { GamePlugin } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 import { Field, Icon, Select, Slider, Stepper, Switch } from './controls';
@@ -8,7 +9,8 @@ import { ConvertGroup, EnemyTierField, HarmonyGroup } from './InputGroups';
 import { INPUT_CONFIG } from './inputConfig';
 import { collectGates, fill, gateLines, tierModel } from './inputModel';
 import type { ConvertReport } from './inputModel';
-import { deriveStacks, deriveToggleGroups, elementTags, fmtPct, ownRecord } from './lib';
+import { deriveStacks, deriveToggleGroups, elementTags, fmtPct } from './lib';
+import { UNPUBLISHED_STATUS } from './unpublished';
 
 export interface SavedView {
   id: string;
@@ -72,7 +74,7 @@ export function ControlDeck({
   const stacks = deriveStacks(plugin, data, input);
   const groups = deriveToggleGroups(plugin, data, input);
   const elements = elementTags(plugin);
-  const character = ownRecord(data.characters, input.main.characterId);
+  const character = getCatalogued(data.characters, input.main.characterId);
   const presets = plugin.presets?.(data) ?? [];
   const policies = input.policies ?? {};
   const activeCount = groups.reduce((a, g) => a + g.items.filter((i) => togglesOn.has(i.id)).length, 0);
@@ -110,7 +112,7 @@ export function ControlDeck({
 
       <p className="tiny muted deck-target">
         作用于第 <span className="num">{focus + 1}</span> 步
-        {step && character ? ` · ${character.skills.find((s) => s.id === step.action.skillId)?.name ?? step.action.skillId}` : ''}
+        {step && character ? ` · ${character.skills.find((s) => s.id === step.action.skillId)?.name ?? UNPUBLISHED_STATUS}` : ''}
         {' · '}
         <span className="num">{activeCount}</span>/<span className="num">{totalToggles}</span> 项增益开启
       </p>

@@ -1,3 +1,4 @@
+import { getCatalogued } from '../catalog';
 import type { CalcInput, GameData, Id, Modifier, RotationStep } from '../schema/types';
 import { applyConvert, stackCount } from './modifiers';
 import { CONVERT_PER_FLOOR, isConvertPerAllowed } from '../schema/limits';
@@ -81,7 +82,7 @@ function resolveAction(
 ): ResolvedAction | undefined {
   if (step.action.effectId !== undefined) return resolveEffectAction(data, step);
 
-  const character = data.characters[input.main.characterId];
+  const character = getCatalogued(data.characters, input.main.characterId);
   const skill = character?.skills.find((s) => s.id === step.action.skillId);
   if (!character || !skill) return undefined;
 
@@ -185,7 +186,7 @@ export function evaluate(
     // snapshot -> gate -> snapshot, at most CONDITION_MAX_PASSES passes.
     const party = [input.main, ...input.teammates].map((m) => ({
       characterId: m.characterId,
-      element: data.characters[m.characterId]?.element ?? '',
+      element: getCatalogued(data.characters, m.characterId)?.element ?? '',
     }));
     const stacks: Record<string, number> = Object.create(null);
     for (const m of byTags) stacks[m.id] = stackCount(m);

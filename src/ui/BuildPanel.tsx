@@ -2,10 +2,12 @@
 // All names and labels come from the data layer.
 
 import { useState } from 'react';
+import { getCatalogued } from '../catalog';
 import type { GamePlugin } from '../engine';
 import type { CalcInput, EchoInstance, GameData, PartyMember } from '../schema/types';
 import { Field, Icon, Select, Slider } from './controls';
 import { characterLevels, characterLevelHint, fmtInt, fmtPct, fmtStat, maxChain, refineRanks, setCounts, statUnit, substatRolls, weaponLevels, weaponLevelHint } from './lib';
+import { UNPUBLISHED_ROW_NOTE, UNPUBLISHED_STATUS, UnpublishedBadge } from './unpublished';
 
 const COSTS = [1, 3, 4] as const;
 
@@ -85,7 +87,11 @@ function EchoEditor({
   onRemove: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const sets = Object.values(data.echoSets).map((s) => ({ value: s.id, label: s.name }));
+  const cataloguedSets = Object.values(data.echoSets).map((s) => ({ value: s.id, label: s.name }));
+  const setRecord = getCatalogued(data.echoSets, echo.setId);
+  const sets = setRecord
+    ? cataloguedSets
+    : [{ value: '', label: '选择已入库套装' }, ...cataloguedSets];
   const stats = plugin.statOptions ?? [];
 
   const patchStat = (kind: 'mainStats' | 'subStats', i: number, patch: Partial<{ stat: string; value: number }>, tag: string) => {
@@ -126,9 +132,12 @@ function EchoEditor({
             <Field label="所属套装">
               <Select
                 label={`声骸 ${index + 1} 所属套装`}
-                value={echo.setId}
+                value={setRecord ? echo.setId : ''}
                 options={sets}
-                onChange={(v) => onChange({ ...echo, setId: v }, `echo${index}.set`)}
+                onChange={(v) => {
+                  if (v === '') return;
+                  onChange({ ...echo, setId: v }, `echo${index}.set`);
+                }}
               />
             </Field>
             <Field label="COST">
@@ -220,15 +229,18 @@ function MemberCard({
   onMember: (which: 'main' | number, patch: Partial<PartyMember>, tag: string) => void;
   onPromote?: () => void;
 }) {
-  const character = data.characters[member.characterId];
-  const weapon = data.weapons[member.weaponId];
+  const character = getCatalogued(data.characters, member.characterId);
+  const weapon = getCatalogued(data.weapons, member.weaponId);
   const isMain = which === 'main';
   const chainMax = maxChain(data, member);
   const counts = setCounts(data, member);
   const label = (tag: string) => plugin.tagLabels[tag] ?? tag;
   const who = isMain ? 'main' : `mate${which}`;
 
-  const characters = Object.values(data.characters).map((c) => ({ value: c.id, label: c.name }));
+  const cataloguedCharacters = Object.values(data.characters).map((c) => ({ value: c.id, label: c.name }));
+  const characters = character
+    ? cataloguedCharacters
+    : [{ value: '', label: '选择已入库角色' }, ...cataloguedCharacters];
   const weapons = Object.values(data.weapons)
     .filter((w) => !character || w.type === character.weaponType)
     .map((w) => ({ value: w.id, label: w.name }));
@@ -239,7 +251,9 @@ function MemberCard({
   return (
     <article className="member" data-main={isMain}>
       <header className="member-head">
-        <span className="member-name">{character?.name ?? member.characterId}</span>
+        <span className="member-name">
+          {character ? character.name : <UnpublishedBadge />}
+        </span>
         <span className="member-role">{isMain ? '主输出' : '队友'}</span>
         {onPromote && (
           <button type="button" className="btn btn-ghost btn-sm member-swap" onClick={onPromote}>
@@ -252,23 +266,34 @@ function MemberCard({
         {character && <span className="chip" data-tone="gold">{label(character.element)}</span>}
         {character && <span className="chip">{label(character.weaponType)}</span>}
         {weapon && <span className="chip" data-tone="violet">{weapon.name}</span>}
+        {(!character || !weapon || member.echoes.some((e) => !getCatalogued(data.echoSets, e.setId))) && (
+          <span className="chip" data-tone="cyan">{UNPUBLISHED_ROW_NOTE}</span>
+        )}
       </div>
 
       <div className="grid-2">
         <Field label="角色">
           <Select
             label={`${isMain ? '主输出' : '队友'} 角色`}
-            value={member.characterId}
+            value={character ? member.characterId : ''}
             options={characters}
-            onChange={(v) => onMember(which, { characterId: v }, `${who}.character`)}
+            onChange={(v) => {
+              if (v === '') return;
+              onMember(which, { characterId: v }, `${who}.character`);
+            }}
           />
         </Field>
         <Field label="武器">
           <Select
             label={`${isMain ? '主输出' : '队友'} 武器`}
-            value={member.weaponId}
-            options={weaponOptions}
-            onChange={(v) => onMember(which, { weaponId: v }, `${who}.weapon`)}
+            value={weapon ? member.weaponId : ''}
+            options={weapon
+              ? weaponOptions
+              : [{ value: '', label: '选择已入库武器' }, ...weaponOptions]}
+            onChange={(v) => {
+              if (v === '') return;
+              onMember(which, { weaponId: v }, `${who}.weapon`);
+            }}
           />
         </Field>
         <Field label="角色等级" hint={characterLevelHint(data, member)}>
@@ -321,8 +346,8 @@ function MemberCard({
         <div className="stack">
           {counts.map((c) => (
             <div className="row" key={c.setId}>
-              <span className="echo-set">{c.name}</span>
-              <span className="set-count" role="img" aria-label={`${c.name} ${c.count} 件`}>
+              <span className="echo-set">{c.name || UNPUBLISHED_STATUS}</span>
+              <span className="set-count" role="img" aria-label={`${c.name || UNPUBLISHED_STATUS} ${c.count} 件`}>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <span className="set-pip" key={n} data-on={n <= c.count} />
                 ))}

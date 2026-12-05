@@ -2,8 +2,9 @@
 // view state, persistence, import/export and the toast layer.
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { getCatalogued } from '../catalog';
 import { evaluate } from '../engine';
-import type { CalcMode, GamePlugin } from '../engine';
+import type { CalcMode, CalcResult, GamePlugin } from '../engine';
 import { findPlugin, gamePlugins } from '../games/registry';
 import { exportBuild, importBuild, isWithinSizeLimit } from '../schema/safeImport';
 import type { CalcInput, GameData, Modifier, PartyMember, RotationStep } from '../schema/types';
@@ -22,6 +23,7 @@ import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { activeIdsOf, convertReports, rewriteInactiveReason } from './inputModel';
 import { ZoneDrawer } from './ZoneDrawer';
+import { UNPUBLISHED_TOAST, inputHasUnpublished } from './unpublished';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
   docReducer,
@@ -46,6 +48,25 @@ import type { DocState } from './state';
 
 export { PLACEHOLDER_NOTICE };
 export const ESTIMATE_NOTICE = '估算，未经实测对照';
+
+const EMPTY_RESULT: CalcResult = {
+  ok: false,
+  steps: [],
+  totalNoCrit: 0,
+  totalCrit: 0,
+  totalExpected: 0,
+  warnings: [],
+  issues: [],
+};
+
+function safeEvaluate(...args: Parameters<typeof evaluate>): { result: CalcResult; failed: boolean } {
+  try {
+    return { result: evaluate(...args), failed: false };
+  } catch (err) {
+    console.error(err);
+    return { result: EMPTY_RESULT, failed: true };
+  }
+}
 
 const SECTION_IDS = ['result', 'build', 'rotation', 'deck', 'calibration', 'ledger'];
 
@@ -167,15 +188,16 @@ function Workspace({
   const fileRef = useRef<HTMLInputElement>(null);
   const toastId = useRef(0);
 
-  const result = useMemo(
-    () => evaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
+  const evaluation = useMemo(
+    () => safeEvaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
     [plugin, data, input, matchNameType, mode],
   );
+  const result = evaluation.result;
 
   // The other S6 reading, so calibration records show both errors side by side.
-  const altResult = useMemo(
+  const altEvaluation = useMemo(
     () =>
-      evaluate(
+      safeEvaluate(
         plugin,
         data,
         { ...input, policies: { ...(input.policies ?? {}), s6Double: input.policies?.s6Double === 'single' ? 'double' : 'single' } },
@@ -183,6 +205,7 @@ function Workspace({
       ),
     [plugin, data, input, matchNameType, mode],
   );
+  const altResult = altEvaluation.result;
 
   // In-memory only: refreshing clears the snapshots, nothing is written to storage.
   const captureSnapshot = useCallback(() => {
@@ -204,6 +227,26 @@ function Workspace({
     setToasts((t) => [...t.slice(-2), { id, message, tone, action }]);
     window.setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 6500);
   }, []);
+
+  const unpublished = inputHasUnpublished(data, input);
+  const calcFailed = (evaluation.failed || altEvaluation.failed) && !unpublished;
+  const unpublishedToastFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!unpublished) {
+      unpublishedToastFor.current = null;
+      return;
+    }
+    const key = [
+      input.main.characterId,
+      input.main.weaponId,
+      ...input.main.echoes.map((e) => e.setId),
+      ...input.teammates.flatMap((m) => [m.characterId, m.weaponId, ...m.echoes.map((e) => e.setId)]),
+      ...input.rotation.steps.map((s) => s.action.skillId),
+    ].join('\0');
+    if (unpublishedToastFor.current === key) return;
+    unpublishedToastFor.current = key;
+    pushToast(UNPUBLISHED_TOAST, 'info');
+  }, [unpublished, input, pushToast]);
 
   const edit = useCallback((tag: string, produce: (i: CalcInput) => CalcInput) => {
     dispatch({ type: 'edit', tag, produce });
@@ -288,7 +331,7 @@ function Workspace({
     clearSelection: () => setSelected(new Set()),
     add: () => {
       const template = input.rotation.steps[safeFocus];
-      const character = data.characters[input.main.characterId];
+      const character = getCatalogued(data.characters, input.main.characterId);
       const skill = character?.skills[0];
       const step: RotationStep = {
         action: {
@@ -531,8 +574,10 @@ function Workspace({
                 setOpenZone(key);
                 setDrawerScroll(undefined);
               }}
+              unpublished={unpublished}
+              calcError={calcFailed}
             />
-            {!result.ok && (
+            {!result.ok && !unpublished && !calcFailed && (
               <Notice tone="bad">
                 输入未满足校验条件，因此不给出数字。请按上方错误提示修正后再看结果。
               </Notice>

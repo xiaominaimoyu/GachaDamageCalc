@@ -3,6 +3,7 @@
 // plugin or the data layer.
 
 import { useEffect, useRef, useState } from 'react';
+import { getCatalogued } from '../catalog';
 import { matchTarget } from '../engine';
 import type { GamePlugin, ZoneDef } from '../engine';
 import type { CalcInput, GameData, Modifier, PartyMember } from '../schema/types';
@@ -206,13 +207,13 @@ export function coveredLevels(tables: { points: { level: number }[] }[]): number
 }
 
 export function characterLevels(data: GameData, member: PartyMember): number[] {
-  const c = data.characters[member.characterId];
+  const c = getCatalogued(data.characters, member.characterId);
   if (!c) return [];
   return coveredLevels([c.baseStats.hp, c.baseStats.atk, c.baseStats.def]);
 }
 
 export function weaponLevels(data: GameData, member: PartyMember): number[] {
-  const w = data.weapons[member.weaponId];
+  const w = getCatalogued(data.weapons, member.weaponId);
   if (!w) return [];
   return coveredLevels([w.baseAtk, w.subStat.value]);
 }
@@ -224,23 +225,23 @@ function levelHint(tables: { points: { level: number }[] }[], current: number): 
 }
 
 export function characterLevelHint(data: GameData, member: PartyMember): string | undefined {
-  const c = data.characters[member.characterId];
+  const c = getCatalogued(data.characters, member.characterId);
   return c ? levelHint([c.baseStats.hp, c.baseStats.atk, c.baseStats.def], member.level) : undefined;
 }
 
 export function weaponLevelHint(data: GameData, member: PartyMember): string | undefined {
-  const w = data.weapons[member.weaponId];
+  const w = getCatalogued(data.weapons, member.weaponId);
   return w ? levelHint([w.baseAtk, w.subStat.value], member.weaponLevel) : undefined;
 }
 
 export function refineRanks(data: GameData, member: PartyMember): number[] {
-  const w = data.weapons[member.weaponId];
+  const w = getCatalogued(data.weapons, member.weaponId);
   if (!w) return [];
   return w.passive.map((p) => p.rank).sort((a, b) => a - b);
 }
 
 export function maxChain(data: GameData, member: PartyMember): number {
-  const c = data.characters[member.characterId];
+  const c = getCatalogued(data.characters, member.characterId);
   if (!c || c.chain.length === 0) return 0;
   return Math.max(...c.chain.map((n) => n.index));
 }
@@ -259,10 +260,10 @@ export function setCounts(data: GameData, member: PartyMember): { setId: string;
   }
   const out: { setId: string; name: string; count: number; thresholds: number[] }[] = [];
   for (const [setId, set] of names) {
-    const record = data.echoSets[setId];
+    const record = getCatalogued(data.echoSets, setId);
     out.push({
       setId,
-      name: record?.name ?? setId,
+      name: record?.name ?? '',
       count: set.size,
       thresholds: record ? Object.keys(record.pieces).map(Number).sort((a, b) => a - b) : [],
     });
