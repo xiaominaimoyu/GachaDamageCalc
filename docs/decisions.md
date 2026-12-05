@@ -292,7 +292,7 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 形状：不改 `src/schema/`。`mechanism: 'hack'` 沿用技能记录里已有的自由字符串；开关走已有的 `policies`（字符串）；新乘区目标 `zone.hackMvBoost`、`zone.hackSkillBoost`、`zone.hackVuln`、`zone.offsetVoid` 是自由字符串，与 `zone.harmony` 同类。`chainFor(mechanism, policies)` 多一个可选参数，`plugin.zonesFor` 把 `input.policies` 传进去。链上有：基础、倍率、骇破倍率提升区（F31）、谐度增幅区、骇破增伤区（F32）、防御、抗性、最终伤害；暴击、加成、加深与易伤默认不在链上。九个开关见 `docs/haipo-chain.md`。F31、F32 是新区（倍率提升区、骇破增伤区），F33–F40 对应开关（其中 F40 对应两个开关）；这些编号已写进 `tests/repo/rules.test.ts` 白名单。
 
-**默认值全部是「待用户拍板」的待定点。** 代码里必须有默认值，选的是不影响任何现有数值的一组：已上线数据里没有技能使用 `hack` 机制，所以任何默认值都不会改动现有数字；同时让骇破链在没有任何骇破修饰器时与 `resonance` 链算出同一个数（新增两个区恒为 1）。`resonance`、`effect`、`direct` 三条链与它们的默认行为不变。
+**默认值在当时是「待用户拍板」的待定点**（已由 2026-12-05 的 D22 裁定沿用，见下节）。代码里必须有默认值，选的是不影响任何现有数值的一组：已上线数据里没有技能使用 `hack` 机制，所以任何默认值都不会改动现有数字；同时让骇破链在没有任何骇破修饰器时与 `resonance` 链算出同一个数（新增两个区恒为 1）。`resonance`、`effect`、`direct` 三条链与它们的默认行为不变。
 
 向后兼容：`chainFor` 的第二个参数可选；没有开关政策时 `resonance` 链的区列表与数值不变（`offsetExclusivity` 为默认 `coexist` 时不加互斥区）；`stats.ts` 只在 `keepHack` / `keepResonance` 且轮转里两类偏移都出现时才多生成修饰器。现有 375 个通过的测试数字全部未变。
 
@@ -301,3 +301,13 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 ## 集谐控制台：响应人数的小数（2026-12-03）
 
 控制台里「响应人数」在失焦时不把输入改成整数，政策写入的是输入的原值。界面只提示「按 {n} 计入」，其中 {n} 是向下取整后的人数；层数仍由引擎用 `floor` 计算。两项都是有限数才生成修饰器的规则不变，缺省政策下计算结果也不变。
+
+## D22 骇破开关默认值（2026-12-05）
+
+动机：骇破链上的九个开关在 FG-04（b927fa8）里已经有默认值，但一直标为待拍板。用户于 2026-12-05 裁定：沿用这些现有默认值，全部标「未核实」。
+
+形状：不改任何一个默认值。`HACK_SWITCHES` 仍为 `hackCanCrit=off`、`hackEatsAmplify=off`、`hackEatsBonus=off`、`hackEatsDef=on`、`hackEatsRes=on`、`hackEatsHarmony=on`、`offsetExclusivity=coexist`、`hackBoostStacking=add`、`hackBoostCombine=sameZone`。控制台增加「骇破口径」一组，九个开关旁边都显示「未核实」标记；文案由 `src/games/wuwa/inputCopy.ts` 提供，说明默认值来自社区推断、未经官方确认。界面不展示开关的内部编号。`docs/haipo-chain.md`、机制文档的骇破段落、README 的 F 清单同步标明默认值未核实。
+
+向后兼容：默认值与求值路径都不变。缺省政策下的伤害数字与 4448e36 一致。没有改 `src/schema/`，也没有改 `data/`。
+
+未核实点：九个开关的默认值本身仍全部未核实（D22 只决定「沿用并标明」，不把社区推断升格为已证实）。骇破技能与真实基础值仍不入库（D3）。互斥仍是整轮转粗略口径。

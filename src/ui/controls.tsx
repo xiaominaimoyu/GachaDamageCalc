@@ -70,6 +70,7 @@ export function Field({
   state,
   hintId,
   hintTone,
+  badge,
   action,
   children,
 }: {
@@ -81,6 +82,8 @@ export function Field({
   state?: FieldState;
   hintId?: string;
   hintTone?: 'warn' | 'bad';
+  /** A short mark after the label, e.g. an unverified badge. Wording comes from the caller. */
+  badge?: ReactNode;
   /** Small control on the label row, e.g. a clear button. */
   action?: ReactNode;
   children: ReactNode;
@@ -88,7 +91,10 @@ export function Field({
   return (
     <div className="field" data-state={state}>
       <span className="field-label">
-        {htmlFor === undefined ? <span>{label}</span> : <label htmlFor={htmlFor}>{label}</label>}
+        <span className="field-label-main">
+          {htmlFor === undefined ? <span>{label}</span> : <label htmlFor={htmlFor}>{label}</label>}
+          {badge}
+        </span>
         {value !== undefined && <span className="field-value num">{value}</span>}
         {action}
       </span>

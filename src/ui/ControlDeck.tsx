@@ -5,7 +5,7 @@ import { getCatalogued } from '../catalog';
 import type { GamePlugin } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 import { Field, Icon, Select, Slider, Stepper, Switch } from './controls';
-import { ConvertGroup, EnemyTierField, HarmonyGroup } from './InputGroups';
+import { ConvertGroup, EnemyTierField, HarmonyGroup, UnverifiedSwitchesGroup } from './InputGroups';
 import { INPUT_CONFIG } from './inputConfig';
 import { collectGates, fill, gateLines, tierModel } from './inputModel';
 import type { ConvertReport } from './inputModel';
@@ -139,6 +139,14 @@ export function ControlDeck({
           />
         </div>
       </div>
+
+      {inputs?.unverifiedSwitches && (
+        <UnverifiedSwitchesGroup
+          spec={inputs.unverifiedSwitches}
+          policies={input.policies}
+          onPolicy={(key, value) => onPolicy(key, value, `policy.${key}`)}
+        />
+      )}
 
       {showHarmony && harmony && (
         <HarmonyGroup
