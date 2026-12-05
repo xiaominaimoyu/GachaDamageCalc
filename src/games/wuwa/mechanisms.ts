@@ -2,6 +2,7 @@
 // (e.g. 恒谐 once published) is a new entry here, not an engine branch.
 // Chains reuse the direct zones where the mechanism genuinely eats them.
 
+import { getCatalogued } from '../../catalog';
 import type { Issue, ZoneCtx, ZoneDef } from '../../engine/types';
 import type { CalcInput, GameData, Modifier } from '../../schema/types';
 import { onePlusSum } from '../../engine/zones';
@@ -176,11 +177,13 @@ export function chainFor(mechanism: string | undefined, policies?: CalcInput['po
 /** Skill ids of the rotation, grouped by the offset-type mechanisms that can overwrite each other. */
 export function rotationOffsetSkills(input: CalcInput, data: GameData): { hack: string[]; resonance: string[] } {
   const out = { hack: new Set<string>(), resonance: new Set<string>() };
-  const skills = data.characters[input.main.characterId]?.skills ?? [];
+  const skills = getCatalogued(data.characters, input.main.characterId)?.skills ?? [];
   for (const step of input.rotation.steps) {
-    const mech = skills.find((s) => s.id === step.action.skillId)?.mechanism;
-    if (mech === 'hack') out.hack.add(step.action.skillId);
-    else if (mech === 'resonance') out.resonance.add(step.action.skillId);
+    const skillId = step.action.skillId;
+    if (skillId === undefined) continue;
+    const mech = skills.find((s) => s.id === skillId)?.mechanism;
+    if (mech === 'hack') out.hack.add(skillId);
+    else if (mech === 'resonance') out.resonance.add(skillId);
   }
   return { hack: [...out.hack], resonance: [...out.resonance] };
 }
