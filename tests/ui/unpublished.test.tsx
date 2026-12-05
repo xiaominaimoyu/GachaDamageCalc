@@ -5,6 +5,7 @@ import * as engine from '../../src/engine';
 import { evaluate } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { App } from '../../src/ui/App';
+import { RotationEditor, type RotationActions } from '../../src/ui/RotationEditor';
 import { BuildPanel } from '../../src/ui/BuildPanel';
 import { DataLedger } from '../../src/ui/DataLedger';
 import { ResultStage } from '../../src/ui/ResultStage';
@@ -21,7 +22,7 @@ import {
   isCataloguedCharacter,
   partyHasUnpublished,
 } from '../../src/ui/unpublished';
-import { gameData, hero, input, member } from '../helpers/builders';
+import { effectRecord, gameData, hero, input, member, weapon } from '../helpers/builders';
 
 afterEach(() => {
   cleanup();
@@ -300,5 +301,56 @@ describe('App shell with an effect step', () => {
     });
     await expectUnpublishedEmptyWithout('__proto__');
     expect(document.querySelector('.step-name')).toHaveTextContent(UNPUBLISHED_STATUS);
+  });
+});
+
+describe('RotationEditor effect step names', () => {
+  const noopActions: RotationActions = {
+    focus: () => {},
+    select: () => {},
+    selectAll: () => {},
+    clearSelection: () => {},
+    add: () => {},
+    duplicate: () => {},
+    remove: () => {},
+    move: () => {},
+    patchStep: () => {},
+    patchAction: () => {},
+  };
+
+  it('treats a catalogued id whose mechanism is not effect as unpublished, and does not print its name or id', () => {
+    const hiddenName = '不该出现的效应名';
+    const hiddenId = 'fx.wrong-mechanism';
+    // Catalogued but mechanism !== 'effect': this shape would fail schema, which is the case effectOf must match unpublished.tsx on.
+    const rec = effectRecord({ id: hiddenId, name: hiddenName });
+    (rec as { mechanism: string }).mechanism = 'direct';
+    const data = gameData([hero()], [weapon()], [rec]);
+    const i = input({
+      rotation: {
+        name: 'test',
+        steps: [
+          {
+            action: { id: 'a', effectId: hiddenId, skillLevel: 10, stacks: 1 },
+            count: 1,
+            toggles: [],
+          },
+        ],
+      },
+    });
+    render(
+      <RotationEditor
+        data={data}
+        plugin={wuwaPlugin}
+        input={i}
+        result={evaluate(wuwaPlugin, data, i)}
+        mode="expected"
+        focus={0}
+        selected={new Set()}
+        actions={noopActions}
+      />,
+    );
+    expect(document.querySelector('.step-name')).toHaveTextContent(UNPUBLISHED_STATUS);
+    expect(document.body.textContent ?? '').not.toContain(hiddenName);
+    expect(document.body.textContent ?? '').not.toContain(hiddenId);
   });
 });

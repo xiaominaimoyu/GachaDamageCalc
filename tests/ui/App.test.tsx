@@ -22,9 +22,33 @@ describe('shell and data', () => {
     render(<App />);
     await ready();
     const select = screen.getByRole('combobox', { name: '游戏' });
-    expect(within(select).getAllByRole('option')).toHaveLength(1);
+    const options = within(select).getAllByRole('option');
+    expect(options).toHaveLength(1);
+    expect(options[0]).toHaveTextContent('当前游戏');
     expect(screen.queryByText(PLACEHOLDER_NOTICE)).toBeNull();
     expect(PLACEHOLDER_NOTICE).toBe('示例数据，非游戏数值');
+  });
+
+  it('keeps the site name, hides displayName, and mentions the game once next to the footer disclaimer', async () => {
+    render(<App />);
+    await ready();
+    expect(document.querySelector('.brand-name')).toHaveTextContent('GachaDamageCalc');
+    const select = screen.getByRole('combobox', { name: '游戏' });
+    expect(within(select).getByRole('option')).toHaveTextContent('当前游戏');
+    expect(select).not.toHaveTextContent('鸣潮');
+    const gold = document.querySelector('.hero-tags .chip[data-tone="gold"]');
+    expect(gold).toHaveTextContent('当前游戏');
+    expect(gold).not.toHaveTextContent('鸣潮');
+    const bodyMentions = document.body.textContent?.match(/鸣潮/g) ?? [];
+    expect(bodyMentions).toEqual(['鸣潮']);
+    const footer = document.querySelector('footer.footer');
+    expect(footer).not.toBeNull();
+    const note = [...footer!.querySelectorAll('span')].find((el) => el.textContent === '首发针对《鸣潮》。');
+    expect(note).toBeDefined();
+    const disclaimer = note?.nextElementSibling;
+    expect(disclaimer?.textContent).toMatch(/非官方粉丝工具/);
+    expect(disclaimer?.textContent).toMatch(/与游戏发行方无关/);
+    expect(footer!.textContent ?? '').toContain('GachaDamageCalc');
   });
 
   it('lists the first-batch characters with their status and weapon type', async () => {

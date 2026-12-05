@@ -117,7 +117,7 @@ export function TopBar({
         <Select
           label="游戏"
           value={gameId}
-          options={plugins.map((p) => ({ value: p.id, label: p.displayName }))}
+          options={plugins.map((p) => ({ value: p.id, label: '当前游戏' }))}
           onChange={onGame}
         />
       </span>
