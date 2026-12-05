@@ -179,7 +179,8 @@ export function chainFor(mechanism: string | undefined, policies?: CalcInput['po
   if (mechanism === 'hack') return hackChain(resolveHackSwitches(policies).values);
   const sw = resolveHackSwitches(policies).values;
   if (mechanism === 'resonance' && voidsOffset(sw)) return [...mechanismChains.resonance!, offsetVoid];
-  return mechanismChains[mechanism ?? 'direct'] ?? wuwaZones;
+  const key = mechanism ?? 'direct';
+  return Object.hasOwn(mechanismChains, key) ? mechanismChains[key]! : wuwaZones;
 }
 
 /** Skill ids of the rotation, grouped by the offset-type mechanisms that can overwrite each other. */
@@ -209,7 +210,7 @@ export function hackPolicyIssues(input: CalcInput, data: GameData): Issue[] {
         code: 'hack.offset-mixed',
         message:
           values.offsetExclusivity === 'warn'
-            ? '同一轮转里同时有骇破与震谐伤害；若二者偏移互相覆盖，其中一类不会触发（开关 warn 只提示，不改数值）'
+            ? '同一轮转里同时有骇破与震谐伤害；若二者偏移互相覆盖，其中一类不会触发。本提示只是提醒，不改计算结果。'
             : '同一轮转里同时有骇破与震谐伤害，按偏移互斥开关丢弃其中一类的伤害',
       });
     }

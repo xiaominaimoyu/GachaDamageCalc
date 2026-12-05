@@ -233,6 +233,26 @@ describe('hack chain switches', () => {
     expect(chainFor('hack').map((z) => z.key)).toContain('hackMvBoost');
   });
 
+  it.each(['__proto__', 'constructor', 'toString', 'hasOwnProperty'] as const)(
+    'chainFor(%s) falls back to the direct chain and evaluate does not throw',
+    (key) => {
+      const direct = chainFor('direct').map((z) => z.key);
+      expect(chainFor(key).map((z) => z.key)).toEqual(direct);
+      const r = calc(
+        input({
+          main: member({ characterId: 'fx.proto' }),
+          rotation: {
+            name: 'r',
+            steps: [{ action: { id: 'a', skillId: 'fx.proto.s1', hitLabel: 'h1', skillLevel: 10 }, count: 1, toggles: [] }],
+          },
+        }),
+        gameData([hero({ id: 'fx.proto', skills: [skill({ id: 'fx.proto.s1', mechanism: key, fixedBase })] })]),
+      );
+      expect(r.ok).toBe(true);
+      expect(r.steps[0]!.zones.map((z) => z.key)).toEqual(direct);
+    },
+  );
+
   it('every switch combination re-computes to the same damage from the zone expressions', () => {
     const feed = [...generic, mod('zone.hackMvBoost', 0.15), mod('zone.hackSkillBoost', 0.2), mod('zone.hackVuln', 0.37), mod('zone.harmony', 0.3), mod('zone.final', 0.1)];
     const combos: Record<string, string>[] = [
@@ -267,6 +287,7 @@ describe('offsetExclusivity (骇破 vs 震谐 offsets)', () => {
     const w = calc(run(both, pol({ offsetExclusivity: 'warn' })), data());
     expect(def.warnings.some((x) => x.startsWith('hack.offset-mixed'))).toBe(true);
     expect(w.warnings.some((x) => x.startsWith('hack.offset-mixed'))).toBe(true);
+    expect(def.warnings.some((x) => x.includes('不改计算结果') && !x.includes('开关 warn'))).toBe(true);
     expect(def.totalExpected).toBeCloseTo(silent.totalExpected, 9);
     expect(w.totalExpected).toBeCloseTo(silent.totalExpected, 9);
     const solo = calc(run(['fx.hk.hack']), data());
