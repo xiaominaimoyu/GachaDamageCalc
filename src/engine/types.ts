@@ -246,6 +246,8 @@ export interface PluginInputs {
   harmony?: HarmonyInputSpec;
   stackGate?: StackGateCopy;
   convert?: ConvertCopy;
+  /** Static result-stage notes, shown when any step uses `mechanism`. Wording comes from the plugin. */
+  resultMechanismNotes?: { mechanism: string; text: string }[];
   /** Issue code -> element id to focus when the issue is clicked in the result list. */
   issueTargets?: Record<string, string>;
 }

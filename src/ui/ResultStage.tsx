@@ -165,6 +165,14 @@ export function ResultStage({
           <span className="chip" data-tone="warn">本步不含暴击区，三列数值相同</span>
         )}
       </div>
+      {result.ok &&
+        (plugin.inputs?.resultMechanismNotes ?? [])
+          .filter((n) => result.steps.some((s) => s.mechanism === n.mechanism))
+          .map((n) => (
+            <p key={n.mechanism} className="notice" data-tone="warn" role="status">
+              {n.text}
+            </p>
+          ))}
       <div className="stage-grid">
         <div>
           <span className="readout-label" id="result-title">

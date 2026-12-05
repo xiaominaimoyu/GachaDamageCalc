@@ -86,5 +86,11 @@ export const wuwaInputs: PluginInputs = {
     },
     flatStats: ['hp', 'atk', 'def'],
   },
+  resultMechanismNotes: [
+    {
+      mechanism: 'hack',
+      text: '本轮含骇破伤害。骇破相关规则的默认取值未经核实（证据多为未见或类比推测，均未经官方确认）。计算结果只是估计。',
+    },
+  ],
   issueTargets: { 'base.tier-missing': 'field-enemy-tier' },
 };
