@@ -141,7 +141,7 @@ describe('deployment config (plan 3.2, Q3)', () => {
     expect(String(wrangler.name)).not.toMatch(/wuwa|wuthering|waves/i);
     const raw = read(join(root, 'wrangler.jsonc'));
     expect(raw).not.toMatch(/鸣潮|wuthering/i);
-    expect(raw).toMatch(/placeholder|占位/i);
+    expect(raw).toMatch(/deployment project name|部署项目名/i);
     expect(wrangler.account_id).toBeUndefined();
   });
 
