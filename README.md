@@ -45,7 +45,26 @@ npm run dev       # 本地开发服务器
 npm run preview   # 预览构建产物
 npm run data:manifest   # 重新生成 data/<id>/manifest.json
 npm run data:check      # 校验 manifest 与数据文件一致
+npm run gate      # 本地门禁：一条命令跑完检查并写可存档日志
 ```
+
+### 本地门禁
+
+`.github/workflows/ci.yml` 里的六项是 `npm ci`、`typecheck`、`lint`、`test`、`data:check`、`build`。
+CI 因账号账单锁定暂不启动，本地用下面这条命令代替，并多跑一步构建产物的核对：
+
+```sh
+npm run gate
+```
+
+脚本是 `tools/gate.mjs`，按顺序执行：`npm ci`、`typecheck`、`lint`、`test`、`data:check`、`build`、`preview`。
+某一步失败也会继续跑完其余步骤，最终以非零退出码结束。若 `build` 失败，`preview` 会标为 skipped，不会对旧的 `dist/` 做探测。
+
+支持在 Linux、macOS 和 WSL 上运行；Windows 原生环境未验证。HTTP 探测使用 Node 自带的 `fetch`，不依赖 curl。
+
+日志写到 `logs/gate-<时间戳>-<短 hash>.log`（`logs/` 已加入 `.gitignore`）。内容包括 commit hash、工作区是否有未提交改动、Node / npm 版本、每步命令、耗时、退出码、`test` 的通过与跳过数，以及汇总「检查结果」。日志会写入本机绝对路径，工作区 dirty 时也会列出未提交的文件名，外发前请先查看。
+
+`preview` 步骤会启动 `vite preview`（绑定 `127.0.0.1`），解析进程输出里的实际地址和端口，只用这个地址发请求。`/` 与 `/index.html` 必须返回 2xx，且正文与 `dist/index.html` 一致；index 引用的每个 `/assets/*` 必须返回 2xx，并且与 `dist` 里对应文件的 SHA-256 一致。超时未打出地址、地址或端口与本次 preview 不符、或内容不一致，都视为失败。这只是构建产物的 HTTP 与内容核对，不能替代 `docs/m4-deploy-runbook.md` 里的浏览器核对。
 
 ## 公式状态
 

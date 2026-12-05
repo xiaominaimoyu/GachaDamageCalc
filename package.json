@@ -19,7 +19,8 @@
     "test": "vitest run",
     "data:manifest": "node tools/data-manifest.mjs --write",
     "data:check": "node tools/data-manifest.mjs",
-    "deploy:dry-run": "wrangler deploy --dry-run"
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "gate": "node tools/gate.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
