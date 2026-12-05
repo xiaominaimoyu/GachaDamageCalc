@@ -85,7 +85,7 @@ describe('hack chain defaults', () => {
       hackEatsDef: 'on',
       hackEatsRes: 'on',
       hackEatsHarmony: 'on',
-      offsetExclusivity: 'coexist',
+      offsetExclusivity: 'warn',
       hackBoostStacking: 'add',
       hackBoostCombine: 'sameZone',
     });
@@ -254,19 +254,22 @@ describe('hack chain switches', () => {
 describe('offsetExclusivity (骇破 vs 震谐 offsets)', () => {
   const both = ['fx.hk.hack', 'fx.hk.res'];
 
-  it('coexist (default) changes nothing and stays silent', () => {
-    const plain = calc(run(both), data());
+  it('coexist, when set explicitly, changes nothing and stays silent', () => {
+    const plain = calc(run(both, pol({ offsetExclusivity: 'coexist' })), data());
     expect(plain.steps.every((s) => s.single.expected > 0)).toBe(true);
     expect(plain.warnings.some((w) => w.startsWith('hack.offset-mixed'))).toBe(false);
     expect(keys(plain, 1)).toEqual(['base', 'mv', 'harmony', 'def', 'res', 'final']);
   });
 
-  it('warn only warns, and only when both types occur', () => {
-    const plain = calc(run(both), data());
+  it('warn is the default: mixed rotations warn, numbers stay the same, solo stays silent', () => {
+    const silent = calc(run(both, pol({ offsetExclusivity: 'coexist' })), data());
+    const def = calc(run(both), data());
     const w = calc(run(both, pol({ offsetExclusivity: 'warn' })), data());
+    expect(def.warnings.some((x) => x.startsWith('hack.offset-mixed'))).toBe(true);
     expect(w.warnings.some((x) => x.startsWith('hack.offset-mixed'))).toBe(true);
-    expect(w.totalExpected).toBeCloseTo(plain.totalExpected, 9);
-    const solo = calc(run(['fx.hk.hack'], pol({ offsetExclusivity: 'warn' })), data());
+    expect(def.totalExpected).toBeCloseTo(silent.totalExpected, 9);
+    expect(w.totalExpected).toBeCloseTo(silent.totalExpected, 9);
+    const solo = calc(run(['fx.hk.hack']), data());
     expect(solo.warnings.some((x) => x.startsWith('hack.offset-mixed'))).toBe(false);
   });
 

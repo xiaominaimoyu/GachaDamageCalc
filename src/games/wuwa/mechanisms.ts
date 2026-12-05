@@ -56,7 +56,7 @@ export interface HackSwitchDef {
 // UNVERIFIED:F36 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
 // UNVERIFIED:F37 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
 // UNVERIFIED:F38 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
-// UNVERIFIED:F39 -- D22 keeps default coexist; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F39 -- D22 (21:40) default warn; documented as unverified. Result note when a hack step is present; no switch UI.
 // UNVERIFIED:F40 -- D22 keeps defaults add / sameZone; documented as unverified. No v0.1 control-deck UI (v0.2).
 export const HACK_SWITCHES: readonly HackSwitchDef[] = [
   { key: 'hackCanCrit', options: ['off', 'on'], default: 'off', ref: 'F33', label: '骇破伤害是否参与暴击' },
@@ -65,7 +65,7 @@ export const HACK_SWITCHES: readonly HackSwitchDef[] = [
   { key: 'hackEatsDef', options: ['on', 'off'], default: 'on', ref: 'F36', label: '骇破伤害是否吃防御区' },
   { key: 'hackEatsRes', options: ['on', 'off'], default: 'on', ref: 'F37', label: '骇破伤害是否吃抗性区' },
   { key: 'hackEatsHarmony', options: ['on', 'off'], default: 'on', ref: 'F38', label: '骇破伤害是否吃谐度增幅区' },
-  { key: 'offsetExclusivity', options: ['coexist', 'warn', 'keepHack', 'keepResonance'], default: 'coexist', ref: 'F39', label: '骇破与震谐偏移的互斥处理' },
+  { key: 'offsetExclusivity', options: ['coexist', 'warn', 'keepHack', 'keepResonance'], default: 'warn', ref: 'F39', label: '骇破与震谐偏移的互斥处理' },
   { key: 'hackBoostStacking', options: ['add', 'multiply'], default: 'add', ref: 'F40', label: '倍率提升区内的叠加方式' },
   { key: 'hackBoostCombine', options: ['sameZone', 'separateZone'], default: 'sameZone', ref: 'F40', label: '通用与技能专属倍率提升是否同区' },
 ];
