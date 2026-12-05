@@ -304,10 +304,10 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 ## D22 骇破开关默认值（2026-12-05）
 
-动机：骇破链上的九个开关在 FG-04（b927fa8）里已经有默认值，但一直标为待拍板。用户于 2026-12-05 裁定：沿用这些现有默认值，全部标「未核实」。
+动机：骇破链上的九个开关在 b927fa8 里已经有默认值，但一直标为待拍板。用户于 2026-12-05 裁定：沿用这些现有默认值，全部标「未核实」。按 D26，开关界面属于 v0.2 小项，v0.1 不加控件。
 
-形状：不改任何一个默认值。`HACK_SWITCHES` 仍为 `hackCanCrit=off`、`hackEatsAmplify=off`、`hackEatsBonus=off`、`hackEatsDef=on`、`hackEatsRes=on`、`hackEatsHarmony=on`、`offsetExclusivity=coexist`、`hackBoostStacking=add`、`hackBoostCombine=sameZone`。控制台增加「骇破口径」一组，九个开关旁边都显示「未核实」标记；文案由 `src/games/wuwa/inputCopy.ts` 提供，说明默认值来自社区推断、未经官方确认。界面不展示开关的内部编号。`docs/haipo-chain.md`、机制文档的骇破段落、README 的 F 清单同步标明默认值未核实。
+形状：不改任何一个默认值。`HACK_SWITCHES` 仍为 `hackCanCrit=off`、`hackEatsAmplify=off`、`hackEatsBonus=off`、`hackEatsDef=on`、`hackEatsRes=on`、`hackEatsHarmony=on`、`offsetExclusivity=coexist`、`hackBoostStacking=add`、`hackBoostCombine=sameZone`。v0.1 只在说明中标注未核实（`docs/haipo-chain.md`、本节、机制文档的骇破段落、README 的 F 清单；定义处保留 UNVERIFIED 注释）。开关界面列为 v0.2，本版本控制台不增加骇破口径控件。
 
 向后兼容：默认值与求值路径都不变。缺省政策下的伤害数字与 4448e36 一致。没有改 `src/schema/`，也没有改 `data/`。
 
-未核实点：九个开关的默认值本身仍全部未核实（D22 只决定「沿用并标明」，不把社区推断升格为已证实）。骇破技能与真实基础值仍不入库（D3）。互斥仍是整轮转粗略口径。
+未核实点：九个开关的默认值本身仍全部未核实（D22 只决定「沿用并在说明中标明」，不把社区推断升格为已证实）。骇破技能与真实基础值仍不入库（D3）。互斥仍是整轮转粗略口径。

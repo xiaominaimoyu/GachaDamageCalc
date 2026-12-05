@@ -2,79 +2,8 @@
 // stack gates, capped convert). The shared UI renders these strings; it holds none.
 // Wording follows the design draft input-controls-design and the U3 copy sheet.
 
-import type { PluginInputs, UnverifiedSwitchesSpec } from '../../engine/types';
+import type { PluginInputs } from '../../engine/types';
 import { concertoFinalBonus } from './formulas';
-import { HACK_SWITCHES } from './mechanisms';
-
-
-const HACK_SWITCH_COPY: Record<string, { label: string; options: Record<string, string> }> = {
-  hackCanCrit: {
-    label: '骇破伤害是否参与暴击',
-    options: { off: '不参与暴击', on: '参与暴击' },
-  },
-  hackEatsAmplify: {
-    label: '骇破伤害是否计入加深与易伤',
-    options: { off: '不计入', on: '计入' },
-  },
-  hackEatsBonus: {
-    label: '骇破伤害是否计入加成',
-    options: { off: '不计入', on: '计入' },
-  },
-  hackEatsDef: {
-    label: '骇破伤害是否计入防御',
-    options: { on: '计入', off: '不计入' },
-  },
-  hackEatsRes: {
-    label: '骇破伤害是否计入抗性',
-    options: { on: '计入', off: '不计入' },
-  },
-  hackEatsHarmony: {
-    label: '骇破伤害是否计入谐度增幅',
-    options: { on: '计入', off: '不计入' },
-  },
-  offsetExclusivity: {
-    label: '骇破与震谐偏移的互斥处理',
-    options: {
-      coexist: '可以并存，不处理',
-      warn: '同时出现时只提示，不改数值',
-      keepHack: '同时出现时只计骇破伤害',
-      keepResonance: '同时出现时只计震谐伤害',
-    },
-  },
-  hackBoostStacking: {
-    label: '倍率提升区内的叠加方式',
-    options: { add: '区内相加', multiply: '区内相乘' },
-  },
-  hackBoostCombine: {
-    label: '通用与技能专属倍率提升是否同区',
-    options: { sameZone: '放在同一乘区', separateZone: '分成两个乘区' },
-  },
-};
-
-function hackUnverifiedSwitches(): UnverifiedSwitchesSpec {
-  const items = HACK_SWITCHES.map((sw) => {
-    const copy = HACK_SWITCH_COPY[sw.key];
-    if (copy === undefined) throw new Error(`missing copy for switch ${sw.key}`);
-    return {
-      key: sw.key,
-      label: copy.label,
-      defaultValue: sw.default,
-      options: sw.options.map((value) => {
-        const label = copy.options[value];
-        if (label === undefined) throw new Error(`missing option copy for ${sw.key}`);
-        return { value, label };
-      }),
-    };
-  });
-  return {
-    groupTitle: '骇破口径',
-    groupNote: '这些开关的默认值来自社区推断，未经官方确认，全部标为「未核实」。只影响骇破伤害。计算结果只是估计。',
-    badge: '未核实',
-    badgeAria: '未核实：社区推断，未经官方确认',
-    help: '默认值来自社区推断，未经官方确认。改变选项会改变骇破伤害的估计结果。',
-    items,
-  };
-}
 
 export const wuwaInputs: PluginInputs = {
   enemyTier: {
@@ -157,6 +86,5 @@ export const wuwaInputs: PluginInputs = {
     },
     flatStats: ['hp', 'atk', 'def'],
   },
-  unverifiedSwitches: hackUnverifiedSwitches(),
   issueTargets: { 'base.tier-missing': 'field-enemy-tier' },
 };

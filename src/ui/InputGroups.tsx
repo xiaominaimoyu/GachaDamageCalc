@@ -2,7 +2,7 @@
 // read-only capped-convert group. All wording comes from `plugin.inputs`.
 
 import { useEffect } from 'react';
-import type { ConvertCopy, EnemyTierCopy, HarmonyInputSpec, UnverifiedSwitchesSpec } from '../engine';
+import type { ConvertCopy, EnemyTierCopy, HarmonyInputSpec } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 import { Field, Icon, OptionalNumber, Select } from './controls';
 import type { FieldState } from './controls';
@@ -319,58 +319,3 @@ export function ConvertGroup({
     </div>
   );
 }
-
-/* ---------- unverified enum policies ---------- */
-
-export function UnverifiedSwitchesGroup({
-  spec,
-  policies,
-  onPolicy,
-}: {
-  spec: UnverifiedSwitchesSpec;
-  policies: CalcInput['policies'];
-  onPolicy: (key: string, value: string) => void;
-}) {
-  const noteId = 'unverified-switches-note';
-  return (
-    <div className="deck-group" data-group="unverified-switches">
-      <span className="deck-group-title">
-        <span className="deck-dot" /> {spec.groupTitle}
-      </span>
-      <p className="field-hint" id={noteId}>
-        {spec.groupNote}
-      </p>
-      <div className="stack">
-        {spec.items.map((item, i) => {
-          const id = `field-unverified-switch-${i}`;
-          const hintId = `${id}-hint`;
-          const value = String(policies?.[item.key] ?? item.defaultValue);
-          return (
-            <Field
-              key={id}
-              label={item.label}
-              htmlFor={id}
-              hint={spec.help}
-              hintId={hintId}
-              badge={
-                <span className="badge" aria-label={spec.badgeAria}>
-                  {spec.badge}
-                </span>
-              }
-            >
-              <Select
-                id={id}
-                label={item.label}
-                value={value}
-                options={item.options}
-                describedBy={`${noteId} ${hintId}`}
-                onChange={(v) => onPolicy(item.key, v)}
-              />
-            </Field>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-

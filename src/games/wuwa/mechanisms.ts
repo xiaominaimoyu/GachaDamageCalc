@@ -43,13 +43,21 @@ export interface HackSwitchDef {
   key: string;
   /** Allowed values; the first one is not necessarily the default. */
   options: readonly string[];
-  /** TO BE DECIDED BY THE OWNER. Chosen so that existing results stay identical. */
+  /** D22 keeps the existing default and leaves it unverified. Chosen so that existing results stay identical. */
   default: string;
   /** UNVERIFIED id of the assumption behind the switch. */
   ref: string;
   label: string;
 }
 
+// UNVERIFIED:F33 -- D22 keeps default off; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F34 -- D22 keeps default off; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F35 -- D22 keeps default off; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F36 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F37 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F38 -- D22 keeps default on; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F39 -- D22 keeps default coexist; documented as unverified. No v0.1 control-deck UI (v0.2).
+// UNVERIFIED:F40 -- D22 keeps defaults add / sameZone; documented as unverified. No v0.1 control-deck UI (v0.2).
 export const HACK_SWITCHES: readonly HackSwitchDef[] = [
   { key: 'hackCanCrit', options: ['off', 'on'], default: 'off', ref: 'F33', label: '骇破伤害是否参与暴击' },
   { key: 'hackEatsAmplify', options: ['off', 'on'], default: 'off', ref: 'F34', label: '骇破伤害是否吃加深区与易伤区' },

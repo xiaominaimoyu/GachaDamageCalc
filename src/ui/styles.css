@@ -331,12 +331,6 @@ a:hover { color: var(--spectro-lit); border-bottom-color: var(--spectro); }
   font-size: 0.75rem;
   color: var(--cool);
 }
-.field-label-main {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  min-width: 0;
-}
 .field-value { font-family: var(--font-num); font-size: 0.8125rem; color: var(--spectro); }
 .field-hint { font-size: 0.6875rem; color: var(--cool-dim); }
 

@@ -241,30 +241,11 @@ export interface ConvertCopy {
   flatStats: string[];
 }
 
-/** A cluster of enum policies whose current defaults are unverified. Copy comes from the plugin. */
-export interface UnverifiedSwitchItem {
-  key: string;
-  label: string;
-  defaultValue: string;
-  options: { value: string; label: string }[];
-}
-
-export interface UnverifiedSwitchesSpec {
-  groupTitle: string;
-  groupNote: string;
-  badge: string;
-  badgeAria: string;
-  help: string;
-  items: UnverifiedSwitchItem[];
-}
-
 export interface PluginInputs {
   enemyTier?: EnemyTierCopy;
   harmony?: HarmonyInputSpec;
   stackGate?: StackGateCopy;
   convert?: ConvertCopy;
-  /** Enum policies shown with an unverified mark; the plugin supplies every string. */
-  unverifiedSwitches?: UnverifiedSwitchesSpec;
   /** Issue code -> element id to focus when the issue is clicked in the result list. */
   issueTargets?: Record<string, string>;
 }
