@@ -51,7 +51,7 @@
 npm ci
 npm run typecheck   # tsc --noEmit
 npm run lint        # eslint .
-npm test            # vitest run（当前 42 个文件，573 项成功 / 10 项跳过）
+npm test            # vitest run（当前 42 个文件，575 项成功 / 10 项跳过）
 npm run data:check  # manifest 与数据一致（233 个文件）
 npm run build       # tsc + vite build + 许可声明 -> dist/
 npm run dev         # 本地开发服务器
@@ -125,7 +125,7 @@ README/HANDOFF/docs 的本地链接全部可解析。**新增公开内容必须�
 | 敌人档位查表 | `ee0ef10`（含 `716da3a`、`d930ac6`） | 可选 `enemy.tier`（1–99）与技能 `tierBase`；精确匹配，缺档位报 `base.tier-missing`，不回退到面板。真实档位数字不入库。 |
 | 带上限的属性转化 | `e3af7ce`（含 `913e1a9`、`81691cc`） | 修饰器增加 `op: convert`（`stat` / `per` / `gain` / `cap`）；结果不超过上限，且不能再乘层数。现有数据文件尚未使用该运算。 |
 
-`e3af7ce` 时的测试规模：34 个文件，375 项成功 / 10 项跳过。之后合入的分支使当前测试规模为 42 个文件，573 项成功 / 10 项跳过；data:check 为 233 个文件（相对 `e3af7ce` 新增光噪、风蚀两份效应数据）。2026-12-05（UTC+8）在本地集成分支上以 `npm run gate` 复跑七步（Linux，Node v24.22.1），退出码均为 0；10 项跳过仍是 C01–C10。
+`e3af7ce` 时的测试规模：34 个文件，375 项成功 / 10 项跳过。之后合入的分支使当前测试规模为 42 个文件，575 项成功 / 10 项跳过；data:check 为 233 个文件（相对 `e3af7ce` 新增光噪、风蚀两份效应数据）。2026-12-05（UTC+8）在本地集成分支上以 `npm run gate` 复跑七步（Linux，Node v24.22.1），退出码均为 0；10 项跳过仍是 C01–C10。
 
 ## 7. 关键发现与陷阱（接手必读）
 
