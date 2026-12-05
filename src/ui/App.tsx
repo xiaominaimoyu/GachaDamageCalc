@@ -673,7 +673,7 @@ function Workspace({
               第三方许可
             </a>
           </span>
-          <span>本站为非官方粉丝工具，与游戏发行方无关。v0.1 范围：最多 50 人，不推广、不收费。</span>
+          <span>本站为非官方粉丝工具，与游戏发行方无关。计算结果只是估计。v0.1 范围：最多 50 人，不推广、不收费。</span>
           <span>
             <button
               type="button"

@@ -52,6 +52,18 @@ describe('shell and data', () => {
     await ready();
     expect(container.querySelectorAll('[style]')).toHaveLength(0);
   });
+
+  it('renders the D21 option-A footer disclaimer verbatim', async () => {
+    render(<App />);
+    await ready();
+    const footer = document.querySelector<HTMLElement>('footer.footer');
+    expect(footer).not.toBeNull();
+    expect(
+      within(footer!).getByText(
+        '本站为非官方粉丝工具，与游戏发行方无关。计算结果只是估计。v0.1 范围：最多 50 人，不推广、不收费。',
+      ),
+    ).toBeInTheDocument();
+  });
 });
 
 describe('live control deck', () => {
