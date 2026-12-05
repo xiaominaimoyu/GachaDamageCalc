@@ -120,8 +120,11 @@ export function RotationEditor({
 
   const character = getCatalogued(data.characters, input.main.characterId);
   const skillOf = (s: RotationStep) => character?.skills.find((x) => x.id === s.action.skillId);
-  const effectOf = (s: RotationStep) =>
-    s.action.effectId === undefined ? undefined : getCatalogued(data.effects, s.action.effectId);
+  const effectOf = (s: RotationStep) => {
+    if (s.action.effectId === undefined) return undefined;
+    const effect = getCatalogued(data.effects, s.action.effectId);
+    return effect?.mechanism === 'effect' ? effect : undefined;
+  };
   const nameOf = (s: RotationStep) => skillOf(s)?.name ?? effectOf(s)?.name ?? UNPUBLISHED_STATUS;
   const hitOf = (s: RotationStep) =>
     s.action.hitLabel === undefined ? '全部段' : plugin.hitLabels?.[s.action.hitLabel] ?? s.action.hitLabel;

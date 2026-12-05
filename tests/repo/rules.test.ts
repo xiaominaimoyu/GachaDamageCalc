@@ -137,7 +137,27 @@ describe('deployment config (plan 3.2, Q3)', () => {
   it('page title and meta stay neutral and the page is not indexable', () => {
     const html = read(join(root, 'index.html'));
     expect(html).not.toMatch(/鸣潮|wuthering|wuwa/i);
+    expect(html).toContain('<title>');
+    expect(html).toMatch(/<meta\s+name="description"/);
     expect(html).toContain('<meta name="robots" content="noindex,nofollow" />');
+    const gameName = /鸣潮|Wuthering\s+Waves|\bWuWa\b/;
+    for (const attr of html.matchAll(/<(?:meta|title)\b[^>]*>[^<]*(?:<\/title>)?/gi)) {
+      expect(attr[0], attr[0]).not.toMatch(gameName);
+    }
+    if (existsSync(join(root, 'public'))) {
+      for (const f of walk(join(root, 'public'))) {
+        if (f.endsWith('third-party-notices.txt')) continue;
+        expect(read(f), rel(f)).not.toMatch(gameName);
+      }
+    }
+  });
+
+  it('README mentions the game once and includes an unofficial disclaimer', () => {
+    const text = read(join(root, 'README.md'));
+    const mentions = text.match(/鸣潮|Wuthering\s+Waves|\bWuWa\b/g) ?? [];
+    expect(mentions).toEqual(['鸣潮']);
+    expect(text).toMatch(/非官方粉丝工具/);
+    expect(text).toMatch(/与游戏发行方无关/);
   });
 
   it('_headers sets a CSP without unsafe-inline/eval and without external origins', () => {
