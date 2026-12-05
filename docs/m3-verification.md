@@ -75,5 +75,5 @@
 - 2026-12-03 未重跑 preview、浏览器路径、Lighthouse 与性能 trace
 - C01–C10 游戏内实测对照（M5）；P44/P54、F04、S6、同奏放法、系统性高估定案
 - 光噪 / 风蚀 Lv90 已按 D20 部分入库（仍 draft / secondary，待游戏内读数升格）。骇破真实基础值与震谐档位常数仍须游戏内读数或官方公示，仍未入库。4.0 尚未公布官方数值的内容（含恒谐）仍待补
-- Cloudflare 认证与实际部署（站名已选定为 `gacha-dmg-calc`），步骤见 `docs/m4-deploy-runbook.md`
+- Cloudflare 认证与实际部署（`gacha-dmg-calc` 是Cloudflare/wrangler 部署项目名，与站点名 GachaDamageCalc 不同，暂不改名），步骤见 `docs/m4-deploy-runbook.md`
 - 合并回 `main`

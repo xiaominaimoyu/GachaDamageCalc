@@ -7,8 +7,8 @@
 
 1. Cloudflare 账号与认证：`npx wrangler login`（浏览器授权）。本机当前无认证，
    `wrangler whoami` 会挂起/失败 —— 这不是代码问题。
-2. 选定站名：改 `wrangler.jsonc` 的 `name`。**不得含「鸣潮」或任何游戏名/商标**。
-   当前占位 `gacha-dmg-calc` 本身合规，可直接沿用。
+2. 部署项目名：即 `wrangler.jsonc` 的 `name`。**不得含「鸣潮」或任何游戏名/商标**。
+   当前的 `gacha-dmg-calc` 是Cloudflare/wrangler 部署项目名，与站点名 GachaDamageCalc 不同，暂不改名，本身合规，可直接沿用。
 3. 确认发布范围口径：v0.1 最多 50 人、不推广、不收费；站点保持 `noindex,nofollow`
    与 `public/robots.txt` 的 `Disallow: /`。**不要**为 SEO 分数去掉它们。
 4. GitHub 账号账单：当前账号因 billing 被锁，Actions 不启动（run 46823411020）。
@@ -47,7 +47,7 @@ single-page-application。部署后记录版本号与 URL。
 ## 3. 部署后验证
 
 - [ ] 线上 URL 打开：台账 65 角色、乘区明细与算式正常、零控制台报错
-- [ ] `https://<站名>/third-party-notices.txt` 与 `/robots.txt` 可直接访问
+- [ ] `https://<部署项目名>.<账号子域>.workers.dev/third-party-notices.txt` 与 `/robots.txt` 可直接访问
 - [ ] 响应头含 CSP（`public/_headers`）；抽查 `style-src 'self'` 生效（无内联 style）
 - [ ] 搜索引擎不收录（noindex 生效）；不主动推广
 

@@ -28,7 +28,7 @@
 ## Q3 部署与站名
 
 - 选择卡亲选：「部署用 Workers 静态资源，站名不含鸣潮」
-- 具体站名仍待用户自定。`wrangler.jsonc` 里的 `gacha-dmg-calc` 只是占位。
+- 当时具体站名仍待用户自定，后由 D24 定为 GachaDamageCalc。`wrangler.jsonc` 里的 `gacha-dmg-calc` 是Cloudflare/wrangler 部署项目名，与站点名 GachaDamageCalc 不同，暂不改名。
 
 ## Q4 第二个游戏
 

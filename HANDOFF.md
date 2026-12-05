@@ -73,7 +73,7 @@ npm run data:manifest   # 改数据后重新生成 manifest
 
 | 分支 | 头 | 内容 | 远端 |
 |---|---|---|---|
-| `pub/m3-engine` | `2ab8ff7`（2026-12-05） | 公开纯代码与脱敏文档子集。在 `e3af7ce` 的四项算法之上，已合入效应基础值 schema、光噪 / 风蚀 Lv90 数据，以及门禁与构建拆分、条件链深度告警、谐度增幅越界告警、convert per 占位下限、累加后非有限检查、骇破伤害链、新算法输入控件、4.0 占位、脱敏修复、交接文档同步，以及效应步在界面上的修补。同日由 `4448e36` 快进合入 `integ/s4b-decisions`：convert 的 per 下限改为 1e-3（D6）、页脚采用候选 A 原文（D21）、面向用户站名为 GachaDamageCalc 且选择器与首页用中性标签（D24）、骇破九个开关默认值标未核实且 `offsetExclusivity` 默认为 `warn`（D22） | 已推送，头为 `2ab8ff7` |
+| `pub/m3-engine` | `2ab8ff7`（2026-12-05） | 公开纯代码与脱敏文档子集。在 `e3af7ce` 的四项算法之上，已合入效应基础值 schema、光噪 / 风蚀 Lv90 数据，以及门禁与构建拆分、条件链深度告警、谐度增幅越界告警、convert per 下限、累加后非有限检查、骇破伤害链、新算法输入控件、4.0 占位、脱敏修复、交接文档同步，以及效应步在界面上的修补。同日由 `4448e36` 快进合入 `integ/s4b-decisions`：convert 的 per 下限改为 1e-3（D6）、页脚采用候选 A 原文（D21）、面向用户站名为 GachaDamageCalc 且选择器与首页用中性标签（D24）、骇破九个开关默认值标未核实且 `offsetExclusivity` 默认为 `warn`（D22） | 已推送，头为 `2ab8ff7` |
 | `integ/s4b-decisions` | `2ab8ff7`（2026-12-05） | 来源 `4448e36`，合入 `fix/convert-floor-1e-3`（D6）、`feat/footer-option-a`（D21 页脚）、`docs/d24-naming-handoff`（D24）、`feat/haipo-switches-unverified`（D22）四个分支；已快进推送到 `pub/m3-engine` | 分支名本身未单独推送；内容已在 `pub/m3-engine`@`2ab8ff7` |
 | `fix/convert-floor-1e-3` | `245c3d3`（2026-12-05） | 按 D6 将 convert 的 `per` 下限定为 1e-3（含边界） | 未推送；已合入 `integ/s4b-decisions` |
 | `feat/footer-option-a` | `d7c0ced`（2026-12-05） | 按 D21 将页脚声明替换为候选 A 原文 | 未推送；已合入 `integ/s4b-decisions` |
