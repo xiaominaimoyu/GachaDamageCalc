@@ -304,10 +304,10 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 ## D22 骇破开关默认值（2026-12-05）
 
-动机：骇破链上的九个开关在 b927fa8 里已经有默认值，但一直标为待拍板。用户于 2026-12-05 20:50 裁定沿用这些现有默认值，全部标「未核实」。同日 21:40 再裁定：`offsetExclusivity` 默认改成 `warn`，并且网页上显示一行未核实提示、不加开关。此前「v0.1 只在说明中标注、本版本不加控件」的做法作废（仍不加开关控件；结果区在含骇破步骤时显示一行静态提示）。
+动机：骇破链上的九个开关在 b927fa8 里已经有默认值，但一直标为待拍板。用户于 2026-12-05 20:50 裁定沿用这些现有默认值，全部标「未核实」。同日 21:40 再裁定：`offsetExclusivity` 默认改成 `warn`，并且网页上显示一行未核实提示、不加开关。此前「v0.1 只在说明中标注、本版本不加控件」的做法作废（仍不加开关控件；结果区在含骇破步骤时显示一行静态提示）。同日 21:56（UTC+8）用户亲自作答：保持有骇破技能才显示，v0.1 不出现也可以。
 
 形状：`offsetExclusivity` 默认值由 `coexist` 改为 `warn`（轮转同时含骇破与震谐伤害时给出 `hack.offset-mixed` 警告，不改数值）。其余八个开关仍沿用 b927fa8 / 4448e36 的默认值：`hackCanCrit=off`、`hackEatsAmplify=off`、`hackEatsBonus=off`、`hackEatsDef=on`、`hackEatsRes=on`、`hackEatsHarmony=on`、`hackBoostStacking=add`、`hackBoostCombine=sameZone`。控制台不增加开关控件。结果区在本轮含骇破步骤时显示一行静态提示（文案在 `src/games/wuwa/inputCopy.ts`），说明骇破规则的默认取值未经核实。定义处保留 UNVERIFIED 注释。
 
-向后兼容：已上线数据没有 `mechanism: 'hack'` 技能，缺省轮转不会发出 `hack.offset-mixed`，直伤默认口径的伤害数字不变。没有改 `src/schema/`，也没有改 `data/`。
+向后兼容：已上线数据没有 `mechanism: 'hack'` 技能，缺省轮转不会发出 `hack.offset-mixed`，直伤默认口径的伤害数字不变。v0.1 数据里没有骇破技能，这行提示在 v0.1 不会显示。没有改 `src/schema/`，也没有改 `data/`。
 
 未核实点：九个开关的默认值本身仍全部未核实（证据多为未见或类比推测，均未经官方确认，不把未经证实的取值升格为已证实）。`warn` 只提示、不改数值，也不能表达「后挂覆盖先挂」。骇破技能与真实基础值仍不入库（D3）。互斥仍是整轮转粗略口径。
