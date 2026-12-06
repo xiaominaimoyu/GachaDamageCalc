@@ -1,4 +1,4 @@
-// Local quality gate (plan FG-08): run the CI checks plus a preview HTTP probe
+// Local quality gate: run the CI checks plus a preview HTTP probe
 // and write an archivable log under logs/. Usage: npm run gate
 //
 // Steps (in order): npm ci, typecheck, lint, test, data:check, build, preview.

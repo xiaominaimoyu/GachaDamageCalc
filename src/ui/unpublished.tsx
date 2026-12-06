@@ -1,4 +1,4 @@
-// Unpublished-status copy and controls (MS-03).
+// Unpublished-status copy and controls.
 // Default policy: entries without official values are absent from the ledger
 // and from selectors, and the UI never invents numbers for them. The only
 // public status word is「未公布」. Do not reuse PLACEHOLDER_NOTICE

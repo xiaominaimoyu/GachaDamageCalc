@@ -180,10 +180,39 @@ describe('deployment config (plan 3.2, Q3)', () => {
 });
 
 describe('neutral repository text', () => {
-  it('no tracked text file names the development tooling or contains a private email', () => {
-    // patterns are built from pieces so that this file does not match itself;
-    // word boundaries keep ordinary words such as "forget" or "forgery" from matching
-    const names = new RegExp('\\b(' + ['atl' + 'as', 'for' + 'ge', 'senti' + 'nel', 'rad' + 'ar', 'blue' + 'print', 'met' + 'ric', 'agemorph' + '3d'].join('|') + ')\\b', 'i');
+  // patterns are built from pieces so that this file does not match itself;
+  // word boundaries keep ordinary words such as "forget" or "forgery" from matching
+  const toolingNames = () =>
+    new RegExp(
+      '\\b(' +
+        [
+          'atl' + 'as',
+          'for' + 'ge',
+          'senti' + 'nel',
+          'rad' + 'ar',
+          'blue' + 'print',
+          'met' + 'ric',
+          'agemorph' + '3d',
+          'mu' + 'se',
+          'run' + 'ner',
+          'gro' + 'k',
+        ].join('|') +
+        ')\\b',
+      'i',
+    );
+  // Internal task/review ids (letter-pair prefix + optional separator + digits). Built from pieces.
+  // Does not match formula codes like F30 or user decision labels like D6.
+  const taskIds = () =>
+    new RegExp(
+      '\\b(?:' +
+        ['F' + 'G', 'M' + 'S', 'S' + 'N', 'M' + 'T', 'R' + 'N', 'B' + 'P', 'R' + 'D'].join('|') +
+        ')[-_]?\\d{1,2}[a-z]?\\b',
+      'i',
+    );
+
+  it('no tracked text file names the development tooling, internal task ids, or a private email', () => {
+    const names = toolingNames();
+    const ids = taskIds();
     const privateMail = new RegExp(['qq' + '\\.com', '2441' + '377859'].join('|'), 'i');
     const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
       .split('\0')
@@ -191,16 +220,33 @@ describe('neutral repository text', () => {
     expect(tracked.length).toBeGreaterThan(30);
     for (const f of tracked) {
       if (!/\.(ts|tsx|json|jsonc|md|mjs|js|html|css)$|_headers$|LICENSE$|\.gitignore$/.test(f)) continue;
+      if (f === 'package-lock.json') continue;
       const text = read(join(root, f));
       expect(text, f).not.toMatch(names);
+      expect(text, f).not.toMatch(ids);
       expect(text, f).not.toMatch(privateMail);
     }
   });
   it('the name pattern ignores ordinary words and still catches the names', () => {
-    const names = new RegExp('\\b(' + ['for' + 'ge', 'atl' + 'as'].join('|') + ')\\b', 'i');
+    const names = toolingNames();
     expect('forget forged forgery').not.toMatch(names);
     expect('built by For' + 'ge.').toMatch(names);
     expect('At' + 'las said').toMatch(names);
+    expect('copy by Mu' + 'se').toMatch(names);
+    expect('Run' + 'ner records').toMatch(names);
+    expect('Gro' + 'k Bot').toMatch(names);
+  });
+  it('the task-id pattern catches FG/MS/SN style codes and ignores formula or decision labels', () => {
+    const ids = taskIds();
+    expect('F' + 'G-01').toMatch(ids);
+    expect('ms' + '-03').toMatch(ids);
+    expect('alerts-f' + 'g01.md').toMatch(ids);
+    expect('plan F' + 'G-08').toMatch(ids);
+    expect('S' + 'N-04').toMatch(ids);
+    expect('F30').not.toMatch(ids);
+    expect('F31–F40').not.toMatch(ids);
+    expect('D6').not.toMatch(ids);
+    expect('D22').not.toMatch(ids);
   });
 });
 

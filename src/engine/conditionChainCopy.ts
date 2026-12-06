@@ -1,5 +1,5 @@
-// User-visible wording of the condition-iteration warnings (copy by Muse, FG-01,
-// 2026-12-03, with the two wording adjustments noted in docs/decisions.md).
+// User-visible wording of the condition-iteration warnings (2026-12-03,
+// with the two wording adjustments noted in docs/decisions.md).
 // Every string of these two warnings lives in this file, so a wording change
 // touches only this file. Codes are not copy: callers and tests match on them.
 //

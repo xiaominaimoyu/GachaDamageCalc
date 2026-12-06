@@ -114,13 +114,13 @@
 | `StepResult.inactive` | 新增数组 | 未满足条件的修饰器**不静默丢弃**，带原因上报，抽屉显示「未生效增益」 |
 
 引擎语义变化（原「一遍过」失效）：条件与面板互相影响，改为「快照 →  gating → 快照」迭代，**最多三遍**；
-三遍仍未收敛时按最后一遍面板计算并发 `engine.condition` 告警，不静默。该告警口径已由下文「条件迭代告警拆分（FG-01）」取代。审查要点沿用插值那次：
+三遍仍未收敛时按最后一遍面板计算并发 `engine.condition` 告警，不静默。该告警口径已由下文「条件迭代告警拆分」取代。审查要点沿用插值那次：
 不改动 `lookupSparse`、不新增 `// UNVERIFIED:Fnn` 编号（条件求值是逻辑不是公式）、不外推。
 条件判定本身不做数值估算，故不引入新的未核实公式。
 
-## 条件迭代告警拆分（FG-01，2026-12-03）
+## 条件迭代告警拆分（2026-12-03）
 
-背景：条件与面板迭代最多三遍，原先未收敛一律发 `engine.condition`，分不清是「依赖链比三遍还深」还是「循环不收敛」。本次只拆告警，**不改迭代次数、不改任何数值、不改 schema**（`src/schema/**` 未动）。文案由 Muse 提供（交付稿 alerts-fg01），集中在 `src/engine/conditionChainCopy.ts`。
+背景：条件与面板迭代最多三遍，原先未收敛一律发 `engine.condition`，分不清是「依赖链比三遍还深」还是「循环不收敛」。本次只拆告警，**不改迭代次数、不改任何数值、不改 schema**（`src/schema/**` 未动）。用户可见文案集中在 `src/engine/conditionChainCopy.ts`。
 
 | 情形 | 告警码 | 级别 |
 |---|---|---|
@@ -242,7 +242,7 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 
 动机：集谐终伤加算已经落地，负增幅会夹到 0，上方没有上限。用户于 2026-12-03 按方案 5.1 采纳 D5：只告警、不夹住。文档与已录入数据里都没有谐度破坏增幅的官方上限；编一个上限再硬夹，等于改计算结果。
 
-形状：`harmonyAmp` 的校验放在 `validateWuwaInput`。告警码采用 `policy.harmony-amp`（与仓库既有习惯一致：小写点分，多词后段用连字符，如 `policy.stacks-max`、`engine.skill-not-found`；不用 camelCase 的 `policy.harmonyAmp`）。文案取自 Muse `alerts-fg01.md` §3，同一 key 按原因换正文。触发条件如下。
+形状：`harmonyAmp` 的校验放在 `validateWuwaInput`。告警码采用 `policy.harmony-amp`（与仓库既有习惯一致：小写点分，多词后段用连字符，如 `policy.stacks-max`、`engine.skill-not-found`；不用 camelCase 的 `policy.harmonyAmp`）。用户可见文案集中在 `src/games/wuwa/alerts.ts`，同一 key 按原因换正文。触发条件如下。
 
 - 政策给出了 `harmonyAmp`，但不是有限数（含 NaN、±Infinity，以及非数字）：告警，并且沿用已有规则——不生成集谐终伤修饰器。`{value}` 填入输入的字符串形式（如 `NaN`、`Infinity`）。
 - 政策给出了有限的负增幅：告警，`{value}` 填入该负数。计算公式仍按既有 `concertoFinalBonus` 把负增幅夹到 0（见上文「集谐终伤加算」；`docs/wuwa-damage-mechanisms.md` 第 48 行的公式没有负增幅分支）。下限 0 的来源是已有代码与该节记载，不是本次新编的阈值。

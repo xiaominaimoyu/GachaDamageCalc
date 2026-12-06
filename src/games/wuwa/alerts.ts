@@ -1,4 +1,4 @@
-/** Muse 正式文案（alerts-fg01.md §3，policy.harmony-amp）。不含 FG-01。 */
+/** 用户可见的 policy.harmony-amp 告警文案。 */
 
 export const HARMONY_AMP_ALERT_CODE = 'policy.harmony-amp' as const;
 

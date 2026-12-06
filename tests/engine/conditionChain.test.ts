@@ -1,4 +1,4 @@
-// FG-01: condition/panel iteration warnings. A chain of conditions deeper than the pass cap
+// Condition/panel iteration warnings. A chain of conditions deeper than the pass cap
 // and a loop that never settles are reported under different codes, both with a chain id.
 // The numbers must stay those of the pass cap (this file also pins them).
 import { describe, expect, it } from 'vitest';
