@@ -77,3 +77,19 @@
 | 镜影流电之瞬 | 5 | buff to the next character, not the wearer | 持续期间内施放延奏技能后，下一个变奏技能登场的角色导电伤害提升25%，持续15秒 |
 
 复跑：`node tools/wiki-fetch.mjs --catalogue 1219` 后 `node tools/wiki-import-sets.mjs --write`，再 `npm run data:manifest`。未建模清单同时输出到 `.wiki-cache/sets-deferred.json`。
+
+## 4.0 第一批：血棘权欲之路、心怀明日之誓（2026-12-27）
+
+来源：库街区 WIKI [血棘权欲之路（合鸣）](https://wiki.kurobbs.com/mc/item/1583243995794030592)、[心怀明日之誓（合鸣）](https://wiki.kurobbs.com/mc/item/1582837919852662784)；名称以官方 [4.0 版本内容说明](https://mc.kurogames.com/main/news/detail/6045) 为准。两条记录的 `provenance.gameVersion` 为 `4.0`。加上这两个，套装共 39 个。
+
+| 套装 | 件数阈值 | 修饰器数 |
+|---|---|---|
+| 血棘权欲之路 | 2 | 1（热熔伤害 +10%，`zone.bonus`，`element:fusion`） |
+| 心怀明日之誓 | 2 | 1（治疗效果 +10%，`stat.healingBonus`，不参与伤害计算） |
+
+5 件套按既有「未建模」惯例缓写，只录套装记录与 2 件套：
+
+| 套装 | 件数 | 原因 | 原文子句 |
+|---|---|---|---|
+| 血棘权欲之路 | 5 | buff to the next character, not the wearer | 自身同时持有【止战】和【强欲】时，施放延奏技能后，使下一个变奏技能登场的角色攻击提升 40%，持续 15 秒，若切换至其他角色则该效果提前结束 |
+| 心怀明日之誓 | 5 | conversion ratio / cap | 自身同时持有【薄暮】和【破晓】时，自身每 0.1% 共鸣效率使附近队伍中角色全属性伤害提升 0.01%，上限 25%，持续 30 秒 |

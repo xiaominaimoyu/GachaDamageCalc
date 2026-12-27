@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluate } from '../../src/engine';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { characterRecordSchema, echoSetRecordSchema, weaponRecordSchema } from '../../src/schema/validate';
-import type { CalcInput, GameData, Provenance } from '../../src/schema/types';
+import type { CalcInput, CharacterRecord, GameData, Provenance, SkillRecord } from '../../src/schema/types';
 
 const DATA = join(__dirname, '..', '..', 'data', 'wuwa');
 const ANNA = 'char.an-na';
@@ -12,12 +12,21 @@ const YANYU = 'weapon.w1582828759345307648';
 const JIUCHI = 'weapon.w1584196849151541248';
 const XUEJI = 'echoset.xue-ji-quan-yu-zhi-lu';
 const XINHUAI = 'echoset.xin-huai-ming-ri-zhi-shi';
+const NEW_FILES = [
+  'characters/an-na.json',
+  'weapons/w1582828759345307648.json',
+  'weapons/w1584196849151541248.json',
+  'echo-sets/xue-ji-quan-yu-zhi-lu.json',
+  'echo-sets/xin-huai-ming-ri-zhi-shi.json',
+];
 
 let cached: GameData | undefined;
 async function load(): Promise<GameData> {
   cached ??= await wuwaPlugin.loadData();
   return cached;
 }
+
+const readJson = (rel: string) => JSON.parse(readFileSync(join(DATA, rel), 'utf8')) as Record<string, unknown>;
 
 function provenances(value: unknown, out: Provenance[] = []): Provenance[] {
   if (Array.isArray(value)) value.forEach((v) => provenances(v, out));
@@ -29,24 +38,40 @@ function provenances(value: unknown, out: Provenance[] = []): Provenance[] {
   return out;
 }
 
-function annaInput(d: GameData, o: { skillId: string; hitLabel?: string; chain?: number; toggles?: string[]; echoes?: CalcInput['main']['echoes']; weaponId?: string; refine?: number }): CalcInput {
+function mechanisms(value: unknown, out: unknown[] = []): unknown[] {
+  if (Array.isArray(value)) value.forEach((v) => mechanisms(v, out));
+  else if (value && typeof value === 'object') {
+    const o = value as Record<string, unknown>;
+    if ('mechanism' in o) out.push(o.mechanism);
+    for (const v of Object.values(o)) mechanisms(v, out);
+  }
+  return out;
+}
+
+// 安可：热熔 / 音感仪，用作武器与套装进入计算流程的载体（安娜的技能倍率表暂缓录入）。
+const CARRIER = 'char.an-ke';
+
+function carrierInput(d: GameData, o: { dmgType?: string; toggles?: string[]; echoes?: CalcInput['main']['echoes']; weaponId?: string; skillId?: string; hitLabel?: string; characterId?: string }): CalcInput {
+  const characterId = o.characterId ?? CARRIER;
+  const c = d.characters[characterId]!;
+  const skill = o.skillId ? c.skills.find((s) => s.id === o.skillId)! : (c.skills.find((s) => s.dmgType === (o.dmgType ?? 'basic')) ?? c.skills[0]!);
   return {
     gameId: 'wuwa',
     dataVersion: d.manifest.dataVersion,
     main: {
-      characterId: ANNA,
+      characterId,
       level: 90,
-      chain: o.chain ?? 0,
+      chain: 0,
       weaponId: o.weaponId ?? YANYU,
       weaponLevel: 90,
-      refine: o.refine ?? 1,
+      refine: 1,
       echoes: o.echoes ?? [],
     },
     teammates: [],
     enemy: { level: 90, res: { fusion: 0.1 } },
     rotation: {
-      name: 'anna',
-      steps: [{ action: { id: 'a', skillId: o.skillId, ...(o.hitLabel ? { hitLabel: o.hitLabel } : {}), skillLevel: 10 }, count: 1, toggles: o.toggles ?? [] }],
+      name: 'carrier',
+      steps: [{ action: { id: 'a', skillId: skill.id, ...(o.hitLabel ? { hitLabel: o.hitLabel } : {}), skillLevel: 10 }, count: 1, toggles: o.toggles ?? [] }],
     },
     customModifiers: [],
   };
@@ -59,20 +84,22 @@ describe('4.0 first batch: manifest pin and provenance', () => {
     const d = await load();
     expect(d.manifest.dataVersion).toBe('3.8-m2-draft.5');
     const paths = d.manifest.files.map((f) => f.path);
-    for (const p of ['characters/an-na.json', 'weapons/w1582828759345307648.json', 'weapons/w1584196849151541248.json', 'echo-sets/xue-ji-quan-yu-zhi-lu.json', 'echo-sets/xin-huai-ming-ri-zhi-shi.json']) {
-      expect(paths, p).toContain(p);
-    }
+    for (const p of NEW_FILES) expect(paths, p).toContain(p);
   });
 
-  it('every provenance of the new records is gameVersion 4.0, wiki secondary draft', () => {
-    for (const rel of ['characters/an-na.json', 'weapons/w1582828759345307648.json', 'weapons/w1584196849151541248.json', 'echo-sets/xue-ji-quan-yu-zhi-lu.json', 'echo-sets/xin-huai-ming-ri-zhi-shi.json']) {
-      const list = provenances(JSON.parse(readFileSync(join(DATA, rel), 'utf8')));
+  it('every provenance of the new records is gameVersion 4.0, wiki secondary draft, from the 库街区 wiki or official domains', () => {
+    for (const rel of NEW_FILES) {
+      const list = provenances(readJson(rel));
       expect(list.length, rel).toBeGreaterThan(0);
       for (const p of list) {
         expect(p.gameVersion, rel).toBe('4.0');
         expect(p.status, rel).toBe('draft');
         expect(p.confidence, rel).toBe('secondary');
         expect(p.sources.every((s) => s.kind === 'wiki-crosscheck'), rel).toBe(true);
+        for (const s of p.sources) {
+          expect(s.url, rel).toBeDefined();
+          expect(['wiki.kurobbs.com', 'mc.kurogames.com', 'wutheringwaves.kurogames.com'], rel).toContain(new URL(s.url!).hostname);
+        }
       }
     }
   });
@@ -81,71 +108,69 @@ describe('4.0 first batch: manifest pin and provenance', () => {
     const d = await load();
     expect(d.characters['char.mo-ning']?.provenance.gameVersion).toBe('wiki 未标注');
   });
+
+  it('schema rejects unknown fields on copies of the new records (fixtures stay in this test)', () => {
+    const anna = readJson('characters/an-na.json');
+    expect(characterRecordSchema.safeParse(anna).success).toBe(true);
+    expect(characterRecordSchema.safeParse({ ...anna, rarity: 5 }).success).toBe(false);
+    expect(characterRecordSchema.safeParse({ ...anna, baseStats: { ...(anna.baseStats as object), critRate: 0.05 } }).success).toBe(false);
+    for (const f of ['weapons/w1582828759345307648.json', 'weapons/w1584196849151541248.json']) {
+      const w = readJson(f);
+      expect(weaponRecordSchema.safeParse(w).success, f).toBe(true);
+      expect(weaponRecordSchema.safeParse({ ...w, rarity: 5 }).success, f).toBe(false);
+    }
+    for (const f of ['echo-sets/xue-ji-quan-yu-zhi-lu.json', 'echo-sets/xin-huai-ming-ri-zhi-shi.json']) {
+      const s = readJson(f);
+      expect(echoSetRecordSchema.safeParse(s).success, f).toBe(true);
+      expect(echoSetRecordSchema.safeParse({ ...s, rarity: 5 }).success, f).toBe(false);
+    }
+  });
 });
 
 describe('4.0 first batch: 安娜 (non-恒谐部分)', () => {
   it('passes the character schema with fusion / rectifier and the six published breakpoints', async () => {
-    const raw = JSON.parse(readFileSync(join(DATA, 'characters', 'an-na.json'), 'utf8'));
-    expect(characterRecordSchema.safeParse(raw).success).toBe(true);
     const c = (await load()).characters[ANNA]!;
     expect(c.name).toBe('安娜');
     expect(c.element).toBe('fusion');
     expect(c.weaponType).toBe('rectifier');
-    const lv = (k: 'hp' | 'atk' | 'def') => c.baseStats[k].points.map((p) => p.level);
-    expect(lv('hp')).toEqual([1, 20, 40, 60, 80, 90]);
+    for (const k of ['hp', 'atk', 'def'] as const) expect(c.baseStats[k].points.map((p) => p.level), k).toEqual([1, 20, 40, 60, 80, 90]);
     expect(c.baseStats.hp.points.map((p) => p.value)).toEqual([979, 3199, 5501, 8457, 11412, 12237]);
     expect(c.baseStats.atk.points.map((p) => p.value)).toEqual([30, 100, 173, 269, 349, 375]);
     expect(c.baseStats.def.points.map((p) => p.value)).toEqual([98, 314, 539, 828, 1117, 1197]);
   });
 
-  it('records the five damage tables with row-summed Lv1 / Lv10 multipliers', async () => {
+  it('defers every skill table: the wiki gives no public multiplier basis, so nothing is inferred as atk', async () => {
     const c = (await load()).characters[ANNA]!;
-    expect(c.skills.map((s) => s.id)).toEqual(['char.an-na.basic', 'char.an-na.skill', 'char.an-na.circuit', 'char.an-na.liberation', 'char.an-na.intro']);
-    const at = (id: string, hit: number, level: number) => c.skills.find((s) => s.id === id)!.hits[hit]!.mv.points.find((p) => p.level === level)!.value;
-    expect(c.skills.map((s) => s.hits.length)).toEqual([14, 2, 4, 1, 1]);
-    expect(at('char.an-na.basic', 0, 1)).toBeCloseTo(0.1926, 6);
-    expect(at('char.an-na.basic', 1, 1)).toBeCloseTo(0.5953, 6); // 23.81%+17.86%*2
-    expect(at('char.an-na.basic', 2, 10)).toBeCloseTo(3.58, 6); // 17.90%*20
-    expect(at('char.an-na.skill', 0, 1)).toBeCloseTo(0.5855, 6);
-    expect(at('char.an-na.liberation', 0, 1)).toBeCloseTo(4.8, 6);
-    expect(at('char.an-na.liberation', 0, 10)).toBeCloseTo(9.5429, 6);
-    expect(at('char.an-na.intro', 0, 1)).toBeCloseTo(0.6729, 6);
-    for (const s of c.skills) {
-      expect(s.scalesWith, s.id).toBe('atk');
-      expect(s.mechanism, s.id).toBeUndefined();
-      for (const h of s.hits) expect(h.mv.points.map((p) => p.level), s.id).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    }
+    expect(c.skills).toEqual([]);
+    const text = JSON.stringify(readJson('characters/an-na.json'));
+    expect(text).not.toContain('scalesWith');
+    expect(text).not.toContain('按 ATK 假设');
   });
 
-  it('does not ship the 恒谐响应·裁妄作蕊 row (multiplier base type unpublished)', async () => {
+  it('ships neither 恒谐响应 nor 震谐响应, and no mechanism field at all', async () => {
+    const raw = readJson('characters/an-na.json');
     const c = (await load()).characters[ANNA]!;
-    const circuit = c.skills.find((s) => s.id === 'char.an-na.circuit')!;
-    // remaining circuit rows: 震谐响应·裁妄作蕊, 繁欲烬身, 妄欲·月蚀, 妄欲·永夜
-    expect(circuit.hits.map((h) => h.mv.points[0]!.value)).toEqual([11.3623, 1.0805, 6.4, 1.6].map((v) => expect.closeTo(v, 6)));
-    const all = c.skills.flatMap((s) => s.hits.map((h) => h.mv.points[0]!.value));
-    expect(all.some((v) => Math.abs(v - 1) < 1e-9)).toBe(false);
-    expect(c.skills.some((s) => s.name.includes('恒谐'))).toBe(false);
+    expect(c.skills.some((s) => /恒谐|震谐|裁妄作蕊/.test(s.name))).toBe(false);
+    expect(mechanisms(raw)).toEqual([]);
+    expect(JSON.stringify(raw)).not.toContain('hengxie');
+    expect(c.skills.flatMap((s) => s.hits).some((h) => h.mv.points.some((p) => Math.abs(p.value - 11.3623) < 1e-9))).toBe(false);
   });
 
-  it('models chain 1 / 3 / 5 multiplier grants and chain 4 attack; leaves state-based chains empty', async () => {
+  it('keeps chain nodes 1-6, records only chain 4 attack +20%, and has no mvChanges pointing anywhere', async () => {
     const c = (await load()).characters[ANNA]!;
     expect(c.chain.map((n) => n.index)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(c.chain[0]!.mvChanges.map((m) => m.hitLabel)).toEqual(['h5', 'h6', 'h7', 'h8', 'h9', 'h10']);
-    expect(c.chain[0]!.mvChanges.every((m) => m.skillId === 'char.an-na.basic' && m.kind === 'multiplicative' && m.value === 1)).toBe(true);
-    expect(c.chain[1]!.effects).toEqual([]);
-    expect(c.chain[2]!.mvChanges).toEqual([
-      { skillId: 'char.an-na.circuit', hitLabel: 'h3', kind: 'multiplicative', value: 0.8 },
-      { skillId: 'char.an-na.circuit', hitLabel: 'h4', kind: 'multiplicative', value: 0.8 },
-    ]);
     expect(c.chain[3]!.effects.map((e) => [e.target, e.value])).toEqual([['stat.atkPct', 0.2]]);
-    expect(c.chain[4]!.mvChanges).toEqual([{ skillId: 'char.an-na.liberation', kind: 'multiplicative', value: 0.5 }]);
-    expect(c.chain[5]!.effects).toEqual([]);
+    for (const n of c.chain) {
+      expect(n.mvChanges, 'chain ' + n.index).toEqual([]);
+      if (n.index !== 4) expect(n.effects, 'chain ' + n.index).toEqual([]);
+    }
+    const ids = new Set(c.skills.map((s) => s.id));
+    for (const n of c.chain) for (const mv of n.mvChanges as { skillId: string }[]) expect(ids.has(mv.skillId)).toBe(true);
   });
 
-  it('records ascension and inherent stat bonuses', async () => {
+  it('records crit ascension and inherent stat bonuses, and defers the conflicting +12% ascension bonus', async () => {
     const c = (await load()).characters[ANNA]!;
     expect(c.passives.map((p) => [p.target, p.value])).toEqual([
-      ['stat.hpPct', 0.12],
       ['stat.critRate', 0.08],
       ['stat.critRate', 0.012],
       ['stat.critRate', 0.028],
@@ -156,27 +181,50 @@ describe('4.0 first batch: 安娜 (non-恒谐部分)', () => {
       ['stat.critRate', 0.012],
       ['stat.critRate', 0.028],
     ]);
+    expect(c.passives.some((p) => p.label.startsWith('突破加成') && (p.target === 'stat.hpPct' || p.target === 'stat.atkPct'))).toBe(false);
+    expect(c.provenance.sources[0]!.note).toContain('页签');
   });
 
-  it('chain 5 raises the liberation multiplier by 50% and chain 1 doubles a 黯月轮舞 hit', async () => {
+  it('interpolates the unpublished level 50 / 70 base stats between recorded breakpoints', async () => {
+    const { lookupInterpolated } = await import('../../src/schema/sparse');
+    const c = (await load()).characters[ANNA]!;
+    expect(lookupInterpolated(c.baseStats.hp, 50)).toEqual({ value: 6979, interpolated: true });
+    expect(lookupInterpolated(c.baseStats.atk, 50)?.value).toBeCloseTo(221, 6);
+    expect(lookupInterpolated(c.baseStats.def, 50)?.value).toBeCloseTo(683.5, 6);
+    expect(lookupInterpolated(c.baseStats.atk, 90)).toEqual({ value: 375, interpolated: false });
+  });
+});
+
+describe('4.0 first batch: 月蚀 / 永夜 settlement type (fixture only, records deferred)', () => {
+  // 月蚀、永夜的倍率表因基数无公开依据暂缓录入；这里用测试内夹具验证拆分后的结算类型口径：
+  // wiki 写明「此次伤害视为普攻伤害」，拆成 dmgType basic 的独立记录后应吃到普攻伤害加成。
+  const lv10 = (v: number) => ({ points: Array.from({ length: 10 }, (_, i) => ({ level: i + 1, value: v })) });
+  function fixtureSkill(anna: CharacterRecord, id: string, name: string, dmgType: string): SkillRecord {
+    return { id, name, nameType: 'circuit', dmgType, tags: ['char:an-na'], scalesWith: 'atk', hits: [{ label: 'h1', mv: lv10(1) }], flatDamage: 0, provenance: anna.provenance };
+  }
+
+  it('with 魇欲 R1 普攻伤害 +12% on, a dmgType basic circuit record gains bonus +0.12 while a skill record does not', async () => {
     const d = await load();
-    const base = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.liberation', chain: 4 }));
-    const s5 = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.liberation', chain: 5 }));
-    expect(base.ok && s5.ok).toBe(true);
-    expect(zone(s5, 'mv') / zone(base, 'mv')).toBeCloseTo(1.5, 6);
-    const b0 = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h5', chain: 0 }));
-    const b1 = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h5', chain: 1 }));
-    expect(zone(b1, 'mv') / zone(b0, 'mv')).toBeCloseTo(2, 6);
-    const k0 = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h1', chain: 0 }));
-    const k1 = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h1', chain: 1 }));
-    expect(zone(k1, 'mv') / zone(k0, 'mv')).toBeCloseTo(1, 6);
+    const anna = d.characters[ANNA]!;
+    const yueshi = fixtureSkill(anna, 'fx.an-na.circuit-yueshi', 'fixture 月蚀', 'basic');
+    const yongye = fixtureSkill(anna, 'fx.an-na.circuit-yongye', 'fixture 永夜', 'basic');
+    const asSkill = fixtureSkill(anna, 'fx.an-na.circuit-skill', 'fixture 回路', 'skill');
+    const data: GameData = { ...d, characters: { ...d.characters, [ANNA]: { ...anna, skills: [yueshi, yongye, asSkill] } } };
+    const toggle = 'toggle.weapon.w1582828759345307648.r1.0-1';
+    for (const s of [yueshi, yongye]) {
+      const off = evaluate(wuwaPlugin, data, carrierInput(data, { characterId: ANNA, skillId: s.id }));
+      const on = evaluate(wuwaPlugin, data, carrierInput(data, { characterId: ANNA, skillId: s.id, toggles: [toggle] }));
+      expect(off.ok && on.ok, s.id).toBe(true);
+      expect(zone(on, 'bonus') - zone(off, 'bonus'), s.id).toBeCloseTo(0.12, 6);
+    }
+    const off = evaluate(wuwaPlugin, data, carrierInput(data, { characterId: ANNA, skillId: asSkill.id }));
+    const on = evaluate(wuwaPlugin, data, carrierInput(data, { characterId: ANNA, skillId: asSkill.id, toggles: [toggle] }));
+    expect(zone(on, 'bonus') - zone(off, 'bonus')).toBeCloseTo(0, 6);
   });
 });
 
 describe('4.0 first batch: weapons 魇欲 and 旧齿', () => {
   it('魇欲: 5-star rectifier panel and four modelled clauses per refine', async () => {
-    const raw = JSON.parse(readFileSync(join(DATA, 'weapons', 'w1582828759345307648.json'), 'utf8'));
-    expect(weaponRecordSchema.safeParse(raw).success).toBe(true);
     const w = (await load()).weapons[YANYU]!;
     expect(w.name).toBe('魇欲');
     expect(w.type).toBe('rectifier');
@@ -190,24 +238,22 @@ describe('4.0 first batch: weapons 魇欲 and 旧齿', () => {
       [0.21, 0.21, 0.42, 0.42],
       [0.24, 0.24, 0.48, 0.48],
     ]);
-    const r1 = w.passive[0]!.effects;
-    expect(r1.map((e) => e.target)).toEqual(['stat.atkPct', 'zone.bonus', 'zone.bonus', 'zone.bonus']);
-    expect(r1[1]!.toggle).toBeDefined();
-    expect(r1[2]!.toggle).toBeDefined();
-    expect(r1[3]!.toggle).toBeDefined();
+    for (const p of w.passive) {
+      expect(p.effects.map((e) => e.target)).toEqual(['stat.atkPct', 'zone.bonus', 'zone.bonus', 'zone.bonus']);
+      expect(p.effects[0]!.toggle).toBeUndefined();
+      for (const e of p.effects.slice(1)) expect(e.toggle, e.id).toBeDefined();
+    }
   });
 
-  it('魇欲 rank 1: conditional basic-damage and team-damage toggles add to the bonus zone', async () => {
+  it('魇欲 rank 1: conditional basic-damage and team-damage toggles add to the bonus zone of a basic action', async () => {
     const d = await load();
-    const off = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h1' }));
-    const on = evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.basic', hitLabel: 'h1', toggles: ['toggle.weapon.w1582828759345307648.r1.0-1', 'toggle.weapon.w1582828759345307648.r1.1-1'] }));
+    const off = evaluate(wuwaPlugin, d, carrierInput(d, { dmgType: 'basic' }));
+    const on = evaluate(wuwaPlugin, d, carrierInput(d, { dmgType: 'basic', toggles: ['toggle.weapon.w1582828759345307648.r1.0-1', 'toggle.weapon.w1582828759345307648.r1.1-1'] }));
     expect(off.ok && on.ok).toBe(true);
     expect(zone(on, 'bonus') - zone(off, 'bonus')).toBeCloseTo(0.36, 6); // 普攻伤害 12% + 全队伤害 24%
   });
 
   it('旧齿: 4-star broadblade panel; unconditional liberation bonus, conditional clauses gated', async () => {
-    const raw = JSON.parse(readFileSync(join(DATA, 'weapons', 'w1584196849151541248.json'), 'utf8'));
-    expect(weaponRecordSchema.safeParse(raw).success).toBe(true);
     const w = (await load()).weapons[JIUCHI]!;
     expect(w.name).toBe('旧齿');
     expect(w.type).toBe('broadblade');
@@ -227,10 +273,6 @@ describe('4.0 first batch: weapons 魇欲 and 旧齿', () => {
 
 describe('4.0 first batch: echo sets (2-piece only)', () => {
   it('血棘权欲之路 2-piece is fusion bonus +10%; 心怀明日之誓 2-piece is healing bonus +10%; no 5-piece recorded', async () => {
-    for (const f of ['xue-ji-quan-yu-zhi-lu', 'xin-huai-ming-ri-zhi-shi']) {
-      const raw = JSON.parse(readFileSync(join(DATA, 'echo-sets', f + '.json'), 'utf8'));
-      expect(echoSetRecordSchema.safeParse(raw).success, f).toBe(true);
-    }
     const d = await load();
     const a = d.echoSets[XUEJI]!;
     const b = d.echoSets[XINHUAI]!;
@@ -245,7 +287,7 @@ describe('4.0 first batch: echo sets (2-piece only)', () => {
   it('血棘权欲之路 2-piece adds 0.10 to the bonus zone of a fusion action; 心怀明日之誓 does not change damage', async () => {
     const d = await load();
     const echoes = (setId: string, n: number) => Array.from({ length: n }, (_, i) => ({ setId, cost: 1 as const, echoName: 'fixture-' + i, mainStats: [], subStats: [] }));
-    const run = (setId?: string, n = 0) => evaluate(wuwaPlugin, d, annaInput(d, { skillId: 'char.an-na.liberation', echoes: setId ? echoes(setId, n) : [] }));
+    const run = (setId?: string, n = 0) => evaluate(wuwaPlugin, d, carrierInput(d, { dmgType: 'basic', echoes: setId ? echoes(setId, n) : [] }));
     const none = run();
     const two = run(XUEJI, 2);
     const heal = run(XINHUAI, 2);
