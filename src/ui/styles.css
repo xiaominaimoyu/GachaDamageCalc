@@ -1367,3 +1367,14 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
   .sky, .topbar, .toast-host, .drawer, .drawer-scrim { display: none; }
   body { background: #fff; color: #000; }
 }
+/* Effect catalog */
+.effect-detail { margin-top: 1rem; border-top: 1px dashed var(--ink-500); padding-top: 0.75rem; }
+.effect-detail h3 { margin: 0 0.5rem 0 0; font-size: 1rem; }
+.effect-detail h4 { margin: 0.75rem 0 0.25rem; font-size: 0.8125rem; }
+.effect-dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.125rem 0.75rem; margin: 0; font-size: 0.8125rem; }
+.effect-dl dt { color: var(--cool-dim); }
+.effect-dl dd { margin: 0; }
+.effect-sources { margin: 0; padding-left: 1.1rem; font-size: 0.8125rem; }
+.step-effect-notes { grid-column: 1 / -1; }
+.step-effect-notes p { margin: 0.25rem 0; }
+.unverified-mark { color: var(--warn); }

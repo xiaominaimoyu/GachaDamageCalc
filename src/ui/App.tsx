@@ -14,6 +14,9 @@ import type { CalibRecord } from './CalibrationPanel';
 import { ControlDeck } from './ControlDeck';
 import type { SavedView } from './ControlDeck';
 import { DataLedger, PLACEHOLDER_NOTICE } from './DataLedger';
+import { EffectCatalog } from './EffectCatalog';
+import type { EffectCatalogActions } from './EffectCatalog';
+import { newEffectAction, toEffectAction } from './effectCatalog';
 import { ResultStage } from './ResultStage';
 import { DiffStage } from './DiffStage';
 import type { Snapshot } from './diff';
@@ -114,6 +117,42 @@ function restoreInput(plugin: GamePlugin, data: GameData): CalcInput {
   return plugin.sampleInput?.(data) ?? fallbackInput(data);
 }
 
+interface StoredView {
+  id: string;
+  name: string;
+  file: string;
+}
+
+interface StoredActionError {
+  file: string;
+  message: string;
+}
+
+interface RejectedView extends StoredActionError {
+  view: StoredView;
+}
+
+function storedDocActionError(plugin: GamePlugin): StoredActionError | undefined {
+  const stored = readStore<{ gameId: string; file: string }>('doc');
+  if (stored && stored.gameId === plugin.id && typeof stored.file === 'string') {
+    const parsed = importBuild(stored.file);
+    if (!parsed.ok && parsed.actionError) return { file: stored.file, message: parsed.message };
+  }
+  return undefined;
+}
+
+function storedViewActionErrors(): RejectedView[] {
+  const stored = readStore<StoredView[]>('views');
+  if (!Array.isArray(stored)) return [];
+  const out: RejectedView[] = [];
+  for (const v of stored) {
+    if (typeof v?.file !== 'string') continue;
+    const parsed = importBuild(v.file);
+    if (!parsed.ok && parsed.actionError) out.push({ view: v, file: v.file, message: parsed.message });
+  }
+  return out;
+}
+
 function fallbackInput(data: GameData): CalcInput {
   const first = Object.values(data.characters)[0];
   const weapon = Object.values(data.weapons)[0];
@@ -177,6 +216,8 @@ function Workspace({
     }
     return out;
   });
+  const [docActionError, setDocActionError] = useState(() => storedDocActionError(plugin));
+  const [rejectedViews, setRejectedViews] = useState(storedViewActionErrors);
   const [records, setRecords] = useState<CalibRecord[]>(() => {
     const stored = readStore<unknown>('calib');
     return isCalibArray(stored) ? stored : SEED_RECORDS;
@@ -258,13 +299,18 @@ function Workspace({
 
   /* persistence */
   useEffect(() => {
+    // Keep the original conflicting build until the user explicitly replaces it.
+    if (docActionError) return;
     const t = window.setTimeout(() => writeStore('doc', { gameId, file: exportBuild(input) }), 350);
     return () => window.clearTimeout(t);
-  }, [input, gameId]);
+  }, [input, gameId, docActionError]);
 
   useEffect(() => {
-    writeStore('views', views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })));
-  }, [views]);
+    writeStore('views', [
+      ...views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })),
+      ...rejectedViews.map((r) => r.view),
+    ]);
+  }, [views, rejectedViews]);
 
   useEffect(() => {
     writeStore('calib', records);
@@ -319,6 +365,32 @@ function Workspace({
     setDrawerScroll(undefined);
   }, []);
 
+  const effectCatalogActions: EffectCatalogActions = {
+    useForCurrent: (effectId) => {
+      const step = input.rotation.steps[safeFocus];
+      const name = getCatalogued(data.effects, effectId)?.name ?? effectId;
+      if (!step) {
+        pushToast('请先在轮次中选择一个步骤，或新增为效应步骤。', 'info');
+        return;
+      }
+      edit(`step${safeFocus}.effect`, (i) => withStep(i, safeFocus, { action: toEffectAction(step.action, effectId) }));
+      pushToast(`第 ${safeFocus + 1} 步已设为「${name}」，请选择层数。`, 'ok');
+    },
+    addAsStep: (effectId) => {
+      const template = input.rotation.steps[safeFocus];
+      const name = getCatalogued(data.effects, effectId)?.name ?? effectId;
+      const step: RotationStep = {
+        action: newEffectAction(`step-${Date.now()}`, effectId, template?.action.skillLevel ?? 10),
+        count: 1,
+        toggles: [],
+      };
+      const at = input.rotation.steps.length === 0 ? 0 : safeFocus + 1;
+      edit('step.add', (i) => insertStep(i, at, step));
+      setFocus(at);
+      pushToast(`已新增「${name}」效应步骤，请选择层数。`, 'ok');
+    },
+  };
+
   const actions: RotationActions = {
     focus: setFocus,
     select: (index, on) =>
@@ -334,19 +406,29 @@ function Workspace({
       const template = input.rotation.steps[safeFocus];
       const character = getCatalogued(data.characters, input.main.characterId);
       const skill = character?.skills[0];
+      const id = `step-${Date.now()}`;
+      // When the current step is an effect step, the new step is the same effect with its stacks.
+      const fromEffect = template?.action.effectId !== undefined;
+      const action: RotationStep['action'] = fromEffect
+        ? { ...template.action, id }
+        : {
+            id,
+            skillId: template?.action.skillId ?? skill?.id ?? '',
+            hitLabel: template?.action.hitLabel ?? skill?.hits[0]?.label,
+            skillLevel: template?.action.skillLevel ?? 10,
+          };
+      if (fromEffect) {
+        delete action.skillId;
+        if (action.hitLabel === undefined) delete action.hitLabel;
+      }
       const step: RotationStep = {
-        action: {
-          id: `step-${Date.now()}`,
-          skillId: template?.action.skillId ?? skill?.id ?? '',
-          hitLabel: template?.action.hitLabel ?? skill?.hits[0]?.label,
-          skillLevel: template?.action.skillLevel ?? 10,
-        },
+        action,
         count: 1,
         toggles: [...(template?.toggles ?? [])],
       };
       edit('step.add', (i) => insertStep(i, safeFocus + 1, step));
       setFocus(safeFocus + 1);
-      pushToast('已新增步骤，增益沿用当前步。', 'ok');
+      pushToast(fromEffect ? '已新增效应步骤，沿用当前步的效应与层数。' : '已新增步骤，增益沿用当前步。', 'ok');
     },
     duplicate: (indices) => {
       edit('step.duplicate', (i) => duplicateSteps(i, indices));
@@ -520,6 +602,36 @@ function Workspace({
       />
 
       <div className="wrap">
+        {docActionError && (
+          <div>
+            <Notice tone="bad">
+              无法读取上次保存的构筑。{docActionError.message}。当前显示临时构筑，原保存内容已保留，自动保存已暂停。
+            </Notice>
+            <button type="button" className="btn btn-sm" onClick={() => downloadText('saved-build-original.json', docActionError.file)}>
+              下载原始构筑
+            </button>{' '}
+            <button type="button" className="btn btn-sm" onClick={() => setDocActionError(undefined)}>
+              用当前构筑替换原保存内容
+            </button>
+          </div>
+        )}
+        {rejectedViews.map((r, index) => (
+          <div key={index}>
+            <Notice tone="bad">
+              无法读取已保存视图「{typeof r.view.name === 'string' ? r.view.name : `第 ${index + 1} 个`}」。{r.message}。原保存内容已保留。
+            </Notice>
+            <button type="button" className="btn btn-sm" onClick={() => downloadText(`saved-view-${index + 1}-original.json`, r.file)}>
+              下载原始视图
+            </button>{' '}
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setRejectedViews((rs) => rs.filter((_, i) => i !== index))}
+            >
+              删除此无效视图
+            </button>
+          </div>
+        ))}
         <section className="hero">
           <div>
             <span className="eyebrow">DAMAGE PIPELINE · {data.manifest.dataVersion}</span>
@@ -630,6 +742,7 @@ function Workspace({
               }}
             />
             <DataLedger data={data} plugin={plugin} />
+            <EffectCatalog data={data} plugin={plugin} actions={effectCatalogActions} />
           </div>
 
           <div className="col col-right col-sticky">
@@ -683,6 +796,8 @@ function Workspace({
                 removeStore('doc');
                 removeStore('views');
                 removeStore('calib');
+                setDocActionError(undefined);
+                setRejectedViews([]);
                 resetAll();
                 setViews([]);
                 setRecords(SEED_RECORDS);
