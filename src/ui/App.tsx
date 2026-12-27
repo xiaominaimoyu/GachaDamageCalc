@@ -4,9 +4,9 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { getCatalogued } from '../catalog';
 import { evaluateBuild, withoutTimeline } from '../engine';
-import type { BuildEvaluation, CalcMode, CalcResult, GamePlugin, TimelineHitResult, TimelineResult } from '../engine';
+import type { BuildEvaluation, CalcMode, CalcResult, GamePlugin, TimelineResult } from '../engine';
 import { findPlugin, gamePlugins } from '../games/registry';
-import { exportBuild, exportBuildChecked, importBuild, isWithinSizeLimit } from '../schema/safeImport';
+import { exportBuildChecked, importBuild, isWithinSizeLimit } from '../schema/safeImport';
 import type { CalcInput, GameData, Modifier, PartyMember, RotationStep } from '../schema/types';
 import { BuildPanel } from './BuildPanel';
 import { CalibrationPanel, SEED_RECORDS } from './CalibrationPanel';
@@ -217,7 +217,8 @@ function Workspace({
   const [openZone, setOpenZone] = useState<string | null>(null);
   const [drawerScroll, setDrawerScroll] = useState<string | undefined>(undefined);
   const [openHitDrawer, setOpenHitDrawer] = useState<{
-    hit: TimelineHitResult;
+    actionId: string;
+    hitId: string;
     zoneKey: string;
     triggerEl: HTMLElement | null;
   } | null>(null);
@@ -229,6 +230,7 @@ function Workspace({
     triggerEl: HTMLElement | null;
   } | null>(null);
   const saveFailedNotifiedRef = useRef(false);
+  const viewsSaveFailedRef = useRef(false);
   const [views, setViews] = useState<SavedView[]>(() => {
     const stored = readStore<{ id: string; name: string; file: string }[]>('views');
     if (!Array.isArray(stored)) return [];
@@ -334,8 +336,14 @@ function Workspace({
     dispatch({ type: 'edit', tag, produce });
   }, []);
 
-  const undo = useCallback(() => dispatch({ type: 'undo' }), []);
-  const redo = useCallback(() => dispatch({ type: 'redo' }), []);
+  const undo = useCallback(() => {
+    setOpenHitDrawer(null);
+    dispatch({ type: 'undo' });
+  }, []);
+  const redo = useCallback(() => {
+    setOpenHitDrawer(null);
+    dispatch({ type: 'redo' });
+  }, []);
 
   /* persistence */
   useEffect(() => {
@@ -364,11 +372,21 @@ function Workspace({
   }, [input, gameId, docActionError, pushToast]);
 
   useEffect(() => {
-    writeStore('views', [
-      ...views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })),
-      ...rejectedViews.map((r) => r.view),
-    ]);
-  }, [views, rejectedViews]);
+    const serialized: StoredView[] = [];
+    for (const v of views) {
+      const checked = exportBuildChecked(v.input);
+      if (checked.ok) serialized.push({ id: v.id, name: v.name, file: checked.text });
+    }
+    const ok = writeStore('views', [...serialized, ...rejectedViews.map((r) => r.view)]);
+    if (!ok) {
+      if (!viewsSaveFailedRef.current) {
+        viewsSaveFailedRef.current = true;
+        pushToast('本机保存视图失败：请检查浏览器存储设置。', 'bad');
+      }
+    } else {
+      viewsSaveFailedRef.current = false;
+    }
+  }, [views, rejectedViews, pushToast]);
 
   useEffect(() => {
     writeStore('calib', records);
@@ -541,9 +559,27 @@ function Workspace({
   };
 
   const saveView = () => {
+    const checked = exportBuildChecked(input);
+    if (!checked.ok) {
+      pushToast('当前构筑超过 256 KiB，无法保存视图。请减少时间轴条目或来源记录后再保存。', 'bad');
+      return;
+    }
     const name = `视图 ${views.length + 1} · ${input.rotation.steps.length} 步`;
     const view: SavedView = { id: `v-${Date.now()}`, name, input };
-    setViews((v) => [...v, view]);
+    const nextViews = [...views, view];
+    const serialized: StoredView[] = [];
+    for (const v of nextViews) {
+      const c = exportBuildChecked(v.input);
+      if (c.ok) serialized.push({ id: v.id, name: v.name, file: c.text });
+    }
+    const ok = writeStore('views', [...serialized, ...rejectedViews.map((r) => r.view)]);
+    if (!ok) {
+      viewsSaveFailedRef.current = true;
+      pushToast('本机保存视图失败：请检查浏览器存储设置或清理旧视图后重试。', 'bad');
+      return;
+    }
+    viewsSaveFailedRef.current = false;
+    setViews(nextViews);
     pushToast(`已保存「${name}」，只存在本机浏览器。`, 'ok');
   };
 
@@ -775,7 +811,7 @@ function Workspace({
               hasDisabledTimeline={input.timeline !== undefined && input.timeline.enabled === false}
               onOpenHitZone={(hit, zoneKey, triggerEl) => {
                 setOpenZone(null);
-                setOpenHitDrawer({ hit, zoneKey, triggerEl });
+                setOpenHitDrawer({ actionId: hit.actionId, hitId: hit.hitId, zoneKey, triggerEl });
               }}
             />
             {!result.ok && !unpublished && !calcFailed && (
@@ -787,6 +823,7 @@ function Workspace({
               snapshots={snapshots}
               onCapture={captureSnapshot}
               onDelete={(id) => setSnapshots((prev) => prev.filter((s) => s.id !== id))}
+              timelineActive={timelineActive}
             />
             <RotationEditor
               data={data}
@@ -811,7 +848,7 @@ function Workspace({
               onPolicyChange={(key, value) => edit(`policy.${key}`, (i) => setPolicy(i, key, value))}
               onOpenHitZone={(hit, zoneKey, triggerEl) => {
                 setOpenZone(null);
-                setOpenHitDrawer({ hit, zoneKey, triggerEl });
+                setOpenHitDrawer({ actionId: hit.actionId, hitId: hit.hitId, zoneKey, triggerEl });
               }}
               onLocalInvalidChange={setTimelineLocalInvalid}
               onToast={pushToast}
@@ -822,6 +859,7 @@ function Workspace({
               mode={mode}
               stepCount={stepCount}
               records={records}
+              timelineActive={timelineActive}
               onChange={(id, patch) => setRecords((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)))}
               onAdd={() =>
                 setRecords((rs) => [
@@ -929,19 +967,23 @@ function Workspace({
           onClose={closeDrawer}
         />
       )}
-      {openHitDrawer && (() => {
-        const hz = openHitDrawer.hit.step.zonesByMode[mode].find((z) => z.key === openHitDrawer.zoneKey);
+      {openHitDrawer && timelineActive && timelineResult?.ok && !timelineLocalInvalid && (() => {
+        const liveHit = timelineResult.actions
+          .find((a) => a.actionId === openHitDrawer.actionId)
+          ?.hits.find((h) => h.hitId === openHitDrawer.hitId);
+        if (!liveHit) return null;
+        const hz = liveHit.step.zonesByMode[mode].find((z) => z.key === openHitDrawer.zoneKey);
         if (!hz) return null;
-        const hSlot = openHitDrawer.hit.step.zones.findIndex((z) => z.key === openHitDrawer.zoneKey);
+        const hSlot = liveHit.step.zones.findIndex((z) => z.key === openHitDrawer.zoneKey);
         const hitMods = new Map<string, Modifier>(modifiers);
-        for (const m of openHitDrawer.hit.projectedModifiers) hitMods.set(m.id, m);
+        for (const m of liveHit.projectedModifiers) hitMods.set(m.id, m);
         return (
           <ZoneDrawer
             zone={hz}
             slot={Math.max(hSlot, 0)}
-            stepIndex={openHitDrawer.hit.stepIndex}
+            stepIndex={liveHit.stepIndex}
             modifiers={hitMods}
-            inactive={openHitDrawer.hit.step.inactive}
+            inactive={liveHit.step.inactive}
             data={data}
             onClose={closeDrawer}
           />

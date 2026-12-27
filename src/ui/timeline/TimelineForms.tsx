@@ -1092,7 +1092,7 @@ export function TimelineBuffsForm({
                               if (k === 'window') {
                                 return {
                                   ...b,
-                                  trigger: { kind: 'window', startMs: 0, endMs: Math.max(1000, Math.min(timeline.durationMs, 5000)) },
+                                  trigger: { kind: 'window', startMs: 0, endMs: Math.max(1, Math.min(timeline.durationMs, 5000)) },
                                 };
                               }
                               if (k === 'at') {

@@ -115,16 +115,18 @@ export function TimelineEditor({
   }, []);
 
 
-  // Warn before page unload when an uncommitted first-time draft exists.
+  // Warn before page unload when an uncommitted draft or local invalid input exists.
+  const hasUncommittedDraft = Boolean(draft && (draft.open || draft.durationRaw.trim() !== ''));
+  const hasLocalErrors = Object.keys(localErrors).length > 0;
   useEffect(() => {
-    if (!draft || (!draft.open && draft.durationRaw.trim() === '')) return;
+    if (!hasUncommittedDraft && !hasLocalErrors) return;
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = '';
     };
     window.addEventListener('beforeunload', onBeforeUnload);
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
-  }, [draft]);
+  }, [hasUncommittedDraft, hasLocalErrors]);
 
   const handleFieldInvalid = useCallback(
     (fieldId: string, error: string | undefined) => {
@@ -741,8 +743,8 @@ export function TimelineEditor({
             unit={unit}
             mode={mode}
             localInvalid={hasLocalInvalid}
-            onDragWindowBuff={(buffId, startMs, endMs) => {
-              updateTimeline(`timeline.drag.${buffId}`, (tl) => ({
+            onDragWindowBuff={(buffId, startMs, endMs, undoTag) => {
+              updateTimeline(undoTag, (tl) => ({
                 ...tl,
                 buffs: tl.buffs.map((b) =>
                   b.id === buffId && b.trigger.kind === 'window'

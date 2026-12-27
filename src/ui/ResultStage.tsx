@@ -290,7 +290,7 @@ export function ResultStage({
         </div>
       )}
 
-      {result.ok && zones.length > 0 && (
+      {!timelineActive && result.ok && zones.length > 0 && (
         <div className="pipeline" role="group" aria-label="乘区管线">
           {zones.map((z, i) => (
             <ZoneCard
@@ -306,7 +306,7 @@ export function ResultStage({
         </div>
       )}
 
-      {result.ok && (
+      {!timelineActive && result.ok && (
         <div className="table-wrap stage-table">
           <table aria-label="乘区明细">
             <thead>

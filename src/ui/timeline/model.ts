@@ -1216,3 +1216,33 @@ export function remapTimelineOnDuplicateSteps(timeline: TimelineSpec, indices: n
     ),
   };
 }
+
+/**
+ * Shared boundary calculation for explicit [startMs, endMs) window drag and
+ * keyboard arrow nudging. Always starts from the authored trigger window,
+ * keeps 0 <= startMs < endMs <= durationMs, preserves original duration on
+ * move, and returns null when displacement produces no change.
+ */
+export function clampWindowDrag(
+  origStart: Ms,
+  origEnd: Ms,
+  deltaMs: number,
+  dragMode: 'move' | 'resize',
+  durationMs: Ms,
+): { startMs: Ms; endMs: Ms } | null {
+  if (deltaMs === 0) return null;
+  const maxEnd = Math.max(1, durationMs);
+  if (dragMode === 'move') {
+    const origSpan = Math.max(1, origEnd - origStart);
+    const span = Math.min(origSpan, maxEnd);
+    const maxStart = Math.max(0, maxEnd - span);
+    const nextStart = Math.max(0, Math.min(maxStart, origStart + deltaMs));
+    const nextEnd = nextStart + span;
+    if (nextStart === origStart && nextEnd === origEnd) return null;
+    return { startMs: nextStart, endMs: nextEnd };
+  }
+  const nextStart = Math.max(0, Math.min(origStart, maxEnd - 1));
+  const nextEnd = Math.max(nextStart + 1, Math.min(maxEnd, origEnd + deltaMs));
+  if (nextStart === origStart && nextEnd === origEnd) return null;
+  return { startMs: nextStart, endMs: nextEnd };
+}

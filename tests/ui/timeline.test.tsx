@@ -7,6 +7,7 @@ import type { TimelineSpec } from '../../src/schema/timeline';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import {
   buildTimelineTracks,
+  clampWindowDrag,
   collectInvalidRefs,
   deleteActionCascade,
   deleteActionKeepRefs,
@@ -31,6 +32,7 @@ afterEach(() => {
 });
 
 const ready = () => screen.findByRole('table', { name: '乘区明细' });
+const readyTimeline = () => screen.findByRole('switch', { name: '启用时间轴' });
 const timelineSection = () => document.getElementById('timeline') as HTMLElement;
 const timelineSwitch = () => within(timelineSection()).getByRole('switch', { name: '启用时间轴' });
 
@@ -397,7 +399,7 @@ describe('timeline UI interaction & a11y', () => {
     );
 
     const { container } = render(<App />);
-    await ready();
+    await readyTimeline();
 
     // Rendered as plain text, zero injected <img> or <script> tags
     expect(container.querySelectorAll('img')).toHaveLength(0);
@@ -423,5 +425,271 @@ describe('timeline UI interaction & a11y', () => {
     };
     const checked = exportBuildChecked(hugeBuild);
     expect(checked.ok).toBe(false);
+  });
+});
+
+describe('regression tests for drag bounds, independent undo, size limits, static notices, and live hit details', () => {
+  it('clampWindowDrag preserves original duration, clamps within durationMs, and ignores zero displacement', () => {
+    expect(clampWindowDrag(0, 6000, 0, 'move', 10000)).toBeNull();
+    // Moving 0-6000 right by 1000 stays 1000-7000 (keeps full 6000 duration)
+    expect(clampWindowDrag(0, 6000, 1000, 'move', 10000)).toEqual({ startMs: 1000, endMs: 7000 });
+    // Moving 8000-9500 right by 5000 clamps to 8500-10000 (within durationMs=10000)
+    expect(clampWindowDrag(8000, 9500, 5000, 'move', 10000)).toEqual({ startMs: 8500, endMs: 10000 });
+    // Moving already-clamped 8500-10000 further right produces no change (returns null)
+    expect(clampWindowDrag(8500, 10000, 1000, 'move', 10000)).toBeNull();
+    // Resizing endMs clamps to durationMs
+    expect(clampWindowDrag(8000, 9500, 3000, 'resize', 10000)).toEqual({ startMs: 8000, endMs: 10000 });
+  });
+
+  it('preserves authored window duration when nudging an early-ended buff, clamps to cycle end, and keeps each drag as a separate undo step', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    const withEarlyEnd = {
+      ...base,
+      timeline: {
+        version: 1 as const,
+        enabled: true,
+        durationMs: 10000,
+        actions: [],
+        buffs: [
+          {
+            id: 'b-early',
+            label: '早停窗',
+            source: { kind: 'manual' as const },
+            target: { kind: 'track' as const },
+            trigger: { kind: 'window' as const, startMs: 0, endMs: 6000 },
+            endOn: [{ kind: 'at' as const, atMs: 2000 }],
+            refresh: 'refresh' as const,
+            stacking: { maxStacks: 5, increment: 1 },
+            decay: { kind: 'all' as const },
+          },
+          {
+            id: 'b-drag',
+            label: '拖动窗',
+            source: { kind: 'manual' as const },
+            target: { kind: 'track' as const },
+            trigger: { kind: 'window' as const, startMs: 8000, endMs: 9500 },
+            refresh: 'refresh' as const,
+            stacking: { maxStacks: 5, increment: 1 },
+            decay: { kind: 'all' as const },
+          },
+        ],
+      },
+    };
+    window.localStorage.setItem(
+      'gdc.v1.doc',
+      JSON.stringify({ gameId: base.gameId, file: exportBuild(withEarlyEnd) }),
+    );
+
+    render(<App />);
+    await readyTimeline();
+
+    // 1. Nudge early-ended buff (authored 0-6000, displayed 0-2000) right by +1000 ms via Shift+ArrowRight
+    const earlyBtn = within(timelineSection()).getByRole('button', { name: /早停窗，0 毫秒 至 2000 毫秒/ });
+    fireEvent.keyDown(earlyBtn, { key: 'ArrowRight', shiftKey: true });
+    // Expand b-early in form and verify authored startMs=1000, endMs=7000 (original 6000 ms duration preserved!)
+    fireEvent.click(document.getElementById('tl-buff-b-early')!.querySelector('button')!);
+    expect(document.getElementById('tl-buff-b-early-win-start')).toHaveValue('1000');
+    expect(document.getElementById('tl-buff-b-early-win-end')).toHaveValue('7000');
+
+    // 2. Clamp drag within durationMs (10000 ms) and verify two independent drags undo one at a time
+    const dragBtn = within(timelineSection()).getByRole('button', { name: /拖动窗，8000 毫秒 至 9500 毫秒/ });
+    const lane = dragBtn.closest('.tl-track-lane') as HTMLElement;
+    vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue({
+      width: 1000,
+      height: 40,
+      top: 0,
+      left: 0,
+      right: 1000,
+      bottom: 40,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    // Drag right past cycle end -> clamps to 8500-10000 (valid, no error)
+    fireEvent.pointerDown(dragBtn, { clientX: 500, pointerId: 1 });
+    fireEvent.pointerMove(dragBtn, { clientX: 900, pointerId: 1 });
+    fireEvent.pointerUp(dragBtn, { clientX: 900, pointerId: 1 });
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ })).toBeInTheDocument();
+
+    // Independent drag #2: move left 1000 ms -> 7500-9000
+    const dragBtn2 = within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ });
+    fireEvent.pointerDown(dragBtn2, { clientX: 500, pointerId: 2 });
+    fireEvent.pointerMove(dragBtn2, { clientX: 400, pointerId: 2 });
+    fireEvent.pointerUp(dragBtn2, { clientX: 400, pointerId: 2 });
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，7500 毫秒 至 9000 毫秒/ })).toBeInTheDocument();
+
+    // First Undo restores 8500-10000 (NOT 8000-9500); second Undo restores 8000-9500
+    const undoBtn = within(document.querySelector<HTMLElement>('.topbar')!).getByRole('button', { name: '撤销' });
+    fireEvent.click(undoBtn);
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ })).toBeInTheDocument();
+    fireEvent.click(undoBtn);
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8000 毫秒 至 9500 毫秒/ })).toBeInTheDocument();
+  });
+
+  it('annotates DiffStage and CalibrationPanel as static snapshot in timeline mode, hides static ResultStage table, and restores exact static totals when disabled', async () => {
+    render(<App />);
+    await ready();
+
+    // Record static totals before enabling timeline
+    const readTriple = () => ({
+      noCrit: within(screen.getByRole('group', { name: '未暴击总计' })).getByText(/[\d,]+/).textContent,
+      crit: within(screen.getByRole('group', { name: '暴击总计' })).getByText(/[\d,]+/).textContent,
+      expected: within(screen.getByRole('group', { name: '期望总计' })).getByText(/[\d,]+/).textContent,
+    });
+    const before = readTriple();
+
+    fireEvent.click(timelineSwitch());
+    fireEvent.change(within(timelineSection()).getByLabelText(/周期时长/), { target: { value: '10000' } });
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '创建并启用' }));
+
+    // Static notices appear in both DiffStage and CalibrationPanel
+    const notices = screen.getAllByText('静态快照：此面板显示静态快照结果，未使用时间轴。');
+    expect(notices).toHaveLength(2);
+    // Static 乘区明细 table is hidden while timeline mode is active
+    expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
+
+    // Disabling timeline restores static table and exact pre-timeline totals
+    fireEvent.click(timelineSwitch());
+    await ready();
+    expect(readTriple()).toEqual(before);
+    expect(screen.queryByText('静态快照：此面板显示静态快照结果，未使用时间轴。')).toBeNull();
+  });
+
+  it('opens confirmation dialog when deleting a referenced timeline action and updates/closes live hit detail and drawer on edit/undo', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    const withActionAndBuff = {
+      ...base,
+      timeline: {
+        version: 1 as const,
+        enabled: true,
+        durationMs: 10000,
+        actions: [
+          {
+            id: 'a1',
+            type: 'damage' as const,
+            kind: 'skill' as const,
+            characterId: base.main.characterId,
+            stepIndex: 0,
+            stepActionId: base.rotation.steps[0]!.action.id,
+            occurrence: 0,
+            startMs: 0,
+            endMs: 1000,
+            hits: [{ id: 'h1', hitAtMs: 500 }],
+          },
+        ],
+        buffs: [
+          {
+            id: 'b1',
+            label: '依赖动作Buff',
+            source: { kind: 'manual' as const },
+            target: { kind: 'track' as const },
+            trigger: { kind: 'event' as const, on: { event: 'hit' as const, actionId: 'a1', hitId: 'h1' }, durationMs: 3000 },
+            refresh: 'refresh' as const,
+            stacking: { maxStacks: 5, increment: 1 },
+            decay: { kind: 'all' as const },
+          },
+        ],
+      },
+    };
+    window.localStorage.setItem(
+      'gdc.v1.doc',
+      JSON.stringify({ gameId: base.gameId, file: exportBuild(withActionAndBuff) }),
+    );
+
+    render(<App />);
+    await readyTimeline();
+
+    // 1. Live hit detail updates when hitAtMs changes from 500 to 900
+    const marker = within(timelineSection()).getByRole('button', { name: /500 毫秒，命中/ });
+    fireEvent.click(marker);
+    expect(within(timelineSection()).getByText('500 毫秒 · 本次命中结算时')).toBeInTheDocument();
+
+    // Expand action a1 and edit hitAtMs to 900
+    fireEvent.click(document.getElementById('tl-action-a1')!.querySelector('button')!);
+    const hitInput = document.getElementById('tl-action-a1-hit-h1') as HTMLInputElement;
+    fireEvent.change(hitInput, { target: { value: '900' } });
+    fireEvent.blur(hitInput);
+    expect(within(timelineSection()).getByText('900 毫秒 · 本次命中结算时')).toBeInTheDocument();
+    expect(within(timelineSection()).queryByText('500 毫秒 · 本次命中结算时')).toBeNull();
+
+    // Open hit ZoneDrawer, then click Undo -> drawer closes automatically
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '查看本次命中的乘区' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    const undoBtn = within(document.querySelector<HTMLElement>('.topbar')!).getByRole('button', { name: '撤销' });
+    fireEvent.click(undoBtn);
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    // 2. Deleting referenced action a1 via UI opens confirmation dialog
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '删除动作 a1' }));
+    const delDialog = await screen.findByRole('dialog');
+    expect(within(delDialog).getAllByRole('radio')).toHaveLength(3);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('blocks both main Export button and Save View when build exceeds 256 KiB and reports storage failure on saveView', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    // Construct a valid build just under 256 KiB so it loads cleanly, then push it over 256 KiB in UI
+    const makeMod = (n: number) => ({
+      id: `near-cap-${n}`,
+      label: `m${n}-${'x'.repeat(450)}`,
+      source: 'manual',
+      target: 'atkPct',
+      op: 'add' as const,
+      value: 0.001,
+      appliesTo: 'always' as const,
+      provenance: {
+        status: 'draft' as const,
+        gameVersion: '3.8',
+        schemaVersion: 1,
+        enteredAt: '2026-12-27',
+        confidence: 'secondary' as const,
+        sources: [],
+      },
+    });
+    const nearCapBuild = {
+      ...base,
+      customModifiers: Array.from({ length: 10 }, (_, i) => makeMod(i)),
+    };
+    expect(exportBuildChecked(nearCapBuild).ok).toBe(true);
+    window.localStorage.setItem(
+      'gdc.v1.doc',
+      JSON.stringify({ gameId: base.gameId, file: exportBuild(nearCapBuild) }),
+    );
+
+    const createObjUrl = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock');
+    render(<App />);
+    await ready();
+
+    // Add a timeline and a buff with long label to push serialized JSON over 256 KiB
+    fireEvent.click(timelineSwitch());
+    fireEvent.change(within(timelineSection()).getByLabelText(/周期时长/), { target: { value: '10000' } });
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '创建并启用' }));
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '+ 新增 Buff' }));
+    const labelInput = document.getElementById('tl-buff-buff-1-label') as HTMLInputElement;
+    fireEvent.change(labelInput, { target: { value: 'y'.repeat(265 * 1024) } });
+
+    // Main TopBar Export button blocks download and shows error toast
+    const exportBtn = within(document.querySelector<HTMLElement>('.topbar')!).getByRole('button', { name: '导出' });
+    fireEvent.click(exportBtn);
+    expect(createObjUrl).not.toHaveBeenCalled();
+    expect(within(document.querySelector<HTMLElement>('.toast-host')!).getByText(/超过 256 KiB，未导出/)).toBeInTheDocument();
+
+    // ControlDeck Save View button also blocks saving >256 KiB and shows error toast
+    const saveViewBtn = screen.getByRole('button', { name: /保存当前为新视图/ });
+    fireEvent.click(saveViewBtn);
+    expect(within(document.querySelector<HTMLElement>('.toast-host')!).getByText(/超过 256 KiB，无法保存视图/)).toBeInTheDocument();
+
+    // Storage write failure on a normal build shows failure toast
+    fireEvent.change(labelInput, { target: { value: 'short' } });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    fireEvent.click(saveViewBtn);
+    expect(within(document.querySelector<HTMLElement>('.toast-host')!).getByText(/本机保存视图失败/)).toBeInTheDocument();
   });
 });

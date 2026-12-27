@@ -53,6 +53,11 @@ export function TimeField({
   }
 
   useEffect(() => {
+    onInvalidChange(id, undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncKey]);
+
+  useEffect(() => {
     return () => {
       onInvalidChange(id, undefined);
     };

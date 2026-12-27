@@ -5,15 +5,16 @@
 
 import { useMemo, useRef, useState } from 'react';
 import type {
-  ActiveBuffState,
   TimelineHitResult,
   TimelineResult,
 } from '../../engine/timeline';
 import type { CalcMode } from '../../engine/types';
 import type { Ms, TimelineSpec } from '../../schema/timeline';
+import type { Id } from '../../schema/types';
 import { fmtInt } from '../lib';
 import {
   BLOCKED_REASON_LABEL,
+  clampWindowDrag,
   formatTimeWithUnit,
   type TimelineBlockVM,
   type TimelineMarkerVM,
@@ -25,9 +26,9 @@ import {
 const MAX_VISIBLE_BLOCKS = 500;
 const TABLE_PAGE_SIZE = 100;
 
-export type SelectedTimelineDetail =
-  | { basis: 'hit'; marker: TimelineMarkerVM; hit: TimelineHitResult }
-  | { basis: 'time'; timeMs: Ms; isCycleEnd: boolean; active: ActiveBuffState[] };
+export type SelectedTimelineTarget =
+  | { basis: 'hit'; actionId: Id; hitId: Id }
+  | { basis: 'time'; timeMs: Ms; isCycleEnd: boolean };
 
 export function TimelineTrackView({
   timeline,
@@ -50,7 +51,7 @@ export function TimelineTrackView({
   unit: TimelineUnit;
   mode: CalcMode;
   localInvalid: boolean;
-  onDragWindowBuff: (buffId: string, startMs: Ms, endMs: Ms) => void;
+  onDragWindowBuff: (buffId: string, startMs: Ms, endMs: Ms, undoTag: string) => void;
   onFocusBuffForm: (buffId: string, field: 'trigger') => void;
   onFocusItem: (elementId: string) => void;
   onOpenHitZone: (hit: TimelineHitResult, zoneKey: string, triggerEl: HTMLElement | null) => void;
@@ -59,8 +60,10 @@ export function TimelineTrackView({
   const durationMs = Math.max(timeline.durationMs, 1);
   const [rangeSlice, setRangeSlice] = useState(0);
   const [tablePage, setTablePage] = useState(1);
-  const [detail, setDetail] = useState<SelectedTimelineDetail | null>(null);
+  const [selectedTarget, setSelectedTarget] = useState<SelectedTimelineTarget | null>(null);
   const [highlightedBuffId, setHighlightedBuffId] = useState<string | null>(null);
+  const dragSeqRef = useRef(0);
+  const keySeqRef = useRef(0);
   const dragRef = useRef<{
     buffId: string;
     mode: 'move' | 'resize';
@@ -68,6 +71,7 @@ export function TimelineTrackView({
     trackWidth: number;
     origStart: Ms;
     origEnd: Ms;
+    undoTag: string;
   } | null>(null);
 
   const totalBlocks = useMemo(
@@ -88,21 +92,31 @@ export function TimelineTrackView({
   const pct = (ms: number): number =>
     Math.min(100, Math.max(0, ((ms - viewStartMs) / viewSpan) * 100));
 
+  const authoredWindowOf = (buffId: Id): { startMs: Ms; endMs: Ms } | null => {
+    const buff = timeline.buffs.find((b) => b.id === buffId);
+    if (!buff || buff.trigger.kind !== 'window') return null;
+    return { startMs: buff.trigger.startMs, endMs: buff.trigger.endMs };
+  };
+
   const startPointerDrag = (
     e: React.PointerEvent<HTMLElement>,
     block: TimelineBlockVM,
     dragMode: 'move' | 'resize',
   ) => {
     if (!block.draggable) return;
+    const win = authoredWindowOf(block.buffId);
+    if (!win) return;
     const trackEl = e.currentTarget.closest('.tl-track-lane') as HTMLElement | null;
     const trackWidth = trackEl?.getBoundingClientRect().width || 400;
+    dragSeqRef.current += 1;
     dragRef.current = {
       buffId: block.buffId,
       mode: dragMode,
       originX: e.clientX,
       trackWidth,
-      origStart: block.startMs,
-      origEnd: block.endMs,
+      origStart: win.startMs,
+      origEnd: win.endMs,
+      undoTag: `timeline.drag.${block.buffId}.${dragSeqRef.current}`,
     };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -112,15 +126,9 @@ export function TimelineTrackView({
     if (!d) return;
     const dx = e.clientX - d.originX;
     const deltaMs = Math.round((dx / Math.max(d.trackWidth, 1)) * viewSpan);
-    if (d.mode === 'move') {
-      const span = d.origEnd - d.origStart;
-      const nextStart = Math.max(0, Math.min(durationMs - 1, d.origStart + deltaMs));
-      const nextEnd = Math.min(3_600_000, Math.max(nextStart + 1, nextStart + span));
-      onDragWindowBuff(d.buffId, nextStart, nextEnd);
-    } else {
-      const nextEnd = Math.max(d.origStart + 1, Math.min(3_600_000, d.origEnd + deltaMs));
-      onDragWindowBuff(d.buffId, d.origStart, nextEnd);
-    }
+    const clamped = clampWindowDrag(d.origStart, d.origEnd, deltaMs, d.mode, durationMs);
+    if (!clamped) return;
+    onDragWindowBuff(d.buffId, clamped.startMs, clamped.endMs, d.undoTag);
   };
 
   const endPointerDrag = () => {
@@ -131,29 +139,43 @@ export function TimelineTrackView({
     if (!block.draggable) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
+    const win = authoredWindowOf(block.buffId);
+    if (!win) return;
     const step = e.shiftKey ? 1000 : 100;
     const delta = e.key === 'ArrowRight' ? step : -step;
-    const span = block.endMs - block.startMs;
-    const nextStart = Math.max(0, Math.min(durationMs - 1, block.startMs + delta));
-    const nextEnd = Math.max(nextStart + 1, nextStart + span);
-    onDragWindowBuff(block.buffId, nextStart, nextEnd);
+    const clamped = clampWindowDrag(win.startMs, win.endMs, delta, 'move', durationMs);
+    if (!clamped) return;
+    keySeqRef.current += 1;
+    onDragWindowBuff(
+      block.buffId,
+      clamped.startMs,
+      clamped.endMs,
+      `timeline.keymove.${block.buffId}.${keySeqRef.current}`,
+    );
     onAnnounce(
-      `${block.label} 已移动至 ${formatTimeWithUnit(nextStart, unit)} 至 ${formatTimeWithUnit(nextEnd, unit)}`,
+      `${block.label} 已移动至 ${formatTimeWithUnit(clamped.startMs, unit)} 至 ${formatTimeWithUnit(clamped.endMs, unit)}`,
     );
   };
 
   const selectMarker = (marker: TimelineMarkerVM) => {
-    if (marker.hitResult) {
-      setDetail({ basis: 'hit', marker, hit: marker.hitResult });
+    if (marker.hitId) {
+      setSelectedTarget({ basis: 'hit', actionId: marker.actionId, hitId: marker.hitId });
     } else {
-      setDetail({
+      setSelectedTarget({
         basis: 'time',
         timeMs: marker.timeMs,
         isCycleEnd: marker.timeMs >= timeline.durationMs,
-        active: [],
       });
     }
   };
+
+  // Resolve live hit detail from latest result so edits/undos never show stale data.
+  const resolvedHit: TimelineHitResult | undefined = useMemo(() => {
+    if (!selectedTarget || selectedTarget.basis !== 'hit') return undefined;
+    if (!result?.ok || localInvalid) return undefined;
+    const act = result.actions.find((a) => a.actionId === selectedTarget.actionId);
+    return act?.hits.find((h) => h.hitId === selectedTarget.hitId);
+  }, [selectedTarget, result, localInvalid]);
 
   const switchRange = (nextSlice: number) => {
     const clamped = Math.max(0, Math.min(rangeSlices - 1, nextSlice));
@@ -180,11 +202,10 @@ export function TimelineTrackView({
           type="button"
           className="btn btn-ghost btn-sm"
           onClick={() =>
-            setDetail({
+            setSelectedTarget({
               basis: 'time',
               timeMs: timeline.durationMs,
               isCycleEnd: true,
-              active: [],
             })
           }
         >
@@ -337,6 +358,8 @@ export function TimelineTrackView({
                             onPointerDown={(e) => startPointerDrag(e, b, 'move')}
                             onPointerMove={movePointerDrag}
                             onPointerUp={endPointerDrag}
+                            onPointerCancel={endPointerDrag}
+                            onLostPointerCapture={endPointerDrag}
                             onKeyDown={(e) => handleWindowKeyDown(e, b)}
                             onClick={() => onFocusItem(`tl-buff-${b.buffId}`)}
                           >
@@ -361,6 +384,8 @@ export function TimelineTrackView({
                               onPointerDown={(e) => startPointerDrag(e, b, 'resize')}
                               onPointerMove={movePointerDrag}
                               onPointerUp={endPointerDrag}
+                              onPointerCancel={endPointerDrag}
+                              onLostPointerCapture={endPointerDrag}
                               onClick={() => onFocusBuffForm(b.buffId, 'trigger')}
                             >
                               调结束
@@ -417,17 +442,17 @@ export function TimelineTrackView({
         })}
       </div>
 
-      {/* Selected hit / moment detail */}
-      {detail && (
+      {/* Selected hit / moment detail (always resolved from latest result) */}
+      {selectedTarget && (selectedTarget.basis !== 'hit' || resolvedHit) && (
         <section className="tl-detail-card" aria-label="所选时刻详情">
-          {detail.basis === 'hit' ? (
+          {selectedTarget.basis === 'hit' && resolvedHit ? (
             <>
               <div className="tl-detail-head">
                 <h4>
-                  {formatTimeWithUnit(detail.hit.hitAtMs, unit)} · 本次命中结算时
+                  {formatTimeWithUnit(resolvedHit.hitAtMs, unit)} · 本次命中结算时
                 </h4>
                 <span className="num">
-                  伤害：{localInvalid || !result?.ok ? '—' : fmtInt(detail.hit.damage[mode])}
+                  伤害：{localInvalid || !result?.ok ? '—' : fmtInt(resolvedHit.damage[mode])}
                 </span>
               </div>
               <p className="tl-help">
@@ -435,13 +460,13 @@ export function TimelineTrackView({
               </p>
               <div className="tl-detail-cols">
                 <div>
-                  <strong>已生效 Buff（{detail.hit.appliedBuffIds.length}）</strong>
-                  {detail.hit.appliedBuffIds.length === 0 ? (
+                  <strong>已生效 Buff（{resolvedHit.appliedBuffIds.length}）</strong>
+                  {resolvedHit.appliedBuffIds.length === 0 ? (
                     <p className="tl-help">无</p>
                   ) : (
                     <ul>
-                      {detail.hit.appliedBuffIds.map((id) => {
-                        const st = detail.hit.activeBuffs.find((a) => a.buffId === id);
+                      {resolvedHit.appliedBuffIds.map((id) => {
+                        const st = resolvedHit.activeBuffs.find((a) => a.buffId === id);
                         return (
                           <li key={id}>
                             {id}
@@ -453,12 +478,12 @@ export function TimelineTrackView({
                   )}
                 </div>
                 <div>
-                  <strong>时间上生效但未作用于本次命中（{detail.hit.blockedBuffs.length}）</strong>
-                  {detail.hit.blockedBuffs.length === 0 ? (
+                  <strong>时间上生效但未作用于本次命中（{resolvedHit.blockedBuffs.length}）</strong>
+                  {resolvedHit.blockedBuffs.length === 0 ? (
                     <p className="tl-help">无</p>
                   ) : (
                     <ul>
-                      {detail.hit.blockedBuffs.map((bb, idx) => (
+                      {resolvedHit.blockedBuffs.map((bb, idx) => (
                         <li key={`${bb.buffId}-${idx}`}>
                           {bb.buffId}：{BLOCKED_REASON_LABEL[bb.reason] ?? bb.reason}
                         </li>
@@ -467,14 +492,14 @@ export function TimelineTrackView({
                   )}
                 </div>
               </div>
-              {detail.hit.step.zonesByMode[mode].length > 0 && (
+              {resolvedHit.step.zonesByMode[mode].length > 0 && (
                 <button
                   type="button"
                   className="btn btn-sm"
                   onClick={(e) => {
-                    const firstZone = detail.hit.step.zonesByMode[mode][0];
+                    const firstZone = resolvedHit.step.zonesByMode[mode][0];
                     if (firstZone) {
-                      onOpenHitZone(detail.hit, firstZone.key, e.currentTarget);
+                      onOpenHitZone(resolvedHit, firstZone.key, e.currentTarget);
                     }
                   }}
                 >
@@ -482,13 +507,13 @@ export function TimelineTrackView({
                 </button>
               )}
             </>
-          ) : detail.isCycleEnd ? (
+          ) : selectedTarget.basis === 'time' && selectedTarget.isCycleEnd ? (
             <p className="tl-help">
-              {formatTimeWithUnit(detail.timeMs, unit)} · 周期结束时的状态。本周期已结束，时间轴 Buff 均已失效。此时刻不结算伤害。
+              {formatTimeWithUnit(selectedTarget.timeMs, unit)} · 周期结束时的状态。本周期已结束，时间轴 Buff 均已失效。此时刻不结算伤害。
             </p>
-          ) : (
-            <h4>{formatTimeWithUnit(detail.timeMs, unit)} · 该时刻全部事件处理后</h4>
-          )}
+          ) : selectedTarget.basis === 'time' ? (
+            <h4>{formatTimeWithUnit(selectedTarget.timeMs, unit)} · 该时刻全部事件处理后</h4>
+          ) : null}
         </section>
       )}
 
