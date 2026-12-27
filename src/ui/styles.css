@@ -1507,7 +1507,7 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
   min-height: 2.25rem;
   padding: 0.35rem 0.55rem;
   border-radius: 0.4rem;
-  border: 1px solid rgba(164, 180, 224, 0.42);
+  border: 1px solid rgba(164, 180, 224, 0.68);
   background: var(--ink-950, #070b18);
   color: var(--warm, #f3ecdc);
   font: inherit;
@@ -1622,7 +1622,7 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
 
 .tl-buff-lane { display: grid; gap: 0.45rem; }
 .tl-lane-svg { width: 100%; height: 28px; display: block; }
-.tl-svg-axis { stroke: rgba(164, 180, 224, 0.35); stroke-width: 1; }
+.tl-svg-axis { stroke: rgba(164, 180, 224, 0.68); stroke-width: 1; }
 .tl-svg-block { fill: rgba(160, 107, 245, 0.45); stroke: rgba(160, 107, 245, 0.9); stroke-width: 1.5; }
 .tl-svg-block-active { fill: rgba(242, 193, 78, 0.55); stroke: var(--spectro, #f2c14e); stroke-width: 2; }
 .tl-block-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem; border-radius: 0.45rem; border: 1px solid transparent; }
@@ -1634,7 +1634,7 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
   min-height: 2.1rem;
   padding: 0.25rem 0.55rem;
   border-radius: 0.35rem;
-  border: 1px solid rgba(160, 107, 245, 0.55);
+  border: 1px solid #be9cff;
   background: rgba(160, 107, 245, 0.16);
   color: var(--warm, #f3ecdc);
   font: inherit;
@@ -1739,8 +1739,13 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
   .tl-check-row,
   .tl-marker,
   .tl-block-btn,
-  .tl-panel .btn {
+  .tl-panel .btn,
+  .tl-dialog .btn {
     min-height: 44px;
+  }
+  .tl-panel .btn,
+  .tl-dialog .btn {
+    min-width: 44px;
   }
 }
 

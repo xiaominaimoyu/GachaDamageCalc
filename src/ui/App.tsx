@@ -1064,6 +1064,22 @@ function Workspace({
           setSelected(new Set());
           setOpenZone(null);
           pushToast(`已删除 ${indices.length} 个步骤。`, 'bad', { label: '撤销', run: undo });
+          const firstDeleted = Math.min(...indices);
+          window.requestAnimationFrame(() => {
+            const rot = document.getElementById('rotation');
+            const rows = rot?.querySelectorAll<HTMLElement>('tbody tr');
+            const rowTarget =
+              rows && rows.length > 0
+                ? rows[Math.min(firstDeleted, rows.length - 1)]?.querySelector<HTMLElement>(
+                    'button, select, input',
+                  )
+                : null;
+            const fallback =
+              rowTarget ??
+              rot?.querySelector<HTMLElement>('.btn-primary') ??
+              rot?.querySelector<HTMLElement>('button');
+            fallback?.focus();
+          });
         }}
         onCancel={() => {
           const el = pendingStepDelete?.triggerEl ?? null;

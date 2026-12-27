@@ -350,7 +350,15 @@ export function TimelineTrackView({
                           <button
                             type="button"
                             className="tl-block-btn"
-                            aria-label={`${b.label}，${formatTimeWithUnit(b.startMs, unit)} 至 ${formatTimeWithUnit(b.endMs, unit)}，${b.stacks} 层`}
+                            aria-label={[
+                              b.label,
+                              `${formatTimeWithUnit(b.startMs, unit)}–${formatTimeWithUnit(b.endMs, unit)}`,
+                              `${b.stacks} 层`,
+                              b.clampedToCycleEnd ? '显示至周期结束' : '',
+                              b.unverified ? '未核实' : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' ')}
                             onFocus={() => setHighlightedBuffId(b.buffId)}
                             onBlur={() => setHighlightedBuffId(null)}
                             onMouseEnter={() => setHighlightedBuffId(b.buffId)}
@@ -380,7 +388,7 @@ export function TimelineTrackView({
                             <button
                               type="button"
                               className="btn btn-ghost btn-sm tl-resize-handle"
-                              aria-label={`调整 ${b.label} 结束时间`}
+                              aria-label={`调结束：${b.label} 结束时间`}
                               onPointerDown={(e) => startPointerDrag(e, b, 'resize')}
                               onPointerMove={movePointerDrag}
                               onPointerUp={endPointerDrag}

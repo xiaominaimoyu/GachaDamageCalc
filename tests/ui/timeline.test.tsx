@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../../src/ui/App';
-import { exportBuild, exportBuildChecked } from '../../src/schema/safeImport';
+import { exportBuild, exportBuildChecked, importBuild } from '../../src/schema/safeImport';
 import type { TimelineSpec } from '../../src/schema/timeline';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import {
@@ -485,7 +485,7 @@ describe('regression tests for drag bounds, independent undo, size limits, stati
     await readyTimeline();
 
     // 1. Nudge early-ended buff (authored 0-6000, displayed 0-2000) right by +1000 ms via Shift+ArrowRight
-    const earlyBtn = within(timelineSection()).getByRole('button', { name: /早停窗，0 毫秒 至 2000 毫秒/ });
+    const earlyBtn = within(timelineSection()).getByRole('button', { name: /早停窗 0 毫秒–2000 毫秒/ });
     fireEvent.keyDown(earlyBtn, { key: 'ArrowRight', shiftKey: true });
     // Expand b-early in form and verify authored startMs=1000, endMs=7000 (original 6000 ms duration preserved!)
     fireEvent.click(document.getElementById('tl-buff-b-early')!.querySelector('button')!);
@@ -493,7 +493,7 @@ describe('regression tests for drag bounds, independent undo, size limits, stati
     expect(document.getElementById('tl-buff-b-early-win-end')).toHaveValue('7000');
 
     // 2. Clamp drag within durationMs (10000 ms) and verify two independent drags undo one at a time
-    const dragBtn = within(timelineSection()).getByRole('button', { name: /拖动窗，8000 毫秒 至 9500 毫秒/ });
+    const dragBtn = within(timelineSection()).getByRole('button', { name: /拖动窗 8000 毫秒–9500 毫秒/ });
     const lane = dragBtn.closest('.tl-track-lane') as HTMLElement;
     vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue({
       width: 1000,
@@ -511,21 +511,21 @@ describe('regression tests for drag bounds, independent undo, size limits, stati
     fireEvent.pointerDown(dragBtn, { clientX: 500, pointerId: 1 });
     fireEvent.pointerMove(dragBtn, { clientX: 900, pointerId: 1 });
     fireEvent.pointerUp(dragBtn, { clientX: 900, pointerId: 1 });
-    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ })).toBeInTheDocument();
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗 8500 毫秒–10000 毫秒/ })).toBeInTheDocument();
 
     // Independent drag #2: move left 1000 ms -> 7500-9000
-    const dragBtn2 = within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ });
+    const dragBtn2 = within(timelineSection()).getByRole('button', { name: /拖动窗 8500 毫秒–10000 毫秒/ });
     fireEvent.pointerDown(dragBtn2, { clientX: 500, pointerId: 2 });
     fireEvent.pointerMove(dragBtn2, { clientX: 400, pointerId: 2 });
     fireEvent.pointerUp(dragBtn2, { clientX: 400, pointerId: 2 });
-    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，7500 毫秒 至 9000 毫秒/ })).toBeInTheDocument();
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗 7500 毫秒–9000 毫秒/ })).toBeInTheDocument();
 
     // First Undo restores 8500-10000 (NOT 8000-9500); second Undo restores 8000-9500
     const undoBtn = within(document.querySelector<HTMLElement>('.topbar')!).getByRole('button', { name: '撤销' });
     fireEvent.click(undoBtn);
-    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8500 毫秒 至 10000 毫秒/ })).toBeInTheDocument();
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗 8500 毫秒–10000 毫秒/ })).toBeInTheDocument();
     fireEvent.click(undoBtn);
-    expect(within(timelineSection()).getByRole('button', { name: /拖动窗，8000 毫秒 至 9500 毫秒/ })).toBeInTheDocument();
+    expect(within(timelineSection()).getByRole('button', { name: /拖动窗 8000 毫秒–9500 毫秒/ })).toBeInTheDocument();
   });
 
   it('annotates DiffStage and CalibrationPanel as static snapshot in timeline mode, hides static ResultStage table, and restores exact static totals when disabled', async () => {
@@ -686,10 +686,123 @@ describe('regression tests for drag bounds, independent undo, size limits, stati
 
     // Storage write failure on a normal build shows failure toast
     fireEvent.change(labelInput, { target: { value: 'short' } });
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError');
     });
-    fireEvent.click(saveViewBtn);
-    expect(within(document.querySelector<HTMLElement>('.toast-host')!).getByText(/本机保存视图失败/)).toBeInTheDocument();
+    try {
+      fireEvent.click(saveViewBtn);
+      expect(within(document.querySelector<HTMLElement>('.toast-host')!).getByText(/本机保存视图失败/)).toBeInTheDocument();
+    } finally {
+      setItemSpy.mockRestore();
+    }
+  });
+
+  it('matches visible text in track button aria-labels and restores focus after delete confirm and invalid-ref repair', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    const tlBuild = {
+      ...base,
+      timeline: {
+        version: 1 as const,
+        enabled: true,
+        durationMs: 12000,
+        actions: [
+          {
+            id: 'a1',
+            type: 'damage' as const,
+            characterId: base.main.characterId,
+            kind: 'skill' as const,
+            startMs: 0,
+            endMs: 1000,
+            deletedStep: { formerId: 'removed-step' },
+            occurrence: 1,
+            hits: [{ id: 'h1', hitAtMs: 500 }],
+          },
+          {
+            id: 'a2',
+            type: 'damage' as const,
+            characterId: base.main.characterId,
+            kind: 'skill' as const,
+            stepIndex: 0,
+            stepActionId: base.rotation.steps[0]!.action.id,
+            startMs: 1200,
+            endMs: 2200,
+            occurrence: 1,
+            hits: [{ id: 'h1', hitAtMs: 1500 }],
+          },
+        ],
+        buffs: [
+          {
+            id: 'b1',
+            label: '测试增益',
+            source: { kind: 'manual' as const },
+            target: { kind: 'track' as const },
+            trigger: { kind: 'window' as const, startMs: 0, endMs: 5000 },
+            uncertain: ['refresh' as const],
+            refresh: 'refresh' as const,
+            stacking: { maxStacks: 5, increment: 1 },
+            decay: { kind: 'all' as const },
+          },
+          {
+            id: 'b2',
+            label: '依赖动作增益',
+            source: { kind: 'manual' as const },
+            target: { kind: 'track' as const },
+            trigger: { kind: 'event' as const, on: { event: 'hit' as const, actionId: 'a2' }, durationMs: 3000 },
+            refresh: 'refresh' as const,
+            stacking: { maxStacks: 5, increment: 1 },
+            decay: { kind: 'all' as const },
+          },
+        ],
+      },
+    };
+    const exported = exportBuild(tlBuild);
+    const parsed = importBuild(exported);
+    if (!parsed.ok) throw new Error('importBuild failed: ' + parsed.message);
+    window.localStorage.setItem(
+      'gdc.v1.doc',
+      JSON.stringify({ gameId: base.gameId, file: exported }),
+    );
+
+    render(<App />);
+    await readyTimeline();
+
+    // 1. Invalid reference reselect restores focus to a logical element (not document.body)
+    fireEvent.click(document.getElementById('tl-action-a1')!.querySelector('button')!);
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: /重新选择 动作 a1/ }));
+    const picker = document.getElementById('tl-action-a1-step-picker') as HTMLSelectElement;
+    expect(picker).not.toBeNull();
+    fireEvent.change(picker, { target: { value: '0' } });
+    await new Promise((r) => window.requestAnimationFrame(r));
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.getElementById('timeline')!.contains(document.activeElement)).toBe(true);
+
+    // 2. WCAG 2.5.3: .tl-block-btn and .tl-resize-handle aria-label include visible text
+    const blockBtn = document.querySelector<HTMLButtonElement>('.tl-block-btn');
+    expect(blockBtn).not.toBeNull();
+    const blockVisible = Array.from(blockBtn!.querySelectorAll('span'))
+      .map((el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+      .join(' ');
+    const blockName = (blockBtn!.getAttribute('aria-label') ?? '').replace(/\s+/g, ' ').trim();
+    expect(blockName).toContain('测试增益');
+    expect(blockName).toContain('0 毫秒–5000 毫秒');
+    expect(blockName).toContain('未核实');
+    expect(blockName).toBe(blockVisible);
+
+    const resizeBtn = document.querySelector<HTMLButtonElement>('.tl-resize-handle');
+    expect(resizeBtn).not.toBeNull();
+    const resizeVisible = (resizeBtn!.textContent ?? '').trim();
+    expect(resizeBtn!.getAttribute('aria-label') ?? '').toContain(resizeVisible);
+
+    // 3. Confirming TimelineDeleteDialog for an action restores focus to a logical element (not document.body)
+    fireEvent.click(within(timelineSection()).getByRole('button', { name: '删除动作 a2' }));
+    const delDialog = await screen.findByRole('dialog');
+    fireEvent.click(within(delDialog).getByLabelText(/同时删除相关条目/));
+    fireEvent.click(within(delDialog).getByRole('button', { name: '确认' }));
+    await new Promise((r) => window.requestAnimationFrame(r));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(document.getElementById('timeline')!.contains(document.activeElement)).toBe(true);
   });
 });

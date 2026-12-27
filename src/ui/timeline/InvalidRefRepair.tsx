@@ -105,9 +105,24 @@ export function InvalidRefRepair({
             }}
             onChange={(e) => {
               if (!e.target.value) return;
+              const card = e.currentTarget.closest('.tl-item-card') as HTMLElement | null;
               onReselect(e.target.value);
               setPicking(false);
               onAnnounce(`已重新选择 ${ownerLabel} 的${fieldLabel}。`);
+              window.requestAnimationFrame(() => {
+                const restored = document.getElementById(id);
+                if (
+                  restored &&
+                  ['INPUT', 'SELECT', 'BUTTON', 'TEXTAREA'].includes(restored.tagName)
+                ) {
+                  restored.focus();
+                  return;
+                }
+                const fallback =
+                  card?.querySelector<HTMLElement>('button, select, input') ??
+                  document.getElementById('timeline')?.querySelector<HTMLElement>('button');
+                fallback?.focus();
+              });
             }}
           >
             <option value="">请选择新目标…</option>

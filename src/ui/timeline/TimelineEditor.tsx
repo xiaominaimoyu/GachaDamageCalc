@@ -347,6 +347,20 @@ export function TimelineEditor({
   const confirmPendingDelete = (choice: 'keep-mark' | 'cascade') => {
     if (!pendingDelete) return;
     const pd = pendingDelete;
+    let nextFocusCardId: string | null = null;
+    if (timeline) {
+      if (pd.kind === 'action') {
+        const idx = timeline.actions.findIndex((a) => a.id === pd.targetId);
+        const sibling = timeline.actions[idx + 1] ?? timeline.actions[idx - 1];
+        if (sibling) nextFocusCardId = `tl-action-${sibling.id}`;
+      } else if (pd.kind === 'hit') {
+        nextFocusCardId = `tl-action-${pd.targetId}`;
+      } else if (pd.kind === 'track') {
+        const idx = timeline.buffs.findIndex((b) => b.id === pd.targetId);
+        const sibling = timeline.buffs[idx + 1] ?? timeline.buffs[idx - 1];
+        if (sibling) nextFocusCardId = `tl-buff-${sibling.id}`;
+      }
+    }
     setPendingDelete(null);
     if (pd.kind === 'action') {
       updateTimeline('timeline.action.delete', (tl) =>
@@ -372,6 +386,15 @@ export function TimelineEditor({
         ? `已同时删除「${pd.targetLabel}」及 ${pd.dependencies.length} 个相关条目。`
         : `已删除「${pd.targetLabel}」，相关条目已标记引用已失效。`,
     );
+    window.requestAnimationFrame(() => {
+      const target =
+        (nextFocusCardId
+          ? document.getElementById(nextFocusCardId)?.querySelector<HTMLElement>('button')
+          : null) ??
+        document.getElementById('timeline')?.querySelector<HTMLElement>('.tl-subpanel-head button') ??
+        switchRef.current;
+      target?.focus();
+    });
   };
 
   const cancelPendingDelete = () => {
