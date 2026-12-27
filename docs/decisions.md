@@ -391,3 +391,29 @@ schema 改动：收紧 `src/schema/validate.ts` 中轮次动作（`rotation.step
 - `stacks` 与 `skillId` 同用，或没有 `effectId`：stacks 只能与 effectId 一起使用。
 
 文件导入失败时显示上述错误，当前构筑不变。打开页面时，若本机上次保存的构筑或已保存视图含有这类动作错误，页面持续显示错误，并保留原始内容供下载修正。上次保存的构筑出错时暂停其自动保存，直到用户明确选择用当前构筑替换，或清除本机存储；出错的已保存视图不会载入，其余正常视图照常可用，出错视图可由用户删除。在轮次编辑器中把效应步骤改为技能时，会移除该步骤原有的 `effectId` 与 `stacks`。
+
+
+## 时间轴计算与 Schema 扩展（2026-12-27，UTC+8）
+
+动机：静态快照无法表达增益窗口、持续时间、叠层随时间衰减、消耗时机与角色切换对轮换伤害与 DPS 的影响。在保持静态快照作为默认模式的前提下，新增可选的单周期显式时间轴仿真子系统。
+
+形状：在 `CalcInput` 增加可选字段 `timeline?: TimelineSpec`（不设默认值，禁止 `null`），构筑文件 `schemaVersion` 与数据清单 `schemaVersion` 均保持 1，`TimelineSpec.version` 固定为 1。
+
+- 时间基准与边界：全链路使用整数毫秒、`[start, end)` 左闭右开区间与固定 8 阶段同刻事件处理顺序。周期末尾 `t = durationMs` 执行自然到期、间隔衰减、定时终止与动作结束事件，丢弃该时刻及之后的全部 Buff 触发（含零延迟）并发出 `timeline.event-beyond-end` 告警，随后执行周期关闭。
+- 校验分层与失效引用：结构校验（zod 严格对象）在导入、保存、导出与计算时执行；引用校验（角色、步骤、动作、命中、修饰器、来源、效应层数轨道）仅在启用时间轴计算时执行。引入持久化的失效引用标记 `TimelineDeletedRef`（`deletedStep`、`deletedAction`、`deletedHit`、`deletedEffectTrack`），允许含失效标记的构筑继续导入与保存；启用时间轴计算时报 `timeline.ref-invalid`，关闭时间轴时不影响静态计算。删除动作时清除已有 `deletedHit`。
+- 导入优先级与导出上限：`importBuild` 在同时存在动作互斥冲突与时间轴结构错误时，严格保持动作互斥冲突（`actionError: true`）优先于时间轴错误；时间轴结构错误携带确定性错误码前缀。新增 `exportBuildChecked`，对导出 JSON 执行 256 KiB UTF-8 字节上限检查（恰好 256 KiB 允许）。
+- 效应动态层数分阶段校验：`GamePlugin` 新增可选方法 `validateTimelineBase?(input, data, deferredSteps)`；完全由有效 `track` 驱动的效应步骤在入口预检阶段暂缓静态 `base.stacks-missing`，并在逐次命中投影后严格执行动态层数校验（0 层或未录层报 `base.stacks-missing`，不插值、不封顶、不补值）。
+- 工程上限：周期 ≤ 3,600,000 ms、动作 ≤ 400、Buff ≤ 200、总命中 ≤ 800、模拟事件 ≤ 50,000（按需生成到期与衰减事件）、状态快照 ≤ 10,000、快照 Buff 条目总量 ≤ 100,000、单次投影自定义修饰器 ≤ 400、序列化 `TimelineResult` UTF-8 体积 ≤ 32 MiB；任一超限立即返回 `timeline.limit` 并清空结果。
+- 默认口径不变：静态快照默认口径（结构 A、`s6Double = double`、P44、`convert.per >= 1e-3`、以及既有机制策略开关默认值）保持不变。`evaluate` 保持原样且永远只执行静态计算；新增 `evaluateBuild` 双模式分派，在 `timeline` 缺省、`undefined` 或 `enabled: false` 时原样调用 `evaluate`，保证既有 174 场景输出逐字段一致。
+
+未核实时间规则开关（均存于 `CalcInput.policies`，仅启用时间轴时解析；用户显式填写的值优先于统一策略）：
+
+| 编号 | 键名 | 含义 | 可选值 | 保守默认值 | 默认理由 | 退役条件 |
+|---|---|---|---|---|---|---|
+| F52 | `timelineHitTiming` | 未填写命中时刻时如何确定伤害结算时刻 | `error` / `actionStart` | `error` | 不猜测技能前摇与帧数；需用户显式填写或明确选择按动作开始估算 | 官方或正式资料公布对应技能的命中时刻规则 |
+| F53 | `timelineRefresh` | 未填写 Buff 重复触发时的刷新规则 | `error` / `refresh` / `independent` / `ignore` | `error` | 刷新方式会显著改变增益覆盖时间，默认不猜测 | 官方明确写出该类 Buff 的刷新规则 |
+| F54 | `timelineDecay` | 叠层 Buff 未填写衰减规则 | `error` / `all` / `perStack` | `error` | 不猜测叠层衰减方式；间隔衰减需由用户显式提供间隔数值 | 官方明确写出叠层衰减方式 |
+| F55 | `timelineSwitch` | 未填写切人时 Buff 是否保留 | `keep` / `removeOnAnySwitch` | `keep` | 不额外删除用户配置的 Buff，并与静态快照一致地保留增益，同时明确提示未核实 | 官方明确写出切人是否移除该类 Buff |
+| F56 | `timelineConsume` | 消耗型 Buff 未填写消耗与本次命中的先后顺序 | `afterHit` / `beforeHit` | `afterHit` | 消耗通常由本次命中触发，仍标注未核实供用户切换 | 官方明确写出消耗时机 |
+
+向后兼容：不含 `timeline` 的旧构筑导入后不新增 `timeline` 键，导出字节与旧版一致；静态模式下忽略 `policies` 中的时间轴策略键（含无效值）。`timeline: null` 视为非法输入并拒绝，不静默回退到静态模式。

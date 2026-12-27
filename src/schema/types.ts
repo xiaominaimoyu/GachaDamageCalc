@@ -2,6 +2,8 @@
 // Shapes follow plan v1.2 section 2.3. Deviations from the plan sketch are
 // marked "DEVIATION" and listed in docs/decisions.md.
 
+import type { TimelineSpec } from './timeline';
+
 export type Id = string;
 
 export interface SourceRef {
@@ -251,6 +253,7 @@ export interface CalcInput {
   // DEVIATION: per-calculation policy switches for conflicting formulas
   // (plan 2.2 "conflict policy configurable"); interpreted by the plugin.
   policies?: Record<string, PolicyValue>;
+  timeline?: TimelineSpec;
 }
 
 export interface GameData {
