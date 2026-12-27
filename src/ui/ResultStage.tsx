@@ -121,6 +121,24 @@ export function ResultStage({
     }
   }
   const columns = [...colMap.values()].sort((a, b) => a.order - b.order);
+  // A step whose base zone raised the unverified-base warning is marked （未核实）.
+  const unverifiedSteps = result.ok
+    ? result.steps.filter((s) => s.warnings.some((w) => w.startsWith('F30:') || w.startsWith('F30 '))).map((s) => s.stepIndex)
+    : [];
+  const effectUnverified = unverifiedSteps.filter((i) => input.rotation.steps[i]?.action.effectId !== undefined);
+  const otherUnverified = unverifiedSteps.filter((i) => input.rotation.steps[i]?.action.effectId === undefined);
+  const stepList = (xs: number[]) => xs.map((i) => i + 1).join('、');
+  const effectErrorSteps = result.ok
+    ? []
+    : [
+        ...new Set(
+          result.issues
+            .filter((i) => i.level === 'error' && (i.code === 'base.stacks-missing' || i.code === 'base.level-missing' || i.code === 'effect.unknown'))
+            .map((i) => /第 (\d+) 步/.exec(i.message)?.[1])
+            .filter((n): n is string => n !== undefined)
+            .filter((n) => input.rotation.steps[Number(n) - 1]?.action.effectId !== undefined),
+        ),
+      ];
 
   if (unpublished) {
     return (
@@ -177,6 +195,11 @@ export function ResultStage({
         <div>
           <span className="readout-label" id="result-title">
             整轮总计 · {MODE_LABEL[mode]}
+            {unverifiedSteps.length > 0 && (
+              <span className="unverified-mark" title="本轮至少有一步使用了未核实的基础数值，因此总计也标为未核实。">
+                （未核实）
+              </span>
+            )}
           </span>
           <p className="readout" data-mode={mode}>
             {result.ok ? fmtInt(animated) : '—'}
@@ -191,9 +214,26 @@ export function ResultStage({
                     {' '}· 该步合计 <span className="num">{fmtInt(step[mode])}</span>
                   </>
                 )}
+                {step && unverifiedSteps.includes(step.stepIndex) && (
+                  <span
+                    className="unverified-mark"
+                    title={
+                      input.rotation.steps[step.stepIndex]?.action.effectId !== undefined
+                        ? '未核实：该效应的基础值来自社区整理的二手资料，仍是草稿，仅收录 90 级数值。更换层数不会改变这一状态，计算结果只是估计。'
+                        : '未核实：本步基础数值的来源尚未核实，计算结果只是估计。'
+                    }
+                  >
+                    {' '}· 本步伤害（未核实）
+                  </span>
+                )}
               </>
             ) : (
-              '输入未满足校验条件，因此不给出数字。'
+              <>
+                输入未满足校验条件，因此不给出数字。
+                {effectErrorSteps.length > 0 && (
+                  <> 请修正第 {effectErrorSteps.join('、')} 步的效应层数或角色等级后重新计算。</>
+                )}
+              </>
             )}
           </p>
           {input.teammates.length > 0 && (
@@ -213,6 +253,15 @@ export function ResultStage({
           ))}
         </div>
       </div>
+
+      {unverifiedSteps.length > 0 && (
+        <p className="notice" data-tone="warn" role="note">
+          {effectUnverified.length > 0
+            ? `本轮含未核实的二手效应数据（第 ${stepList(effectUnverified)} 步）。这些步骤的基础值来自社区资料，估算结果仅供参考。`
+            : `本轮含未核实的基础数值（第 ${stepList(otherUnverified)} 步），估算结果仅供参考。`}
+          {effectUnverified.length > 0 && otherUnverified.length > 0 && `第 ${stepList(otherUnverified)} 步的基础数值也未核实。`}
+        </p>
+      )}
 
       {result.ok && zones.length > 0 && (
         <div className="pipeline" role="group" aria-label="乘区管线">

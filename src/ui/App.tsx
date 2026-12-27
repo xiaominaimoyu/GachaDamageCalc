@@ -14,6 +14,9 @@ import type { CalibRecord } from './CalibrationPanel';
 import { ControlDeck } from './ControlDeck';
 import type { SavedView } from './ControlDeck';
 import { DataLedger, PLACEHOLDER_NOTICE } from './DataLedger';
+import { EffectCatalog } from './EffectCatalog';
+import type { EffectCatalogActions } from './EffectCatalog';
+import { newEffectAction, toEffectAction } from './effectCatalog';
 import { ResultStage } from './ResultStage';
 import { DiffStage } from './DiffStage';
 import type { Snapshot } from './diff';
@@ -362,6 +365,32 @@ function Workspace({
     setDrawerScroll(undefined);
   }, []);
 
+  const effectCatalogActions: EffectCatalogActions = {
+    useForCurrent: (effectId) => {
+      const step = input.rotation.steps[safeFocus];
+      const name = getCatalogued(data.effects, effectId)?.name ?? effectId;
+      if (!step) {
+        pushToast('请先在轮次中选择一个步骤，或新增为效应步骤。', 'info');
+        return;
+      }
+      edit(`step${safeFocus}.effect`, (i) => withStep(i, safeFocus, { action: toEffectAction(step.action, effectId) }));
+      pushToast(`第 ${safeFocus + 1} 步已设为「${name}」，请选择层数。`, 'ok');
+    },
+    addAsStep: (effectId) => {
+      const template = input.rotation.steps[safeFocus];
+      const name = getCatalogued(data.effects, effectId)?.name ?? effectId;
+      const step: RotationStep = {
+        action: newEffectAction(`step-${Date.now()}`, effectId, template?.action.skillLevel ?? 10),
+        count: 1,
+        toggles: [],
+      };
+      const at = input.rotation.steps.length === 0 ? 0 : safeFocus + 1;
+      edit('step.add', (i) => insertStep(i, at, step));
+      setFocus(at);
+      pushToast(`已新增「${name}」效应步骤，请选择层数。`, 'ok');
+    },
+  };
+
   const actions: RotationActions = {
     focus: setFocus,
     select: (index, on) =>
@@ -377,19 +406,29 @@ function Workspace({
       const template = input.rotation.steps[safeFocus];
       const character = getCatalogued(data.characters, input.main.characterId);
       const skill = character?.skills[0];
+      const id = `step-${Date.now()}`;
+      // When the current step is an effect step, the new step is the same effect with its stacks.
+      const fromEffect = template?.action.effectId !== undefined;
+      const action: RotationStep['action'] = fromEffect
+        ? { ...template.action, id }
+        : {
+            id,
+            skillId: template?.action.skillId ?? skill?.id ?? '',
+            hitLabel: template?.action.hitLabel ?? skill?.hits[0]?.label,
+            skillLevel: template?.action.skillLevel ?? 10,
+          };
+      if (fromEffect) {
+        delete action.skillId;
+        if (action.hitLabel === undefined) delete action.hitLabel;
+      }
       const step: RotationStep = {
-        action: {
-          id: `step-${Date.now()}`,
-          skillId: template?.action.skillId ?? skill?.id ?? '',
-          hitLabel: template?.action.hitLabel ?? skill?.hits[0]?.label,
-          skillLevel: template?.action.skillLevel ?? 10,
-        },
+        action,
         count: 1,
         toggles: [...(template?.toggles ?? [])],
       };
       edit('step.add', (i) => insertStep(i, safeFocus + 1, step));
       setFocus(safeFocus + 1);
-      pushToast('已新增步骤，增益沿用当前步。', 'ok');
+      pushToast(fromEffect ? '已新增效应步骤，沿用当前步的效应与层数。' : '已新增步骤，增益沿用当前步。', 'ok');
     },
     duplicate: (indices) => {
       edit('step.duplicate', (i) => duplicateSteps(i, indices));
@@ -703,6 +742,7 @@ function Workspace({
               }}
             />
             <DataLedger data={data} plugin={plugin} />
+            <EffectCatalog data={data} plugin={plugin} actions={effectCatalogActions} />
           </div>
 
           <div className="col col-right col-sticky">
