@@ -743,39 +743,19 @@ function Workspace({
 }
 
 /**
- * Runs `task` after the browser has had a chance to paint the current frame.
- * Two animation frames: the first fires before the pending paint, the second
- * after it. Falls back to a timer where animation frames are unavailable.
- */
-function afterNextPaint(task: () => void): () => void {
-  let cancelled = false;
-  const run = () => {
-    if (!cancelled) task();
-  };
-  if (typeof requestAnimationFrame === 'function') {
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(run);
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
-  }
-  const timer = window.setTimeout(run, 0);
-  return () => {
-    cancelled = true;
-    window.clearTimeout(timer);
-  };
-}
-
-/**
  * First-screen shell shown while the data chunk is still loading or failed to
  * load. It paints the top bar brand and the hero section without any game
- * data, so the largest text is on screen before the data chunk is fetched,
- * parsed and checked. No results, ledger or unpublished notices are rendered
- * here, and nothing is written to local storage.
+ * data, so the hero is on screen before the data chunk is fetched, parsed and
+ * checked.
+ *
+ * The hero mirrors the loaded hero element for element: the data version, the
+ * step count and the team size are not known yet, so they are reserved by
+ * hidden placeholders of the same shape, and the data note is the same text.
+ * The loading status or the error sits below the hero, outside it, so the
+ * hero box keeps its size and content area when the data arrives and the
+ * first paint of the hero stays the largest contentful paint.
+ * No results, ledger or unpublished notices are rendered here, and nothing is
+ * written to local storage.
  */
 function BootShell({
   plugin,
@@ -801,7 +781,9 @@ function BootShell({
       <div className="wrap">
         <section className="hero">
           <div>
-            <span className="eyebrow">DAMAGE PIPELINE</span>
+            <span className="eyebrow">
+              DAMAGE PIPELINE · <span className="hero-reserve">0.0-m0-draft.0</span>
+            </span>
             <h1 className="hero-title">
               {zoneCount ? `把一段伤害，拆成 ${zoneCount} 个乘区。` : 'GachaDamageCalc'}
             </h1>
@@ -811,7 +793,9 @@ function BootShell({
             </p>
             <div className="hero-tags">
               <span className="chip" data-tone="gold">当前游戏</span>
+              <span className="chip hero-reserve" data-tone="cyan" aria-hidden="true">0 步轮次</span>
               {zoneCount ? <span className="chip" data-tone="violet">{zoneCount} 个乘区</span> : null}
+              <span className="chip hero-reserve" aria-hidden="true">0 人队伍</span>
             </div>
           </div>
           <div className="hero-side">
@@ -819,22 +803,28 @@ function BootShell({
               <Icon name="info" />
               <span>{ESTIMATE_NOTICE}</span>
             </p>
-            {error ? (
-              <>
-                <Notice tone="bad">数据加载失败：{error}</Notice>
-                <p>
-                  <button type="button" className="btn btn-sm" onClick={onRetry}>
-                    重试加载
-                  </button>
-                </p>
-              </>
-            ) : (
-              <p className="tiny muted" role="status">
-                正在载入数据与校验 manifest…
-              </p>
-            )}
+            <p className="tiny muted">
+              数据状态 <strong>draft</strong> · C01–C10 对照未进行 · 计算结果不是官方数值。
+              截图与账号信息不进仓库。
+            </p>
           </div>
         </section>
+        <div className="boot-status">
+          {error ? (
+            <>
+              <Notice tone="bad">数据加载失败：{error}</Notice>
+              <p>
+                <button type="button" className="btn btn-sm" onClick={onRetry}>
+                  重试加载
+                </button>
+              </p>
+            </>
+          ) : (
+            <p className="tiny muted" role="status">
+              正在载入数据与校验 manifest…
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -851,24 +841,23 @@ export function App() {
     let cancelled = false;
     const p = findPlugin(gameId);
     if (!p) return;
-    // The data chunk (lazy import.meta.glob) is requested only after the shell
-    // and hero have been painted, keeping it off the first-render path.
-    const cancelSchedule = afterNextPaint(() => {
-      p.loadData().then(
-        (data) => {
-          if (!cancelled) {
-            setError(undefined);
-            setLoaded({ gameId, data });
-          }
-        },
-        (e: unknown) => {
-          if (!cancelled) setError(e instanceof Error ? e.message : String(e));
-        },
-      );
-    });
+    // Start the asynchronous load right away: useEffect runs after the first
+    // commit, so the shell and hero are already rendered, and the lazy data
+    // chunk (dynamic import.meta.glob) never blocks that render. No animation
+    // frame or timer is involved, so a background tab cannot stall the load.
+    p.loadData().then(
+      (data) => {
+        if (!cancelled) {
+          setError(undefined);
+          setLoaded({ gameId, data });
+        }
+      },
+      (e: unknown) => {
+        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
+      },
+    );
     return () => {
       cancelled = true;
-      cancelSchedule();
     };
   }, [gameId, attempt]);
 
