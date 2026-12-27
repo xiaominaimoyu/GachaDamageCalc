@@ -27,6 +27,7 @@ export function DataLedger({ data, plugin }: { data: GameData; plugin: GamePlugi
   const characters = Object.values(data.characters);
   const weapons = Object.values(data.weapons);
   const sets = Object.values(data.echoSets);
+  const coverage = plugin.inputs?.coverage?.(data);
   const hasPlaceholder = [...characters, ...weapons, ...sets].some((r) => r.provenance.placeholder === true);
 
   return (
@@ -115,6 +116,19 @@ export function DataLedger({ data, plugin }: { data: GameData; plugin: GamePlugi
           </table>
         </div>
       </div>
+
+      {coverage && (coverage.records.length > 0 || coverage.general.length > 0) && (
+        <div className="tiny muted ledger-coverage" role="note" aria-label="待补内容说明">
+          <ul>
+            {coverage.records.map((n) => (
+              <li key={n.kind + ':' + n.id}>{n.text}</li>
+            ))}
+            {coverage.general.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <p className="tiny muted ledger-foot">
         manifest 共 <span className="num">{data.manifest.files.length}</span> 个数据文件，逐个 SHA-256 校验。

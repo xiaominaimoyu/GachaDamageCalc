@@ -51,6 +51,26 @@ describe('shell and data', () => {
     expect(footer!.textContent ?? '').toContain('GachaDamageCalc');
   });
 
+  it('keeps the site name, page title and HTML metadata free of game names', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    render(<App />);
+    await ready();
+    const html = readFileSync(join(__dirname, '..', '..', 'index.html'), 'utf8');
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    expect(page.title).toBe('GachaDamageCalc');
+    const metadata = [...page.querySelectorAll('meta')];
+    expect(metadata.length).toBeGreaterThan(0);
+    const publicNames = [
+      document.querySelector('.brand-name')?.textContent ?? '',
+      document.title,
+      page.title,
+      ...metadata.map((m) => m.outerHTML),
+      ...[...document.querySelectorAll('meta')].map((m) => m.outerHTML),
+    ].join('\n');
+    expect(publicNames).not.toMatch(/鸣潮|wuthering|wuwa|原神|genshin|崩坏|honkai|绝区零|zenless/i);
+  });
+
   it('lists the first-batch characters with their status and weapon type', async () => {
     render(<App />);
     const table = await screen.findByRole('table', { name: '角色列表' });

@@ -5,6 +5,7 @@
 // (「示例数据，非游戏数值」), which means invented example values.
 
 import { getCatalogued } from '../catalog';
+import type { CoverageNote, GamePlugin } from '../engine';
 import type { CalcInput, GameData } from '../schema/types';
 
 export const UNPUBLISHED_STATUS = '未公布';
@@ -52,6 +53,27 @@ export function inputHasUnpublished(data: GameData, input: CalcInput): boolean {
   return false;
 }
 
+/** Narrow the notice to missing skills only when every other referenced record is catalogued. */
+export function pendingSkillNote(data: GameData, input: CalcInput, plugin: GamePlugin): CoverageNote | undefined {
+  if (!inputHasUnpublished(data, input)) return undefined;
+  const note = plugin.inputs?.coverage?.(data).records.find(
+    (n) => n.kind === 'character' && n.id === input.main.characterId && n.skillEmpty !== undefined,
+  );
+  if (!note) return undefined;
+  const main = getCatalogued(data.characters, input.main.characterId);
+  if (!main) return undefined;
+  const withoutMissingSkills: CalcInput = {
+    ...input,
+    rotation: {
+      ...input.rotation,
+      steps: input.rotation.steps.filter(
+        (s) => s.action.effectId !== undefined || s.action.skillId === '' || main.skills.some((k) => k.id === s.action.skillId),
+      ),
+    },
+  };
+  return inputHasUnpublished(data, withoutMissingSkills) ? undefined : note;
+}
+
 export function UnpublishedBadge({ name }: { name?: string }) {
   const label = name ? `${name}，${UNPUBLISHED_STATUS}，不参与计算` : `${UNPUBLISHED_STATUS}，不参与计算`;
   return (
@@ -61,11 +83,11 @@ export function UnpublishedBadge({ name }: { name?: string }) {
   );
 }
 
-export function UnpublishedEmpty() {
+export function UnpublishedEmpty({ message }: { message?: string }) {
   return (
     <div className="unpublished-empty" role="status">
       <UnpublishedBadge />
-      <p>{UNPUBLISHED_EMPTY}</p>
+      <p>{message ?? UNPUBLISHED_EMPTY}</p>
     </div>
   );
 }
