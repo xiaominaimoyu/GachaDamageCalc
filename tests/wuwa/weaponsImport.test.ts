@@ -12,9 +12,9 @@ async function load() {
 }
 
 describe('wiki weapon layer', () => {
-  it('keeps the three in-game baseline weapons and adds the wiki layer to 128', async () => {
+  it('keeps the three in-game baseline weapons and adds the wiki layer to 130', async () => {
     const d = await load();
-    expect(Object.keys(d.weapons)).toHaveLength(128);
+    expect(Object.keys(d.weapons)).toHaveLength(130);
     for (const id of BASELINE) {
       expect(d.weapons[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }

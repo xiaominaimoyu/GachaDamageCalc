@@ -1,0 +1,602 @@
+{
+  "id": "weapon.w1582828759345307648",
+  "name": "魇欲",
+  "type": "rectifier",
+  "baseAtk": {
+    "points": [
+      {
+        "level": 90,
+        "value": 587
+      }
+    ]
+  },
+  "subStat": {
+    "stat": "critRate",
+    "value": {
+      "points": [
+        {
+          "level": 90,
+          "value": 0.243
+        }
+      ]
+    }
+  },
+  "passive": [
+    {
+      "rank": 1,
+      "effects": [
+        {
+          "id": "weapon.w1582828759345307648.r1.0-0",
+          "label": "1 精炼：自身攻击 +12%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%，施放共鸣技能时使自身普攻伤害提升12%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1582828759345307648.r1.0-1",
+          "label": "1 精炼：自身普攻伤害 +12%（施放共鸣技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.12,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升12%，施放共鸣技能时使自身普攻伤害提升12%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r1.0-1"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r1.1-0",
+          "label": "1 精炼：自身热熔伤害 +24%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": {
+            "any": [
+              "element:fusion"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升24%，使队伍中的角色造成的伤害提升24%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r1.1-0"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r1.1-1",
+          "label": "1 精炼：全队伤害 +24%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升24%，使队伍中的角色造成的伤害提升24%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r1.1-1"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "effects": [
+        {
+          "id": "weapon.w1582828759345307648.r2.0-0",
+          "label": "2 精炼：自身攻击 +15%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%，施放共鸣技能时使自身普攻伤害提升15%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1582828759345307648.r2.0-1",
+          "label": "2 精炼：自身普攻伤害 +15%（施放共鸣技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.15,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升15%，施放共鸣技能时使自身普攻伤害提升15%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r2.0-1"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r2.1-0",
+          "label": "2 精炼：自身热熔伤害 +30%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": {
+            "any": [
+              "element:fusion"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升30%，使队伍中的角色造成的伤害提升30%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r2.1-0"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r2.1-1",
+          "label": "2 精炼：全队伤害 +30%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.3,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升30%，使队伍中的角色造成的伤害提升30%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r2.1-1"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "effects": [
+        {
+          "id": "weapon.w1582828759345307648.r3.0-0",
+          "label": "3 精炼：自身攻击 +18%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%，施放共鸣技能时使自身普攻伤害提升18%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1582828759345307648.r3.0-1",
+          "label": "3 精炼：自身普攻伤害 +18%（施放共鸣技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.18,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升18%，施放共鸣技能时使自身普攻伤害提升18%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r3.0-1"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r3.1-0",
+          "label": "3 精炼：自身热熔伤害 +36%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.36,
+          "appliesTo": {
+            "any": [
+              "element:fusion"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升36%，使队伍中的角色造成的伤害提升36%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r3.1-0"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r3.1-1",
+          "label": "3 精炼：全队伤害 +36%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.36,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升36%，使队伍中的角色造成的伤害提升36%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r3.1-1"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "effects": [
+        {
+          "id": "weapon.w1582828759345307648.r4.0-0",
+          "label": "4 精炼：自身攻击 +21%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%，施放共鸣技能时使自身普攻伤害提升21%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1582828759345307648.r4.0-1",
+          "label": "4 精炼：自身普攻伤害 +21%（施放共鸣技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.21,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升21%，施放共鸣技能时使自身普攻伤害提升21%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r4.0-1"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r4.1-0",
+          "label": "4 精炼：自身热熔伤害 +42%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.42,
+          "appliesTo": {
+            "any": [
+              "element:fusion"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升42%，使队伍中的角色造成的伤害提升42%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r4.1-0"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r4.1-1",
+          "label": "4 精炼：全队伤害 +42%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.42,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升42%，使队伍中的角色造成的伤害提升42%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r4.1-1"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "effects": [
+        {
+          "id": "weapon.w1582828759345307648.r5.0-0",
+          "label": "5 精炼：自身攻击 +24%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%，施放共鸣技能时使自身普攻伤害提升24%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        },
+        {
+          "id": "weapon.w1582828759345307648.r5.0-1",
+          "label": "5 精炼：自身普攻伤害 +24%（施放共鸣技能时）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.24,
+          "appliesTo": {
+            "any": [
+              "basic"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：攻击提升24%，施放共鸣技能时使自身普攻伤害提升24%，持续8秒"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r5.0-1"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r5.1-0",
+          "label": "5 精炼：自身热熔伤害 +48%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.48,
+          "appliesTo": {
+            "any": [
+              "element:fusion"
+            ]
+          },
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升48%，使队伍中的角色造成的伤害提升48%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r5.1-0"
+        },
+        {
+          "id": "weapon.w1582828759345307648.r5.1-1",
+          "label": "5 精炼：全队伤害 +48%（为目标添加【恒谐·偏移】或【震谐·偏移】后）",
+          "target": "zone.bonus",
+          "op": "add",
+          "value": 0.48,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 武器详细面板与谐振描述",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：为目标添加【恒谐·偏移】或【震谐·偏移】后，使自身热熔伤害加成提升48%，使队伍中的角色造成的伤害提升48%，持续30秒，同名效果之间不可叠加"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          },
+          "toggle": "toggle.weapon.w1582828759345307648.r5.1-1"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1582828759345307648",
+        "accessedAt": "2026-12-27",
+        "locator": "库街区 WIKI 武器详细面板与谐振描述",
+        "note": "只提取数值事实；wiki 武器面板仅公布 90 级，效果说明为自撰短语"
+      }
+    ],
+    "gameVersion": "4.0",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-27",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

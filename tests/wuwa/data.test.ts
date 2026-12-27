@@ -60,18 +60,18 @@ describe('M2 data (game version 3.8)', () => {
   let data: GameData;
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
-    expect(Object.keys(data.characters)).toHaveLength(65);
+    expect(Object.keys(data.characters)).toHaveLength(66);
     expect(Object.keys(data.effects ?? {}).sort()).toEqual(['effect.aero-erosion', 'effect.spectro-frazzle']);
     expect(data.effects!['effect.spectro-frazzle']?.name).toBe('光噪');
     expect(data.effects!['effect.aero-erosion']?.name).toBe('风蚀');
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {
       expect(Object.keys(data.characters), id).toContain(id);
     }
-    expect(Object.keys(data.weapons)).toHaveLength(128);
+    expect(Object.keys(data.weapons)).toHaveLength(130);
     for (const id of ['weapon.ages-of-harvest', 'weapon.blooming-jadehaven', 'weapon.stellar-symphony']) {
       expect(Object.keys(data.weapons), id).toContain(id);
     }
-    expect(Object.keys(data.echoSets)).toHaveLength(37);
+    expect(Object.keys(data.echoSets)).toHaveLength(39);
     for (const id of ['echoset.fuxing-qu-an', 'echoset.xianmeng-zhaoshi', 'echoset.yinshi-huiguang']) {
       expect(Object.keys(data.echoSets), id).toContain(id);
     }

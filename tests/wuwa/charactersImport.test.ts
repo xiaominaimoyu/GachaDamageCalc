@@ -15,7 +15,7 @@ async function load() {
 describe('wiki character layer (batches 1-6)', () => {
   it('keeps the three in-game baseline characters and adds sixty-two wiki characters', async () => {
     const d = await load();
-    expect(Object.keys(d.characters)).toHaveLength(65);
+    expect(Object.keys(d.characters)).toHaveLength(66);
     for (const id of BASELINE) {
       expect(d.characters[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }

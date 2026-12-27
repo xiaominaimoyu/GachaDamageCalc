@@ -31,7 +31,7 @@ describe('shipped Lv90 frazzle and erosion records', () => {
 
   it('loads both records, keeps 65 characters, and passes the effect schema', async () => {
     shipped = await wuwaPlugin.loadData();
-    expect(Object.keys(shipped.characters)).toHaveLength(65);
+    expect(Object.keys(shipped.characters)).toHaveLength(66);
     const frazzle = shipped.effects!['effect.spectro-frazzle']!;
     const erosion = shipped.effects!['effect.aero-erosion']!;
     expect(frazzle.name).toBe('光噪');

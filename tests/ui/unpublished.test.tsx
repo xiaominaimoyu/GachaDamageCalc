@@ -230,7 +230,7 @@ describe('App shell with a stored build that points at a missing record', () => 
     expect(screen.queryByText(/未知角色/)).toBeNull();
 
     const table = screen.getByRole('table', { name: '角色列表' });
-    expect(within(table).getAllByText('draft')).toHaveLength(65);
+    expect(within(table).getAllByText('draft')).toHaveLength(66);
     expect(within(table).queryByText(UNPUBLISHED_STATUS)).toBeNull();
     expect(screen.queryByText(UNPUBLISHED_LEDGER_NOTE)).toBeNull();
   });

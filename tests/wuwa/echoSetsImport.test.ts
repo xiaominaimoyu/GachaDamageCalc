@@ -17,9 +17,9 @@ function allMods(d: GameData): Modifier[] {
 }
 
 describe('wiki echo-set layer', () => {
-  it('keeps the three in-game baseline sets and adds the wiki layer to 37', async () => {
+  it('keeps the three in-game baseline sets and adds the wiki layer to 39', async () => {
     const d = await load();
-    expect(Object.keys(d.echoSets)).toHaveLength(37);
+    expect(Object.keys(d.echoSets)).toHaveLength(39);
     for (const id of BASELINE) {
       expect(d.echoSets[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }
