@@ -333,3 +333,29 @@ Lighthouse 的 `is-crawlable` 失败是**故意**的，不修。`llms.txt` 与 `
 实现选择（非用户原话）：中性标签的文字取「当前游戏」，且这两处不回显 `plugin.displayName`；页脚提及沿用 README 的口径「首发针对《鸣潮》」，放在页脚声明元素旁的独立元素里，不改声明元素本身。目前注册表只有一个插件；将来有第二个游戏时，选择器需要能区分的标签，届时另行裁定。
 
 本次已做：`index.html` 的 title 为 `GachaDamageCalc`，meta（含 description、`robots`）不含游戏名，原先也没有 Open Graph 标签与 web manifest，未新增。顶栏品牌名、载入页标题与页脚站名均为 `GachaDamageCalc`。选择器选项与首页标签为「当前游戏」，`src/ui` 不再读取 `displayName`。README 与页脚声明旁各保留一处「首发针对《鸣潮》」；页脚那一处紧挨着原有非官方声明。不改 `plugin.displayName`、代码目录名、数据 id（如 `wuwa/`）与内部标识。
+
+## 恒谐伤害链与策略开关（2026-12-27）
+
+动机：恒谐伤害只有「无视敌人 100% 防御」与「同一敌人只能有一种偏移」有官方说明，其余结算规则尚未公布。本次只做算法，把未公布的问题做成可切换策略并全部标「未核实」；不改 `src/schema/`，不改 `data/`，不录入恒谐技能或基数。结构 A、`s6Double=double`、P44 与骇破九个开关的默认值不变。
+
+形状：`mechanism: 'hengxie'` 沿用技能记录已有的自由字符串机制字段；开关走已有的 `policies` 字符串值；`zone.hengxieBonus`、`zone.hengxieInterference`、`zone.hengxieInterferenceVoid` 是自由字符串目标。`chainFor` 在回退到直伤链之前处理 `hengxie`。恒谐链固定含恒谐专用基础区与倍率区，始终不含防御区：无视防御以去掉防御区的方式实现，而不是注入「无视防御 = 1」的修饰器，因为加算防御策略叠加负减防时后者会让防御乘区小于 1。偏移互斥用纯函数 `applyOffset` 表达，不保存状态。控制台不增加开关控件。
+
+官方来源：官方公告中关于恒谐伤害无视敌人 100% 防御、以及偏移互斥的说明。
+
+| 编号 | 键名 | 含义 | 可选值 | 保守默认值 | 默认理由 | 退役条件 |
+|---|---|---|---|---|---|---|
+| F41 | `hengxieCanCrit` | 恒谐伤害是否暴击 | `off` / `on` | `off` | 不加未证实的暴击增益 | 官方游戏内文本或官方公告明确写出恒谐伤害能否暴击 |
+| F42 | `hengxieBase` | 恒谐倍率基数 | `unresolved` / `atk` / `hp` / `def` / `fixed` | `unresolved` | 任选一种基数都是猜测，未选定前不给出估算 | 官方游戏内文本或官方公告明确写出恒谐倍率所乘的基数 |
+| F43 | `hengxieMvModifiers` | 原始倍率是否受倍率加算、乘算影响 | `off` / `on` | `off` | 不额外放大倍率 | 官方明确写出恒谐倍率是否受倍率增减影响 |
+| F44 | `hengxieEatsBonus` | 是否经过加成区 | `off` / `on` | `off` | 不加未证实增益 | 官方明确写出恒谐伤害是否受加成区影响 |
+| F45 | `hengxieEatsAmplify` | 是否经过加深区 | `off` / `on` | `off` | 同上 | 官方明确写出恒谐伤害是否受加深影响 |
+| F46 | `hengxieEatsVulnerable` | 是否经过易伤区 | `off` / `on` | `off` | 同上 | 官方明确写出恒谐伤害是否受易伤影响 |
+| F47 | `hengxieEatsRes` | 是否经过抗性区 | `on` / `off` | `on` | 抗性非负时保留减伤，避免高估；不表示已确认受抗性影响 | 官方明确写出恒谐伤害是否受抗性影响 |
+| F48 | `hengxieEatsFinal` | 是否经过最终伤害区 | `off` / `on` | `off` | 不加未证实增益 | 官方明确写出恒谐伤害是否经过最终伤害区 |
+| F49 | `hengxieIndependentBonus` | 是否存在独立恒谐加成及其合并方式 | `off` / `separateZone` / `sameZone` | `off` | 未见独立加成字段，默认不应用 | 官方明确写出是否存在独立恒谐伤害加成及其结算方式 |
+| F50 | `hengxieInterferenceStacking` | 恒谐·干涉叠层是否影响伤害及叠加方式 | `off` / `add` / `multiply` | `off` | 叠层方式、上限、持续时间未公布 | 官方明确写出恒谐·干涉叠层对伤害的影响与叠加方式 |
+| F51 | `hengxieInterferenceRelation` | 恒谐·干涉与其他干涉、骇破能否并存 | `warn` / `coexist` / `dropHengxie` | `warn` | 只提示，不改数值，不假定并存或互斥 | 官方明确写出恒谐·干涉与其他干涉、骇破的关系 |
+
+库街区 wiki 正式内容也可作为退役依据，但须标明来源等级。编号 F41–F51 接在既有最大编号 F40 之后，不复用、不改写既有编号。官方已公布的两项不分配未核实编号。
+
+向后兼容：已有数据没有 `hengxie` 机制的技能。本轮不含恒谐技能时，恒谐开关（包括无效取值）不产生提示，其他机制的结果、乘区与警告不变。

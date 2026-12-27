@@ -91,6 +91,10 @@ export const wuwaInputs: PluginInputs = {
       mechanism: 'hack',
       text: '本轮含骇破伤害。骇破相关规则的默认取值未经核实（证据多为未见或类比推测，均未经官方确认）。计算结果只是估计。',
     },
+    {
+      mechanism: 'hengxie',
+      text: '本轮含恒谐伤害。除无视敌人防御外，恒谐相关规则未经核实（未经官方确认）。计算结果只是估计。',
+    },
   ],
   issueTargets: { 'base.tier-missing': 'field-enemy-tier' },
 };
