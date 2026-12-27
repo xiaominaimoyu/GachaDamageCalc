@@ -136,7 +136,7 @@ describe('ResultStage timeline F30 unverified markers', () => {
       ...base,
       rotation: {
         name: 'tl-effect-fixed',
-        steps: [{ action: { id: 'eff-fixed', effectId: 'effect.spectro-frazzle', stacks: 1 }, count: 1, toggles: [] }],
+        steps: [{ action: { id: 'eff-fixed', effectId: 'effect.spectro-frazzle', stacks: 1, skillLevel: 10 }, count: 1, toggles: [] }],
       },
       timeline: {
         version: 1,
@@ -193,7 +193,7 @@ describe('ResultStage timeline F30 unverified markers', () => {
       rotation: {
         name: 'tl-effect-dynamic',
         // Omit static stacks: driven dynamically by timeline effect stack track
-        steps: [{ action: { id: 'eff-dyn', effectId: 'effect.spectro-frazzle' }, count: 1, toggles: [] }],
+        steps: [{ action: { id: 'eff-dyn', effectId: 'effect.spectro-frazzle', skillLevel: 10 }, count: 1, toggles: [] }],
       },
       timeline: {
         version: 1,
