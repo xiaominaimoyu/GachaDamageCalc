@@ -10,6 +10,7 @@ import { INPUT_CONFIG } from './inputConfig';
 import { collectGates, fill, gateLines, tierModel } from './inputModel';
 import type { ConvertReport } from './inputModel';
 import { deriveStacks, deriveToggleGroups, elementTags, fmtPct } from './lib';
+import { PolicyPanel, visiblePolicyPanels } from './PolicyPanel';
 import { UNPUBLISHED_STATUS } from './unpublished';
 
 export interface SavedView {
@@ -28,6 +29,7 @@ export function ControlDeck({
   converts = [],
   onPolicy,
   onPolicyNumber,
+  onPolicyClear,
   onStack,
   onToggle,
   onEnemyLevel,
@@ -53,6 +55,8 @@ export function ControlDeck({
   converts?: ConvertReport[];
   onPolicy: (key: string, value: string, tag: string) => void;
   /** A numeric policy; `undefined` removes the key. */
+  /** Removes the given policy keys (used by conditional policy panels to restore defaults). */
+  onPolicyClear?: (keys: readonly string[], tag: string) => void;
   onPolicyNumber: (key: string, value: number | undefined, tag: string) => void;
   onStack: (id: string, count: number, tag: string) => void;
   onToggle: (toggleId: string, tag: string) => void;
@@ -139,6 +143,19 @@ export function ControlDeck({
           />
         </div>
       </div>
+
+      {visiblePolicyPanels(inputs?.policyPanels, input, data).map((panel) => (
+        <PolicyPanel
+          key={panel.id}
+          spec={panel}
+          policies={input.policies}
+          onChange={(key, value) => onPolicy(key, value, `policy.${key}`)}
+          onClear={(keys) => {
+            if (onPolicyClear) onPolicyClear(keys, `policy.${panel.id}.reset`);
+            else for (const key of keys) onPolicyNumber(key, undefined, `policy.${key}`);
+          }}
+        />
+      ))}
 
       {showHarmony && harmony && (
         <HarmonyGroup

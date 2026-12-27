@@ -645,6 +645,7 @@ function Workspace({
               onPolicyNumber={(key, value, tag) =>
                 edit(tag, (i) => (value === undefined ? unsetPolicy(i, key) : setPolicy(i, key, value)))
               }
+              onPolicyClear={(keys, tag) => edit(tag, (i) => keys.reduce((acc, key) => unsetPolicy(acc, key), i))}
               onStack={(id, count, tag) => edit(tag, (i) => setStack(i, id, count))}
               onToggle={(toggleId, tag) => edit(tag, (i) => toggleOnStep(i, safeFocus, toggleId))}
               onEnemyLevel={(v) => edit('enemy.level', (i) => withEnemy(i, { level: v }))}
