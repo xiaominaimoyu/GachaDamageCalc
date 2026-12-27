@@ -861,16 +861,109 @@ function Workspace({
   );
 }
 
+/**
+ * First-screen shell shown while the data chunk is still loading or failed to
+ * load. It paints the top bar brand and the hero section without any game
+ * data, so the hero is on screen before the data chunk is fetched, parsed and
+ * checked.
+ *
+ * The hero mirrors the loaded hero element for element: the data version, the
+ * step count and the team size are not known yet, so they are reserved by
+ * hidden placeholders of the same shape, and the data note is the same text.
+ * The loading status or the error sits below the hero, outside it, so the
+ * hero box keeps its size and content area when the data arrives and the
+ * first paint of the hero stays the largest contentful paint.
+ * No results, ledger or unpublished notices are rendered here, and nothing is
+ * written to local storage.
+ */
+function BootShell({
+  plugin,
+  error,
+  onRetry,
+}: {
+  plugin: GamePlugin | undefined;
+  error: string | undefined;
+  onRetry: () => void;
+}) {
+  const zoneCount = plugin?.zones.length;
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <span className="brand">
+          <BrandMark />
+          <span className="brand-text">
+            <span className="brand-name">GachaDamageCalc</span>
+            <span className="brand-sub">乘区管线 · 估算台</span>
+          </span>
+        </span>
+      </header>
+      <div className="wrap">
+        <section className="hero">
+          <div>
+            <span className="eyebrow">
+              DAMAGE PIPELINE · <span className="hero-reserve">0.0-m0-draft.0</span>
+            </span>
+            <h1 className="hero-title">
+              {zoneCount ? `把一段伤害，拆成 ${zoneCount} 个乘区。` : 'GachaDamageCalc'}
+            </h1>
+            <p className="hero-lede">
+              录入构筑与轮次，逐项打开增益，实时看到每个乘区怎么把基础数值推到最终数字。
+              所有结果为估算，未经实测对照。
+            </p>
+            <div className="hero-tags">
+              <span className="chip" data-tone="gold">当前游戏</span>
+              <span className="chip hero-reserve" data-tone="cyan" aria-hidden="true">0 步轮次</span>
+              {zoneCount ? <span className="chip" data-tone="violet">{zoneCount} 个乘区</span> : null}
+              <span className="chip hero-reserve" aria-hidden="true">0 人队伍</span>
+            </div>
+          </div>
+          <div className="hero-side">
+            <p className="notice" data-tone="info">
+              <Icon name="info" />
+              <span>{ESTIMATE_NOTICE}</span>
+            </p>
+            <p className="tiny muted">
+              数据状态 <strong>draft</strong> · C01–C10 对照未进行 · 计算结果不是官方数值。
+              截图与账号信息不进仓库。
+            </p>
+          </div>
+        </section>
+        <div className="boot-status">
+          {error ? (
+            <>
+              <Notice tone="bad">数据加载失败：{error}</Notice>
+              <p>
+                <button type="button" className="btn btn-sm" onClick={onRetry}>
+                  重试加载
+                </button>
+              </p>
+            </>
+          ) : (
+            <p className="tiny muted" role="status">
+              正在载入数据与校验 manifest…
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const [gameId, setGameId] = useState(gamePlugins[0]?.id ?? '');
   const [loaded, setLoaded] = useState<{ gameId: string; data: GameData } | undefined>();
   const [error, setError] = useState<string | undefined>();
+  const [attempt, setAttempt] = useState(0);
   const plugin = findPlugin(gameId);
 
   useEffect(() => {
     let cancelled = false;
     const p = findPlugin(gameId);
     if (!p) return;
+    // Start the asynchronous load right away: useEffect runs after the first
+    // commit, so the shell and hero are already rendered, and the lazy data
+    // chunk (dynamic import.meta.glob) never blocks that render. No animation
+    // frame or timer is involved, so a background tab cannot stall the load.
     p.loadData().then(
       (data) => {
         if (!cancelled) {
@@ -885,9 +978,14 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [gameId]);
+  }, [gameId, attempt]);
 
   const data = loaded?.gameId === gameId ? loaded.data : undefined;
+
+  const retry = () => {
+    setError(undefined);
+    setAttempt((n) => n + 1);
+  };
 
   return (
     <>
@@ -895,19 +993,7 @@ export function App() {
       {plugin && data ? (
         <Workspace key={gameId} plugin={plugin} data={data} gameId={gameId} onGame={setGameId} />
       ) : (
-        <div className="shell">
-          <div className="wrap boot">
-            <BrandMark />
-            <h1 className="hero-title">GachaDamageCalc</h1>
-            {error ? (
-              <Notice tone="bad">数据加载失败：{error}</Notice>
-            ) : (
-              <p className="muted" role="status">
-                正在载入数据与校验 manifest…
-              </p>
-            )}
-          </div>
-        </div>
+        <BootShell plugin={plugin} error={error} onRetry={retry} />
       )}
     </>
   );
