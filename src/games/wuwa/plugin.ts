@@ -110,6 +110,7 @@ export const wuwaPlugin: GamePlugin = {
     { value: 'bonus:element:havoc', label: '湮灭伤害加成 %' },
   ],
   validate: validateWuwaInput,
+  validateTimelineBase: validateWuwaInput,
   sampleInput: wuwaSampleInput,
   presets: (data: GameData) => [
     { id: 'step4', label: '第 4 步 · 满增益龙喷', input: jinhsiStep4Rotation(data.manifest.dataVersion) },

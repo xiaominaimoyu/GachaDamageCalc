@@ -15,6 +15,8 @@ import type {
   WeaponRecord,
 } from './types';
 import { CONVERT_PER_FLOOR, isConvertPerAllowed } from './limits';
+import { checkActionExclusive } from './actionExclusive';
+import { timelineSpecSchema } from './timelineValidate';
 
 const str = z.string().min(1).max(200);
 const text = z.string().max(500);
@@ -34,7 +36,7 @@ export function isHttpUrl(value: string): boolean {
 
 const sourceUrl = z.string().max(500).refine(isHttpUrl, 'only http: and https: URLs are allowed');
 
-const sourceRef = z.strictObject({
+export const sourceRefSchema = z.strictObject({
   kind: z.enum(['ingame', 'wiki-crosscheck', 'measured', 'forum-crosscheck', 'official-disclosure', 'placeholder']),
   url: sourceUrl.optional(),
   accessedAt: isoDate,
@@ -43,7 +45,7 @@ const sourceRef = z.strictObject({
 });
 
 export const provenanceSchema = z.strictObject({
-  sources: z.array(sourceRef).min(1).max(20),
+  sources: z.array(sourceRefSchema).min(1).max(20),
   gameVersion: str,
   schemaVersion: z.number().int().min(1),
   enteredAt: isoDate,
@@ -302,21 +304,8 @@ const action = z.strictObject({
   effectId: str.optional(),
   stacks: z.number().int().min(1).max(99).optional(),
 }).superRefine((a, ctx) => {
-  const reject = (path: 'skillId' | 'effectId' | 'stacks', message: string) => {
-    ctx.addIssue({ code: 'custom', message, path: [path], params: { actionConflict: true } });
-  };
-  if (a.effectId === undefined && a.skillId === undefined) {
-    reject('skillId', '动作必须指定 skillId 或 effectId 其中之一，当前两者都缺少');
-  } else if (a.effectId !== undefined && a.skillId !== undefined) {
-    reject('effectId', '同一动作不能同时指定 skillId 和 effectId，请只保留其中一个');
-  }
-  if (a.stacks !== undefined && a.effectId === undefined) {
-    reject(
-      'stacks',
-      a.skillId !== undefined
-        ? 'stacks 只能与 effectId 一起使用，不能与 skillId 一起使用；请删除 stacks 或改用 effectId'
-        : 'stacks 只能与 effectId 一起使用，请指定 effectId 或删除 stacks',
-    );
+  for (const issue of checkActionExclusive(a)) {
+    ctx.addIssue({ code: 'custom', message: issue.message, path: [issue.path], params: { actionConflict: true } });
   }
 });
 
@@ -344,6 +333,7 @@ export const calcInputSchema = z.strictObject({
   }),
   customModifiers: modifiers,
   policies: z.record(str, z.union([z.string().max(100), num, z.boolean()])).optional(),
+  timeline: z.lazy(() => timelineSpecSchema).optional(),
 });
 
 // Compile-time guards: the schemas must stay assignable to the hand-written types.

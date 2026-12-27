@@ -31,10 +31,12 @@ export function DiffStage({
   snapshots,
   onCapture,
   onDelete,
+  timelineActive = false,
 }: {
   snapshots: Snapshot[];
   onCapture: () => void;
   onDelete: (id: string) => void;
+  timelineActive?: boolean;
 }) {
   const [aId, setAId] = useState<string | null>(null);
   const [bId, setBId] = useState<string | null>(null);
@@ -48,6 +50,11 @@ export function DiffStage({
         <span className="deck-group-title"><span className="deck-dot" /> 结果对照</span>
         <button type="button" className="btn" onClick={onCapture}>存为对照</button>
       </div>
+      {timelineActive && (
+        <p className="notice" data-tone="info">
+          静态快照：此面板显示静态快照结果，未使用时间轴。
+        </p>
+      )}
       {snapshots.length === 0 ? (
         <p className="diff-empty">还没有对照快照。改一件声骸前后各存一次，再选「前 / 后」即可看到差值。</p>
       ) : (

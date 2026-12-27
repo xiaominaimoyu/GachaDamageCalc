@@ -44,6 +44,7 @@ export function CalibrationPanel({
   onAdd,
   onRemove,
   onSeed,
+  timelineActive = false,
 }: {
   result: CalcResult;
   altResult: CalcResult;
@@ -54,6 +55,7 @@ export function CalibrationPanel({
   onAdd: () => void;
   onRemove: (id: string) => void;
   onSeed: () => void;
+  timelineActive?: boolean;
 }) {
   const estimateFor = (index: number): number | null => {
     if (!result.ok) return null;
@@ -80,6 +82,11 @@ export function CalibrationPanel({
         </button>
       </header>
 
+      {timelineActive && (
+        <p className="notice" data-tone="info">
+          静态快照：此面板显示静态快照结果，未使用时间轴。
+        </p>
+      )}
       <p className="tiny muted calib-lede">
         把游戏内读到的完整位数填进来，立即看到当前条件下的偏差。
         <strong> 偏差只是描述，不构成验收判定</strong>；是否通过由项目所有者决定。截图留在本机，不进仓库。

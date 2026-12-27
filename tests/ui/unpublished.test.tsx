@@ -262,7 +262,7 @@ describe('App shell with a stored build that points at a missing record', () => 
 
   it('shows a generic error when evaluate throws on a catalogued party, and logs to the console', async () => {
     const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.spyOn(engine, 'evaluate').mockImplementation(() => {
+    vi.spyOn(engine, 'evaluateBuild').mockImplementation(() => {
       throw new Error('fixture evaluate failure');
     });
     render(<App />);

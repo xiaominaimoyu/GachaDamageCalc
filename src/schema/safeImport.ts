@@ -8,6 +8,8 @@
 //  5. nothing here renders HTML; the UI shows imported text as plain text nodes.
 
 import { calcInputSchema } from './validate';
+import { findRawActionConflict } from './actionExclusive';
+import { classifyTimelineIssue, formatTimelinePath } from './timelineValidate';
 import type { CalcInput } from './types';
 
 export const MAX_IMPORT_BYTES = 256 * 1024;
@@ -27,6 +29,10 @@ export type ImportErrorCode =
 export type ImportResult<T> =
   | { ok: true; value: T }
   | { ok: false; code: ImportErrorCode; message: string; actionError?: true };
+
+export type ExportCheckedResult =
+  | { ok: true; text: string }
+  | { ok: false; code: 'too-large'; message: string };
 
 export interface BuildFile {
   kind: typeof BUILD_FILE_KIND;
@@ -98,8 +104,16 @@ export function importBuild(text: string): ImportResult<BuildFile> {
   if (keys.some((k) => !['kind', 'schemaVersion', 'input'].includes(k))) {
     return fail('schema', 'unknown top-level field');
   }
-  const input = calcInputSchema.safeParse((raw as Record<string, unknown>).input);
+  const rawInput = (raw as Record<string, unknown>).input;
+  const hasTimeline =
+    rawInput !== null &&
+    typeof rawInput === 'object' &&
+    !Array.isArray(rawInput) &&
+    Object.prototype.hasOwnProperty.call(rawInput, 'timeline');
+
+  const input = calcInputSchema.safeParse(rawInput);
   if (!input.success) {
+    // Priority 6: action exclusivity conflicts always take precedence.
     const actionIssue = input.error.issues.find(
       (issue) => issue.code === 'custom' && issue.params?.actionConflict === true,
     );
@@ -113,6 +127,36 @@ export function importBuild(text: string): ImportResult<BuildFile> {
         message: `${prefix}${actionIssue.path.join('.')}: ${actionIssue.message}`,
       };
     }
+
+    // If zod aborted before running action refinement on an input with timeline, scan read-only.
+    if (hasTimeline) {
+      const rawConflict = findRawActionConflict(rawInput);
+      if (rawConflict) {
+        const path = `rotation.steps.${rawConflict.stepIndex}.action.${rawConflict.field}`;
+        return {
+          ok: false,
+          code: 'schema',
+          actionError: true,
+          message: `第 ${rawConflict.stepIndex + 1} 步动作无效：${path}: ${rawConflict.message}`,
+        };
+      }
+
+      // Priority 7: timeline structural error with deterministic error code prefix.
+      const tlIssues = input.error.issues.filter((issue) => issue.path[0] === 'timeline');
+      if (tlIssues.length > 0) {
+        const rawTimeline = (rawInput as Record<string, unknown>).timeline;
+        const formatted = tlIssues
+          .map((issue) => {
+            const code = classifyTimelineIssue(issue, rawTimeline);
+            const path = formatTimelinePath(issue.path);
+            return { code, path, message: `${code} ${path}: ${issue.message}` };
+          })
+          .sort((a, b) => a.path.localeCompare(b.path) || a.code.localeCompare(b.code) || a.message.localeCompare(b.message));
+        return fail('schema', formatted[0]!.message);
+      }
+    }
+
+    // Priority 8: other schema errors (preserve existing behavior).
     const first = input.error.issues[0];
     return fail('schema', `${first?.path.join('.') ?? ''}: ${first?.message ?? 'invalid'}`);
   }
@@ -125,4 +169,14 @@ export function importBuild(text: string): ImportResult<BuildFile> {
 export function exportBuild(input: CalcInput): string {
   const file: BuildFile = { kind: BUILD_FILE_KIND, schemaVersion: BUILD_FILE_SCHEMA_VERSION, input };
   return JSON.stringify(file, null, 2);
+}
+
+/** Export build JSON with UTF-8 256 KiB size check. Exact 256 KiB is allowed. */
+export function exportBuildChecked(input: CalcInput): ExportCheckedResult {
+  const text = exportBuild(input);
+  const bytes = new TextEncoder().encode(text).length;
+  if (bytes > MAX_IMPORT_BYTES) {
+    return { ok: false, code: 'too-large', message: '导出文件超过 256 KiB 上限，请减少条目或导出静态副本' };
+  }
+  return { ok: true, text };
 }

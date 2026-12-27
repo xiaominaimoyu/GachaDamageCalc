@@ -3,10 +3,10 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { getCatalogued } from '../catalog';
-import { evaluate } from '../engine';
-import type { CalcMode, CalcResult, GamePlugin } from '../engine';
+import { evaluateBuild, withoutTimeline } from '../engine';
+import type { BuildEvaluation, CalcMode, CalcResult, GamePlugin, TimelineResult } from '../engine';
 import { findPlugin, gamePlugins } from '../games/registry';
-import { exportBuild, importBuild, isWithinSizeLimit } from '../schema/safeImport';
+import { exportBuildChecked, importBuild, isWithinSizeLimit } from '../schema/safeImport';
 import type { CalcInput, GameData, Modifier, PartyMember, RotationStep } from '../schema/types';
 import { BuildPanel } from './BuildPanel';
 import { CalibrationPanel, SEED_RECORDS } from './CalibrationPanel';
@@ -22,6 +22,17 @@ import { DiffStage } from './DiffStage';
 import type { Snapshot } from './diff';
 import { RotationEditor } from './RotationEditor';
 import type { RotationActions } from './RotationEditor';
+import { TimelineDeleteDialog } from './timeline/TimelineDeleteDialog';
+import { TimelineEditor } from './timeline/TimelineEditor';
+import {
+  cascadeDeleteStepsInTimeline,
+  findStepDependencies,
+  markStepsDeletedInTimeline,
+  remapTimelineOnDuplicateSteps,
+  remapTimelineOnInsertStep,
+  remapTimelineOnMoveStep,
+  type TimelineDependency,
+} from './timeline/model';
 import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { activeIdsOf, convertReports, rewriteInactiveReason } from './inputModel';
@@ -62,16 +73,18 @@ const EMPTY_RESULT: CalcResult = {
   issues: [],
 };
 
-function safeEvaluate(...args: Parameters<typeof evaluate>): { result: CalcResult; failed: boolean } {
+function safeEvaluateBuild(
+  ...args: Parameters<typeof evaluateBuild>
+): { evalOut: BuildEvaluation; failed: boolean } {
   try {
-    return { result: evaluate(...args), failed: false };
+    return { evalOut: evaluateBuild(...args), failed: false };
   } catch (err) {
     console.error(err);
-    return { result: EMPTY_RESULT, failed: true };
+    return { evalOut: { mode: 'static', result: EMPTY_RESULT }, failed: true };
   }
 }
 
-const SECTION_IDS = ['result', 'build', 'rotation', 'deck', 'calibration', 'ledger'];
+const SECTION_IDS = ['result', 'build', 'rotation', 'timeline', 'deck', 'calibration', 'ledger'];
 
 interface Toast {
   id: number;
@@ -206,6 +219,21 @@ function Workspace({
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [openZone, setOpenZone] = useState<string | null>(null);
   const [drawerScroll, setDrawerScroll] = useState<string | undefined>(undefined);
+  const [openHitDrawer, setOpenHitDrawer] = useState<{
+    actionId: string;
+    hitId: string;
+    zoneKey: string;
+    triggerEl: HTMLElement | null;
+  } | null>(null);
+  const [timelineLocalInvalid, setTimelineLocalInvalid] = useState(false);
+  const [timelineResetEpoch, setTimelineResetEpoch] = useState(0);
+  const [pendingStepDelete, setPendingStepDelete] = useState<{
+    indices: number[];
+    dependencies: TimelineDependency[];
+    triggerEl: HTMLElement | null;
+  } | null>(null);
+  const saveFailedNotifiedRef = useRef(false);
+  const viewsSaveFailedRef = useRef(false);
   const [views, setViews] = useState<SavedView[]>(() => {
     const stored = readStore<{ id: string; name: string; file: string }[]>('views');
     if (!Array.isArray(stored)) return [];
@@ -229,23 +257,40 @@ function Workspace({
   const fileRef = useRef<HTMLInputElement>(null);
   const toastId = useRef(0);
 
-  const evaluation = useMemo(
-    () => safeEvaluate(plugin, data, input, { matchNameType, contributionMode: mode }),
+  const buildEval = useMemo(
+    () => safeEvaluateBuild(plugin, data, input, { matchNameType, contributionMode: mode }),
     [plugin, data, input, matchNameType, mode],
   );
-  const result = evaluation.result;
+  const timelineActive = buildEval.evalOut.mode === 'timeline';
+  const timelineResult: TimelineResult | undefined =
+    buildEval.evalOut.mode === 'timeline' ? buildEval.evalOut.result : undefined;
+
+  // Static snapshot result: when timeline is off, reuse buildEval directly (zero extra work);
+  // when timeline is on, compute static snapshot for the side-by-side reference readout.
+  const staticEval = useMemo(() => {
+    if (buildEval.evalOut.mode === 'static') {
+      return { result: buildEval.evalOut.result, failed: buildEval.failed };
+    }
+    const s = safeEvaluateBuild(plugin, data, withoutTimeline(input), { matchNameType, contributionMode: mode });
+    return {
+      result: s.evalOut.mode === 'static' ? s.evalOut.result : EMPTY_RESULT,
+      failed: s.failed,
+    };
+  }, [buildEval, plugin, data, input, matchNameType, mode]);
+  const evaluation = { result: staticEval.result, failed: buildEval.failed || staticEval.failed };
+  const result = staticEval.result;
 
   // The other S6 reading, so calibration records show both errors side by side.
-  const altEvaluation = useMemo(
-    () =>
-      safeEvaluate(
-        plugin,
-        data,
-        { ...input, policies: { ...(input.policies ?? {}), s6Double: input.policies?.s6Double === 'single' ? 'double' : 'single' } },
-        { matchNameType, contributionMode: mode },
-      ),
-    [plugin, data, input, matchNameType, mode],
-  );
+  const altEvaluation = useMemo(() => {
+    const base = withoutTimeline(input);
+    const out = safeEvaluateBuild(
+      plugin,
+      data,
+      { ...base, policies: { ...(base.policies ?? {}), s6Double: base.policies?.s6Double === 'single' ? 'double' : 'single' } },
+      { matchNameType, contributionMode: mode },
+    );
+    return { result: out.evalOut.mode === 'static' ? out.evalOut.result : EMPTY_RESULT, failed: out.failed };
+  }, [plugin, data, input, matchNameType, mode]);
   const altResult = altEvaluation.result;
 
   // In-memory only: refreshing clears the snapshots, nothing is written to storage.
@@ -296,23 +341,57 @@ function Workspace({
     dispatch({ type: 'edit', tag, produce });
   }, []);
 
-  const undo = useCallback(() => dispatch({ type: 'undo' }), []);
-  const redo = useCallback(() => dispatch({ type: 'redo' }), []);
+  const undo = useCallback(() => {
+    setOpenHitDrawer(null);
+    dispatch({ type: 'undo' });
+  }, []);
+  const redo = useCallback(() => {
+    setOpenHitDrawer(null);
+    dispatch({ type: 'redo' });
+  }, []);
 
   /* persistence */
   useEffect(() => {
     // Keep the original conflicting build until the user explicitly replaces it.
     if (docActionError) return;
-    const t = window.setTimeout(() => writeStore('doc', { gameId, file: exportBuild(input) }), 350);
+    const t = window.setTimeout(() => {
+      const checked = exportBuildChecked(input);
+      if (!checked.ok) {
+        if (!saveFailedNotifiedRef.current) {
+          saveFailedNotifiedRef.current = true;
+          pushToast('当前构筑超过 256 KiB，本次修改未保存到本机。上次保存的内容仍保留，当前编辑也仍在页面中。', 'bad');
+        }
+        return;
+      }
+      const ok = writeStore('doc', { gameId, file: checked.text });
+      if (!ok) {
+        if (!saveFailedNotifiedRef.current) {
+          saveFailedNotifiedRef.current = true;
+          pushToast('本机保存失败：当前编辑仍在页面中，请检查浏览器存储设置或导出文件备份。', 'bad');
+        }
+      } else {
+        saveFailedNotifiedRef.current = false;
+      }
+    }, 350);
     return () => window.clearTimeout(t);
-  }, [input, gameId, docActionError]);
+  }, [input, gameId, docActionError, pushToast]);
 
   useEffect(() => {
-    writeStore('views', [
-      ...views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })),
-      ...rejectedViews.map((r) => r.view),
-    ]);
-  }, [views, rejectedViews]);
+    const serialized: StoredView[] = [];
+    for (const v of views) {
+      const checked = exportBuildChecked(v.input);
+      if (checked.ok) serialized.push({ id: v.id, name: v.name, file: checked.text });
+    }
+    const ok = writeStore('views', [...serialized, ...rejectedViews.map((r) => r.view)]);
+    if (!ok) {
+      if (!viewsSaveFailedRef.current) {
+        viewsSaveFailedRef.current = true;
+        pushToast('本机保存视图失败：请检查浏览器存储设置。', 'bad');
+      }
+    } else {
+      viewsSaveFailedRef.current = false;
+    }
+  }, [views, rejectedViews, pushToast]);
 
   useEffect(() => {
     writeStore('calib', records);
@@ -365,6 +444,13 @@ function Workspace({
   const closeDrawer = useCallback(() => {
     setOpenZone(null);
     setDrawerScroll(undefined);
+    setOpenHitDrawer((prev) => {
+      if (prev?.triggerEl) {
+        const el = prev.triggerEl;
+        window.requestAnimationFrame(() => el.focus());
+      }
+      return null;
+    });
   }, []);
 
   const effectCatalogActions: EffectCatalogActions = {
@@ -428,23 +514,59 @@ function Workspace({
         count: 1,
         toggles: [...(template?.toggles ?? [])],
       };
-      edit('step.add', (i) => insertStep(i, safeFocus + 1, step));
+      edit('step.add', (i) => {
+        const next = insertStep(i, safeFocus + 1, step);
+        return next.timeline
+          ? { ...next, timeline: remapTimelineOnInsertStep(next.timeline, safeFocus + 1) }
+          : next;
+      });
       setFocus(safeFocus + 1);
       pushToast(fromEffect ? '已新增效应步骤，沿用当前步的效应与层数。' : '已新增步骤，增益沿用当前步。', 'ok');
     },
     duplicate: (indices) => {
-      edit('step.duplicate', (i) => duplicateSteps(i, indices));
+      edit('step.duplicate', (i) => {
+        const next = duplicateSteps(i, indices);
+        return next.timeline
+          ? { ...next, timeline: remapTimelineOnDuplicateSteps(next.timeline, indices) }
+          : next;
+      });
       pushToast(`已复制 ${indices.length} 个步骤。`, 'ok');
     },
     remove: (indices) => {
       if (indices.length === 0) return;
-      edit('step.remove', (i) => removeSteps(i, indices));
+      if (input.timeline) {
+        const deps = findStepDependencies(input.timeline, indices);
+        if (deps.length > 0) {
+          setPendingStepDelete({
+            indices,
+            dependencies: deps,
+            triggerEl: document.activeElement as HTMLElement | null,
+          });
+          return;
+        }
+      }
+      edit('step.remove', (i) => {
+        const formerIds = new Map<number, string>();
+        for (const idx of indices) {
+          const s = i.rotation.steps[idx];
+          if (s) formerIds.set(idx, s.action.id);
+        }
+        const next = removeSteps(i, indices);
+        return next.timeline
+          ? { ...next, timeline: markStepsDeletedInTimeline(next.timeline, indices, formerIds) }
+          : next;
+      });
       setSelected(new Set());
       setOpenZone(null);
       pushToast(`已删除 ${indices.length} 个步骤。`, 'bad', { label: '撤销', run: undo });
     },
     move: (from, to) => {
-      edit('step.move', (i) => moveStep(i, from, to));
+      edit('step.move', (i) => {
+        const next = moveStep(i, from, to);
+        return next.timeline
+          ? { ...next, timeline: remapTimelineOnMoveStep(next.timeline, from, to) }
+          : next;
+      });
       setFocus(to);
     },
     patchStep: (index, patch, tag) => edit(tag, (i) => withStep(i, index, patch)),
@@ -461,6 +583,8 @@ function Workspace({
     setFocus(0);
     setSelected(new Set());
     setOpenZone(null);
+    setOpenHitDrawer(null);
+    setTimelineResetEpoch((n) => n + 1); setTimelineLocalInvalid(false);
     pushToast(`已载入视图「${preset.label}」。`, 'ok', { label: '撤销', run: undo });
   };
 
@@ -470,13 +594,33 @@ function Workspace({
     edit('view.load', () => view.input);
     setFocus(0);
     setSelected(new Set());
+    setOpenHitDrawer(null);
+    setTimelineResetEpoch((n) => n + 1);
     pushToast(`已载入「${view.name}」。`, 'ok', { label: '撤销', run: undo });
   };
 
   const saveView = () => {
+    const checked = exportBuildChecked(input);
+    if (!checked.ok) {
+      pushToast('当前构筑超过 256 KiB，无法保存视图。请减少时间轴条目或来源记录后再保存。', 'bad');
+      return;
+    }
     const name = `视图 ${views.length + 1} · ${input.rotation.steps.length} 步`;
     const view: SavedView = { id: `v-${Date.now()}`, name, input };
-    setViews((v) => [...v, view]);
+    const nextViews = [...views, view];
+    const serialized: StoredView[] = [];
+    for (const v of nextViews) {
+      const c = exportBuildChecked(v.input);
+      if (c.ok) serialized.push({ id: v.id, name: v.name, file: c.text });
+    }
+    const ok = writeStore('views', [...serialized, ...rejectedViews.map((r) => r.view)]);
+    if (!ok) {
+      viewsSaveFailedRef.current = true;
+      pushToast('本机保存视图失败：请检查浏览器存储设置或清理旧视图后重试。', 'bad');
+      return;
+    }
+    viewsSaveFailedRef.current = false;
+    setViews(nextViews);
     pushToast(`已保存「${name}」，只存在本机浏览器。`, 'ok');
   };
 
@@ -494,7 +638,9 @@ function Workspace({
     edit('reset', () => plugin.sampleInput?.(data) ?? fallbackInput(data));
     setSelected(new Set());
     setOpenZone(null);
+    setOpenHitDrawer(null);
     setFocus(0);
+    setTimelineResetEpoch((n) => n + 1);
     pushToast('已重置为示例构筑。', 'bad', { label: '撤销', run: undo });
   };
 
@@ -536,7 +682,12 @@ function Workspace({
   };
 
   const doExport = () => {
-    downloadText(`build-${input.gameId}-${input.rotation.steps.length}steps.json`, exportBuild(input));
+    const checked = exportBuildChecked(input);
+    if (!checked.ok) {
+      pushToast('当前构筑超过 256 KiB，未导出。请减少时间轴条目或来源记录后再导出，或导出为静态副本。', 'bad');
+      return;
+    }
+    downloadText(`build-${input.gameId}-${input.rotation.steps.length}steps.json`, checked.text);
     pushToast('构筑已导出为 JSON。', 'ok');
   };
 
@@ -558,7 +709,10 @@ function Workspace({
     }
     edit('import', () => parsed.value.input);
     setSelected(new Set());
+    setOpenZone(null);
+    setOpenHitDrawer(null);
     setFocus(0);
+    setTimelineResetEpoch((n) => n + 1);
     pushToast('构筑已导入并通过校验。', 'ok', { label: '撤销', run: undo });
   };
 
@@ -686,12 +840,21 @@ function Workspace({
               focus={safeFocus}
               openZone={openZone}
               onOpenZone={(key) => {
+                setOpenHitDrawer(null);
                 setOpenZone(key);
                 setDrawerScroll(undefined);
               }}
               unpublished={unpublished}
               unpublishedMessage={pendingSkills?.skillEmpty}
               calcError={calcFailed}
+              timelineActive={timelineActive}
+              timelineResult={timelineResult}
+              timelineLocalInvalid={timelineLocalInvalid}
+              hasDisabledTimeline={input.timeline !== undefined && input.timeline.enabled === false}
+              onOpenHitZone={(hit, zoneKey, triggerEl) => {
+                setOpenZone(null);
+                setOpenHitDrawer({ actionId: hit.actionId, hitId: hit.hitId, zoneKey, triggerEl });
+              }}
             />
             {!result.ok && !unpublished && !calcFailed && (
               <Notice tone="bad">
@@ -702,6 +865,7 @@ function Workspace({
               snapshots={snapshots}
               onCapture={captureSnapshot}
               onDelete={(id) => setSnapshots((prev) => prev.filter((s) => s.id !== id))}
+              timelineActive={timelineActive}
             />
             <RotationEditor
               data={data}
@@ -713,12 +877,31 @@ function Workspace({
               selected={effectiveSelected}
               actions={actions}
             />
+            <TimelineEditor
+              key={timelineResetEpoch}
+              plugin={plugin}
+              data={data}
+              input={input}
+              mode={mode}
+              staticResult={result}
+              timelineResult={timelineResult}
+              modifiers={modifiers}
+              onEdit={edit}
+              onPolicyChange={(key, value) => edit(`policy.${key}`, (i) => setPolicy(i, key, value))}
+              onOpenHitZone={(hit, zoneKey, triggerEl) => {
+                setOpenZone(null);
+                setOpenHitDrawer({ actionId: hit.actionId, hitId: hit.hitId, zoneKey, triggerEl });
+              }}
+              onLocalInvalidChange={setTimelineLocalInvalid}
+              onToast={pushToast}
+            />
             <CalibrationPanel
               result={result}
               altResult={altResult}
               mode={mode}
               stepCount={stepCount}
               records={records}
+              timelineActive={timelineActive}
               onChange={(id, patch) => setRecords((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)))}
               onAdd={() =>
                 setRecords((rs) => [
@@ -828,6 +1011,66 @@ function Workspace({
           onClose={closeDrawer}
         />
       )}
+      {openHitDrawer && timelineActive && timelineResult?.ok && !timelineLocalInvalid && (() => {
+        const liveHit = timelineResult.actions
+          .find((a) => a.actionId === openHitDrawer.actionId)
+          ?.hits.find((h) => h.hitId === openHitDrawer.hitId);
+        if (!liveHit) return null;
+        const hz = liveHit.step.zonesByMode[mode].find((z) => z.key === openHitDrawer.zoneKey);
+        if (!hz) return null;
+        const hSlot = liveHit.step.zones.findIndex((z) => z.key === openHitDrawer.zoneKey);
+        const hitMods = new Map<string, Modifier>(modifiers);
+        for (const m of liveHit.projectedModifiers) hitMods.set(m.id, m);
+        return (
+          <ZoneDrawer
+            zone={hz}
+            slot={Math.max(hSlot, 0)}
+            stepIndex={liveHit.stepIndex}
+            modifiers={hitMods}
+            inactive={liveHit.step.inactive}
+            data={data}
+            onClose={closeDrawer}
+          />
+        );
+      })()}
+      <TimelineDeleteDialog
+        open={pendingStepDelete !== null}
+        targetLabel={
+          pendingStepDelete
+            ? `第 ${pendingStepDelete.indices.map((n) => n + 1).join('、')} 步`
+            : ''
+        }
+        dependencies={pendingStepDelete?.dependencies ?? []}
+        onConfirm={(choice) => {
+          if (!pendingStepDelete) return;
+          const { indices } = pendingStepDelete;
+          setPendingStepDelete(null);
+          edit('step.remove', (i) => {
+            const formerIds = new Map<number, string>();
+            for (const idx of indices) {
+              const s = i.rotation.steps[idx];
+              if (s) formerIds.set(idx, s.action.id);
+            }
+            const next = removeSteps(i, indices);
+            if (!next.timeline) return next;
+            return {
+              ...next,
+              timeline:
+                choice === 'cascade'
+                  ? cascadeDeleteStepsInTimeline(next.timeline, indices)
+                  : markStepsDeletedInTimeline(next.timeline, indices, formerIds),
+            };
+          });
+          setSelected(new Set());
+          setOpenZone(null);
+          pushToast(`已删除 ${indices.length} 个步骤。`, 'bad', { label: '撤销', run: undo });
+        }}
+        onCancel={() => {
+          const el = pendingStepDelete?.triggerEl ?? null;
+          setPendingStepDelete(null);
+          window.requestAnimationFrame(() => el?.focus());
+        }}
+      />
 
       <div className="toast-host" role="region" aria-live="polite" aria-label="提示与撤销">
         {toasts.map((t) => (

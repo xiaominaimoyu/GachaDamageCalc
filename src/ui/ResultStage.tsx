@@ -1,7 +1,7 @@
 // The result stage: headline readout, the three damage modes, the zone pipeline
 // and the full per-step breakdown table.
 
-import type { CalcMode, CalcResult, GamePlugin, ZoneResult } from '../engine';
+import type { CalcMode, CalcResult, GamePlugin, TimelineHitResult, TimelineResult, ZoneResult } from '../engine';
 import type { CalcInput } from '../schema/types';
 import { Icon, Segmented } from './controls';
 import { fmtInt, fmtNum, useAnimatedNumber, ZONE_COLOR_SLOTS } from './lib';
@@ -98,6 +98,11 @@ export function ResultStage({
   unpublished = false,
   unpublishedMessage,
   calcError = false,
+  timelineActive = false,
+  timelineResult,
+  timelineLocalInvalid = false,
+  hasDisabledTimeline = false,
+  onOpenHitZone,
 }: {
   plugin: GamePlugin;
   input: CalcInput;
@@ -110,9 +115,21 @@ export function ResultStage({
   unpublished?: boolean;
   unpublishedMessage?: string;
   calcError?: boolean;
+  timelineActive?: boolean;
+  timelineResult?: TimelineResult;
+  timelineLocalInvalid?: boolean;
+  hasDisabledTimeline?: boolean;
+  onOpenHitZone?: (hit: TimelineHitResult, zoneKey: string, triggerEl: HTMLElement | null) => void;
 }) {
-  const total = mode === 'noCrit' ? result.totalNoCrit : mode === 'crit' ? result.totalCrit : result.totalExpected;
-  const animated = useAnimatedNumber(unpublished || calcError || !result.ok ? 0 : total);
+  const staticTotal = mode === 'noCrit' ? result.totalNoCrit : mode === 'crit' ? result.totalCrit : result.totalExpected;
+  const tlOk = timelineActive && Boolean(timelineResult?.ok) && !timelineLocalInvalid && timelineResult?.total !== null;
+  const total = timelineActive ? (tlOk && timelineResult?.total ? timelineResult.total[mode] : 0) : staticTotal;
+  const animated = useAnimatedNumber(
+    unpublished || calcError || (timelineActive ? !tlOk : !result.ok) ? 0 : total,
+  );
+  const tlHits = timelineActive && tlOk && timelineResult
+    ? timelineResult.actions.flatMap((a) => a.hits).sort((a, b) => a.hitAtMs - b.hitAtMs)
+    : [];
   const step = result.steps[focus];
   const zones = step?.zonesByMode[mode] ?? [];
   // Columns are the union of every step's chain: a rotation may mix mechanisms.
@@ -196,18 +213,32 @@ export function ResultStage({
       <div className="stage-grid">
         <div>
           <span className="readout-label" id="result-title">
-            整轮总计 · {MODE_LABEL[mode]}
-            {unverifiedSteps.length > 0 && (
+            {timelineActive
+              ? `时间轴总伤 · ${MODE_LABEL[mode]}`
+              : hasDisabledTimeline
+                ? `静态快照 · 整轮总计 · ${MODE_LABEL[mode]}`
+                : `整轮总计 · ${MODE_LABEL[mode]}`}
+            {!timelineActive && unverifiedSteps.length > 0 && (
               <span className="unverified-mark" title="本轮至少有一步使用了未核实的基础数值，因此总计也标为未核实。">
                 （未核实）
               </span>
             )}
           </span>
           <p className="readout" data-mode={mode}>
-            {result.ok ? fmtInt(animated) : '—'}
+            {timelineActive ? (tlOk ? fmtInt(animated) : '—') : result.ok ? fmtInt(animated) : '—'}
           </p>
           <p className="readout-sub">
-            {result.ok ? (
+            {timelineActive ? (
+              tlOk && timelineResult?.dps ? (
+                <>
+                  周期时长 <span className="num">{timelineResult.durationMs} 毫秒</span> · 每秒伤害{' '}
+                  <span className="num">{fmtNum(timelineResult.dps[mode], 1)}</span> · 静态快照（对照）{' '}
+                  <span className="num">{result.ok ? fmtInt(staticTotal) : '—'}</span>
+                </>
+              ) : (
+                '输入未满足校验条件，因此不给出数字。'
+              )
+            ) : result.ok ? (
               <>
                 {input.rotation.steps.length} 步 · 第 {focus + 1} 步单段{' '}
                 <span className="num">{step ? fmtInt(step.single[mode]) : '—'}</span>
@@ -249,14 +280,20 @@ export function ResultStage({
             <div className="triple-row" key={m} data-active={m === mode} role="group" aria-label={`${MODE_LABEL[m]}总计`}>
               <span>{MODE_LABEL[m]}</span>
               <span className="triple-value">
-                {result.ok ? fmtInt(m === 'noCrit' ? result.totalNoCrit : m === 'crit' ? result.totalCrit : result.totalExpected) : '—'}
+                {timelineActive
+                  ? tlOk && timelineResult?.total
+                    ? fmtInt(timelineResult.total[m])
+                    : '—'
+                  : result.ok
+                    ? fmtInt(m === 'noCrit' ? result.totalNoCrit : m === 'crit' ? result.totalCrit : result.totalExpected)
+                    : '—'}
               </span>
             </div>
           ))}
         </div>
       </div>
 
-      {unverifiedSteps.length > 0 && (
+      {!timelineActive && unverifiedSteps.length > 0 && (
         <p className="notice" data-tone="warn" role="note">
           {effectUnverified.length > 0
             ? `本轮含未核实的二手效应数据（第 ${stepList(effectUnverified)} 步）。这些步骤的基础值来自社区资料，估算结果仅供参考。`
@@ -265,7 +302,46 @@ export function ResultStage({
         </p>
       )}
 
-      {result.ok && zones.length > 0 && (
+      {timelineActive && tlOk && tlHits.length > 0 && (
+        <div className="table-wrap stage-table">
+          <table aria-label="时间轴按时间排序命中明细">
+            <thead>
+              <tr>
+                <th scope="col" className="num">时刻（毫秒）</th>
+                <th scope="col">动作 / 命中</th>
+                <th scope="col" className="num">步骤</th>
+                <th scope="col" className="num">伤害</th>
+                <th scope="col">乘区</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tlHits.map((h) => (
+                <tr key={`${h.actionId}-${h.hitId}`}>
+                  <td className="num">{h.hitAtMs}</td>
+                  <td>{h.actionId}{h.hitLabel ? ` · ${h.hitLabel}` : ` · ${h.hitId}`}</td>
+                  <td className="num">{String(h.stepIndex + 1).padStart(2, '0')}</td>
+                  <td className="num">{fmtInt(h.damage[mode])}</td>
+                  <td>
+                    {onOpenHitZone && h.step.zonesByMode[mode][0] ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={(e) => onOpenHitZone(h, h.step.zonesByMode[mode][0]!.key, e.currentTarget)}
+                      >
+                        查看乘区
+                      </button>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {!timelineActive && result.ok && zones.length > 0 && (
         <div className="pipeline" role="group" aria-label="乘区管线">
           {zones.map((z, i) => (
             <ZoneCard
@@ -281,7 +357,7 @@ export function ResultStage({
         </div>
       )}
 
-      {result.ok && (
+      {!timelineActive && result.ok && (
         <div className="table-wrap stage-table">
           <table aria-label="乘区明细">
             <thead>

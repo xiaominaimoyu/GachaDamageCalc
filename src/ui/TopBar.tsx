@@ -9,6 +9,7 @@ const SECTIONS = [
   { id: 'result', label: '结果' },
   { id: 'build', label: '构筑' },
   { id: 'rotation', label: '轮次' },
+  { id: 'timeline', label: '时间轴' },
   { id: 'deck', label: '控制台' },
   { id: 'calibration', label: '对照' },
   { id: 'ledger', label: '台账' },

@@ -113,6 +113,8 @@ export interface GamePlugin {
   /** Raw (unmodified) skill motion value for the step. */
   resolveMotionValue(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number;
   validate(input: CalcInput, data: GameData): Issue[];
+  /** Optional timeline base validation that defers static effect stack checks on fully dynamic steps. */
+  validateTimelineBase?(input: CalcInput, data: GameData, deferredSteps: ReadonlySet<number>): Issue[];
   /** Optional ready-made example input for the UI. */
   sampleInput?(data: GameData): CalcInput;
   /** Optional named starting points the UI can offer as saved views. */

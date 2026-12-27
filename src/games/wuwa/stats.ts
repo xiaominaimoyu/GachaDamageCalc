@@ -346,7 +346,11 @@ export function resolveWuwaMotionValue(input: CalcInput, data: GameData, _mods: 
   return total;
 }
 
-export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
+export function validateWuwaInput(
+  input: CalcInput,
+  data: GameData,
+  deferredEffectStackSteps?: ReadonlySet<number>,
+): Issue[] {
   const issues: Issue[] = [];
   const err = (code: string, message: string) => issues.push({ level: 'error', code, message });
   const warn = (code: string, message: string) => issues.push({ level: 'warn', code, message });
@@ -442,10 +446,12 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
       if (lookupInterpolated(effect.fixedBase, input.main.level) === undefined) {
         err('base.level-missing', `第 ${i + 1} 步：角色该等级超出已录突破点范围（不外推）`);
       }
-      const stacks = step.action.stacks;
-      const stackRow = stacks === undefined ? undefined : effect.stackBase.points.find((p) => p.stacks === stacks);
-      if (stackRow === undefined) {
-        err('base.stacks-missing', `第 ${i + 1} 步：该效应此层数未录入（不插值、不外推、不按已有层封顶）`);
+      if (!deferredEffectStackSteps?.has(i)) {
+        const stacks = step.action.stacks;
+        const stackRow = stacks === undefined ? undefined : effect.stackBase.points.find((p) => p.stacks === stacks);
+        if (stackRow === undefined) {
+          err('base.stacks-missing', `第 ${i + 1} 步：该效应此层数未录入（不插值、不外推、不按已有层封顶）`);
+        }
       }
       continue;
     }
