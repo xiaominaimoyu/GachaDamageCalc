@@ -175,8 +175,11 @@ export const mechanismChains: Record<string, ZoneDef[]> = {
   resonance: [...pick(['base', 'mv']), harmony, ...pick(['def', 'res', 'final'])],
 };
 
+
 export function chainFor(mechanism: string | undefined, policies?: CalcInput['policies']): ZoneDef[] {
   if (mechanism === 'hack') return hackChain(resolveHackSwitches(policies).values);
+  // Handled before the fallback: an unknown mechanism would otherwise silently use the full direct chain.
+  if (mechanism === 'hengxie') return hengxieChain(resolveHengxieSwitches(policies).values);
   const sw = resolveHackSwitches(policies).values;
   if (mechanism === 'resonance' && voidsOffset(sw)) return [...mechanismChains.resonance!, offsetVoid];
   const key = mechanism ?? 'direct';
@@ -229,6 +232,264 @@ export function offsetVoidModifiers(input: CalcInput, data: GameData, provenance
     id: `policy.offsetVoid.${skillId}`,
     label: '偏移互斥：被覆盖的偏移类型',
     target: 'zone.offsetVoid',
+    op: 'set' as const,
+    value: 0,
+    appliesTo: { any: [`skill:${skillId}`] },
+    provenance,
+  }));
+}
+
+// ---------------------------------------------------------------------------
+// 恒谐 (hengxie) chain.
+// Officially confirmed: 恒谐 damage ignores 100% of enemy defence, and one enemy
+// can carry only one offset at a time. Everything else about the settlement is
+// unpublished, so each open question is a policy switch (HENGXIE_SWITCHES) whose
+// default makes as few assumptions as possible. The chain never contains the
+// defence zone: ignoring defence is done by leaving the zone out, not by feeding
+// an "ignore = 1" modifier, which under the additive strategy and a negative
+// defence reduction would leave the defence multiplier below 1.
+// ---------------------------------------------------------------------------
+
+export interface HengxieSwitchDef {
+  key: string;
+  options: readonly string[];
+  default: string;
+  /** UNVERIFIED id of the assumption behind the switch. */
+  ref: string;
+  label: string;
+}
+
+// UNVERIFIED:F41 -- whether 恒谐 damage can crit (switch hengxieCanCrit; default off).
+// UNVERIFIED:F42 -- which base the 恒谐 multiplier scales with (switch hengxieBase; default unresolved, no estimate).
+// UNVERIFIED:F43 -- whether the raw 恒谐 multiplier is changed by mv.add / mv.mul (switch hengxieMvModifiers; default off).
+// UNVERIFIED:F44 -- whether 恒谐 damage eats the generic 加成 zone (switch hengxieEatsBonus; default off).
+// UNVERIFIED:F45 -- whether 恒谐 damage eats the 加深 zone (switch hengxieEatsAmplify; default off).
+// UNVERIFIED:F46 -- whether 恒谐 damage eats the 易伤 zone (switch hengxieEatsVulnerable; default off).
+// UNVERIFIED:F47 -- whether 恒谐 damage eats the resistance zone (switch hengxieEatsRes; default on, keeps ordinary resistance reduction).
+// UNVERIFIED:F48 -- whether 恒谐 damage eats the final damage zone (switch hengxieEatsFinal; default off).
+// UNVERIFIED:F49 -- whether an independent 恒谐 bonus exists and how it combines (switch hengxieIndependentBonus; default off).
+// UNVERIFIED:F50 -- whether 恒谐·干涉 stacks change damage and how they stack (switch hengxieInterferenceStacking; default off).
+// UNVERIFIED:F51 -- whether 恒谐·干涉 can coexist with other interference or 骇破 (switch hengxieInterferenceRelation; default warn).
+export const HENGXIE_SWITCHES: readonly HengxieSwitchDef[] = [
+  { key: 'hengxieCanCrit', options: ['off', 'on'], default: 'off', ref: 'F41', label: '恒谐伤害是否暴击 · 未核实' },
+  { key: 'hengxieBase', options: ['unresolved', 'atk', 'hp', 'def', 'fixed'], default: 'unresolved', ref: 'F42', label: '恒谐倍率基数 · 未核实' },
+  { key: 'hengxieMvModifiers', options: ['off', 'on'], default: 'off', ref: 'F43', label: '恒谐原始倍率是否受倍率加算与乘算影响 · 未核实' },
+  { key: 'hengxieEatsBonus', options: ['off', 'on'], default: 'off', ref: 'F44', label: '恒谐伤害与属性加成 · 未核实' },
+  { key: 'hengxieEatsAmplify', options: ['off', 'on'], default: 'off', ref: 'F45', label: '恒谐伤害与加深 · 未核实' },
+  { key: 'hengxieEatsVulnerable', options: ['off', 'on'], default: 'off', ref: 'F46', label: '恒谐伤害与易伤 · 未核实' },
+  { key: 'hengxieEatsRes', options: ['on', 'off'], default: 'on', ref: 'F47', label: '恒谐伤害与抗性 · 未核实' },
+  { key: 'hengxieEatsFinal', options: ['off', 'on'], default: 'off', ref: 'F48', label: '恒谐伤害与最终伤害 · 未核实' },
+  { key: 'hengxieIndependentBonus', options: ['off', 'separateZone', 'sameZone'], default: 'off', ref: 'F49', label: '独立恒谐加成 · 未核实' },
+  { key: 'hengxieInterferenceStacking', options: ['off', 'add', 'multiply'], default: 'off', ref: 'F50', label: '恒谐·干涉叠层方式 · 未核实' },
+  { key: 'hengxieInterferenceRelation', options: ['warn', 'coexist', 'dropHengxie'], default: 'warn', ref: 'F51', label: '恒谐·干涉与其他干涉及骇破的关系 · 未核实' },
+];
+
+export type HengxieSwitches = Record<string, string>;
+
+export const HENGXIE_MECHANISM = 'hengxie';
+
+/** Resolve the switches; a missing value takes the default, any other invalid value falls back to the default and is reported. */
+export function resolveHengxieSwitches(policies: CalcInput['policies']): { values: HengxieSwitches; invalid: string[] } {
+  const values: HengxieSwitches = {};
+  const invalid: string[] = [];
+  for (const def of HENGXIE_SWITCHES) {
+    const raw = policies?.[def.key];
+    if (raw === undefined) values[def.key] = def.default;
+    else if (typeof raw === 'string' && def.options.includes(raw)) values[def.key] = raw;
+    else {
+      values[def.key] = def.default;
+      invalid.push(def.key);
+    }
+  }
+  return { values, invalid };
+}
+
+const zoneByKey = (key: string): ZoneDef => wuwaZones.find((z) => z.key === key)!;
+
+// UNVERIFIED:F42 -- the base of 恒谐 damage is not published; the plugin resolves the chosen base, and an unchosen base is NaN.
+const hengxieBase: ZoneDef = {
+  key: 'base',
+  label: '基础数值',
+  order: 10,
+  collect: ['stat.*'],
+  combine: {
+    kind: 'custom',
+    fn: (ctx: ZoneCtx) => {
+      ctx.warn('F42', '恒谐伤害的倍率基数未核实，当前按所选估算口径取基数');
+      return ctx.stats.base ?? Number.NaN;
+    },
+  },
+  format: 'number',
+  sourceRefs: ['F42'],
+};
+
+// UNVERIFIED:F43 -- raw multiplier only; mv.add / mv.mul are not applied unless the switch says so.
+const hengxieRawMv: ZoneDef = {
+  key: 'mv',
+  label: '倍率',
+  order: 20,
+  collect: [],
+  combine: { kind: 'custom', fn: (ctx: ZoneCtx) => ctx.stats.mv ?? Number.NaN },
+  sourceRefs: ['F43'],
+};
+
+// UNVERIFIED:F49 -- independent 恒谐 bonus as its own zone.
+const hengxieBonusSeparate: ZoneDef = {
+  key: 'hengxieBonus',
+  label: '恒谐加成区',
+  order: 41,
+  collect: ['zone.hengxieBonus'],
+  combine: { kind: 'onePlusSum' },
+  sourceRefs: ['F49'],
+};
+
+// UNVERIFIED:F49 -- independent 恒谐 bonus merged into a copy of the generic 加成 zone (only when that zone is on the chain).
+function hengxieBonusMerged(): ZoneDef {
+  const bonus = zoneByKey('bonus');
+  return { ...bonus, collect: [...bonus.collect, 'zone.hengxieBonus'], sourceRefs: [...(bonus.sourceRefs ?? []), 'F49'] };
+}
+
+// UNVERIFIED:F50 -- 恒谐·干涉 stacks; the stacking rule, cap and duration are unpublished. No stacks are generated here.
+function hengxieInterferenceZone(mode: string): ZoneDef {
+  return {
+    key: 'hengxieInterference',
+    label: '恒谐·干涉区',
+    order: 42,
+    collect: ['zone.hengxieInterference'],
+    combine: mode === 'multiply' ? { kind: 'product' } : { kind: 'onePlusSum' },
+    sourceRefs: ['F50'],
+  };
+}
+
+// UNVERIFIED:F51 -- when the relation switch drops 恒谐, a set-to-0 modifier on this zone zeroes 恒谐 steps only.
+const hengxieInterferenceVoid: ZoneDef = {
+  key: 'hengxieInterferenceVoid',
+  label: '恒谐·干涉关系区',
+  order: 96,
+  collect: ['zone.hengxieInterferenceVoid'],
+  combine: {
+    kind: 'custom',
+    fn: (ctx: ZoneCtx) => (ctx.mods.some((m) => m.op === 'set' && m.value === 0) ? 0 : 1),
+  },
+  sourceRefs: ['F51'],
+};
+
+/**
+ * Zone chain of a 恒谐 step. Always base and multiplier; never the defence zone
+ * (official: 恒谐 damage ignores 100% of enemy defence). harmony, other,
+ * effectAmplify and the 骇破-only zones are not added.
+ */
+export function hengxieChain(sw: HengxieSwitches): ZoneDef[] {
+  const zones: ZoneDef[] = [hengxieBase, sw.hengxieMvModifiers === 'on' ? zoneByKey('mv') : hengxieRawMv];
+  if (sw.hengxieEatsAmplify === 'on') zones.push(zoneByKey('amplify'));
+  const eatsBonus = sw.hengxieEatsBonus === 'on';
+  if (eatsBonus) {
+    zones.push(sw.hengxieIndependentBonus === 'sameZone' ? hengxieBonusMerged() : zoneByKey('bonus'));
+  }
+  if (sw.hengxieIndependentBonus === 'separateZone') zones.push(hengxieBonusSeparate);
+  if (sw.hengxieEatsVulnerable === 'on') zones.push(zoneByKey('vulnerable'));
+  if (sw.hengxieCanCrit === 'on') zones.push(zoneByKey('crit'));
+  if (sw.hengxieInterferenceStacking === 'add' || sw.hengxieInterferenceStacking === 'multiply') {
+    zones.push(hengxieInterferenceZone(sw.hengxieInterferenceStacking));
+  }
+  if (sw.hengxieEatsRes === 'on') zones.push(zoneByKey('res'));
+  if (sw.hengxieEatsFinal === 'on') zones.push(zoneByKey('final'));
+  if (sw.hengxieInterferenceRelation === 'dropHengxie') zones.push(hengxieInterferenceVoid);
+  return zones;
+}
+
+export type OffsetKind = string | null;
+
+/**
+ * Official rule: one enemy carries at most one offset. Applying an offset replaces
+ * whatever offset the enemy had. Pure function: no state is kept and no timeline is modelled.
+ * `null` means no offset.
+ */
+export function applyOffset(current: OffsetKind, incoming: string): { offset: string; removed: string | null } {
+  if (current === null || current === incoming) return { offset: incoming, removed: null };
+  return { offset: incoming, removed: current };
+}
+
+interface RotationMechanisms {
+  hengxie: string[];
+  hack: string[];
+  resonance: string[];
+}
+
+/** Skill ids of the main character's rotation steps, grouped by mechanism. Effect-only steps are skipped. */
+function rotationMechanismSkills(input: CalcInput, data: GameData): RotationMechanisms {
+  const out = { hengxie: new Set<string>(), hack: new Set<string>(), resonance: new Set<string>() };
+  const skills = getCatalogued(data.characters, input.main.characterId)?.skills ?? [];
+  for (const step of input.rotation.steps) {
+    const skillId = step.action.skillId;
+    if (skillId === undefined) continue;
+    const mech = skills.find((s) => s.id === skillId)?.mechanism;
+    if (mech === 'hengxie') out.hengxie.add(skillId);
+    else if (mech === 'hack') out.hack.add(skillId);
+    else if (mech === 'resonance') out.resonance.add(skillId);
+  }
+  return { hengxie: [...out.hengxie], hack: [...out.hack], resonance: [...out.resonance] };
+}
+
+/** True when the main rotation contains at least one 恒谐 skill. */
+export function rotationHasHengxie(input: CalcInput, data: GameData): boolean {
+  return rotationMechanismSkills(input, data).hengxie.length > 0;
+}
+
+/**
+ * Input-level issues of the 恒谐 switches. Nothing is reported unless the rotation
+ * actually contains a 恒谐 skill, so other calculations are not affected.
+ */
+export function hengxiePolicyIssues(input: CalcInput, data: GameData): Issue[] {
+  const issues: Issue[] = [];
+  const m = rotationMechanismSkills(input, data);
+  if (m.hengxie.length === 0) return issues;
+  const { values, invalid } = resolveHengxieSwitches(input.policies);
+  for (const key of invalid) {
+    issues.push({ level: 'warn', code: 'hengxie.policy-invalid', message: `恒谐开关 ${key} 的取值无效，已按默认值处理` });
+  }
+  const mixedOffset = m.hack.length > 0 || m.resonance.length > 0;
+  if (mixedOffset) {
+    issues.push({
+      level: 'warn',
+      code: 'hengxie.offset-exclusive',
+      message: '同一轮转里同时有恒谐与其他偏移类型的伤害。同一敌人只能被附加一种偏移，附加另一种偏移会移除当前偏移。本提示只是提醒，不改计算结果。',
+    });
+  }
+  if (mixedOffset && values.hengxieInterferenceRelation === 'warn') {
+    // UNVERIFIED:F51 -- relation between 恒谐·干涉 and other interference / 骇破 is unpublished; warn only.
+    issues.push({
+      level: 'warn',
+      code: 'hengxie.interference-relation',
+      message: '恒谐·干涉与其他干涉、骇破能否并存尚未核实（未核实）。本提示只是提醒，不改计算结果。',
+    });
+  }
+  if (mixedOffset && values.hengxieInterferenceRelation === 'dropHengxie') {
+    issues.push({
+      level: 'warn',
+      code: 'hengxie.interference-dropped',
+      message: '按恒谐·干涉关系开关（未核实），混合轮转中的恒谐伤害按 0 计算。',
+    });
+  }
+  if (values.hengxieIndependentBonus === 'sameZone' && values.hengxieEatsBonus !== 'on') {
+    issues.push({
+      level: 'warn',
+      code: 'hengxie.independent-bonus-skipped',
+      message: '独立恒谐加成设为并入加成区，但恒谐伤害当前不计入加成区，因此独立恒谐加成未计入（未核实）。',
+    });
+  }
+  return issues;
+}
+
+/** Zero-out modifiers for 恒谐 steps, only when the relation switch asks for it and the rotation is mixed. */
+export function hengxieVoidModifiers(input: CalcInput, data: GameData, provenance: Modifier['provenance']): Modifier[] {
+  if (resolveHengxieSwitches(input.policies).values.hengxieInterferenceRelation !== 'dropHengxie') return [];
+  const m = rotationMechanismSkills(input, data);
+  if (m.hengxie.length === 0 || (m.hack.length === 0 && m.resonance.length === 0)) return [];
+  return m.hengxie.map((skillId) => ({
+    id: `policy.hengxieInterferenceVoid.${skillId}`,
+    label: '恒谐·干涉关系：混合轮转中的恒谐伤害',
+    target: 'zone.hengxieInterferenceVoid',
     op: 'set' as const,
     value: 0,
     appliesTo: { any: [`skill:${skillId}`] },

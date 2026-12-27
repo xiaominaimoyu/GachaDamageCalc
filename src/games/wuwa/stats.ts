@@ -19,7 +19,7 @@ import type {
 } from '../../schema/types';
 import { formatHarmonyAmpWarning } from './alerts';
 import { concertoFinalBonus, panelStat, critStats } from './formulas';
-import { hackPolicyIssues, offsetVoidModifiers } from './mechanisms';
+import { hackPolicyIssues, hengxiePolicyIssues, hengxieVoidModifiers, offsetVoidModifiers, resolveHengxieSwitches } from './mechanisms';
 
 /** Stat keys users may type for echo and weapon stats. */
 const FIXED_STAT_TARGETS: Record<string, string> = {
@@ -158,7 +158,11 @@ export function collectWuwaModifiers(input: CalcInput, data: GameData): Modifier
   const filtered = input.policies?.s6Double === 'single'
     ? mods.filter((m) => m.id !== 'char.jinhsi.s6.shaoguang')
     : mods;
-  return [...appendConcertoFinal(filtered, input.policies), ...offsetVoidModifiers(input, data, DERIVED_PROVENANCE)];
+  return [
+    ...appendConcertoFinal(filtered, input.policies),
+    ...offsetVoidModifiers(input, data, DERIVED_PROVENANCE),
+    ...hengxieVoidModifiers(input, data, DERIVED_PROVENANCE),
+  ];
 }
 
 /** 两个政策都是有限数才生成修饰器；缺任一则与旧结果一致。
@@ -205,6 +209,63 @@ function resolveEffectBase(input: CalcInput, data: GameData, step: RotationStep)
   return effect.stackBase.points.find((p) => p.stacks === stacks)?.value ?? Number.NaN;
 }
 
+
+type PanelStat = 'atk' | 'hp' | 'def';
+
+/** Panel pieces of one stat, in the same form as `wuwaBaseComponents`. Reads records, never changes them. */
+function panelComponentsOf(
+  input: CalcInput,
+  data: GameData,
+  mods: Modifier[],
+  c: CharacterRecord,
+  stat: PanelStat,
+): { white: number; weaponBase: number; pct: number; flat: number; total: number } | undefined {
+  const whiteHit = lookupInterpolated(c.baseStats[stat], input.main.level);
+  if (whiteHit === undefined) return undefined;
+  const white = whiteHit.value;
+  let weaponBase = 0;
+  if (stat === 'atk') {
+    const w = getCatalogued(data.weapons, input.main.weaponId);
+    const v = w ? lookupInterpolated(w.baseAtk, input.main.weaponLevel) : undefined;
+    if (v === undefined) return undefined;
+    weaponBase = v.value;
+  }
+  const pct = sumAdd(mods.filter((m) => m.target === `stat.${stat}Pct`));
+  const flat = sumAdd(mods.filter((m) => m.target === `stat.${stat}Flat`));
+  return { white, weaponBase, pct, flat, total: panelStat(white + weaponBase, pct, flat) };
+}
+
+const isPanelStat = (v: string | undefined): v is PanelStat => v === 'atk' || v === 'hp' || v === 'def';
+
+/**
+ * Base of a 恒谐 step under the `hengxieBase` switch.
+ * unresolved: NaN (validation reports the error). atk / hp / def: that panel value,
+ * ignoring the skill's own `scalesWith`, `fixedBase` and `tierBase`. fixed: the skill's `fixedBase` only.
+ */
+function hengxieBaseChoice(input: CalcInput): string {
+  return resolveHengxieSwitches(input.policies).values.hengxieBase!;
+}
+
+function hengxieComponents(
+  input: CalcInput,
+  data: GameData,
+  mods: Modifier[],
+  c: CharacterRecord,
+): { white: number; weaponBase: number; pct: number; flat: number; total: number } | undefined {
+  const choice = hengxieBaseChoice(input);
+  return isPanelStat(choice) ? panelComponentsOf(input, data, mods, c, choice) : undefined;
+}
+
+function resolveHengxieBase(input: CalcInput, data: GameData, mods: Modifier[], c: CharacterRecord, s: SkillRecord): number {
+  const choice = hengxieBaseChoice(input);
+  if (choice === 'fixed') {
+    if (!s.fixedBase) return Number.NaN;
+    // UNVERIFIED:F42 -- fixed base read from the skill record, only when the switch selects it.
+    return lookupInterpolated(s.fixedBase, input.main.level)?.value ?? Number.NaN;
+  }
+  return hengxieComponents(input, data, mods, c)?.total ?? Number.NaN;
+}
+
 /** F02 (and F03 for HP / DEF scaling): the pieces the panel value is built from. */
 export function wuwaBaseComponents(
   input: CalcInput,
@@ -215,6 +276,7 @@ export function wuwaBaseComponents(
   const found = findSkill(input, data, step);
   if (!found) return undefined;
   const { c, s } = found;
+  if (s.mechanism === 'hengxie') return hengxieComponents(input, data, mods, c);
   const whiteHit = lookupInterpolated(c.baseStats[s.scalesWith], input.main.level);
   if (whiteHit === undefined) return undefined;
   const white = whiteHit.value;
@@ -235,6 +297,7 @@ export function wuwaBaseComponents(
 export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): number {
   if (step.action.effectId !== undefined) return resolveEffectBase(input, data, step);
   const found = findSkill(input, data, step);
+  if (found?.s.mechanism === 'hengxie') return resolveHengxieBase(input, data, mods, found.c, found.s);
   if (found?.s.tierBase) {
     const tier = input.enemy.tier;
     if (tier === undefined) return Number.NaN;
@@ -251,6 +314,11 @@ export function resolveWuwaBaseStat(input: CalcInput, data: GameData, mods: Modi
 export function resolveWuwaStatParts(input: CalcInput, data: GameData, mods: Modifier[], step: RotationStep): Record<string, number> {
   if (step.action.effectId !== undefined) return {};
   const skill = findSkill(input, data, step)?.s;
+  if (skill?.mechanism === 'hengxie') {
+    const c = wuwaBaseComponents(input, data, mods, step);
+    if (!c) return {};
+    return { white: c.white, weaponBase: c.weaponBase, pctSum: c.pct, flatSum: c.flat };
+  }
   if (skill?.fixedBase || skill?.tierBase) return {};
   const c = wuwaBaseComponents(input, data, mods, step);
   if (!c) return {};
@@ -389,7 +457,20 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     if (Number.isNaN(resolveWuwaMotionValue(input, data, [], step))) {
       err('mv.level-missing', `第 ${i + 1} 步：该技能等级的倍率未录入（不插值）`);
     }
-    if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
+    if (skill.mechanism === 'hengxie') {
+      const choice = hengxieBaseChoice(input);
+      if (choice === 'unresolved') {
+        // UNVERIFIED:F42 -- no base is assumed; no estimate is produced until one is chosen.
+        err(
+          'hengxie.base-unresolved',
+          `第 ${i + 1} 步：恒谐伤害的倍率基数未核实（UNVERIFIED），未给出计算结果。恒谐相关规则未经核实。`,
+        );
+      } else if (choice === 'fixed' && !skill.fixedBase) {
+        err('hengxie.fixed-base-missing', `第 ${i + 1} 步：恒谐倍率基数选为固定值，但该技能没有录入固定基数，未给出计算结果`);
+      } else if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
+        err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级超出已录突破点范围（不外推）`);
+      }
+    } else if (Number.isNaN(resolveWuwaBaseStat(input, data, [], step))) {
       if (skill.tierBase) err('base.tier-missing', `第 ${i + 1} 步：敌人档位未给出或不在技能档位表中`);
       else err('base.level-missing', `第 ${i + 1} 步：角色或武器该等级超出已录突破点范围（不外推）`);
     }
@@ -398,6 +479,7 @@ export function validateWuwaInput(input: CalcInput, data: GameData): Issue[] {
     }
   }
   issues.push(...hackPolicyIssues(input, data));
+  issues.push(...hengxiePolicyIssues(input, data));
   return issues;
 }
 
