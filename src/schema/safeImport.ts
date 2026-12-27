@@ -26,7 +26,7 @@ export type ImportErrorCode =
 
 export type ImportResult<T> =
   | { ok: true; value: T }
-  | { ok: false; code: ImportErrorCode; message: string };
+  | { ok: false; code: ImportErrorCode; message: string; actionError?: true };
 
 export interface BuildFile {
   kind: typeof BUILD_FILE_KIND;
@@ -100,6 +100,19 @@ export function importBuild(text: string): ImportResult<BuildFile> {
   }
   const input = calcInputSchema.safeParse((raw as Record<string, unknown>).input);
   if (!input.success) {
+    const actionIssue = input.error.issues.find(
+      (issue) => issue.code === 'custom' && issue.params?.actionConflict === true,
+    );
+    if (actionIssue) {
+      const step = actionIssue.path[2];
+      const prefix = typeof step === 'number' ? `第 ${step + 1} 步动作无效：` : '';
+      return {
+        ok: false,
+        code: 'schema',
+        actionError: true,
+        message: `${prefix}${actionIssue.path.join('.')}: ${actionIssue.message}`,
+      };
+    }
     const first = input.error.issues[0];
     return fail('schema', `${first?.path.join('.') ?? ''}: ${first?.message ?? 'invalid'}`);
   }

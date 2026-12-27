@@ -59,6 +59,17 @@ function StepEditor({
           onChange={(v) => {
             if (v === '') return;
             const next = character.skills.find((s) => s.id === v);
+            if (step.action.effectId !== undefined) {
+              const rest = { ...step.action };
+              delete rest.effectId;
+              delete rest.stacks;
+              actions.patchStep(
+                index,
+                { action: { ...rest, skillId: v, hitLabel: next?.hits[0]?.label } },
+                `step${index}.skill`,
+              );
+              return;
+            }
             actions.patchAction(index, { skillId: v, hitLabel: next?.hits[0]?.label }, `step${index}.skill`);
           }}
         />

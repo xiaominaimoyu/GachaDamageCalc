@@ -114,6 +114,42 @@ function restoreInput(plugin: GamePlugin, data: GameData): CalcInput {
   return plugin.sampleInput?.(data) ?? fallbackInput(data);
 }
 
+interface StoredView {
+  id: string;
+  name: string;
+  file: string;
+}
+
+interface StoredActionError {
+  file: string;
+  message: string;
+}
+
+interface RejectedView extends StoredActionError {
+  view: StoredView;
+}
+
+function storedDocActionError(plugin: GamePlugin): StoredActionError | undefined {
+  const stored = readStore<{ gameId: string; file: string }>('doc');
+  if (stored && stored.gameId === plugin.id && typeof stored.file === 'string') {
+    const parsed = importBuild(stored.file);
+    if (!parsed.ok && parsed.actionError) return { file: stored.file, message: parsed.message };
+  }
+  return undefined;
+}
+
+function storedViewActionErrors(): RejectedView[] {
+  const stored = readStore<StoredView[]>('views');
+  if (!Array.isArray(stored)) return [];
+  const out: RejectedView[] = [];
+  for (const v of stored) {
+    if (typeof v?.file !== 'string') continue;
+    const parsed = importBuild(v.file);
+    if (!parsed.ok && parsed.actionError) out.push({ view: v, file: v.file, message: parsed.message });
+  }
+  return out;
+}
+
 function fallbackInput(data: GameData): CalcInput {
   const first = Object.values(data.characters)[0];
   const weapon = Object.values(data.weapons)[0];
@@ -177,6 +213,8 @@ function Workspace({
     }
     return out;
   });
+  const [docActionError, setDocActionError] = useState(() => storedDocActionError(plugin));
+  const [rejectedViews, setRejectedViews] = useState(storedViewActionErrors);
   const [records, setRecords] = useState<CalibRecord[]>(() => {
     const stored = readStore<unknown>('calib');
     return isCalibArray(stored) ? stored : SEED_RECORDS;
@@ -258,13 +296,18 @@ function Workspace({
 
   /* persistence */
   useEffect(() => {
+    // Keep the original conflicting build until the user explicitly replaces it.
+    if (docActionError) return;
     const t = window.setTimeout(() => writeStore('doc', { gameId, file: exportBuild(input) }), 350);
     return () => window.clearTimeout(t);
-  }, [input, gameId]);
+  }, [input, gameId, docActionError]);
 
   useEffect(() => {
-    writeStore('views', views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })));
-  }, [views]);
+    writeStore('views', [
+      ...views.map((v) => ({ id: v.id, name: v.name, file: exportBuild(v.input) })),
+      ...rejectedViews.map((r) => r.view),
+    ]);
+  }, [views, rejectedViews]);
 
   useEffect(() => {
     writeStore('calib', records);
@@ -520,6 +563,36 @@ function Workspace({
       />
 
       <div className="wrap">
+        {docActionError && (
+          <div>
+            <Notice tone="bad">
+              无法读取上次保存的构筑。{docActionError.message}。当前显示临时构筑，原保存内容已保留，自动保存已暂停。
+            </Notice>
+            <button type="button" className="btn btn-sm" onClick={() => downloadText('saved-build-original.json', docActionError.file)}>
+              下载原始构筑
+            </button>{' '}
+            <button type="button" className="btn btn-sm" onClick={() => setDocActionError(undefined)}>
+              用当前构筑替换原保存内容
+            </button>
+          </div>
+        )}
+        {rejectedViews.map((r, index) => (
+          <div key={index}>
+            <Notice tone="bad">
+              无法读取已保存视图「{typeof r.view.name === 'string' ? r.view.name : `第 ${index + 1} 个`}」。{r.message}。原保存内容已保留。
+            </Notice>
+            <button type="button" className="btn btn-sm" onClick={() => downloadText(`saved-view-${index + 1}-original.json`, r.file)}>
+              下载原始视图
+            </button>{' '}
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setRejectedViews((rs) => rs.filter((_, i) => i !== index))}
+            >
+              删除此无效视图
+            </button>
+          </div>
+        ))}
         <section className="hero">
           <div>
             <span className="eyebrow">DAMAGE PIPELINE · {data.manifest.dataVersion}</span>
@@ -683,6 +756,8 @@ function Workspace({
                 removeStore('doc');
                 removeStore('views');
                 removeStore('calib');
+                setDocActionError(undefined);
+                setRejectedViews([]);
                 resetAll();
                 setViews([]);
                 setRecords(SEED_RECORDS);

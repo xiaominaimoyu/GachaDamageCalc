@@ -202,14 +202,14 @@ export interface EnemyInput {
 
 export interface Action {
   id: Id;
-  /** Required for a character skill step. Omitted when `effectId` is set. */
+  /** Exactly one of `skillId` and `effectId` must be set. */
   skillId?: Id;
   hitLabel?: string;
   skillLevel: number;
   extraTags?: string[];
   /** Unbound effect id (not a character skill id). */
   effectId?: Id;
-  /** Exact stack count for `effectId` lookup against `stackBase`. */
+  /** Exact stack count for `effectId` lookup against `stackBase`. Only allowed with `effectId`. */
   stacks?: number;
 }
 
