@@ -241,7 +241,19 @@ export interface ConvertCopy {
   flatStats: string[];
 }
 
+/** Remaining gaps of a record that is already in the catalog. */
+export interface CoverageNote {
+  kind: 'character' | 'echoSet';
+  id: string;
+  text: string;
+  /** Used only when the missing part is this character's skill calculation. */
+  skillEmpty?: string;
+  skillToast?: string;
+}
+
 export interface PluginInputs {
+  /** Notes about partially recorded data and the remaining unpublished content. */
+  coverage?: (data: GameData) => { records: CoverageNote[]; general: string[] };
   enemyTier?: EnemyTierCopy;
   harmony?: HarmonyInputSpec;
   stackGate?: StackGateCopy;

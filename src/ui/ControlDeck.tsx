@@ -75,6 +75,14 @@ export function ControlDeck({
   const groups = deriveToggleGroups(plugin, data, input);
   const elements = elementTags(plugin);
   const character = getCatalogued(data.characters, input.main.characterId);
+  const effectId = step?.action.effectId;
+  const effect = effectId !== undefined ? getCatalogued(data.effects, effectId) : undefined;
+  const stepName =
+    effectId !== undefined
+      ? effect?.mechanism === 'effect'
+        ? effect.name
+        : undefined
+      : character?.skills.find((s) => s.id === step?.action.skillId)?.name;
   const presets = plugin.presets?.(data) ?? [];
   const policies = input.policies ?? {};
   const activeCount = groups.reduce((a, g) => a + g.items.filter((i) => togglesOn.has(i.id)).length, 0);
@@ -112,7 +120,7 @@ export function ControlDeck({
 
       <p className="tiny muted deck-target">
         作用于第 <span className="num">{focus + 1}</span> 步
-        {step && character ? ` · ${character.skills.find((s) => s.id === step.action.skillId)?.name ?? UNPUBLISHED_STATUS}` : ''}
+        {step && character ? ` · ${stepName ?? UNPUBLISHED_STATUS}` : ''}
         {' · '}
         <span className="num">{activeCount}</span>/<span className="num">{totalToggles}</span> 项增益开启
       </p>

@@ -2,7 +2,8 @@
 // stack gates, capped convert). The shared UI renders these strings; it holds none.
 // Wording follows the design draft input-controls-design and the U3 copy sheet.
 
-import type { PluginInputs } from '../../engine/types';
+import type { CoverageNote, PluginInputs } from '../../engine/types';
+import { getCatalogued } from '../../catalog';
 import { concertoFinalBonus } from './formulas';
 
 export const wuwaInputs: PluginInputs = {
@@ -96,5 +97,42 @@ export const wuwaInputs: PluginInputs = {
       text: '本轮含恒谐伤害。除无视敌人防御外，恒谐相关规则未经核实（未经官方确认）。计算结果只是估计。',
     },
   ],
+  coverage: (data) => {
+    const records: CoverageNote[] = [];
+    const anna = getCatalogued(data.characters, 'char.an-na');
+    if (anna && anna.skills.length === 0) {
+      records.push({
+        kind: 'character',
+        id: anna.id,
+        text: '安娜的基础属性、共鸣链与部分被动已收录。技能倍率基数尚未公布，技能暂未录入；突破加成的来源记载不一致，暂未录入。',
+        skillEmpty: '该角色的技能倍率基数尚未公布，技能暂未录入，这里没有可展示的数字。',
+        skillToast: '该角色的技能倍率基数尚未公布，技能暂未录入，无法加入计算。',
+      });
+    }
+    for (const id of ['echoset.xue-ji-quan-yu-zhi-lu', 'echoset.xin-huai-ming-ri-zhi-shi']) {
+      const set = getCatalogued(data.echoSets, id);
+      if (set && Object.hasOwn(set.pieces, 2) && !Object.hasOwn(set.pieces, 5)) {
+        records.push({
+          kind: 'echoSet',
+          id: set.id,
+          text: '「' + set.name + '」已收录 2 件套效果；5 件套效果暂未录入，不参与计算。',
+        });
+      }
+    }
+    const present = [
+      getCatalogued(data.characters, 'char.an-na'),
+      getCatalogued(data.weapons, 'weapon.w1582828759345307648'),
+      getCatalogued(data.weapons, 'weapon.w1584196849151541248'),
+      getCatalogued(data.echoSets, 'echoset.xue-ji-quan-yu-zhi-lu'),
+      getCatalogued(data.echoSets, 'echoset.xin-huai-ming-ri-zhi-shi'),
+    ].some((r) => r !== undefined);
+    const general = present
+      ? [
+          '恒谐伤害链已提供：恒谐伤害无视敌人 100% 防御；同一敌人只能被附加一种偏移。恒谐倍率基数等其余结算规则尚未公布，相关估算标注为未核实；恒谐技能尚未录入。',
+          '其他尚未公布官方数值的角色、武器与套装不在台账列出，也不参与计算。',
+        ]
+      : [];
+    return { records, general };
+  },
   issueTargets: { 'base.tier-missing': 'field-enemy-tier' },
 };

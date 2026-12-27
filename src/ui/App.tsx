@@ -26,7 +26,7 @@ import { BrandMark, TopBar } from './TopBar';
 import { Icon, Notice } from './controls';
 import { activeIdsOf, convertReports, rewriteInactiveReason } from './inputModel';
 import { ZoneDrawer } from './ZoneDrawer';
-import { UNPUBLISHED_TOAST, inputHasUnpublished } from './unpublished';
+import { UNPUBLISHED_TOAST, inputHasUnpublished, pendingSkillNote } from './unpublished';
 import { downloadText, readStore, removeStore, writeStore } from './lib';
 import {
   docReducer,
@@ -270,6 +270,8 @@ function Workspace({
   }, []);
 
   const unpublished = inputHasUnpublished(data, input);
+  const pendingSkills = pendingSkillNote(data, input, plugin);
+  const unpublishedToast = pendingSkills?.skillToast ?? UNPUBLISHED_TOAST;
   const calcFailed = (evaluation.failed || altEvaluation.failed) && !unpublished;
   const unpublishedToastFor = useRef<string | null>(null);
   useEffect(() => {
@@ -287,8 +289,8 @@ function Workspace({
     ].join('\0');
     if (unpublishedToastFor.current === key) return;
     unpublishedToastFor.current = key;
-    pushToast(UNPUBLISHED_TOAST, 'info');
-  }, [unpublished, input, pushToast]);
+    pushToast(unpublishedToast, 'info');
+  }, [unpublished, unpublishedToast, input, pushToast]);
 
   const edit = useCallback((tag: string, produce: (i: CalcInput) => CalcInput) => {
     dispatch({ type: 'edit', tag, produce });
@@ -688,6 +690,7 @@ function Workspace({
                 setDrawerScroll(undefined);
               }}
               unpublished={unpublished}
+              unpublishedMessage={pendingSkills?.skillEmpty}
               calcError={calcFailed}
             />
             {!result.ok && !unpublished && !calcFailed && (

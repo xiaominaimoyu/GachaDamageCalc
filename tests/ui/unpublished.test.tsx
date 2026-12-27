@@ -354,3 +354,182 @@ describe('RotationEditor effect step names', () => {
     expect(document.body.textContent ?? '').not.toContain(hiddenId);
   });
 });
+
+
+describe('4.0 first batch: recorded data and remaining unpublished content', () => {
+  const ANNA = 'char.an-na';
+  const YANYU = 'weapon.w1582828759345307648';
+  const JIUCHI = 'weapon.w1584196849151541248';
+  const XUEJI = 'echoset.xue-ji-quan-yu-zhi-lu';
+  const XINHUAI = 'echoset.xin-huai-ming-ri-zhi-shi';
+  const skillEmpty = '该角色的技能倍率基数尚未公布，技能暂未录入，这里没有可展示的数字。';
+  const skillToast = '该角色的技能倍率基数尚未公布，技能暂未录入，无法加入计算。';
+
+  const echoes = (setId: string, count: number): StoredBuildInput['main']['echoes'] =>
+    Array.from({ length: count }, (_, i) => ({
+      setId,
+      cost: 1 as const,
+      echoName: 'Fixture Echo ' + (setId === XUEJI ? 'A' : setId === XINHUAI ? 'B' : 'C') + ' ' + i,
+      mainStats: [],
+      subStats: [],
+    }));
+
+  const noGenericNotice = () => {
+    expect(screen.queryByText(UNPUBLISHED_EMPTY)).toBeNull();
+    expect(screen.queryByText(UNPUBLISHED_TOAST)).toBeNull();
+    expect(screen.queryByText(UNPUBLISHED_ROW_NOTE)).toBeNull();
+    expect(document.querySelector('.unpublished-empty')).toBeNull();
+    const build = document.querySelector<HTMLElement>('#build')!;
+    expect(within(build).queryByText(UNPUBLISHED_STATUS)).toBeNull();
+    expect(build.querySelector('.badge-info')).toBeNull();
+  };
+
+  it('lists and offers every recorded first-batch entry without marking it unpublished', async () => {
+    render(<App />);
+    await screen.findByRole('table', { name: '乘区明细' });
+    const rows: [string, string[]][] = [
+      ['角色列表', ['安娜']],
+      ['武器列表', ['魇欲', '旧齿']],
+      ['声骸套装列表', ['血棘权欲之路', '心怀明日之誓']],
+    ];
+    for (const [tableName, names] of rows) {
+      const table = screen.getByRole('table', { name: tableName });
+      for (const name of names) {
+        const row = within(table).getByText(name).closest('tr');
+        expect(row).not.toBeNull();
+        expect(row).toHaveTextContent('draft');
+        expect(row).not.toHaveTextContent(UNPUBLISHED_STATUS);
+      }
+    }
+    const characters = screen.getByRole('combobox', { name: '主输出 角色' });
+    expect(within(characters).getByRole('option', { name: '安娜' })).toBeEnabled();
+    const weapons = screen.getByRole('combobox', { name: '主输出 武器' });
+    expect(within(weapons).getByRole('option', { name: '旧齿' })).toBeEnabled();
+    noGenericNotice();
+    expect(document.querySelector('#build .coverage-note')).toBeNull();
+  });
+
+  it.each([
+    ['魇欲', 'char.an-ke', YANYU, 'char.an-ke.basic'],
+    ['旧齿', 'char.jinhsi', JIUCHI, 'char.jinhsi.jinglong'],
+  ])('calculates with %s and both recorded two-piece sets', async (_name, characterId, weaponId, skillId) => {
+    await reopenWithPatchedBuild(({ input: i }) => {
+      Object.assign(i.main, {
+        characterId,
+        weaponId,
+        level: 90,
+        weaponLevel: 90,
+        chain: 0,
+        refine: 1,
+        echoes: [...echoes(XUEJI, 2), ...echoes(XINHUAI, 2)],
+      });
+      i.teammates = [];
+      const step = i.rotation.steps[0]!;
+      i.rotation.steps = [{ ...step, action: { id: 'a', skillId, skillLevel: 10 }, count: 1, toggles: [] }];
+    });
+    await screen.findByRole('table', { name: '乘区明细' });
+    noGenericNotice();
+    const build = document.querySelector<HTMLElement>('#build')!;
+    const sets = [...build.querySelectorAll('.echo-set')].map((e) => e.textContent);
+    expect(sets).toEqual(expect.arrayContaining(['血棘权欲之路', '心怀明日之誓']));
+    for (const e of build.querySelectorAll('.echo-set')) {
+      expect(e.parentElement).toHaveTextContent('2');
+      expect(e.parentElement).not.toHaveTextContent('未激活');
+    }
+    expect(within(build).getByText('「血棘权欲之路」已收录 2 件套效果；5 件套效果暂未录入，不参与计算。')).toBeInTheDocument();
+    expect(within(build).getByText('「心怀明日之誓」已收录 2 件套效果；5 件套效果暂未录入，不参与计算。')).toBeInTheDocument();
+  });
+
+  it('uses 安娜 as a teammate without an unpublished notice', async () => {
+    await reopenWithPatchedBuild(({ input: i }) => {
+      i.teammates = [{ ...i.main, characterId: ANNA, weaponId: YANYU, weaponLevel: 90, chain: 0, refine: 1, echoes: [] }];
+    });
+    await screen.findByRole('table', { name: '乘区明细' });
+    noGenericNotice();
+    const mate = [...document.querySelectorAll<HTMLElement>('#build .member')][1]!;
+    expect(mate.querySelector('.member-name')).toHaveTextContent('安娜');
+    expect(mate).toHaveTextContent('安娜的基础属性、共鸣链与部分被动已收录。');
+  });
+
+  it('limits the notice for 安娜 as main attacker to her unpublished skill base', async () => {
+    await reopenWithPatchedBuild(({ input: i }) => {
+      Object.assign(i.main, { characterId: ANNA, weaponId: YANYU, weaponLevel: 90, chain: 0, refine: 1, echoes: [] });
+      i.teammates = [];
+    });
+    expect(await screen.findByText(skillEmpty)).toBeInTheDocument();
+    expect(await screen.findByText(skillToast)).toBeInTheDocument();
+    expect(screen.queryByText(UNPUBLISHED_EMPTY)).toBeNull();
+    expect(screen.queryByText(UNPUBLISHED_TOAST)).toBeNull();
+    expect(screen.queryByRole('table', { name: '乘区明细' })).toBeNull();
+    const build = document.querySelector<HTMLElement>('#build')!;
+    expect(build.querySelector('.member-name')).toHaveTextContent('安娜');
+    expect(build).not.toHaveTextContent(UNPUBLISHED_ROW_NOTE);
+    expect(build).toHaveTextContent('突破加成的来源记载不一致，暂未录入。');
+    expect(document.querySelector('.step-name')).toHaveTextContent(UNPUBLISHED_STATUS);
+  });
+
+  it.each(['character', 'weapon', 'set', 'effect'])('keeps the generic unpublished notice when 安娜 is combined with a missing %s', async (kind) => {
+    await reopenWithPatchedBuild(({ input: i }) => {
+      Object.assign(i.main, { characterId: ANNA, weaponId: YANYU, weaponLevel: 90, chain: 0, refine: 1, echoes: [] });
+      i.teammates = [];
+      if (kind === 'character') i.teammates = [{ ...i.main, characterId: 'fx.unreleased-character' }];
+      if (kind === 'weapon') i.main.weaponId = 'fx.unreleased-weapon';
+      if (kind === 'set') i.main.echoes = echoes('fx.unreleased-set', 1);
+      if (kind === 'effect') {
+        const step = i.rotation.steps[0]!;
+        i.rotation.steps = [
+          ...i.rotation.steps,
+          { ...step, action: { id: 'missing-effect', effectId: 'fx.unreleased-effect', skillLevel: 10, stacks: 1 } },
+        ];
+      }
+    });
+    await expectUnpublishedEmptyWithout('fx.unreleased-' + kind);
+    expect(screen.queryByText(skillEmpty)).toBeNull();
+    expect(screen.queryByText(skillToast)).toBeNull();
+  });
+
+  it('keeps the remaining unpublished explanations in the ledger without naming unreleased characters', async () => {
+    render(<App />);
+    await screen.findByRole('table', { name: '乘区明细' });
+    const note = screen.getByRole('note', { name: '待补内容说明' });
+    expect(note).toHaveTextContent('技能倍率基数尚未公布');
+    expect(note).toHaveTextContent('「血棘权欲之路」已收录 2 件套效果；5 件套效果暂未录入');
+    expect(note).toHaveTextContent('「心怀明日之誓」已收录 2 件套效果；5 件套效果暂未录入');
+    expect(note).toHaveTextContent('恒谐伤害链已提供');
+    expect(note).toHaveTextContent('恒谐伤害无视敌人 100% 防御');
+    expect(note).toHaveTextContent('恒谐倍率基数等其余结算规则尚未公布，相关估算标注为未核实');
+    expect(note).toHaveTextContent('其他尚未公布官方数值的角色、武器与套装不在台账列出，也不参与计算。');
+    expect(document.body.textContent ?? '').not.toContain('露希尔');
+  });
+
+  it('drops each partial-coverage note once the corresponding data is recorded', async () => {
+    const data = structuredClone(await wuwaPlugin.loadData());
+    const anna = data.characters[ANNA]!;
+    anna.skills = [structuredClone(data.characters['char.an-ke']!.skills[0]!)];
+    for (const id of [XUEJI, XINHUAI]) {
+      const set = data.echoSets[id]!;
+      set.pieces[5] = [];
+    }
+    render(<DataLedger data={data} plugin={wuwaPlugin} />);
+    const note = screen.getByRole('note', { name: '待补内容说明' });
+    expect(note).not.toHaveTextContent('安娜');
+    expect(note).not.toHaveTextContent('5 件套效果暂未录入');
+    expect(note).toHaveTextContent('恒谐倍率基数等其余结算规则尚未公布');
+  });
+
+  it('shows the name of a catalogued effect in the control deck, and keeps unpublished for a missing effect', async () => {
+    await reopenWithPatchedBuild((file) => {
+      patchFirstStepAsEffect(file, 'effect.spectro-frazzle', 5);
+    });
+    await screen.findByRole('table', { name: '乘区明细' });
+    expect(document.querySelector('.deck-target')).toHaveTextContent('光噪');
+    expect(document.querySelector('.deck-target')).not.toHaveTextContent(UNPUBLISHED_STATUS);
+    cleanup();
+    window.localStorage.clear();
+    await reopenWithPatchedBuild((file) => {
+      patchFirstStepAsEffect(file, 'fx.missing-effect', 5);
+    });
+    await expectUnpublishedEmptyWithout('fx.missing-effect');
+    expect(document.querySelector('.deck-target')).toHaveTextContent(UNPUBLISHED_STATUS);
+  });
+});

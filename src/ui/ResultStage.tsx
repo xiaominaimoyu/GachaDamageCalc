@@ -96,6 +96,7 @@ export function ResultStage({
   openZone,
   onOpenZone,
   unpublished = false,
+  unpublishedMessage,
   calcError = false,
 }: {
   plugin: GamePlugin;
@@ -107,6 +108,7 @@ export function ResultStage({
   openZone: string | null;
   onOpenZone: (key: string | null) => void;
   unpublished?: boolean;
+  unpublishedMessage?: string;
   calcError?: boolean;
 }) {
   const total = mode === 'noCrit' ? result.totalNoCrit : mode === 'crit' ? result.totalCrit : result.totalExpected;
@@ -145,7 +147,7 @@ export function ResultStage({
       <section className="stage reveal reveal-1" id="result" aria-labelledby="result-title">
         <span className="stage-scan" aria-hidden="true" />
         <span className="readout-label" id="result-title">整轮总计</span>
-        <UnpublishedEmpty />
+        <UnpublishedEmpty message={unpublishedMessage} />
       </section>
     );
   }

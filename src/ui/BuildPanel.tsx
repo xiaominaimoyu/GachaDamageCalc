@@ -271,6 +271,18 @@ function MemberCard({
         )}
       </div>
 
+      {(plugin.inputs?.coverage?.(data).records ?? [])
+        .filter((n) =>
+          n.kind === 'character'
+            ? character?.id === n.id
+            : member.echoes.some((e) => e.setId === n.id),
+        )
+        .map((n) => (
+          <p className="tiny muted coverage-note" key={n.kind + ':' + n.id}>
+            {n.text}
+          </p>
+        ))}
+
       <div className="grid-2">
         <Field label="角色">
           <Select
