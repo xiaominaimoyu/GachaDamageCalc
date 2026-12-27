@@ -1067,7 +1067,7 @@ function Workspace({
           const firstDeleted = Math.min(...indices);
           window.requestAnimationFrame(() => {
             const rot = document.getElementById('rotation');
-            const rows = rot?.querySelectorAll<HTMLElement>('tbody tr');
+            const rows = rot?.querySelectorAll<HTMLElement>('.step-list > li');
             const rowTarget =
               rows && rows.length > 0
                 ? rows[Math.min(firstDeleted, rows.length - 1)]?.querySelector<HTMLElement>(

@@ -141,9 +141,20 @@ export function ResultStage({
   }
   const columns = [...colMap.values()].sort((a, b) => a.order - b.order);
   // A step whose base zone raised the unverified-base warning is marked （未核实）.
-  const unverifiedSteps = result.ok
-    ? result.steps.filter((s) => s.warnings.some((w) => w.startsWith('F30:') || w.startsWith('F30 '))).map((s) => s.stepIndex)
-    : [];
+  const hasF30Warning = (warnings: readonly string[]): boolean =>
+    warnings.some((w) => w.startsWith('F30:') || w.startsWith('F30 '));
+  const unverifiedSteps = timelineActive
+    ? tlOk
+      ? [...new Set(tlHits.filter((h) => hasF30Warning(h.step.warnings)).map((h) => h.stepIndex))].sort((a, b) => a - b)
+      : []
+    : result.ok
+      ? result.steps.filter((s) => hasF30Warning(s.warnings)).map((s) => s.stepIndex)
+      : [];
+  const displayWarnings = timelineActive
+    ? tlOk
+      ? [...new Set(tlHits.flatMap((h) => h.step.warnings))]
+      : []
+    : result.warnings;
   const effectUnverified = unverifiedSteps.filter((i) => input.rotation.steps[i]?.action.effectId !== undefined);
   const otherUnverified = unverifiedSteps.filter((i) => input.rotation.steps[i]?.action.effectId === undefined);
   const stepList = (xs: number[]) => xs.map((i) => i + 1).join('、');
@@ -218,7 +229,7 @@ export function ResultStage({
               : hasDisabledTimeline
                 ? `静态快照 · 整轮总计 · ${MODE_LABEL[mode]}`
                 : `整轮总计 · ${MODE_LABEL[mode]}`}
-            {!timelineActive && unverifiedSteps.length > 0 && (
+            {unverifiedSteps.length > 0 && (
               <span className="unverified-mark" title="本轮至少有一步使用了未核实的基础数值，因此总计也标为未核实。">
                 （未核实）
               </span>
@@ -293,7 +304,7 @@ export function ResultStage({
         </div>
       </div>
 
-      {!timelineActive && unverifiedSteps.length > 0 && (
+      {unverifiedSteps.length > 0 && (
         <p className="notice" data-tone="warn" role="note">
           {effectUnverified.length > 0
             ? `本轮含未核实的二手效应数据（第 ${stepList(effectUnverified)} 步）。这些步骤的基础值来自社区资料，估算结果仅供参考。`
@@ -320,7 +331,10 @@ export function ResultStage({
                   <td className="num">{h.hitAtMs}</td>
                   <td>{h.actionId}{h.hitLabel ? ` · ${h.hitLabel}` : ` · ${h.hitId}`}</td>
                   <td className="num">{String(h.stepIndex + 1).padStart(2, '0')}</td>
-                  <td className="num">{fmtInt(h.damage[mode])}</td>
+                  <td className="num">
+                    {fmtInt(h.damage[mode])}
+                    {hasF30Warning(h.step.warnings) && <span className="unverified-mark">（未核实）</span>}
+                  </td>
                   <td>
                     {onOpenHitZone && h.step.zonesByMode[mode][0] ? (
                       <button
@@ -393,7 +407,7 @@ export function ResultStage({
         </div>
       )}
 
-      {result.issues.length > 0 && (
+      {!timelineActive && result.issues.length > 0 && (
         <ul className="warnlist" aria-label="警告">
           {result.issues.map((i, n) => {
             const target = plugin.inputs?.issueTargets?.[i.code];
@@ -416,9 +430,9 @@ export function ResultStage({
           })}
         </ul>
       )}
-      {result.warnings.length > 0 && (
+      {displayWarnings.length > 0 && (
         <ul className="warnlist" aria-label="计算警告">
-          {result.warnings.map((w) => (
+          {displayWarnings.map((w) => (
             <li key={w}>{w}</li>
           ))}
         </ul>

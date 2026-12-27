@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { evaluate } from '../../src/engine';
+import { evaluate, evaluateBuild } from '../../src/engine';
 import { wuwaInputs } from '../../src/games/wuwa/inputCopy';
 import { wuwaPlugin } from '../../src/games/wuwa/plugin';
 import { gameData, hero, input, member, skill } from '../helpers/builders';
@@ -125,5 +125,136 @@ describe('ResultStage 恒谐 notice', () => {
     stage(hengxieInput(['fx.x.hx']), hengxieData());
     expect(screen.queryByText(hengxieNote)).toBeNull();
     expect(screen.getByText(/恒谐伤害的倍率基数未核实（UNVERIFIED），未给出计算结果。恒谐相关规则未经核实。/)).toBeInTheDocument();
+  });
+});
+
+describe('ResultStage timeline F30 unverified markers', () => {
+  it('shows F30 unverified mark, banner, and warning for a fixed-stacks effect step in timeline mode', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    const tlInput: CalcInput = {
+      ...base,
+      rotation: {
+        name: 'tl-effect-fixed',
+        steps: [{ action: { id: 'eff-fixed', effectId: 'effect.spectro-frazzle', stacks: 1 }, count: 1, toggles: [] }],
+      },
+      timeline: {
+        version: 1,
+        enabled: true,
+        durationMs: 5000,
+        actions: [
+          {
+            id: 'a1',
+            type: 'damage',
+            kind: 'effect',
+            characterId: base.main.characterId,
+            stepIndex: 0,
+            stepActionId: 'eff-fixed',
+            occurrence: 0,
+            startMs: 0,
+            endMs: 1000,
+            hits: [{ id: 'h1', hitAtMs: 500 }],
+          },
+        ],
+        buffs: [],
+      },
+    };
+    const evalOut = evaluateBuild(wuwaPlugin, data, tlInput);
+    expect(evalOut.mode).toBe('timeline');
+    if (evalOut.mode !== 'timeline') return;
+    expect(evalOut.result.ok).toBe(true);
+    const staticRes = evaluate(wuwaPlugin, data, { ...tlInput, timeline: undefined });
+
+    render(
+      <ResultStage
+        plugin={wuwaPlugin}
+        input={tlInput}
+        result={staticRes}
+        mode="crit"
+        onMode={() => {}}
+        focus={0}
+        openZone={null}
+        onOpenZone={() => {}}
+        timelineActive={true}
+        timelineResult={evalOut.result}
+      />,
+    );
+
+    expect(document.getElementById('result-title')).toHaveTextContent('时间轴总伤 · 暴击（未核实）');
+    expect(screen.getByRole('note')).toHaveTextContent(/本轮含未核实的二手效应数据（第 1 步）/);
+    expect(screen.getByLabelText('计算警告')).toHaveTextContent(/F30/);
+  });
+
+  it('shows F30 unverified mark, banner, and warning for a dynamic-track effect step without leaking static stacks-missing error', async () => {
+    const data = await wuwaPlugin.loadData();
+    const base = wuwaPlugin.sampleInput!(data);
+    const tlInput: CalcInput = {
+      ...base,
+      rotation: {
+        name: 'tl-effect-dynamic',
+        // Omit static stacks: driven dynamically by timeline effect stack track
+        steps: [{ action: { id: 'eff-dyn', effectId: 'effect.spectro-frazzle' }, count: 1, toggles: [] }],
+      },
+      timeline: {
+        version: 1,
+        enabled: true,
+        durationMs: 5000,
+        actions: [
+          {
+            id: 'a1',
+            type: 'damage',
+            kind: 'effect',
+            characterId: base.main.characterId,
+            stepIndex: 0,
+            stepActionId: 'eff-dyn',
+            effectStackTrackId: 'trk-1',
+            occurrence: 0,
+            startMs: 0,
+            endMs: 1000,
+            hits: [{ id: 'h1', hitAtMs: 500 }],
+          },
+        ],
+        buffs: [
+          {
+            id: 'trk-1',
+            label: '光噪层数轨',
+            source: { kind: 'manual' },
+            target: { kind: 'track' },
+            trigger: { kind: 'window', startMs: 0, endMs: 2000 },
+            refresh: 'refresh',
+            stacking: { maxStacks: 10, increment: 1 },
+            decay: { kind: 'all' },
+          },
+        ],
+      },
+    };
+    const evalOut = evaluateBuild(wuwaPlugin, data, tlInput);
+    expect(evalOut.mode).toBe('timeline');
+    if (evalOut.mode !== 'timeline') return;
+    expect(evalOut.result.ok).toBe(true);
+    const staticRes = evaluate(wuwaPlugin, data, { ...tlInput, timeline: undefined });
+    // Static snapshot fails because fixed stacks are omitted
+    expect(staticRes.ok).toBe(false);
+    expect(staticRes.issues.some((i) => i.code === 'base.stacks-missing')).toBe(true);
+
+    render(
+      <ResultStage
+        plugin={wuwaPlugin}
+        input={tlInput}
+        result={staticRes}
+        mode="crit"
+        onMode={() => {}}
+        focus={0}
+        openZone={null}
+        onOpenZone={() => {}}
+        timelineActive={true}
+        timelineResult={evalOut.result}
+      />,
+    );
+
+    expect(document.getElementById('result-title')).toHaveTextContent('时间轴总伤 · 暴击（未核实）');
+    expect(screen.getByRole('note')).toHaveTextContent(/本轮含未核实的二手效应数据（第 1 步）/);
+    expect(screen.getByLabelText('计算警告')).toHaveTextContent(/F30/);
+    expect(screen.queryByText(/base.stacks-missing/)).toBeNull();
   });
 });

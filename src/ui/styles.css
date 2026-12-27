@@ -1739,10 +1739,12 @@ tbody tr[data-focus="true"] td { background: rgba(242, 193, 78, 0.09); }
   .tl-check-row,
   .tl-marker,
   .tl-block-btn,
+  .tl-invalid-badge,
   .tl-panel .btn,
   .tl-dialog .btn {
     min-height: 44px;
   }
+  .tl-invalid-badge,
   .tl-panel .btn,
   .tl-dialog .btn {
     min-width: 44px;
