@@ -283,11 +283,13 @@ export function readStore<T>(key: string): T | undefined {
   }
 }
 
-export function writeStore(key: string, value: unknown): void {
+export function writeStore(key: string, value: unknown): boolean {
   try {
     window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+    return true;
   } catch {
     /* storage unavailable (private mode, quota): the app still works in memory */
+    return false;
   }
 }
 
