@@ -1,0 +1,88 @@
+{
+  "id": "effect.electro-flare",
+  "name": "电磁",
+  "element": "electro",
+  "mechanism": "effect",
+  "fixedBase": {
+    "points": [
+      {
+        "level": 90,
+        "value": 1837
+      }
+    ]
+  },
+  "stackBase": {
+    "points": [
+      {
+        "stacks": 1,
+        "value": 1837
+      },
+      {
+        "stacks": 2,
+        "value": 3330.481
+      },
+      {
+        "stacks": 3,
+        "value": 4823.962
+      },
+      {
+        "stacks": 4,
+        "value": 6317.443
+      },
+      {
+        "stacks": 5,
+        "value": 7810.924
+      },
+      {
+        "stacks": 6,
+        "value": 9304.405
+      },
+      {
+        "stacks": 7,
+        "value": 10797.886
+      },
+      {
+        "stacks": 8,
+        "value": 12291.367
+      },
+      {
+        "stacks": 9,
+        "value": 13784.848
+      },
+      {
+        "stacks": 10,
+        "value": 15278.329
+      }
+    ]
+  },
+  "provenance": {
+    "sources": [
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://github.com/ryanbenson/wuthering-waves-optimizer/blob/b81e369a8afa52b2b4d21ef4c887b151c6db496d/packages/formulas/src/negativeStatusTables.ts#L244-L264",
+        "accessedAt": "2026-12-27",
+        "locator": "wutheringtools 电磁 MV 表，固定提交 b81e369",
+        "note": "社区计算器实现，不是实测记录，未写明数据出处。Lv90 等级常数 3674；电磁 MV 1–10 层为 5000、9065、13130、17195、21260、25325、29390、33455、37520、41585。减伤前基础值 = 3674 × MV / 10000，即本记录各层 value。UNVERIFIED：4.0 正式服游戏内是否准确未核实。"
+      },
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://wikiwiki.jp/w-w/%E9%9B%BB%E7%A3%81%E5%8A%B9%E6%9E%9C",
+        "accessedAt": "2026-12-27",
+        "locator": "wikiwiki 電磁効果页，付与者 Lv90、敌人 Lv100、耐性 20%",
+        "note": "粉丝 wiki，不是库街区正式 wiki。显示伤害 1–10 层为 718、1302、1885、2469、3053、3636、4220、4803、5387、5970（已含防御与抗性减伤）。与社区计算器换算的条件 A 显示值相比，最大相对差 0.0484%（2 层），1–10 层逐层满足向上取整相等，残差可由显示取整解释。两站上游是否独立未完全核实。"
+      },
+      {
+        "kind": "forum-crosscheck",
+        "url": "https://wikiwiki.jp/w-w/%E3%83%80%E3%83%A1%E3%83%BC%E3%82%B8%E8%A8%88%E7%AE%97%E5%BC%8F",
+        "accessedAt": "2026-12-27",
+        "locator": "wikiwiki ダメージ計算式页，电磁系数 1（自标「要検証」）",
+        "note": "冲突来源，不采用。该页电磁系数 1 给出的 Lv90 1 层减伤前基础约 1103.62～1103.89，比本记录低约 39.9%（1–10 层为 39.9154%～39.9817%）；条件 A 下 1 层显示约 431.23，同站电磁效应页为 718。属同站不一致，不是第三个独立数值。"
+      }
+    ],
+    "gameVersion": "community-2026-12-27; 4.0-unverified",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-27",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}

@@ -59,7 +59,7 @@ describe('effect catalog', () => {
     const c = catalog();
     expect(within(c).getByRole('heading', { name: '效应目录' })).toBeInTheDocument();
     const rows = within(within(c).getByRole('table', { name: '效应目录列表' })).getAllByRole('row').slice(1);
-    expect(rows.map((r) => r.querySelector('td')!.textContent)).toEqual(['光噪', '风蚀']);
+    expect(rows.map((r) => r.querySelector('td')!.textContent)).toEqual(['光噪', '风蚀', '电磁']);
     expect(rows[0]).toHaveTextContent('衍射');
     expect(rows[0]).toHaveTextContent('仅收录 90 级（Lv90）');
     expect(rows[0]).toHaveTextContent('已录 1–10 层');
@@ -68,8 +68,8 @@ describe('effect catalog', () => {
     expect(rows[1]).toHaveTextContent('已录 1–6 层');
     expect(rows[1]).toHaveTextContent('1655.63');
     for (const r of rows) expect(r).toHaveTextContent('二手草稿 · 未核实');
-    expect(c).toHaveTextContent('当前仅收录主力角色 90 级（Lv90）的基础值。光噪已录 1–10 层，风蚀已录 1–6 层。');
-    expect(c).toHaveTextContent('已收录 2 项效应');
+    expect(c).toHaveTextContent('当前仅收录主力角色 90 级（Lv90）的基础值。光噪已录 1–10 层，风蚀已录 1–6 层，电磁已录 1–10 层。');
+    expect(c).toHaveTextContent('已收录 3 项效应');
 
     fireEvent.click(within(c).getByRole('button', { name: '查看详情：光噪' }));
     const light = within(c).getByRole('region', { name: '光噪 · 效应详情' });

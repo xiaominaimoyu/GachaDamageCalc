@@ -61,7 +61,8 @@ describe('M2 data (game version 3.8)', () => {
   it('loads and passes schema validation', async () => {
     data = await wuwaPlugin.loadData();
     expect(Object.keys(data.characters)).toHaveLength(66);
-    expect(Object.keys(data.effects ?? {}).sort()).toEqual(['effect.aero-erosion', 'effect.spectro-frazzle']);
+    expect(Object.keys(data.effects ?? {}).sort()).toEqual(['effect.aero-erosion', 'effect.electro-flare', 'effect.spectro-frazzle']);
+    expect(data.effects!['effect.electro-flare']?.name).toBe('电磁');
     expect(data.effects!['effect.spectro-frazzle']?.name).toBe('光噪');
     expect(data.effects!['effect.aero-erosion']?.name).toBe('风蚀');
     for (const id of ['char.hsin', 'char.jinhsi', 'char.shorekeeper']) {

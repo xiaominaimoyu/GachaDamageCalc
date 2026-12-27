@@ -9,10 +9,11 @@ export const EFFECT_STATUS_BADGE = '二手草稿 · 未核实';
 export const EFFECT_STATUS_HELP =
   '数值来自社区整理的二手资料，仍是草稿，未经官方确认。使用这些数值得到的结果只是估计。';
 
-/** Effects that are not bound to a character, 光噪 first, then 风蚀, then by name. */
+/** Effects that are not bound to a character, 光噪 first, then 风蚀, then 电磁, then by name. */
 export function effectList(data: GameData): EffectRecord[] {
   const all = Object.values(data.effects ?? {}).filter((e) => e.mechanism === 'effect');
-  const rank = (e: EffectRecord) => (e.id === 'effect.spectro-frazzle' ? 0 : e.id === 'effect.aero-erosion' ? 1 : 2);
+  const rank = (e: EffectRecord) =>
+    e.id === 'effect.spectro-frazzle' ? 0 : e.id === 'effect.aero-erosion' ? 1 : e.id === 'effect.electro-flare' ? 2 : 3;
   return all.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'zh-CN'));
 }
 
@@ -75,6 +76,7 @@ export function statusBadge(effect: EffectRecord): string {
 
 export function gameVersionLabel(version: string): string {
   if (version === 'community-2.x; 3.8-unverified') return '社区 2.x 口径；3.8 未核实';
+  if (version === 'community-2026-12-27; 4.0-unverified') return '社区 2026-12-27 口径；4.0 未核实';
   return version;
 }
 
@@ -86,6 +88,9 @@ export function sourceDisplayName(source: { url?: string; locator?: string }): s
   const url = source.url ?? '';
   const locator = source.locator ?? '';
   if (url.includes('forum.gamer.com.tw') && locator.includes('10860')) return '巴哈姆特社区帖 10860（页面日期 2025-07-28）';
+  if (url.includes('github.com/ryanbenson/')) return '社区计算器源码（固定提交 b81e369）';
+  if (url.includes('wikiwiki.jp') && locator.includes('電磁効果')) return 'wikiwiki 粉丝 wiki 电磁效应页';
+  if (url.includes('wikiwiki.jp') && locator.includes('电磁系数 1')) return 'wikiwiki 粉丝 wiki 伤害计算式页（电磁系数不采用）';
   if (url.includes('wikiwiki.jp')) return 'wikiwiki 粉丝 wiki（页面更新 2026-11-18）';
   if (url.includes('game8.co')) return 'Game8 攻略页（更新 2025-10-14）';
   return '社区资料';
@@ -99,6 +104,10 @@ export const SOURCE_NOTES: Record<string, string[]> = {
     '风蚀各层数值取粉丝 wiki 所给区间的中点。该 wiki 的数值由光噪的等级常数换算而来，不是独立测量，风蚀数据的依据比光噪更弱。',
     '社区资料之间存在不一致：巴哈姆特帖子写的常数为 1653，按帖中公式 1653 × 0.5013 × 0.8 计算约为 662.92，帖子却写 664。由 664 反推的基础值约为 1654.38–1656.88，不包含 1653。本站计算不使用 1653。该帖没有给出 2 层及以上的计算示例。',
   ],
+  'effect.electro-flare': [
+    '电磁各层数值取自社区计算器源码的减伤前基础值，并与粉丝 wiki 电磁效应页在相同条件下的显示伤害逐层对照；两者最大相对差为 0.0484%。两个社区来源的上游是否相互独立，尚未完全核实。',
+    '同一粉丝 wiki 的伤害计算式页把电磁系数写为 1，所得数值与上述两处相差约 39.9%，属于同一站点内部的不一致。本站不采用该系数。',
+  ],
 };
 
 export function stackNotes(effect: EffectRecord): string[] {
@@ -107,6 +116,12 @@ export function stackNotes(effect: EffectRecord): string[] {
     return [
       `风蚀当前仅收录 90 级下 ${range} 层的数值，收录范围不代表风蚀的基础上限。风蚀的基础上限尚未确认。`,
       '已确认的技能效果：漂泊者·气动延奏「流风回响」可将风蚀效应层数上限增加 3 层，不可叠加；卡提希娅二链「听风潮斩断利刃」可将上限再提升 3 层。本站不会根据这些技能自动改变层数，也不会补充未收录层数的数值。',
+    ];
+  }
+  if (effect.id === 'effect.electro-flare') {
+    return [
+      `${effect.name}当前仅收录 90 级下 ${range} 层的基础值。其他层数没有收录，系统不会插值推算。`,
+      '电磁 11–16 层、电磁爆发以及其他角色等级的数值暂未收录。',
     ];
   }
   return [`${effect.name}当前仅收录 90 级下 ${range} 层的基础值。其他层数没有收录，系统不会插值推算。`];

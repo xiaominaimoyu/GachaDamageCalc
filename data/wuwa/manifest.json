@@ -952,6 +952,10 @@
       "sha256": "6e564289980fcb8c1b36bb34b43b16b09419ae7521f4534f836da902c0c7eabc"
     },
     {
+      "path": "effects/electro-flare.json",
+      "sha256": "e5ed622dd31e35618c39124aa53d81ac5e52a0caa2bf8cf40368ac739c989f3d"
+    },
+    {
       "path": "effects/spectro-frazzle.json",
       "sha256": "74471b6cca19be4b028e425df477974b80e9fd0d9761668c072f27b008fda5f6"
     }

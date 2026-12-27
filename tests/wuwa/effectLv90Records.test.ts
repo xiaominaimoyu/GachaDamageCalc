@@ -46,10 +46,10 @@ describe('shipped Lv90 frazzle and erosion records', () => {
     expect(erosion.stackBase.points.map((p) => p.stacks)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
-  it('contains only the two unbound effects, with no 骇破 record, no 电磁 record, and no 风蚀 stacks 7–9', () => {
+  it('contains only the three unbound effects, with no 骇破 record, and no 风蚀 stacks 7–9', () => {
     const ids = Object.keys(shipped.effects ?? {}).sort();
-    expect(ids).toEqual(['effect.aero-erosion', 'effect.spectro-frazzle']);
-    expect(ids.some((id) => /haipo|electro|resonance|hack|fusion|frost|havoc/.test(id))).toBe(false);
+    expect(ids).toEqual(['effect.aero-erosion', 'effect.electro-flare', 'effect.spectro-frazzle']);
+    expect(ids.some((id) => /haipo|resonance|hack|fusion|frost|havoc/.test(id))).toBe(false);
     for (const rec of Object.values(shipped.effects ?? {})) {
       expect(rec).not.toHaveProperty('maxStacks');
       expect((rec as { mechanism: string }).mechanism).toBe('effect');
