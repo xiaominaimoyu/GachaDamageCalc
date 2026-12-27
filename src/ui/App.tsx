@@ -742,33 +742,142 @@ function Workspace({
   );
 }
 
+/**
+ * Runs `task` after the browser has had a chance to paint the current frame.
+ * Two animation frames: the first fires before the pending paint, the second
+ * after it. Falls back to a timer where animation frames are unavailable.
+ */
+function afterNextPaint(task: () => void): () => void {
+  let cancelled = false;
+  const run = () => {
+    if (!cancelled) task();
+  };
+  if (typeof requestAnimationFrame === 'function') {
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(run);
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }
+  const timer = window.setTimeout(run, 0);
+  return () => {
+    cancelled = true;
+    window.clearTimeout(timer);
+  };
+}
+
+/**
+ * First-screen shell shown while the data chunk is still loading or failed to
+ * load. It paints the top bar brand and the hero section without any game
+ * data, so the largest text is on screen before the data chunk is fetched,
+ * parsed and checked. No results, ledger or unpublished notices are rendered
+ * here, and nothing is written to local storage.
+ */
+function BootShell({
+  plugin,
+  error,
+  onRetry,
+}: {
+  plugin: GamePlugin | undefined;
+  error: string | undefined;
+  onRetry: () => void;
+}) {
+  const zoneCount = plugin?.zones.length;
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <span className="brand">
+          <BrandMark />
+          <span className="brand-text">
+            <span className="brand-name">GachaDamageCalc</span>
+            <span className="brand-sub">乘区管线 · 估算台</span>
+          </span>
+        </span>
+      </header>
+      <div className="wrap">
+        <section className="hero">
+          <div>
+            <span className="eyebrow">DAMAGE PIPELINE</span>
+            <h1 className="hero-title">
+              {zoneCount ? `把一段伤害，拆成 ${zoneCount} 个乘区。` : 'GachaDamageCalc'}
+            </h1>
+            <p className="hero-lede">
+              录入构筑与轮次，逐项打开增益，实时看到每个乘区怎么把基础数值推到最终数字。
+              所有结果为估算，未经实测对照。
+            </p>
+            <div className="hero-tags">
+              <span className="chip" data-tone="gold">当前游戏</span>
+              {zoneCount ? <span className="chip" data-tone="violet">{zoneCount} 个乘区</span> : null}
+            </div>
+          </div>
+          <div className="hero-side">
+            <p className="notice" data-tone="info">
+              <Icon name="info" />
+              <span>{ESTIMATE_NOTICE}</span>
+            </p>
+            {error ? (
+              <>
+                <Notice tone="bad">数据加载失败：{error}</Notice>
+                <p>
+                  <button type="button" className="btn btn-sm" onClick={onRetry}>
+                    重试加载
+                  </button>
+                </p>
+              </>
+            ) : (
+              <p className="tiny muted" role="status">
+                正在载入数据与校验 manifest…
+              </p>
+            )}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const [gameId, setGameId] = useState(gamePlugins[0]?.id ?? '');
   const [loaded, setLoaded] = useState<{ gameId: string; data: GameData } | undefined>();
   const [error, setError] = useState<string | undefined>();
+  const [attempt, setAttempt] = useState(0);
   const plugin = findPlugin(gameId);
 
   useEffect(() => {
     let cancelled = false;
     const p = findPlugin(gameId);
     if (!p) return;
-    p.loadData().then(
-      (data) => {
-        if (!cancelled) {
-          setError(undefined);
-          setLoaded({ gameId, data });
-        }
-      },
-      (e: unknown) => {
-        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
-      },
-    );
+    // The data chunk (lazy import.meta.glob) is requested only after the shell
+    // and hero have been painted, keeping it off the first-render path.
+    const cancelSchedule = afterNextPaint(() => {
+      p.loadData().then(
+        (data) => {
+          if (!cancelled) {
+            setError(undefined);
+            setLoaded({ gameId, data });
+          }
+        },
+        (e: unknown) => {
+          if (!cancelled) setError(e instanceof Error ? e.message : String(e));
+        },
+      );
+    });
     return () => {
       cancelled = true;
+      cancelSchedule();
     };
-  }, [gameId]);
+  }, [gameId, attempt]);
 
   const data = loaded?.gameId === gameId ? loaded.data : undefined;
+
+  const retry = () => {
+    setError(undefined);
+    setAttempt((n) => n + 1);
+  };
 
   return (
     <>
@@ -776,19 +885,7 @@ export function App() {
       {plugin && data ? (
         <Workspace key={gameId} plugin={plugin} data={data} gameId={gameId} onGame={setGameId} />
       ) : (
-        <div className="shell">
-          <div className="wrap boot">
-            <BrandMark />
-            <h1 className="hero-title">GachaDamageCalc</h1>
-            {error ? (
-              <Notice tone="bad">数据加载失败：{error}</Notice>
-            ) : (
-              <p className="muted" role="status">
-                正在载入数据与校验 manifest…
-              </p>
-            )}
-          </div>
-        </div>
+        <BootShell plugin={plugin} error={error} onRetry={retry} />
       )}
     </>
   );
