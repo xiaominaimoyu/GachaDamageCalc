@@ -5,6 +5,7 @@
 import type { CoverageNote, PluginInputs } from '../../engine/types';
 import { getCatalogued } from '../../catalog';
 import { concertoFinalBonus } from './formulas';
+import { hackPolicyPanel } from './hackPolicyPanel';
 
 export const wuwaInputs: PluginInputs = {
   enemyTier: {
@@ -90,7 +91,7 @@ export const wuwaInputs: PluginInputs = {
   resultMechanismNotes: [
     {
       mechanism: 'hack',
-      text: '本轮含骇破伤害。骇破相关规则的默认取值未经核实（证据多为未见或类比推测，均未经官方确认）。计算结果只是估计。',
+      text: '本轮含骇破伤害。骇破的结算规则尚未核实，无论使用默认设置还是自行更改，计算结果都只是估计。',
     },
     {
       mechanism: 'hengxie',
@@ -135,4 +136,5 @@ export const wuwaInputs: PluginInputs = {
     return { records, general };
   },
   issueTargets: { 'base.tier-missing': 'field-enemy-tier' },
+  policyPanels: [hackPolicyPanel],
 };

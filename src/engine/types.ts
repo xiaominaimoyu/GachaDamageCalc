@@ -251,6 +251,57 @@ export interface CoverageNote {
   skillToast?: string;
 }
 
+/**
+ * A group of string policy switches shown together in the control deck.
+ * Keys, allowed values and defaults are read from the plugin's own switch table,
+ * so the UI never guesses a default from the option order.
+ */
+export interface PolicyPanelSwitch {
+  /** Key inside `input.policies`. */
+  key: string;
+  /** Allowed string values, in display order. The first one is not necessarily the default. */
+  options: readonly string[];
+  /** Value used when the key is absent or invalid. */
+  default: string;
+  label: string;
+  /** Display text per option value (without the default marker, which the UI appends). */
+  optionLabels: Record<string, string>;
+  /** Short evidence line shown under the control. */
+  evidence: string;
+  /** Longer unverified explanation, shown in a disclosure tied to the control. */
+  hint: string;
+  /** Extra detail shown inside the disclosure. */
+  detail?: string;
+}
+
+export interface PolicyPanelSpec {
+  id: string;
+  title: string;
+  badge: string;
+  intro: string;
+  defaultNote: string;
+  dataNote?: string;
+  sections: { title: string; note: string; keys: string[] }[];
+  switches: PolicyPanelSwitch[];
+  copy: {
+    /** Marker appended to the default option label. */
+    defaultSuffix: string;
+    unverified: string;
+    statusDefault: string;
+    statusChanged: string;
+    resetOne: string;
+    resetAll: string;
+    resetNote: string;
+    summaryDefault: string;
+    /** `{count}` */
+    summaryChanged: string;
+    /** `{label}`, `{defaultLabel}` */
+    invalid: string;
+  };
+  /** Whether the panel applies to the current build. */
+  visible: (input: CalcInput, data: GameData) => boolean;
+}
+
 export interface PluginInputs {
   /** Notes about partially recorded data and the remaining unpublished content. */
   coverage?: (data: GameData) => { records: CoverageNote[]; general: string[] };
@@ -262,6 +313,8 @@ export interface PluginInputs {
   resultMechanismNotes?: { mechanism: string; text: string }[];
   /** Issue code -> element id to focus when the issue is clicked in the result list. */
   issueTargets?: Record<string, string>;
+  /** Optional conditional policy panels (string switches) shown in the control deck. */
+  policyPanels?: PolicyPanelSpec[];
 }
 
 export interface ZoneResult {
