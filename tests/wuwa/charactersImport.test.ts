@@ -15,7 +15,7 @@ async function load() {
 describe('wiki character layer (batches 1-6)', () => {
   it('keeps the three in-game baseline characters and adds sixty-two wiki characters', async () => {
     const d = await load();
-    expect(Object.keys(d.characters)).toHaveLength(65);
+    expect(Object.keys(d.characters)).toHaveLength(66);
     for (const id of BASELINE) {
       expect(d.characters[id]?.provenance.sources.some((s) => s.kind === 'ingame'), id).toBe(true);
     }
@@ -102,6 +102,8 @@ describe('wiki characters evaluate end-to-end at an interpolated level', () => {
     const d = await load();
     for (const c of Object.values(d.characters)) {
       if (BASELINE.includes(c.id)) continue;
+      // Skill tables whose multiplier basis has no published source are deferred, so there is nothing to evaluate.
+      if (c.skills.length === 0) continue;
       const weapon = Object.values(d.weapons).find((w) => w.type === c.weaponType && w.id.startsWith('weapon.w'));
       expect(weapon, `${c.id} needs a ${c.weaponType}`).toBeDefined();
       const input: CalcInput = {

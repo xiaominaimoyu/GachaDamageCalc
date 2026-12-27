@@ -16,6 +16,10 @@
       "sha256": "867fdb7353b42ae3938b29b9c3fd6ef8a3cbe37c29bde5be9bd07232154b176e"
     },
     {
+      "path": "characters/an-na.json",
+      "sha256": "7f50f1a7b4af91df7579f28a192db927f721b8a521b2cf7844173a256d6b1244"
+    },
+    {
       "path": "characters/ao-gu-si-ta.json",
       "sha256": "e2241a248a28d54d66b27f423fa9603ed3583a068fdc30db4e4fa06d382cbf5f"
     },
@@ -780,6 +784,14 @@
       "sha256": "9f0de29b9a5275e6e7d1d5c6d9744515c3a107ff6e22d5e97973b068f9768b2f"
     },
     {
+      "path": "weapons/w1582828759345307648.json",
+      "sha256": "533bd9c0c0fd8f797df8266b71bd22f347affd2ab12828bc6b45e0eed0a8f564"
+    },
+    {
+      "path": "weapons/w1584196849151541248.json",
+      "sha256": "304377f145ac64adc9578c2e85d2011c08d287c549c0aaf7a78b46ab7cf53afb"
+    },
+    {
       "path": "echo-sets/ban-bo-fen-shi-zhi-mo.json",
       "sha256": "4d8264849b2feb15c13c93887c44c9bed1d693205fbfde0d2b04dc8471e4808c"
     },
@@ -904,8 +916,16 @@
       "sha256": "8fe69e19d06e79aac1b21f1589518f116becbd0a38a3744150bd2b5b4436b009"
     },
     {
+      "path": "echo-sets/xin-huai-ming-ri-zhi-shi.json",
+      "sha256": "95bf8d1be205b6584d45b5729d389e45fed79088b6439b32901908cd53f0d241"
+    },
+    {
       "path": "echo-sets/xing-gou-xun-hui-zhi-huan.json",
       "sha256": "4eac37c8c1379f19f05abd90c71cb9ae387220251414dc18f148c452e6d2cabe"
+    },
+    {
+      "path": "echo-sets/xue-ji-quan-yu-zhi-lu.json",
+      "sha256": "dde67ade586d1bb60913d055c74dcdc7d4fa5501c9819f950be027d4502da4a0"
     },
     {
       "path": "echo-sets/xue-luo-wu-sheng-zhi-yuan.json",

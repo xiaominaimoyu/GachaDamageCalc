@@ -1,0 +1,480 @@
+{
+  "id": "char.an-na",
+  "name": "安娜",
+  "element": "fusion",
+  "weaponType": "rectifier",
+  "baseStats": {
+    "hp": {
+      "points": [
+        {
+          "level": 1,
+          "value": 979
+        },
+        {
+          "level": 20,
+          "value": 3199
+        },
+        {
+          "level": 40,
+          "value": 5501
+        },
+        {
+          "level": 60,
+          "value": 8457
+        },
+        {
+          "level": 80,
+          "value": 11412
+        },
+        {
+          "level": 90,
+          "value": 12237
+        }
+      ]
+    },
+    "atk": {
+      "points": [
+        {
+          "level": 1,
+          "value": 30
+        },
+        {
+          "level": 20,
+          "value": 100
+        },
+        {
+          "level": 40,
+          "value": 173
+        },
+        {
+          "level": 60,
+          "value": 269
+        },
+        {
+          "level": 80,
+          "value": 349
+        },
+        {
+          "level": 90,
+          "value": 375
+        }
+      ]
+    },
+    "def": {
+      "points": [
+        {
+          "level": 1,
+          "value": 98
+        },
+        {
+          "level": 20,
+          "value": 314
+        },
+        {
+          "level": 40,
+          "value": 539
+        },
+        {
+          "level": 60,
+          "value": 828
+        },
+        {
+          "level": 80,
+          "value": 1117
+        },
+        {
+          "level": 90,
+          "value": 1197
+        }
+      ]
+    }
+  },
+  "skills": [],
+  "chain": [
+    {
+      "index": 1,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 2,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 3,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 4,
+      "effects": [
+        {
+          "id": "char.an-na.chain4.0-0",
+          "label": "共鸣链 4：自身攻击 +20%",
+          "target": "stat.atkPct",
+          "op": "add",
+          "value": 0.2,
+          "appliesTo": "always",
+          "provenance": {
+            "sources": [
+              {
+                "kind": "wiki-crosscheck",
+                "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+                "accessedAt": "2026-12-27",
+                "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+                "note": "数值取自 wiki 效果表；条件与层数按表内文字建模：安娜攻击提升20%"
+              }
+            ],
+            "gameVersion": "4.0",
+            "schemaVersion": 1,
+            "enteredAt": "2026-12-27",
+            "status": "draft",
+            "confidence": "secondary"
+          }
+        }
+      ],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 5,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "index": 6,
+      "effects": [],
+      "mvChanges": [],
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "只提取数值事实；机制说明为自撰短语"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "passives": [
+    {
+      "id": "char.an-na.passive0",
+      "label": "突破加成：暴击率 +8.00%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.08,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive1",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive2",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive3",
+      "label": "固有强化：攻击 +1.80%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.018,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive4",
+      "label": "固有强化：攻击 +4.20%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.042,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive5",
+      "label": "固有强化：攻击 +1.80%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.018,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive6",
+      "label": "固有强化：攻击 +4.20%",
+      "target": "stat.atkPct",
+      "op": "add",
+      "value": 0.042,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive7",
+      "label": "固有强化：暴击 +1.20%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.012,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    },
+    {
+      "id": "char.an-na.passive8",
+      "label": "固有强化：暴击 +2.80%",
+      "target": "stat.critRate",
+      "op": "add",
+      "value": 0.028,
+      "appliesTo": "always",
+      "provenance": {
+        "sources": [
+          {
+            "kind": "wiki-crosscheck",
+            "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+            "accessedAt": "2026-12-27",
+            "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+            "note": "突破 / 固有强化数值取自 wiki 角色统计与技能介绍"
+          }
+        ],
+        "gameVersion": "4.0",
+        "schemaVersion": 1,
+        "enteredAt": "2026-12-27",
+        "status": "draft",
+        "confidence": "secondary"
+      }
+    }
+  ],
+  "provenance": {
+    "sources": [
+      {
+        "kind": "wiki-crosscheck",
+        "url": "https://wiki.kurobbs.com/mc/item/1575577675013586944",
+        "accessedAt": "2026-12-27",
+        "locator": "库街区 WIKI 角色统计 / 技能介绍 / 共鸣链",
+        "note": "只提取数值事实；wiki 角色统计公布 6 个突破点（1/20/40/60/80/90 级，≥20 级取突破后列），其间等级由引擎线性插值估计；突破加成暂缓录入：角色统计 1/20/40/60/80 级页签写「攻击提升 0%（12%）」，90 级页签写「生命提升 0%（12%）」，两者冲突，未核实前不录入；技能倍率表暂缓录入：wiki 倍率单元格没有攻击 / 生命 / 防御后缀，倍率基数没有公开依据，不按无后缀推断为攻击；震谐响应·裁妄作蕊与恒谐响应·裁妄作蕊未录入"
+      }
+    ],
+    "gameVersion": "4.0",
+    "schemaVersion": 1,
+    "enteredAt": "2026-12-27",
+    "status": "draft",
+    "confidence": "secondary"
+  }
+}
